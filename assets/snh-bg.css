@@ -43,3 +43,6 @@ body.snh-amb-on .snh-amb::after { width: 110vmax; height: 110vmax; right: auto; 
 @keyframes snhGlowB { from { transform: translate3d(0, 0, 0) scale(1.04); } to { transform: translate3d(9vmax, -7vmax, 0) scale(.97); } }
 @media (prefers-reduced-motion: reduce) { body.snh-amb-on .snh-amb::before, body.snh-amb-on .snh-amb::after { animation: none; } }
 body.snh-amb-on .pc, body.snh-amb-on .card, body.snh-amb-on .art-tile { background-color: #FFFFFF; }
+/* the page-level sections let the glow through on collection + search pages (an older rule painted the main
+   collection section white); cards, the sticky filter bar and modals keep their own white */
+body.snh-amb-on :is(.shopify-section--main-collection, .shopify-section--main-search, .shopify-section:not(.shopify-section-group-header-group):not(.shopify-section-group-footer-group):not(.shopify-section-group-overlay-group)) { background-color: transparent !important; }
