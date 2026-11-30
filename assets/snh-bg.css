@@ -26,3 +26,4 @@ body.snh-amb-on :is(.shopify-section:not(.shopify-section-group-header-group):no
   .snh-sec, .v2.v-section:not(.v-section--dark):not(.v-section--cream), .v-section:not(.v-section--dark):not(.v-section--cream),
   .v2.sp, .sp-sec:not(.sp-sec--cream), .scp, .colhero, .shopify-section--main-collection) { background-color: transparent; }
 body.snh-amb-on :is(.v-section--cream, .sp-sec--cream) { background-color: rgba(245, 238, 228, .55); }
+

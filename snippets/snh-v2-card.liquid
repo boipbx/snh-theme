@@ -34,6 +34,7 @@
   assign retail = retail | strip | plus: 0
 
   assign tags = product.tags | join: '|' | downcase
+  assign inf_tags = product.tags | join: '|' | downcase | prepend: '|' | append: '|'
   assign badges = ''
   if product.available == false
     assign badges = ',Sold out'
@@ -50,7 +51,9 @@
         assign badges = badges | append: ',Bestseller'
       endunless
     endif
-    if tags contains 'informed sport' or tags contains 'informed-sport'
+    # 30 Nov: the badge follows the certified source only: the exact tag "Informed Sports" (it builds the
+    # informed-sports collection), or the legacy exact tag "informed-sport". No substring matches.
+    if inf_tags contains '|informed sports|' or inf_tags contains '|informed-sport|'
       assign badges = badges | append: ',Informed Sport'
     endif
     assign now_s = 'now' | date: '%s' | plus: 0
@@ -130,6 +133,10 @@
     endcase
   endfor
   assign status_list = status | remove_first: ',' | split: ','
+  # certification does not depend on stock: sold-out certified products keep the mark
+  if inf_tags contains '|informed sports|' or inf_tags contains '|informed-sport|'
+    assign is_inf = true
+  endif
 
   # options line: flavours / sizes / options, else the product type; then price per serving when we know servings
   assign sub = chip
@@ -176,7 +183,7 @@
     assign pc_bundle = true
   endif
 -%}
-{%- assign pc_v = product.vendor | downcase -%}<product-card class="card pc{% if pc_bundle %} pc--bundle{% endif %}{% if pc_v contains 'science in sport' %} pc--sis{% endif %}{% unless product.available %} pc--out card--out{% endunless %}" handle="{{ product.handle }}"{% if position %} style="--o: {{ position | times: 10 }}"{% endif %}>
+{%- assign pc_v = product.vendor | downcase -%}<product-card class="card pc{% if pc_bundle %} pc--bundle{% endif %}{% if is_inf %} pc--inf{% endif %}{% if pc_v contains 'science in sport' %} pc--sis{% endif %}{% unless product.available %} pc--out card--out{% endunless %}" handle="{{ product.handle }}"{% if position %} style="--o: {{ position | times: 10 }}"{% endif %}>
   <div class="pc__frame">
     <a class="card__tile pc__shot" href="{{ product.url }}" aria-label="{{ title_full }}" tabindex="-1">
       {%- capture clean1 -%}{% render 'snh-clean-img', product: product %}{%- endcapture -%}{%- assign clean1 = clean1 | strip -%}
@@ -203,7 +210,9 @@
       <ul class="pc__status" role="list">{%- for b in status_list limit: 2 -%}<li class="pc__st pc__st--{{ b | handleize }}">{{ b | escape }}</li>{%- endfor -%}</ul>
     {%- endif -%}
     {%- if chip != blank -%}<span class="pc__chip">{{ chip }}</span>{%- endif -%}
-    {%- if is_inf -%}<span class="pc__inf" title="Informed Sport certified"><img src="{{ 'snh-informed-sport-white.png' | asset_url }}" alt="Informed Sport certified" width="34" height="34" loading="lazy" data-no-lift></span>{%- endif -%}
+    {%- comment -%} 30 Nov: the official Informed Sport circle mark (assets/snh-informed-sport-white.png, unaltered, its
+      one-colour version) on a black disc; top-right inside the image area, 32px phones / 40px desktop {%- endcomment -%}
+    {%- if is_inf -%}<span class="pc__inf" title="Informed Sport certified"><img src="{{ 'snh-informed-sport-white.png' | asset_url }}" alt="Informed Sport certified" width="80" height="80" loading="lazy" data-no-lift></span>{%- endif -%}
     {%- capture qb -%}v2-qb-{{ section.id }}-{{ product.id }}{%- endcapture -%}
     {%- if product.available and price_note == blank -%}
       {%- comment -%} Round 13: one round "+" on the image: single variant adds in one tap, several open the SNH quick-buy sheet (assets/snh-quick.js) {%- endcomment -%}
