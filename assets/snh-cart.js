@@ -340,13 +340,19 @@
     (cleanMaps[h] = cleanMaps[h] || fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean').then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; }))
       .then(function (m) { var u = (m.v && v && m.v[v]) || ''; if (!u) return; im.srcset = ''; im.src = img(u, 240); var w = im.parentNode; if (w) { w.classList.add('is-clean'); w.classList.remove('is-framed'); } });
   }
-  var cleanIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cleanIO.unobserve(e.target); cleanOne(e.target); } }); }) : null;
+  /* inside the closed basket drawer nothing is fetched; the swap runs when the drawer opens */
+  function drawerOpen(d) { return !!(d.open || d.hasAttribute('open')); }
   function cleanSwap(scope) {
+    var d = document.getElementById('cart-drawer');
     $$('img[data-clean-h]:not([data-clean-done])', scope).forEach(function (im) {
-      im.setAttribute('data-clean-done', '1');
-      if (cleanIO) cleanIO.observe(im); else cleanOne(im);
+      if (d && d.contains(im) && !drawerOpen(d)) return;
+      im.setAttribute('data-clean-done', '1'); cleanOne(im);
     });
   }
+  (function () {
+    var d = document.getElementById('cart-drawer');
+    if (d && 'MutationObserver' in window) new MutationObserver(function () { if (drawerOpen(d)) cleanSwap(d); }).observe(d, { attributes: true, attributeFilter: ['open'] });
+  })();
   Cart.prototype.enrich = function (cart) {
     cleanSwap(this.el);
     var self = this;
