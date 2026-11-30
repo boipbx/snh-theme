@@ -20,16 +20,15 @@ body.snh-amb-on {
 }
 @supports (-webkit-touch-callout: none) { body.snh-amb-on { background-attachment: scroll, scroll; } }
 .snh-amb { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  @supports not (-webkit-touch-callout: none) {
-    body.snh-amb-on { background-image: none; }
-    body.snh-amb-on .snh-amb { display: block; contain: strict; }
-    body.snh-amb-on .snh-amb::before { content: ""; position: absolute; inset: -10vmax; will-change: transform;
-      background: radial-gradient(60vmax circle at 10vmax 10vmax, rgba(232, 113, 43, .28), transparent 60%),
-                  radial-gradient(50vmax circle at calc(100% - 10vmax) 60%, rgba(255, 150, 80, .18), transparent 60%);
-      animation: snhGlowDrift 50s ease-in-out infinite alternate; }
-  }
+@supports not (-webkit-touch-callout: none) {
+  body.snh-amb-on { background-image: none; }
+  body.snh-amb-on .snh-amb { display: block; contain: strict; }
+  body.snh-amb-on .snh-amb::before { content: ""; position: absolute; top: -10vmax; right: -10vmax; bottom: -10vmax; left: -10vmax; will-change: transform;
+    background: radial-gradient(60vmax circle at 10vmax 10vmax, rgba(232, 113, 43, .28), transparent 60%),
+                radial-gradient(50vmax circle at 100% 60%, rgba(255, 150, 80, .18), transparent 60%);
+    animation: snhGlowDrift 50s ease-in-out infinite alternate; }
 }
+@media (prefers-reduced-motion: reduce) { body.snh-amb-on .snh-amb::before { animation: none; } }
 @keyframes snhGlowDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(4vmax, 3vmax, 0); } }
 
 /* transparent wrappers from body to the grid */
