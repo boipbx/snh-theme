@@ -1199,3 +1199,12 @@ Step 0 (real domain www.sportsnutritionhub.lk): every commit up to edbd05e was l
 | 21:37 | push 7f02418 | `clean-f-` handling (card, gallery, quick view, basket) | - | contained, no float shadow | `git revert 7f02418` |
 | 21:38 | Admin: `metafieldsSet` | `custom.clean_images` on 166 products (480 entries; `urgent-2026-11-30/clean_images-written.json`) | values in the backup | crop where no reviewed cut-out exists | re-set from `backup-urgent-2026-11-30/custom.clean_images-before-round2.json` |
 | 21:42 | push a701e3a | card mark on phones (`snh-v2-ship.css`) | 36px at 390 | 30px | `git revert a701e3a` |
+
+# 1 Dec 2026 (night): mobile fix round: product fill, email popup on phones, orange glow (theme only)
+Tested like a phone: Playwright WebKit with the iPhone 13 profile (390x844, DPR 3, touch, mobile UA) + Chromium 1440 on www.sportsnutritionhub.lk. Backups: `docs/golive/backup-mobile-2026-11-30/`. Details: `docs/golive/mobile-2026-11-30/README.md`.
+| time (LK) | what | object | before | after | revert |
+|---|---|---|---|---|---|
+| 00:56–01:08 | push a01adf5, a2df3d6, d4c3f39, f579f5c, 2a52c56 | product fill (`snh-v2-ship.css`, `snh-v2-card.liquid`, `snh-product.liquid`, new `snippets/snh-clean-fit.liquid`: measured per-image scale + centring for 1,026 clean files) | product ~50% of the card image area on phones | ~83% (10/10 >= 80% on Whey protein, phone); gallery ~88%; corner chips over empty space | `git revert 2a52c56 f579f5c d4c3f39 a2df3d6 a01adf5` |
+| 01:13–01:14 | push 847b0ac, 1dc0208 | email popup (`newsletter-popup.liquid`, new asset `snh-brand-poster.jpg` = a frame of `snh-brand-loop.mp4`) | still image, 120px strip, ellipsised consent, left "No thanks" | brand video (poster until playing; none on reduced motion); phone sheet 423px (50vh), 16px radius + handle, 96px strip, 40px close, 20px headline, 48px fields, 2-line consent, centred No thanks; desktop 560px with the video | `git revert 1dc0208 847b0ac` |
+| 01:16–01:19 | push 01aa2ee, 9b29189 | collection + search glow (`snh-bg.css`) | glow invisible (main collection section painted white) | white base, top-right rgba(232,113,43,.16) + bottom-left rgba(255,170,110,.12), 54/60 s drift; peak #FCEFE7 (phone) / #FCECE3 (1440) | `git revert 9b29189 01aa2ee` |
+Popup trigger (unchanged, verified on the phone): nothing at 10 s or at 13 s + 50 % scroll; opens after 25 s + 40 % scroll; never on the session's first product view.
