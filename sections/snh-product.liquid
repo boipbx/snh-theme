@@ -121,7 +121,11 @@
 
     <div class="sp-grid">
       {%- comment -%} ── Gallery ── {%- endcomment -%}
-      <div class="sp-gal{% if gal_count < 2 %} sp-gal--single{% endif %}" data-sp-gal>
+      {%- comment -%} 30 Nov: Informed Sport mark only for the certified source (exact tag "Informed Sports", or the legacy
+        "informed-sport"; the same rule as the cards) {%- endcomment -%}
+      {%- assign sp_inf_tags = product.tags | join: '|' | downcase | prepend: '|' | append: '|' -%}
+      {%- assign sp_inf = false -%}{%- if sp_inf_tags contains '|informed sports|' or sp_inf_tags contains '|informed-sport|' -%}{%- assign sp_inf = true -%}{%- endif -%}
+      <div class="sp-gal{% if gal_count < 2 %} sp-gal--single{% endif %}{% if sp_inf %} sp-gal--inf{% endif %}" data-sp-gal>
         {%- if gal_count > 1 -%}
           <div class="sp-rail" role="tablist" aria-label="Product images">
             {%- assign gi = 0 -%}
@@ -169,6 +173,7 @@
             {%- assign fl_href = product.vendor | url_for_vendor -%}{%- if fl_col.url != blank -%}{%- assign fl_href = fl_col.url -%}{%- endif -%}
             <a class="sp-floatbrand" href="{{ fl_href }}" aria-label="Shop all {{ product.vendor | escape }}"><img src="{{ fl_url }}" alt="" loading="lazy" data-no-lift></a>
           {%- endif -%}
+          {%- if sp_inf -%}<span class="sp-inf" title="Informed Sport certified"><img src="{{ 'snh-informed-sport-white.png' | asset_url }}" alt="Informed Sport certified" width="112" height="112" loading="eager" data-no-lift></span>{%- endif -%}
           {%- if gal_count > 1 -%}
             <div class="sp-progress" aria-hidden="true"><span data-sp-progress style="--n: {{ gal_count }}"></span></div>
             <span class="sp-count" data-sp-count aria-hidden="true">1 / {{ gal_count }}</span>
