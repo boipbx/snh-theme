@@ -1100,6 +1100,16 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
                 var sl = src.querySelector('.snh-drop__list'), ll = d.querySelector('.snh-drop__list');
                 if (sl && ll) ll.innerHTML = sl.innerHTML;
               });
+              /* every remaining control (price fields, in-stock switch, sort, brand plates) takes the state of the new
+                 results, so a later change never re-sends a filter that was just cleared */
+              bar.querySelectorAll('input[name], select[name]').forEach(function (el) {
+                if (el.type === 'hidden' || el.type === 'search' || el.hasAttribute('data-snh-quick') || el.name === 'page') return;
+                var esc = window.CSS && CSS.escape ? CSS.escape : function (x) { return String(x).replace(/"/g, '\\"'); };
+                var tick = el.type === 'checkbox' || el.type === 'radio';
+                var src = nb.querySelector(el.tagName.toLowerCase() + '[name="' + esc(el.name) + '"]' + (tick ? '[value="' + esc(el.value) + '"]' : ''));
+                if (tick) el.checked = !!(src && src.checked);
+                else el.value = src ? src.value : '';
+              });
             }
 
             history.pushState({ snh: 1 }, '', url);
