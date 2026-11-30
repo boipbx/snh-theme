@@ -144,3 +144,10 @@
   .pc .card__img, .pc .card__img.is-clean, .pc .card__img.is-framed { padding: 13% 9% 25% !important; } /* the bottom band holds the flavours chip and the + without touching the pack */
   .pc .pc__frame:has(.pc__badge--note) .pc__status { top: 38px !important; }
 }
+
+/* 30 Nov: the pack sits in a fixed box inside the 1:1 tile (a % height on a grid child does not resolve): 12% top,
+   18% bottom band for the flavours chip and the +, 11% sides. Phones: 13% / 25% / 9%. Same box on every card. */
+.pc .card__img img, .pc .card__img.is-clean img, .pc .card__img.is-framed img, .pc--sis .card__img.is-clean img { position: absolute !important; top: 12% !important; left: 11% !important; width: 78% !important; height: 70% !important; max-width: none !important; max-height: none !important; }
+@media screen and (max-width: 749px) {
+  .pc .card__img img, .pc .card__img.is-clean img, .pc .card__img.is-framed img, .pc--sis .card__img.is-clean img { top: 13% !important; left: 9% !important; width: 82% !important; height: 62% !important; }
+}
