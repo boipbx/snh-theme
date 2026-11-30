@@ -15,8 +15,8 @@
     assign ok = true
   endif
 -%}
+{%- comment -%} a metafield list drop cannot be indexed: collect each entry name and 600px URL in media order, then split {%- endcomment -%}
 {%- liquid
-  # a metafield list drop can't be indexed: collect each entry's name and 600px URL in media order, then split
   assign ci_names = ''
   assign ci_urls = ''
   if ok

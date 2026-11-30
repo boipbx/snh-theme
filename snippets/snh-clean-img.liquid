@@ -6,6 +6,7 @@
   product images" is off, or the product has the tag orig-images.
   product, width (optional, default 800), media (optional: a media object to look up instead of the featured one)
 {%- endcomment -%}
+{%- comment -%} The metafield list drop cannot be indexed, so it is walked to the media position. {%- endcomment -%}
 {%- liquid
   assign ci_out = ''
   assign ci_on = true
@@ -22,7 +23,6 @@
         break
       endif
     endfor
-    # a metafield list drop can't be indexed, so walk it to the same position
     for ci_entry in ci_list
       if forloop.index0 == ci_idx
         assign ci_name = ci_entry | image_url: width: 10 | split: '?' | first | split: '/' | last
