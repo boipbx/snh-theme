@@ -137,6 +137,10 @@
   if inf_tags contains '|informed sports|' or inf_tags contains '|informed-sport|'
     assign is_inf = true
   endif
+  # search results stay clean (no mark); quick view, basket and suggestion cards use their own markup without it
+  if template.name == 'search'
+    assign is_inf = false
+  endif
 
   # options line: flavours / sizes / options, else the product type; then price per serving when we know servings
   assign sub = chip
