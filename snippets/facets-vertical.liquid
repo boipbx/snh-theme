@@ -516,7 +516,10 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
     [data-snh-sheet] .snh-brand__input:checked + .snh-brand__face { border: 2px solid var(--snh-o); background: rgba(224, 82, 28, .08); }
     [data-snh-sheet] .snh-brand__plate img { max-width: 100%; }
     [data-snh-sheet] .snh-brands__nudge { display: none; }
-    body.snh-sheet-open .snh-bar-form { z-index: 130; }
+    /* 1 Dec (MEGA item 5): the open sheet stacks on its own (z 130) above the dimmed page; lifting the whole sticky bar
+       instead painted the page behind the sheet blank white */
+    body.snh-sheet-open .snh-bar-form { z-index: auto !important; }
+    body.snh-sheet-open [data-snh-sheet].is-open { z-index: 130; }
     /* Post-launch (one filter system on phones): a single compact row — "Filter & sort" + the goal chips scrolling
        beside it. The quick-find box and the brand rail leave the page (the header has search; brands open inside
        the sheet), and the sheet is a bottom sheet over a blurred page instead of a full-screen panel. */
