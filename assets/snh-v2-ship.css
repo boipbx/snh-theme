@@ -190,3 +190,7 @@
 /* product gallery: the cut-out's pack fills ~88% of the slide; quick view thumbnail likewise */
 .sp-slides .sp-slide.sp-slide--clean:not(.sp-slide--flat) > img { transform: scale(1.14) !important; transform-origin: 50% 50%; }
 .sqb__img.is-clean:not(.is-flat) img { transform: scale(1.2); transform-origin: 50% 50%; }
+@media screen and (max-width: 749px) {
+  .pc .card__tile .card__img img, .pc .card__tile .card__img.is-clean img, .pc .card__tile .card__img.is-framed img, .pc--sis .card__tile .card__img.is-clean img { top: 3% !important; left: 5% !important; width: 90% !important; height: 85% !important; }
+}
+.pc .card__tile .card__img.is-flat img { transform: scale(1.08) !important; transform-origin: 50% 50%; }
