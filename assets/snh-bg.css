@@ -37,10 +37,13 @@ body.snh-amb-on :is(main, #MainContent, .shopify-section:not(.shopify-section-gr
   .product-list, #product-grid, [class*="product-grid"], .collection, .main-search, .search-results, .v2.v-section:not(.v-section--dark), .v-section:not(.v-section--dark)) { background-color: transparent !important; background-image: none; }
 /* cards pop: white with a subtle shadow */
 body.snh-amb-on :is(.pc, .card.pc, .art-tile) { background-color: #FFFFFF !important; box-shadow: 0 1px 2px rgba(23, 19, 15, .06), 0 6px 18px -8px rgba(23, 19, 15, .16); }
-/* sticky filter bar: translucent white */
-body.snh-amb-on :is(.snh-bar-form, .snh-bar) { background-color: #FFFFFF !important; }
+/* sticky filter bar: translucent white. The blur sits on a pseudo-element: a backdrop-filter on the bar itself would
+   make it the containing block of its position:fixed phone sheet (the sheet then stopped half way down). */
+body.snh-amb-on .snh-bar-form { background-color: #FFFFFF !important; }
+body.snh-amb-on .snh-bar { background-color: transparent !important; }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  body.snh-amb-on :is(.snh-bar-form, .snh-bar) { background-color: rgba(255, 255, 255, .85) !important; -webkit-backdrop-filter: saturate(1.2) blur(10px); backdrop-filter: saturate(1.2) blur(10px); }
+  body.snh-amb-on .snh-bar-form { background-color: transparent !important; isolation: isolate; }
+  body.snh-amb-on .snh-bar-form::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none; background: rgba(255, 255, 255, .85); -webkit-backdrop-filter: saturate(1.2) blur(10px); backdrop-filter: saturate(1.2) blur(10px); }
 }
 /* text keeps 4.5:1 at the glow peak */
 body.snh-amb-on { --grey-2: #57524C; --grey-1: #4A4540; }
