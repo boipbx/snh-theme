@@ -588,8 +588,17 @@
 .sp-inf img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .sp-gal.sp-gal--inf:not(.sp-gal--single) .sp-count { right: auto; left: 12px; }
 .sp-gal--inf .sp-slide { --pad: 3%; }
-.sp-gal--inf .sp-slide > img { top: calc(var(--pad) + 52px) !important; right: auto; left: var(--pad); width: calc(100% - 2 * var(--pad) - 52px) !important; height: calc(100% - 2 * var(--pad) - 52px) !important; }
+.sp-gal--inf .sp-slide:not(.sp-slide--clean) > img { top: calc(var(--pad) + 52px) !important; right: auto; left: var(--pad); width: calc(100% - 2 * var(--pad) - 52px) !important; height: calc(100% - 2 * var(--pad) - 52px) !important; }
 @media (max-width: 767px) {
   .sp-inf { width: 48px; height: 48px; top: 10px; right: 10px; }
-  .sp-gal--inf .sp-slide > img { top: calc(var(--pad) + 46px) !important; width: calc(100% - 2 * var(--pad) - 46px) !important; height: calc(100% - 2 * var(--pad) - 46px) !important; }
+  .sp-gal--inf .sp-slide:not(.sp-slide--clean) > img { top: calc(var(--pad) + 46px) !important; width: calc(100% - 2 * var(--pad) - 46px) !important; height: calc(100% - 2 * var(--pad) - 46px) !important; }
 }
+
+/* ── 30 Nov: clean "floating" cut-outs in the gallery and thumbnails (custom.clean_images): contained, centred, a soft
+   shadow under the product; originals (fallback) stay contained in the same square, never cropped. ── */
+.sp-slide--clean > img { filter: drop-shadow(0 22px 28px rgba(23, 19, 15, .14)); mix-blend-mode: normal !important; }
+.sp-thumb img { object-fit: contain !important; }
+
+/* 30 Nov: quiz link under the buy box (replaces the removed slide-up card as the product-page entry) */
+.sp-quizlink { display: inline-block; margin-top: 10px; font-size: .86rem; font-weight: 600; color: var(--snh-ink, #17130F); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(23, 19, 15, .3); }
+.sp-quizlink:hover { color: #C9481A; text-decoration-color: currentColor; }

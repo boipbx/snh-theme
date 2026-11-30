@@ -1,37 +1,41 @@
 {%- comment -%}
-  Clean card image (11 Nov): a background-free, evenly sized pack shot for the storefront only (cards, compare, menu,
-  search). The Shopify product images keep the SNH frame (Google Shopping / listings); these clean copies live in the
-  theme as assets/pc-<handle>.webp and are listed in snippets/snh-clean-list as ",handle:main-image-file,".
-  The file name is part of the key, so if a product's main image is changed in admin the card falls back to it
-  automatically until the clean copy is regenerated (docs/clean-images/README.md). Outputs the asset URL or nothing.
-  product
+  Clean card image (30 Nov rebuild): the background-free "floating" cut-out of the product's featured image, from the
+  product metafield custom.clean_images (a list of files in the SAME ORDER as the product media; an entry named
+  clean-<mediaId>.webp is the cut-out, any other entry is the original media itself). Outputs the URL or nothing.
+  The original Shopify media are never touched (Google / Shopping keep them). Off when Theme settings → "Use clean
+  product images" is off, or the product has the tag orig-images.
+  product, width (optional, default 800; 'base' = the URL without a width, for building a srcset), media (optional: a media object to look up instead of the featured one)
 {%- endcomment -%}
+{%- comment -%} The metafield list drop cannot be indexed, so it is walked to the media position. {%- endcomment -%}
 {%- liquid
   assign ci_out = ''
-  assign ci_fi = product.featured_media.preview_image | default: product.featured_image
-  comment
-    bundles keep the thumbnail the team uploads (11 Nov), so no clean copy for them
-  endcomment
-  assign ci_pt = product.type | downcase
-  if ci_pt contains 'bundle'
-    assign ci_fi = nil
-  endif
-  # 18 Nov: Theme settings → "Use cleaned product images" off, or the product tag "orig-images": the original shows
+  assign ci_on = true
   if settings.snh_use_clean_images == false or product.tags contains 'orig-images'
-    assign ci_fi = nil
+    assign ci_on = false
   endif
-  # 18 Nov: card thumbnails always show the product's original image. The cleaned pc-<handle>.webp copies smeared
-  # labels and cut packs (Nitrotech 5LB, SiS Rego Whey, Healthspan Sports Essentials). The files stay in assets; delete
-  # the next line to bring them back.
-  assign ci_fi = nil
-  if ci_fi
-    assign ci_base = ci_fi.src | split: '?' | first | split: '/' | last
-    assign ci_key = ',' | append: product.handle | append: ':' | append: ci_base | append: ','
-    capture ci_list
-      render 'snh-clean-list'
-    endcapture
-    if ci_list contains ci_key
-      assign ci_out = 'pc-' | append: product.handle | append: '.webp' | asset_url
-    endif
+  assign ci_list = product.metafields.custom.clean_images.value
+  if ci_on and ci_list != blank and ci_list.size == product.media.size
+    assign ci_target = media | default: product.featured_media
+    assign ci_idx = -1
+    for m in product.media
+      if m.id == ci_target.id
+        assign ci_idx = forloop.index0
+        break
+      endif
+    endfor
+    for ci_entry in ci_list
+      if forloop.index0 == ci_idx
+        assign ci_name = ci_entry | image_url: width: 10 | split: '?' | first | split: '/' | last
+        if ci_name contains 'clean-'
+          if width == 'base'
+            assign ci_out = ci_entry | image_url
+          else
+            assign ci_w = width | default: 800
+            assign ci_out = ci_entry | image_url: width: ci_w
+          endif
+        endif
+        break
+      endif
+    endfor
   endif
 -%}{{ ci_out }}

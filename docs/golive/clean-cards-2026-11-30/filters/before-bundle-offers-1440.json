@@ -1,0 +1,102 @@
+[
+ {
+  "name": "initial count matches the cards",
+  "ok": true,
+  "note": "54 products / cards 50"
+ },
+ {
+  "name": "availability: in stock",
+  "ok": true,
+  "note": "count 54→54, cards 50, url ?filter.v.availability=1&sort_by=best-selling"
+ },
+ {
+  "name": "Back restores the previous state",
+  "ok": true,
+  "note": "url \"\", count 54"
+ },
+ {
+  "name": "brand filter present",
+  "ok": false,
+  "note": "none"
+ },
+ {
+  "name": "clear all after brand",
+  "ok": false,
+  "note": "no visible Clear all"
+ },
+ {
+  "name": "price: max set",
+  "ok": true,
+  "note": "count 54→54, cards 5, url ?filter.v.price.lte=9000&sort_by=best-selling"
+ },
+ {
+  "name": "clear all after price",
+  "ok": false,
+  "note": "no visible Clear all"
+ },
+ {
+  "name": "tag: ABE",
+  "ok": false,
+  "note": "count 54→0, cards 0, url ?filter.v.price.lte=9000&filter.p.tag=ABE&sort_by=best-selling"
+ },
+ {
+  "name": "clear all after tag",
+  "ok": false,
+  "note": "no visible Clear all"
+ },
+ {
+  "name": "product type filter offered",
+  "ok": true,
+  "note": "not configured in Search & Discovery (n/a)"
+ },
+ {
+  "name": "sort: manual",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: most-relevant",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: best-selling",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: title-ascending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: title-descending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: price-ascending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: price-descending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: created-ascending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: created-descending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "no page JS errors",
+  "ok": true,
+  "note": ""
+ }
+]

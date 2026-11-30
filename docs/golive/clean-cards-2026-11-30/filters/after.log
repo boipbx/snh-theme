@@ -1,0 +1,201 @@
+== whey-protein 390
+PASS initial count matches the cards · 39 products / cards 39
+PASS sheet opens with scroll lock · overflow=hidden
+PASS availability: in stock · count 39→32, cards 32, url ?filter.v.availability=1&sort_by=manual
+PASS Back restores the previous state · url "", count 39
+PASS brand: Applied Nutrition · count 39→19, cards 19, url ?filter.p.vendor=Applied%20Nutrition&sort_by=manual
+PASS clear all after brand · count 39 (start 39), cards 39, url ""
+PASS price: max set · count 39→4, cards 4, url ?filter.v.price.lte=9000&sort_by=manual
+FAIL clear all after price · count 4 (start 39), cards 4, url "?filter.v.price.lte=9000&sort_by=manual"
+PASS tag: 132g · count 4→1, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=manual
+PASS clear all after tag · count 39 (start 39), cards 39, url ""
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+PASS sort: manual · count 39→39, cards 39, url ?sort_by=manual
+PASS sort: most-relevant · count 39→39, cards 39, url ?sort_by=most-relevant
+PASS sort: best-selling · count 39→39, cards 39, url ?sort_by=best-selling
+PASS sort: title-ascending · count 39→39, cards 39, url ?sort_by=title-ascending
+PASS sort: title-descending · count 39→39, cards 39, url ?sort_by=title-descending
+PASS sort: price-ascending · count 39→39, cards 39, url ?sort_by=price-ascending
+PASS sort: price-descending · count 39→39, cards 39, url ?sort_by=price-descending
+PASS sort: created-ascending · count 39→39, cards 39, url ?sort_by=created-ascending
+PASS sort: created-descending · count 39→39, cards 39, url ?sort_by=created-descending
+PASS after Clear all, sorting sends no old filter · url ?sort_by=created-descending
+PASS brand + in stock · count 39→16, cards 16, url ?filter.p.vendor=Applied%20Nutrition&filter.v.availability=1&sort_by=created-des
+PASS clear all after two filters · count 39 (start 39), cards 39, url ""
+PASS no page JS errors
+SUMMARY whey-protein 390 23/24
+== whey-protein 1440
+PASS initial count matches the cards · 39 products / cards 39
+PASS availability: in stock · count 39→32, cards 32, url ?filter.v.availability=1&sort_by=manual
+PASS Back restores the previous state · url "", count 39
+PASS brand: Applied Nutrition · count 39→19, cards 19, url ?filter.p.vendor=Applied%20Nutrition&sort_by=manual
+PASS clear all after brand · count 39 (start 39), cards 39, url ""
+PASS price: max set · count 39→4, cards 4, url ?filter.v.price.lte=9000&sort_by=manual
+PASS clear all after price · count 39 (start 39), cards 39, url ""
+PASS tag: 132g · count 39→1, cards 1, url ?filter.p.tag=132g&sort_by=manual
+PASS clear all after tag · count 39 (start 39), cards 39, url ""
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+PASS sort: manual · count 39→39, cards 39, url ?sort_by=manual
+PASS sort: most-relevant · count 39→39, cards 39, url ?sort_by=most-relevant
+PASS sort: best-selling · count 39→39, cards 39, url ?sort_by=best-selling
+PASS sort: title-ascending · count 39→39, cards 39, url ?sort_by=title-ascending
+PASS sort: title-descending · count 39→39, cards 39, url ?sort_by=title-descending
+PASS sort: price-ascending · count 39→39, cards 39, url ?sort_by=price-ascending
+PASS sort: price-descending · count 39→39, cards 39, url ?sort_by=price-descending
+PASS sort: created-ascending · count 39→39, cards 39, url ?sort_by=created-ascending
+PASS sort: created-descending · count 39→39, cards 39, url ?sort_by=created-descending
+PASS after Clear all, sorting sends no old filter · url ?sort_by=created-descending
+PASS brand + in stock · count 39→16, cards 16, url ?filter.p.vendor=Applied%20Nutrition&filter.v.availability=1&sort_by=created-des
+PASS clear all after two filters · count 39 (start 39), cards 39, url ""
+PASS no page JS errors
+SUMMARY whey-protein 1440 23/23
+== creatine 390
+PASS initial count matches the cards · 27 products / cards 27
+PASS sheet opens with scroll lock · overflow=hidden
+PASS availability: in stock · count 27→24, cards 24, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 27
+PASS brand: Applied Nutrition · count 27→10, cards 10, url ?filter.p.vendor=Applied%20Nutrition&sort_by=best-selling
+PASS clear all after brand · count 27 (start 27), cards 27, url ""
+PASS price: max set · count 27→9, cards 9, url ?filter.v.price.lte=9000&sort_by=best-selling
+PASS clear all after price · count 27 (start 27), cards 27, url ""
+PASS tag: 30 Servings · count 27→1, cards 1, url ?filter.p.tag=30%20Servings&sort_by=best-selling
+PASS clear all after tag · count 27 (start 27), cards 27, url ""
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+PASS sort: manual · count 27→27, cards 27, url ?sort_by=manual
+PASS sort: most-relevant · count 27→27, cards 27, url ?sort_by=most-relevant
+PASS sort: best-selling · count 27→27, cards 27, url ?sort_by=best-selling
+PASS sort: title-ascending · count 27→27, cards 27, url ?sort_by=title-ascending
+PASS sort: title-descending · count 27→27, cards 27, url ?sort_by=title-descending
+PASS sort: price-ascending · count 27→27, cards 27, url ?sort_by=price-ascending
+PASS sort: price-descending · count 27→27, cards 27, url ?sort_by=price-descending
+PASS sort: created-ascending · count 27→27, cards 27, url ?sort_by=created-ascending
+PASS sort: created-descending · count 27→27, cards 27, url ?sort_by=created-descending
+PASS after Clear all, sorting sends no old filter · url ?sort_by=created-descending
+PASS brand + in stock · count 27→9, cards 9, url ?filter.p.vendor=Applied%20Nutrition&filter.v.availability=1&sort_by=created-des
+PASS clear all after two filters · count 27 (start 27), cards 27, url ""
+PASS no page JS errors
+SUMMARY creatine 390 24/24
+== creatine 1440
+PASS initial count matches the cards · 27 products / cards 27
+PASS availability: in stock · count 27→24, cards 24, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 27
+PASS brand: Applied Nutrition · count 27→10, cards 10, url ?filter.p.vendor=Applied%20Nutrition&sort_by=best-selling
+PASS clear all after brand · count 27 (start 27), cards 27, url ""
+PASS price: max set · count 27→9, cards 9, url ?filter.v.price.lte=9000&sort_by=best-selling
+PASS clear all after price · count 27 (start 27), cards 27, url ""
+PASS tag: 30 Servings · count 27→1, cards 1, url ?filter.p.tag=30%20Servings&sort_by=best-selling
+PASS clear all after tag · count 27 (start 27), cards 27, url ""
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+PASS sort: manual · count 27→27, cards 27, url ?sort_by=manual
+PASS sort: most-relevant · count 27→27, cards 27, url ?sort_by=most-relevant
+PASS sort: best-selling · count 27→27, cards 27, url ?sort_by=best-selling
+PASS sort: title-ascending · count 27→27, cards 27, url ?sort_by=title-ascending
+PASS sort: title-descending · count 27→27, cards 27, url ?sort_by=title-descending
+PASS sort: price-ascending · count 27→27, cards 27, url ?sort_by=price-ascending
+PASS sort: price-descending · count 27→27, cards 27, url ?sort_by=price-descending
+PASS sort: created-ascending · count 27→27, cards 27, url ?sort_by=created-ascending
+PASS sort: created-descending · count 27→27, cards 27, url ?sort_by=created-descending
+PASS after Clear all, sorting sends no old filter · url ?sort_by=created-descending
+PASS brand + in stock · count 27→9, cards 9, url ?filter.p.vendor=Applied%20Nutrition&filter.v.availability=1&sort_by=created-des
+PASS clear all after two filters · count 27 (start 27), cards 27, url ""
+PASS no page JS errors
+SUMMARY creatine 1440 23/23
+== pre-workout-1 390
+PASS initial count matches the cards · 33 products / cards 33
+PASS sheet opens with scroll lock · overflow=hidden
+PASS availability: in stock · count 33→30, cards 30, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 33
+PASS brand: Applied Nutrition · count 33→10, cards 10, url ?filter.p.vendor=Applied%20Nutrition&sort_by=best-selling
+PASS clear all after brand · count 33 (start 33), cards 33, url ""
+PASS price: max set · count 33→8, cards 8, url ?filter.v.price.lte=9000&sort_by=best-selling
+PASS clear all after price · count 33 (start 33), cards 33, url ""
+PASS tag: 25 Servings · count 33→1, cards 1, url ?filter.p.tag=25%20Servings&sort_by=best-selling
+PASS clear all after tag · count 33 (start 33), cards 33, url ""
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+PASS sort: manual · count 33→33, cards 33, url ?sort_by=manual
+PASS sort: most-relevant · count 33→33, cards 33, url ?sort_by=most-relevant
+PASS sort: best-selling · count 33→33, cards 33, url ?sort_by=best-selling
+PASS sort: title-ascending · count 33→33, cards 33, url ?sort_by=title-ascending
+PASS sort: title-descending · count 33→33, cards 33, url ?sort_by=title-descending
+PASS sort: price-ascending · count 33→33, cards 33, url ?sort_by=price-ascending
+PASS sort: price-descending · count 33→33, cards 33, url ?sort_by=price-descending
+PASS sort: created-ascending · count 33→33, cards 33, url ?sort_by=created-ascending
+PASS sort: created-descending · count 33→33, cards 33, url ?sort_by=created-descending
+PASS after Clear all, sorting sends no old filter · url ?sort_by=created-descending
+PASS brand + in stock · count 33→8, cards 8, url ?filter.p.vendor=Applied%20Nutrition&filter.v.availability=1&sort_by=created-des
+PASS clear all after two filters · count 33 (start 33), cards 33, url ""
+PASS no page JS errors
+SUMMARY pre-workout-1 390 24/24
+== pre-workout-1 1440
+PASS initial count matches the cards · 33 products / cards 33
+PASS availability: in stock · count 33→30, cards 30, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 33
+PASS brand: Applied Nutrition · count 33→10, cards 10, url ?filter.p.vendor=Applied%20Nutrition&sort_by=best-selling
+PASS clear all after brand · count 33 (start 33), cards 33, url ""
+PASS price: max set · count 33→8, cards 8, url ?filter.v.price.lte=9000&sort_by=best-selling
+PASS clear all after price · count 33 (start 33), cards 33, url ""
+PASS tag: 25 Servings · count 33→1, cards 1, url ?filter.p.tag=25%20Servings&sort_by=best-selling
+PASS clear all after tag · count 33 (start 33), cards 33, url ""
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+PASS sort: manual · count 33→33, cards 33, url ?sort_by=manual
+PASS sort: most-relevant · count 33→33, cards 33, url ?sort_by=most-relevant
+PASS sort: best-selling · count 33→33, cards 33, url ?sort_by=best-selling
+PASS sort: title-ascending · count 33→33, cards 33, url ?sort_by=title-ascending
+PASS sort: title-descending · count 33→33, cards 33, url ?sort_by=title-descending
+PASS sort: price-ascending · count 33→33, cards 33, url ?sort_by=price-ascending
+PASS sort: price-descending · count 33→33, cards 33, url ?sort_by=price-descending
+PASS sort: created-ascending · count 33→33, cards 33, url ?sort_by=created-ascending
+PASS sort: created-descending · count 33→33, cards 33, url ?sort_by=created-descending
+PASS after Clear all, sorting sends no old filter · url ?sort_by=created-descending
+PASS brand + in stock · count 33→8, cards 8, url ?filter.p.vendor=Applied%20Nutrition&filter.v.availability=1&sort_by=created-des
+PASS clear all after two filters · count 33 (start 33), cards 33, url ""
+PASS no page JS errors
+SUMMARY pre-workout-1 1440 23/23
+== bundle-offers 390
+PASS initial count matches the cards · 54 products / cards 50
+PASS sheet opens with scroll lock · overflow=hidden
+PASS availability: in stock · count 54→51, cards 50, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 54
+FAIL brand filter present · none
+FAIL clear all after brand · no visible Clear all
+PASS price: max set · count 54→5, cards 5, url ?filter.v.price.lte=9000&sort_by=best-selling
+PASS clear all after price · count 54 (start 54), cards 50, url ""
+PASS tag: ABE · count 54→2, cards 2, url ?filter.p.tag=ABE&sort_by=best-selling
+PASS clear all after tag · count 54 (start 54), cards 50, url ""
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+PASS sort: manual · count 54→54, cards 50, url ?sort_by=manual
+PASS sort: most-relevant · count 54→54, cards 50, url ?sort_by=most-relevant
+PASS sort: best-selling · count 54→54, cards 50, url ?sort_by=best-selling
+PASS sort: title-ascending · count 54→54, cards 50, url ?sort_by=title-ascending
+PASS sort: title-descending · count 54→54, cards 50, url ?sort_by=title-descending
+PASS sort: price-ascending · count 54→54, cards 50, url ?sort_by=price-ascending
+PASS sort: price-descending · count 54→54, cards 50, url ?sort_by=price-descending
+PASS sort: created-ascending · count 54→54, cards 50, url ?sort_by=created-ascending
+PASS sort: created-descending · count 54→54, cards 50, url ?sort_by=created-descending
+PASS after Clear all, sorting sends no old filter · url ?sort_by=created-descending
+PASS no page JS errors
+SUMMARY bundle-offers 390 20/22
+== bundle-offers 1440
+PASS initial count matches the cards · 54 products / cards 50
+PASS availability: in stock · count 54→51, cards 50, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 54
+FAIL brand filter present · none
+FAIL clear all after brand · no visible Clear all
+PASS price: max set · count 54→5, cards 5, url ?filter.v.price.lte=9000&sort_by=best-selling
+PASS clear all after price · count 54 (start 54), cards 50, url ""
+PASS tag: ABE · count 54→2, cards 2, url ?filter.p.tag=ABE&sort_by=best-selling
+PASS clear all after tag · count 54 (start 54), cards 50, url ""
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+PASS sort: manual · count 54→54, cards 50, url ?sort_by=manual
+PASS sort: most-relevant · count 54→54, cards 50, url ?sort_by=most-relevant
+PASS sort: best-selling · count 54→54, cards 50, url ?sort_by=best-selling
+PASS sort: title-ascending · count 54→54, cards 50, url ?sort_by=title-ascending
+PASS sort: title-descending · count 54→54, cards 50, url ?sort_by=title-descending
+PASS sort: price-ascending · count 54→54, cards 50, url ?sort_by=price-ascending
+PASS sort: price-descending · count 54→54, cards 50, url ?sort_by=price-descending
+PASS sort: created-ascending · count 54→54, cards 50, url ?sort_by=created-ascending
+PASS sort: created-descending · count 54→54, cards 50, url ?sort_by=created-descending
+PASS after Clear all, sorting sends no old filter · url ?sort_by=created-descending
+PASS no page JS errors
+SUMMARY bundle-offers 1440 19/21
+DONE

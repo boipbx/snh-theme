@@ -1034,3 +1034,35 @@ a.wk__nm:hover { color: var(--v-accent); text-decoration: underline; text-underl
 .myr__btns .v-btn { width: 100%; min-height: 48px; justify-content: center; }
 @media (min-width: 480px) { .myr__btns { grid-template-columns: 1fr 1fr; } }
 .myr__empty { margin: 16px 0 0; padding: 24px 20px; border: 1px dashed var(--line); border-radius: 20px; color: var(--grey-1); text-align: center; }
+
+/* ── 30 Nov: QUIZ look. One icon family (snippets/snh-v2-icon) at 28px with a 1.75px stroke, SNH orange on a 48px soft
+   orange circle. Phones: compact rows (icon left, label right). Desktop: icon on top. Selected: orange border, tinted
+   background, a check badge. XP + progress on one line with one size; Back / Skip are text links, Next is the primary. ── */
+.qz__top { display: grid; gap: 6px; }
+.qz__xp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.qz__lvl { height: 26px; padding: 0 10px; font-size: 11.5px; background: #17130F; }
+.qz__bar { height: 8px; border-radius: 999px; background: rgba(23, 19, 15, .08); }
+.qz__bar i { background: linear-gradient(90deg, #C9481A, #E8743F); }
+.qz__pts { min-width: 0; font: 700 13px/1 var(--sans); color: #C9481A; }
+.quiz__count { margin: 0; font: 500 12.5px/1.3 var(--sans); color: rgba(23, 19, 15, .58); }
+.qz__tiles { gap: 10px; }
+.qz__tile { position: relative; gap: 10px; min-height: 0; padding: 14px; border: 1.5px solid rgba(23, 19, 15, .12); border-radius: 16px; background: #fff; color: #17130F; }
+.qz__tile:hover { border-color: rgba(201, 72, 26, .55); transform: none; }
+.qz__ic { width: 48px; height: 48px; border-radius: 50%; background: #FFF1E8; color: #C9481A; }
+.qz__ic svg { width: 28px; height: 28px; }
+.qz__ic svg, .qz__ic svg * { stroke-width: 1.75px; }
+.qz__l { font: 600 15px/1.3 var(--sans); }
+.qz__tile:has(input:checked) { border-color: #C9481A; background: #FFF4EC; color: #17130F; box-shadow: 0 0 0 1px #C9481A; }
+.qz__tile:has(input:checked) .qz__ic { background: #C9481A; color: #fff; }
+.qz__tile:has(input:checked)::after, .qz__step[data-type="many"] .qz__tile:has(input:checked)::after {
+  content: ""; position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%;
+  background: #C9481A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat; }
+@media (max-width: 599px) {
+  .qz__tiles { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .qz__tile { grid-template-columns: 48px minmax(0, 1fr); align-items: center; justify-items: start; padding: 10px 40px 10px 12px; min-height: 68px; }
+}
+@media (min-width: 600px) { .qz__tile { justify-items: center; text-align: center; padding: 18px 14px 16px; } }
+.quiz__nav { display: flex; align-items: center; gap: 8px 16px; flex-wrap: nowrap; }
+.quiz__nav [data-quiz-next], .quiz__nav [data-quiz-save] { margin-left: auto; min-width: 0; padding-inline: 22px; white-space: nowrap; }
+.quiz__nav .quiz__skip, .quiz__nav [data-quiz-back] { margin-left: 0; white-space: nowrap; }
+.quiz__nav .quiz__skip, .quiz__nav [data-quiz-back] { min-height: 44px; padding: 0; border: 0; background: none !important; box-shadow: none !important; font: 600 14px/1 var(--sans); color: rgba(23, 19, 15, .7); text-decoration: underline; text-underline-offset: 4px; }

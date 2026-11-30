@@ -1,0 +1,117 @@
+[
+ {
+  "name": "initial count matches the cards",
+  "ok": true,
+  "note": "33 products / cards 33"
+ },
+ {
+  "name": "availability: in stock",
+  "ok": true,
+  "note": "count 33→30, cards 30, url ?filter.v.availability=1&sort_by=best-selling"
+ },
+ {
+  "name": "Back restores the previous state",
+  "ok": true,
+  "note": "url \"\", count 33"
+ },
+ {
+  "name": "brand: Applied Nutrition",
+  "ok": true,
+  "note": "count 33→10, cards 10, url ?filter.p.vendor=Applied%20Nutrition&sort_by=best-selling"
+ },
+ {
+  "name": "clear all after brand",
+  "ok": true,
+  "note": "count 33 (start 33), cards 33, url \"\""
+ },
+ {
+  "name": "price: max set",
+  "ok": true,
+  "note": "count 33→8, cards 8, url ?filter.v.price.lte=9000&sort_by=best-selling"
+ },
+ {
+  "name": "clear all after price",
+  "ok": true,
+  "note": "count 33 (start 33), cards 33, url \"\""
+ },
+ {
+  "name": "tag: 25 Servings",
+  "ok": true,
+  "note": "count 33→1, cards 1, url ?filter.p.tag=25%20Servings&sort_by=best-selling"
+ },
+ {
+  "name": "clear all after tag",
+  "ok": true,
+  "note": "count 33 (start 33), cards 33, url \"\""
+ },
+ {
+  "name": "product type filter offered",
+  "ok": true,
+  "note": "not configured in Search & Discovery (n/a)"
+ },
+ {
+  "name": "sort: manual",
+  "ok": true,
+  "note": "count 33→33, cards 33, url ?sort_by=manual"
+ },
+ {
+  "name": "sort: most-relevant",
+  "ok": true,
+  "note": "count 33→33, cards 33, url ?sort_by=most-relevant"
+ },
+ {
+  "name": "sort: best-selling",
+  "ok": true,
+  "note": "count 33→33, cards 33, url ?sort_by=best-selling"
+ },
+ {
+  "name": "sort: title-ascending",
+  "ok": true,
+  "note": "count 33→33, cards 33, url ?sort_by=title-ascending"
+ },
+ {
+  "name": "sort: title-descending",
+  "ok": true,
+  "note": "count 33→33, cards 33, url ?sort_by=title-descending"
+ },
+ {
+  "name": "sort: price-ascending",
+  "ok": true,
+  "note": "count 33→33, cards 33, url ?sort_by=price-ascending"
+ },
+ {
+  "name": "sort: price-descending",
+  "ok": true,
+  "note": "count 33→33, cards 33, url ?sort_by=price-descending"
+ },
+ {
+  "name": "sort: created-ascending",
+  "ok": true,
+  "note": "count 33→33, cards 33, url ?sort_by=created-ascending"
+ },
+ {
+  "name": "sort: created-descending",
+  "ok": true,
+  "note": "count 33→33, cards 33, url ?sort_by=created-descending"
+ },
+ {
+  "name": "after Clear all, sorting sends no old filter",
+  "ok": true,
+  "note": "url ?sort_by=created-descending"
+ },
+ {
+  "name": "brand + in stock",
+  "ok": true,
+  "note": "count 33→8, cards 8, url ?filter.p.vendor=Applied%20Nutrition&filter.v.availability=1&sort_by=created-des"
+ },
+ {
+  "name": "clear all after two filters",
+  "ok": true,
+  "note": "count 33 (start 33), cards 33, url \"\""
+ },
+ {
+  "name": "no page JS errors",
+  "ok": true,
+  "note": ""
+ }
+]

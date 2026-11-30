@@ -113,19 +113,41 @@
 .sqb__foot, .sqb .sqb__foot { box-shadow: none; border-top: 1px solid rgba(23, 19, 15, .06); }
 .sqb__body .sqb__more { padding-left: 0; padding-right: 0; justify-content: flex-start; align-self: flex-start; }
 
-/* ── 30 Nov: INFORMED SPORT mark on product cards. The official circle mark (snh-informed-sport-white.png, unaltered:
-   its one-colour white version) on a black disc, so it reads as the official black ring; 32px on phones, 40px on
-   desktop, 10px from the top and right edges of the image area, a soft drop shadow only. On certified cards the photo
-   sits a little lower/left so the SNH frame corner and logo never meet the mark; status chips go to the left.
-   Bundle cards keep it top-left (their photo's green BUNDLE ribbon is top-right). ── */
-.pc__inf { top: 10px; right: 10px; left: auto; width: 40px; height: 40px; padding: 0; border-radius: 50%; background: #0E0E0E; overflow: hidden;
-  box-shadow: 0 2px 8px rgba(14, 14, 14, .28); }
-.pc__inf img { width: 100%; height: 100%; object-fit: contain; filter: none; display: block; }
-.mqd .pc__inf, .sisx .pc__inf, [data-surface="dark"] .pc__inf { background: #0E0E0E; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 2px 8px rgba(0, 0, 0, .35); }
-.pc--inf:not(.pc--bundle) .card__img { box-sizing: border-box; padding: 54px 54px 6px 6px; }
-.pc--inf .pc__frame .pc__status { top: 10px; right: auto; left: 10px; }
-.pc--bundle .pc__inf, .pc--bundle .pc__frame:not(:has(.pc__badge--note)) .pc__inf { right: auto; left: 10px; top: 10px; }
+/* ── 30 Nov (clean cards): ONE card layout for every product card. A fixed 1:1 white image area with the same padding
+   on every card; the product is contained and centred at the same size with or without badges. Clean cut-outs
+   (custom.clean_images) float with a soft shadow; originals (fallback) sit contained in the same square, never
+   cropped, scaled or blended. Overlays never move the image:
+   Informed Sport mark top-right (36px, 30px phones, 10px inset: a perfect black circle, the official mark centred,
+   a thin white ring, a soft shadow) · "New" / "Sold out" top-left · flavours chip bottom-left · quick-add bottom-right.
+   Below: name (2 lines, fixed height), price (+ struck compare-at, green saving line only when on sale). ── */
+.pc .pc__frame { position: relative; }
+.pc .card__tile { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #fff !important; }
+.pc .card__img, .pc .card__img.is-clean, .pc .card__img.is-framed { position: absolute !important; inset: 0 !important; display: grid !important; place-items: center !important; box-sizing: border-box !important; padding: 12% 11% 18% !important; transform: none !important; }
+.pc .card__img img, .pc .card__img.is-clean img, .pc .card__img.is-framed img, .pc--sis .card__img.is-clean img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: 50% 50% !important; transform: none !important; clip-path: none !important; mix-blend-mode: normal !important; opacity: 1 !important; filter: none; }
+.pc .card__img.is-clean img { filter: drop-shadow(0 18px 24px rgba(23, 19, 15, .14)); }
+.pc:hover .card__img, .card:hover .card__img { transform: none !important; }
+.pc .pc__inf, .pc--bundle .pc__inf, .pc--bundle .pc__frame:not(:has(.pc__badge--note)) .pc__inf, .pc__frame:not(:has(.pc__badge--note)) .pc__inf {
+  position: absolute; top: 10px !important; right: 10px !important; left: auto !important; z-index: 4; display: block; width: 36px; height: 36px; padding: 0; border-radius: 50%; overflow: hidden;
+  background: #0E0E0E; box-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(14, 14, 14, .28); }
+.pc .pc__inf img { display: block; width: 100% !important; height: 100% !important; object-fit: contain; filter: none !important; transform: none; }
+.pc .pc__badge { display: none !important; }                 /* the saving shows as the green line under the price */
+.pc .pc__badge--note { display: inline-flex !important; top: 10px; left: 10px; right: auto; }
+.pc .pc__status { top: 10px !important; left: 10px !important; right: auto !important; }
+.pc .pc__frame:has(.pc__badge--note) .pc__status { top: 42px !important; }
+.pc .pc__chip { left: 10px; bottom: 10px; top: auto; right: auto; }
+.pc .pc__plus { right: 10px; bottom: 10px; }
+.pc .pc__name { height: 2.6em; }
+.art-tile { height: 100%; }
+.art-tile__in { height: 100%; }
 @media (max-width: 767px) {
-  .pc__inf, .pc--bundle .pc__inf { width: 32px; height: 32px; top: 10px; }
-  .pc--inf:not(.pc--bundle) .card__img { padding: 44px 44px 4px 4px; }
+  .pc .pc__inf, .pc--bundle .pc__inf { width: 30px; height: 30px; }
+  .pc .card__img, .pc .card__img.is-clean, .pc .card__img.is-framed { padding: 13% 9% 25% !important; } /* the bottom band holds the flavours chip and the + without touching the pack */
+  .pc .pc__frame:has(.pc__badge--note) .pc__status { top: 38px !important; }
+}
+
+/* 30 Nov: the pack sits in a fixed box inside the 1:1 tile (a % height on a grid child does not resolve): 12% top,
+   18% bottom band for the flavours chip and the +, 11% sides. Phones: 13% / 25% / 9%. Same box on every card. */
+.pc .card__img img, .pc .card__img.is-clean img, .pc .card__img.is-framed img, .pc--sis .card__img.is-clean img { position: absolute !important; top: 12% !important; left: 11% !important; width: 78% !important; height: 70% !important; max-width: none !important; max-height: none !important; }
+@media screen and (max-width: 749px) {
+  .pc .card__img img, .pc .card__img.is-clean img, .pc .card__img.is-framed img, .pc--sis .card__img.is-clean img { top: 13% !important; left: 9% !important; width: 82% !important; height: 62% !important; }
 }

@@ -1,0 +1,117 @@
+[
+ {
+  "name": "initial count matches the cards",
+  "ok": true,
+  "note": "39 products / cards 39"
+ },
+ {
+  "name": "sheet opens with scroll lock",
+  "ok": true,
+  "note": "overflow=hidden"
+ },
+ {
+  "name": "availability: in stock",
+  "ok": false,
+  "note": "count 39→39, cards 32, url ?filter.v.availability=1&sort_by=manual"
+ },
+ {
+  "name": "Back restores the previous state",
+  "ok": true,
+  "note": "url \"\", count 39"
+ },
+ {
+  "name": "brand: Applied Nutrition",
+  "ok": false,
+  "note": "count 39→39, cards 19, url ?filter.p.vendor=Applied%20Nutrition&sort_by=manual"
+ },
+ {
+  "name": "clear all after brand",
+  "ok": true,
+  "note": "count 39 (start 39), cards 39, url \"\""
+ },
+ {
+  "name": "price: max set",
+  "ok": false,
+  "note": "count 39→39, cards 4, url ?filter.v.price.lte=9000&sort_by=manual"
+ },
+ {
+  "name": "clear all after price",
+  "ok": false,
+  "note": "no visible Clear all"
+ },
+ {
+  "name": "tag: 132g",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=manual"
+ },
+ {
+  "name": "clear all after tag",
+  "ok": true,
+  "note": "count 39 (start 39), cards 39, url \"\""
+ },
+ {
+  "name": "product type filter offered",
+  "ok": true,
+  "note": "not configured in Search & Discovery (n/a)"
+ },
+ {
+  "name": "sort: manual",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=manual"
+ },
+ {
+  "name": "sort: most-relevant",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=most-relevant"
+ },
+ {
+  "name": "sort: best-selling",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=best-selling"
+ },
+ {
+  "name": "sort: title-ascending",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=title-ascending"
+ },
+ {
+  "name": "sort: title-descending",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=title-descending"
+ },
+ {
+  "name": "sort: price-ascending",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=price-ascending"
+ },
+ {
+  "name": "sort: price-descending",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=price-descending"
+ },
+ {
+  "name": "sort: created-ascending",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=created-ascending"
+ },
+ {
+  "name": "sort: created-descending",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=created-descending"
+ },
+ {
+  "name": "brand + in stock",
+  "ok": false,
+  "note": "count 39→39, cards 1, url ?filter.p.vendor=Applied%20Nutrition&filter.v.availability=1&filter.v.price.lte="
+ },
+ {
+  "name": "clear all after two filters",
+  "ok": true,
+  "note": "count 39 (start 39), cards 39, url \"\""
+ },
+ {
+  "name": "no page JS errors",
+  "ok": true,
+  "note": ""
+ }
+]

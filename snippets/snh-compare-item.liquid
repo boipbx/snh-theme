@@ -78,7 +78,7 @@
   assign cimg = ''
   unless sz
     capture cimg
-      render 'snh-clean-img', product: p
+      render 'snh-clean-img', product: p, width: 400
     endcapture
     assign cimg = cimg | strip
   endunless

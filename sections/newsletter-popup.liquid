@@ -70,10 +70,7 @@
       {%- if section.settings.fine != blank -%}
         <p class="snh-np__fine">{{ section.settings.fine }}</p>
       {%- endif -%}
-      <div class="snh-np__more">
-        <button type="button" class="snh-np__no" data-np-close>No thanks</button>
-        {%- unless customer -%}<a class="snh-np__elite" href="{{ routes.account_register_url }}">Already shopping? <b>Join SNH Elite and earn {{ settings.snh_welcome_points | default: 500 }} points</b></a>{%- endunless -%}
-      </div>
+      <div class="snh-np__more"><button type="button" class="snh-np__no" data-np-close>No thanks</button></div>
     </div>
 
     <div class="snh-np__art">
@@ -333,6 +330,38 @@
     #{{ nid }} .snh-np__fine { font-size: .72rem; }
     #{{ nid }} .snh-np__x { inset-block-start: 8px; inset-inline-end: 8px; }
   }
+  /* 30 Nov: compact. Desktop: a 560px two-column modal (short clip left). Phones: a bottom sheet, max 60 % of the screen
+     height, a 120px image strip. Headline, 3 one-line benefits with small orange icons, email + "Get alerts" on one row
+     (stacked on phones), one consent line, a small "No thanks" text link, a 44px close aligned to the corner. */
+  #{{ nid }} .snh-np__card { inline-size: min(560px, 100%); grid-template-columns: 200px minmax(0, 1fr); border-radius: 18px; }
+  #{{ nid }} .snh-np__art { order: -1; grid-column: 1; grid-row: 1; aspect-ratio: auto; min-block-size: 100%; }
+  #{{ nid }} .snh-np__caption { display: none; }
+  #{{ nid }} .snh-np__panel { grid-column: 2; grid-row: 1; gap: 0; padding: 26px 24px 18px; }
+  #{{ nid }} .snh-np__title { margin: 0 0 12px; padding-right: 30px; font-size: 1.22rem; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
+  #{{ nid }} .snh-np__perks { gap: 6px; margin: 0 0 16px; }
+  #{{ nid }} .snh-np__perks li { grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: .86rem; line-height: 1.3; white-space: nowrap; }
+  #{{ nid }} .snh-np__perks li > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+  #{{ nid }} .snh-np__pi { inline-size: 22px; block-size: 22px; border-radius: 50%; background: #FFF1E8; color: #C9481A; }
+  #{{ nid }} .snh-np__pi svg { inline-size: 13px; block-size: 13px; }
+  #{{ nid }} .snh-np__form { display: flex; flex-wrap: wrap; gap: 8px; }
+  #{{ nid }} .snh-np__form > label.visually-hidden { position: absolute !important; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  #{{ nid }} .snh-np__form > input[type="email"] { flex: 1 1 160px; min-block-size: 46px; border-radius: 999px; padding: 0 16px; }
+  #{{ nid }} .snh-np__form > .snh-np__go { flex: 0 0 auto; inline-size: auto; min-height: 46px; padding: 0 18px; }
+  #{{ nid }} .snh-np__form > .snh-np__err, #{{ nid }} .snh-np__form > .snh-np__ok, #{{ nid }} .snh-np__form > .snh-np__code { flex: 1 1 100%; }
+  #{{ nid }} .snh-np__fine { margin: 8px 0 0; font-size: .7rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #{{ nid }} .snh-np__more { justify-items: start; margin-top: 2px; }
+  #{{ nid }} .snh-np__no { min-height: 36px; padding: 0; font-size: .8rem; font-weight: 600; color: rgba(23, 19, 15, .6); }
+  #{{ nid }} .snh-np__x { inline-size: 44px; block-size: 44px; inset-block-start: 8px; inset-inline-end: 8px; background: rgba(255, 255, 255, .92); box-shadow: none; }
+  @media screen and (max-width: 749px) {
+    #{{ nid }} { padding: 0; align-items: end; }
+    #{{ nid }} .snh-np__card { inline-size: 100%; max-block-size: 60dvh; grid-template-columns: minmax(0, 1fr); grid-template-rows: 120px auto; border-radius: 20px 20px 0 0; overflow-y: auto; }
+    #{{ nid }} .snh-np__art { grid-row: 1; grid-column: 1; block-size: 120px; min-block-size: 0; }
+    #{{ nid }} .snh-np__art img { object-position: center 30%; }
+    #{{ nid }} .snh-np__panel { grid-row: 2; grid-column: 1; padding: 16px 18px calc(10px + env(safe-area-inset-bottom)); }
+    #{{ nid }} .snh-np__title { font-size: 1.08rem; padding-right: 0; margin-bottom: 10px; }
+    #{{ nid }} .snh-np__perks { margin-bottom: 12px; }
+    #{{ nid }} .snh-np__form > input[type="email"], #{{ nid }} .snh-np__form > .snh-np__go { flex: 1 1 100%; inline-size: 100%; }
+  }
 </style>
 
 <script>
@@ -355,6 +384,8 @@
     requestAnimationFrame(function () { el.classList.add('is-open'); });
   }
   function close() {
+    /* 30 Nov: a dismissal pauses the auto popup for 14 days (a subscribe stops it for good: theme:popup-filled) */
+    try { localStorage.setItem('snh_np_until', String(Date.now() + 14 * 864e5)); } catch (e) {}
     el.classList.remove('is-open');
     setTimeout(function () { el.hidden = true; }, 320);
   }
@@ -379,11 +410,13 @@
   if (/[?&]popup=test/.test(location.search)) { open(); return; }
   if (el.dataset.indexOnly === 'true' && el.dataset.isIndex !== '1') return;
 
-  /* DESIGN.md popup rule: once per visitor, after 12s or 50% scroll, never on first paint */
+  /* 30 Nov popup rules (layout/theme.liquid gate decides WHEN: 25 s AND 40 % scroll, or exit intent on desktop; never on
+     the first product view of a session; never on cart / account / checkout; one auto popup per session).
+     Here: never again after a subscribe, not for 14 days after a dismissal. */
   var SHOWN = 'snh-np:shown';
   try {
-    if (localStorage.getItem('theme:popup-filled') === 'true') return; /* signed up — never again */
-    if (localStorage.getItem(SHOWN)) return;                         /* already seen once */
+    if (localStorage.getItem('theme:popup-filled') === 'true') return;                 /* subscribed: never again */
+    if (+(localStorage.getItem('snh_np_until') || 0) > Date.now()) return;              /* dismissed: 14-day pause */
   } catch (e) { return; }
 
   var fired = false;
@@ -402,10 +435,9 @@
     var depth = (window.scrollY + window.innerHeight) / Math.max(doc.scrollHeight, 1);
     if (depth >= 0.5) trigger();
   }
-  /* 14 Nov: the shared popup gate (layout/theme.liquid) decides when: 15 s + scroll, one auto popup per session */
+  /* the shared popup gate (layout/theme.liquid) decides when; without it (never expected) the popup stays closed */
   var timer;
   if (window.SNHPopups && window.SNHPopups.when) window.SNHPopups.when(trigger);
-  else { timer = setTimeout(trigger, 12000); window.addEventListener('scroll', onScroll, { passive: true }); }
 })();
 </script>
 

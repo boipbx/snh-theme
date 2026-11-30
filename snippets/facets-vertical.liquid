@@ -95,6 +95,8 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
 {%- for filter in results.filters -%}
   {%- assign lbl = filter.label | downcase -%}
   {%- assign active_total = active_total | plus: filter.active_values.size -%}
+  {%- comment -%} 30 Nov: a set price range counts as an active filter too (it has no active_values) {%- endcomment -%}
+  {%- if filter.type == 'price_range' and filter.min_value.value != nil or filter.type == 'price_range' and filter.max_value.value != nil -%}{%- assign active_total = active_total | plus: 1 -%}{%- endif -%}
   {%- if filter.type == 'boolean' or filter.param_name == 'filter.v.availability' -%}
     {%- assign useful_params = useful_params | append: filter.param_name | append: ',' -%}
   {%- elsif filter.type == 'price_range' -%}
@@ -256,6 +258,7 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
           {%- else -%}
             {%- assign downcase_label = filter.label | downcase -%}
             {%- assign active_count = filter.active_values.size -%}
+            {%- if filter.type == 'price_range' and filter.min_value.value != nil or filter.type == 'price_range' and filter.max_value.value != nil -%}{%- assign active_count = 1 -%}{%- endif -%}
             {%- assign pickable = 0 -%}
             {%- for v in filter.values -%}
               {%- if v.count > 0 or v.active -%}{%- assign pickable = pickable | plus: 1 -%}{%- endif -%}
@@ -313,9 +316,9 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
           </select>
         </label>
       {%- endif -%}
-      <div class="snh-sheet__foot">
-        {%- if active_total > 0 -%}<a class="snh-sheet__clear" href="{{ results.url | default: request.path }}">Clear all</a>{%- endif -%}
-        <button type="button" class="snh-sheet__go" data-snh-sheet-close>Show {{ results.products_count }} product{% if results.products_count != 1 %}s{% endif %}</button>
+      <div class="snh-sheet__foot" data-snh-foot>
+        <a class="snh-sheet__clear" href="{{ results.url | default: request.path }}"{% if active_total == 0 %} hidden{% endif %}>Clear</a>
+        <button type="button" class="snh-sheet__go" data-snh-sheet-close>Apply · {{ results.products_count }} product{% if results.products_count != 1 %}s{% endif %}</button>
       </div>
     </div>
 
@@ -323,6 +326,12 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
       <div class="snh-active">
         <div class="snh-active__chips">
           {%- for filter in results.filters -%}
+            {%- if filter.type == 'price_range' and filter.min_value.value != nil or filter.type == 'price_range' and filter.max_value.value != nil -%}
+              <a class="snh-chip" href="{{ filter.url_to_remove }}">
+                {{ filter.min_value.value | default: 0 | money_without_trailing_zeros }} – {% if filter.max_value.value != nil %}{{ filter.max_value.value | money_without_trailing_zeros }}{% else %}{{ filter.range_max | money_without_trailing_zeros }}{% endif %}
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </a>
+            {%- endif -%}
             {%- for av in filter.active_values -%}
               <a class="snh-chip" href="{{ av.url_to_remove }}">
                 {{ av.label }}
@@ -494,6 +503,7 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
     .snh-sort { order: 0; margin: 0; padding-block: 12px; border-bottom: 1px solid var(--snh-line); }
     .snh-sort select { width: 100%; height: 48px; border-color: var(--snh-line); border-radius: 12px; }
     .snh-sheet__foot { position: sticky; bottom: 0; display: flex; align-items: center; gap: 16px; margin: auto calc(var(--gutter, 20px) * -1) 0; padding: 16px var(--gutter, 20px) calc(16px + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--snh-line); }
+    .snh-sheet__clear[hidden] { display: none; }
     .snh-sheet__clear { font: 600 14px/1.5 var(--sans); color: var(--snh-ink); text-decoration: underline; text-underline-offset: 4px; }
     .snh-sheet__go { flex: 1; display: grid; place-items: center; text-align: center; height: 52px; border: 0; border-radius: var(--pill, 999px); background: var(--snh-o); color: var(--white); font: 600 16px/1.1 var(--sans); cursor: pointer; }
     .snh-active__clear { margin-inline-start: 0; }
@@ -1010,7 +1020,10 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
       var form = bar.closest('form');
       if (!form) return;
 
-      function apply() {
+      var applyT, quietUntil = 0, goSeq = 0;
+      /* a Clear / chip tap blurs a typed price field, and the late change event must not re-apply what was just cleared */
+      function apply() { if (Date.now() < quietUntil) return; clearTimeout(applyT); applyT = setTimeout(applyNow, 0); }
+      function applyNow() {
         var params = [];
         Array.prototype.forEach.call(form.elements, function (el) {
           if (!el.name || el.disabled) return;
@@ -1028,11 +1041,13 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
       /* Only the grid changes, so only the grid is fetched and swapped. The
          bar keeps its rail scroll position and the page does not jump. */
       function go(url) {
+        var seq = ++goSeq;
         bar.classList.add('is-busy');
         var fetchUrl = url + (url.indexOf('?') === -1 ? '?' : '&') + 'section_id={{ section.id }}';
         fetch(fetchUrl, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
           .then(function (r) { return r.text(); })
           .then(function (html) {
+            if (seq !== goSeq) return; /* a newer request is on its way: only the latest result is shown */
             var doc = new DOMParser().parseFromString(html, 'text/html');
             var fresh = doc.querySelector(GRID);
             var current = document.querySelector(GRID);
@@ -1067,6 +1082,39 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
               if (freshCounts[ci]) liveCounts[ci].innerHTML = freshCounts[ci].innerHTML;
             }
 
+            /* 30 Nov: every visible tally and the sheet follow the new results (the trigger count, the hero count, the
+               sheet's Apply/Clear footer, each group's badge and its values with their counts) */
+            [['.snh-mtrig__n'], ['.colhero__count']].forEach(function (k) {
+              var f = doc.querySelectorAll(k[0]), l = document.querySelectorAll(k[0]);
+              for (var q = 0; q < l.length; q++) if (f[q] || f[0]) l[q].textContent = (f[q] || f[0]).textContent;
+            });
+            if (nb) {
+              var fb = nb.querySelector('.snh-mtrig__btn'), lb = bar.querySelector('.snh-mtrig__btn');
+              if (fb && lb) { var fbB = fb.querySelector('b'), lbB = lb.querySelector('b'); if (lbB) lbB.remove(); if (fbB) lb.appendChild(fbB.cloneNode(true)); }
+              var ff = nb.querySelector('[data-snh-foot]'), lf = bar.querySelector('[data-snh-foot]');
+              if (ff && lf) lf.innerHTML = ff.innerHTML;
+              var fd = nb.querySelectorAll('[data-snh-drop]'), ld = bar.querySelectorAll('[data-snh-drop]');
+              ld.forEach(function (d) {
+                var t = d.querySelector('.snh-drop__title'), name = t ? t.textContent : '', src = null;
+                fd.forEach(function (x) { var xt = x.querySelector('.snh-drop__title'); if (xt && xt.textContent === name) src = x; });
+                if (!src) return;
+                var sp = src.querySelector('summary'), lp = d.querySelector('summary');
+                if (sp && lp) { var sb = sp.querySelector('b'), lb2 = lp.querySelector('b'); if (lb2) lb2.remove(); if (sb) lp.querySelector('span').after(sb.cloneNode(true)); }
+                var sl = src.querySelector('.snh-drop__list'), ll = d.querySelector('.snh-drop__list');
+                if (sl && ll) ll.innerHTML = sl.innerHTML;
+              });
+              /* every remaining control (price fields, in-stock switch, sort, brand plates) takes the state of the new
+                 results, so a later change never re-sends a filter that was just cleared */
+              bar.querySelectorAll('input[name], select[name]').forEach(function (el) {
+                if (el.type === 'hidden' || el.type === 'search' || el.hasAttribute('data-snh-quick') || el.name === 'page') return;
+                var esc = window.CSS && CSS.escape ? CSS.escape : function (x) { return String(x).replace(/"/g, '\\"'); };
+                var tick = el.type === 'checkbox' || el.type === 'radio';
+                var src = nb.querySelector(el.tagName.toLowerCase() + '[name="' + esc(el.name) + '"]' + (tick ? '[value="' + esc(el.value) + '"]' : ''));
+                if (tick) el.checked = !!(src && src.checked);
+                else el.value = src ? src.value : '';
+              });
+            }
+
             history.pushState({ snh: 1 }, '', url);
             bar.classList.remove('is-busy');
             boot();
@@ -1092,9 +1140,10 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
       /* a label wrapping a checkbox fires change, but Safari needs the click
          on the plate to register before the navigation is queued */
       bar.addEventListener('click', function (e) {
-        var link = e.target.closest('.snh-active__clear, .snh-chip');
+        var link = e.target.closest('.snh-active__clear, .snh-chip, .snh-sheet__clear');
         if (link && link.getAttribute('href')) {
           e.preventDefault();
+          clearTimeout(applyT); quietUntil = Date.now() + 600;
           go(link.getAttribute('href'));
           return;
         }
