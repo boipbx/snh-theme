@@ -15,7 +15,7 @@
     assign ok = true
   endif
 -%}
-{%- comment -%} a metafield list drop cannot be indexed: collect each entry name and 600px URL in media order, then split {%- endcomment -%}
+{%- comment -%} a metafield list drop cannot be indexed: collect each entry name and URL (no width: the scripts add one) in media order, then split {%- endcomment -%}
 {%- liquid
   assign ci_names = ''
   assign ci_urls = ''
@@ -23,7 +23,7 @@
     for ce in list
       assign cn = ce | image_url: width: 10 | split: '?' | first | split: '/' | last
       assign ci_names = ci_names | append: cn | append: '|'
-      assign cu = ce | image_url: width: 600
+      assign cu = ce | image_url
       assign ci_urls = ci_urls | append: cu | append: '|'
     endfor
   endif

@@ -14,7 +14,7 @@
   function short(t, v) { if (!v) return t; var low = t.toLowerCase(), vl = v.toLowerCase(); var r = low.indexOf(vl) === 0 ? t.slice(v.length).replace(/^\s*(nutrition)?\s+/i, '') : t; return r || t; }
   /* 30 Nov: the clean "floating" cut-out per variant (custom.clean_images via /products/<handle>?view=snh-clean) */
   var cleanCache = {};
-  function cleanMap(h) { return cleanCache[h] || (cleanCache[h] = fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean', { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; })); }
+  function cleanMap(h) { return cleanCache[h] || (cleanCache[h] = fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean').then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; })); }
   function get(h) { return cache[h] || (cache[h] = fetch(root + 'products/' + encodeURIComponent(h) + '.js', { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })); }
 
   /* 26 Nov: same stroke icons as the product page stepper, so − and + sit on the exact centre line */

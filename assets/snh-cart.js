@@ -337,8 +337,8 @@
   function cleanSwap(scope) {
     $$('img[data-clean-h]:not([data-clean-done])', scope).forEach(function (im) {
       var h = im.getAttribute('data-clean-h'), v = im.getAttribute('data-clean-v'); im.setAttribute('data-clean-done', '1'); if (!h) return;
-      (cleanMaps[h] = cleanMaps[h] || fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean', { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; }))
-        .then(function (m) { var u = (m.v && v && m.v[v]) || ''; if (!u) return; im.srcset = ''; im.src = u; var w = im.parentNode; if (w) { w.classList.add('is-clean'); w.classList.remove('is-framed'); } });
+      (cleanMaps[h] = cleanMaps[h] || fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean').then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; }))
+        .then(function (m) { var u = (m.v && v && m.v[v]) || ''; if (!u) return; im.srcset = ''; im.src = img(u, 240); var w = im.parentNode; if (w) { w.classList.add('is-clean'); w.classList.remove('is-framed'); } });
     });
   }
   Cart.prototype.enrich = function (cart) {
