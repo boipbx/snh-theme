@@ -482,13 +482,11 @@
         var row = function (p) {
           var im = p.featured_image && p.featured_image.url || p.image;
           /* clean storefront pack shot when one exists for this exact main image (snippets/snh-clean-img) */
-          var CL = window.SNHClean, base = String(im || '').split('?')[0].split('/').pop();
-          if (CL && CL.l && base && CL.l.indexOf(',' + p.handle + ':' + base + ',') > -1) return '<li><a class="mini" href="' + esc(p.url) + '"><img src="' + esc(CL.b + 'pc-' + p.handle + '.webp') + '" alt="" width="64" height="64" data-no-lift>' +
-            '<span class="mini__t">' + esc(tidy(p.title, p.vendor)) + '</span><span class="mini__p">' + rs(Number(p.price)) + '</span></a></li>';
-          return '<li><a class="mini" href="' + esc(p.url) + '">' + (im ? '<img src="' + esc(sized(im, 240)) + '" alt="" width="64" height="64" data-v2-lift>' : '<span class="mini__ph"></span>') +
+          return '<li><a class="mini" href="' + esc(p.url) + '">' + (im ? '<img src="' + esc(sized(im, 240)) + '" alt="" width="64" height="64" data-card-h="' + esc(p.handle) + '">' : '<span class="mini__ph"></span>') +
             '<span class="mini__t">' + esc(tidy(p.title, p.vendor)) + '</span><span class="mini__p">' + rs(Number(p.price)) + '</span></a></li>';
         };
         srch.querySelector('[data-r="p"]').innerHTML = P.length ? P.map(row).join('') : '<li class="srch__nil">No products match “' + esc(q) + '”.</li>';
+        if (window.SNHCardSwap) SNHCardSwap(srch);
         var bl = srch.querySelector('[data-r="b"]'), bh = srch.querySelector('[data-r-h="b"]');
         if (bl) { bl.innerHTML = B.map(row).join(''); bl.hidden = !B.length; if (bh) bh.hidden = !B.length; }
         srch.querySelector('[data-r="c"]').innerHTML = C.length ? C.map(function (c) {
@@ -1185,3 +1183,14 @@
   document.addEventListener('shopify:section:load', function (e) { run(e.target); });
 })();
 
+/* 1 Dec (MEGA item 1/8): search rows show the product's pre-built card image (custom.card_image via ?view=snh-clean "c") */
+(function () {
+  var cache = {}, root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+  window.SNHCardSwap = function (scope) {
+    (scope || document).querySelectorAll('img[data-card-h]:not([data-card-done])').forEach(function (im) {
+      var h = im.getAttribute('data-card-h'); im.setAttribute('data-card-done', '1'); if (!h) return;
+      (cache[h] = cache[h] || fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean').then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; }))
+        .then(function (m) { if (m && m.c) { im.removeAttribute('srcset'); im.src = m.c; } });
+    });
+  };
+})();

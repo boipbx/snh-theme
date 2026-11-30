@@ -197,11 +197,9 @@
     var waUrl = function (text) { return 'https://wa.me/' + wa + '?text=' + encodeURIComponent(text); };
     var arrow = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="14" height="14"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var comm = cfg.community ? '<a class="rstk__comm" href="' + esc(cfg.community) + '" target="_blank" rel="noopener">Join the SNH WhatsApp community for restock alerts</a>' : '';
-    var CL = window.SNHClean;
     function row(e) {
-      var p = e.p, im = (p.featured_image && p.featured_image.url) || p.image || '', base = String(im).split('?')[0].split('/').pop(), img;
-      if (CL && CL.l && base && CL.l.indexOf(',' + p.handle + ':' + base + ',') > -1) img = '<img src="' + esc(CL.b + 'pc-' + p.handle + '.webp') + '" alt="" width="64" height="64" loading="lazy" data-no-lift>';
-      else img = im ? '<img src="' + esc(sized(im, 240)) + '" alt="" width="64" height="64" loading="lazy" data-v2-lift>' : '<span class="mini__ph"></span>';
+      var p = e.p, im = (p.featured_image && p.featured_image.url) || p.image || '', img;
+      img = im ? '<img src="' + esc(sized(im, 240)) + '" alt="" width="64" height="64" loading="lazy" data-card-h="' + esc(p.handle) + '">' : '<span class="mini__ph"></span>';
       var bm = p.__bundle, price = bm && bm.price ? bm.price : Number(p.price) || 0, save = bm && bm.compare > price ? bm.compare - price : 0;
       var h = '<li><a class="mini mini--s' + (e.ok ? '' : ' is-out') + '" href="' + esc(p.url) + '">' + img +
         '<span class="mini__t">' + (p.vendor && !bm ? '<small class="mini__v">' + esc(p.vendor) + (isExcl(p) ? '<em class="mini__x">Exclusive to SNH</em>' : '') + '</small>' : bm ? '<small class="mini__v">Bundle</small>' : '') + esc(tidy(p.title, p.vendor)) + '</span>' +
@@ -213,6 +211,7 @@
     if (out.length > 1 && wa) html += '<li class="rstk rstk--all"><a class="rstk__btn" href="' + esc(waUrl('Hi SNH, I want updates on when these are restocked:\n\n' + out.map(function (e) { return line(e.p); }).join('\n\n'))) + '" target="_blank" rel="noopener">Update me on all ' + out.length + ' out-of-stock items ' + arrow + '</a>' + comm + '</li>';
     var pl = el.querySelector('[data-r="p"]'), heads = el.querySelectorAll('.srch__res .mz__h');
     pl.innerHTML = html || '<li class="srch__nil">No products match “' + esc(query) + '”. Try a brand, a goal or a supplement type.</li>';
+    if (window.SNHCardSwap) SNHCardSwap(pl);
     if (heads[0]) heads[0].textContent = !list.length ? 'Products' : !real && close.length ? 'Closest matches for “' + query + '”' : list.length + (list.length === 1 ? ' result' : ' results') + ' for “' + query + '”';
     var bl = el.querySelector('[data-r="b"]'), bh = el.querySelector('[data-r-h="b"]'); if (bl) { bl.innerHTML = ''; bl.hidden = true; } if (bh) bh.hidden = true;   // bundles are ranked in the one list now
 
