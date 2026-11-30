@@ -201,3 +201,9 @@
   .pc .pc__plus { right: 6px; bottom: 6px; }
   .pc .pc__note.pc__save { font-size: 12px; }
 }
+
+/* 1 Dec (MEGA item 6): Offers menu covers (Hammad's 4 images): the same square, cover crop, radius on desktop + mobile */
+.v-offer { display: grid; gap: 8px; }
+.v-offer > img, .v-offer .v-offer__cover { display: block; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; object-fit: cover !important; border-radius: 14px; background: #17130F; }
+.v-offer__t { font-weight: 700; line-height: 1.25; }
+.v-offer__n { color: rgba(23, 19, 15, .6); font-size: 13px; }
