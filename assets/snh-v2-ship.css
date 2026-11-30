@@ -194,3 +194,10 @@
   .pc .card__tile .card__img img, .pc .card__tile .card__img.is-clean img, .pc .card__tile .card__img.is-framed img, .pc--sis .card__tile .card__img.is-clean img { top: 3% !important; left: 5% !important; width: 90% !important; height: 85% !important; }
 }
 .pc .card__tile .card__img.is-flat img { transform: scale(1.08) !important; transform-origin: 50% 50%; }
+@media screen and (max-width: 749px) {
+  /* the pack box ends where the bottom-corner chips start (tile 169px at 390: chip top = 86%) */
+  .pc .card__tile .card__img img, .pc .card__tile .card__img.is-clean img, .pc .card__tile .card__img.is-framed img, .pc--sis .card__tile .card__img.is-clean img { top: 3% !important; left: 5% !important; width: 90% !important; height: 83% !important; }
+  .pc .pc__chip { left: 5px; bottom: 5px; height: 18px; padding: 0 5px; font-size: 10.5px; line-height: 18px; }
+  .pc .pc__plus { right: 5px; bottom: 5px; width: 26px; height: 26px; }
+  .pc .card__tile .card__img.is-flat img { transform: scale(1.04) !important; }
+}
