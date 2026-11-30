@@ -138,7 +138,20 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {%- comment -%} 14 Nov: one gate for every auto-shown popup (onboarding prompt, newsletter, campaign promos). At most one per
       session, never before 15 s AND some scroll, never on cart / checkout / account. Popups register with when(fn) and
       must win claim(name) before opening. User-opened sheets (Sunday deal chip, quiz, drawers) don't use it. {%- endcomment -%}
-    <script>(function(){var q=[],t0=Date.now(),sc=false,ok=false,P=window.SNHPopups={taken:null,off:/^\/(cart|checkout|checkouts|account)(\/|$)/.test(location.pathname),ready:function(){return ok},claim:function(n){if(P.off||!ok||P.taken)return false;try{if(sessionStorage.getItem('snh_pop'))return false;sessionStorage.setItem('snh_pop',n)}catch(e){}P.taken=n;return true},when:function(f){ok?f():q.push(f)}};function chk(){if(ok||P.off||!sc||Date.now()-t0<15000)return;ok=true;removeEventListener('scroll',os);q.splice(0).forEach(function(f){try{f()}catch(e){}})}function os(){if(scrollY>240){sc=true;chk()}}addEventListener('scroll',os,{passive:true});setTimeout(chk,15050);})();</script>
+    <script>/* 30 Nov popup gate: an auto popup may open only after 25 s on the page AND 40 % scroll depth, or on exit intent
+  (desktop, pointer leaving through the top after 8 s); never on cart / account / checkout; never on the first product page
+  of a session; at most one auto popup per visitor in any 14 days (claim). Each popup keeps its own caps (newsletter: 14 days after a
+  dismissal, never after a subscribe). User-opened sheets don't use it. */
+(function(){var q=[],t0=Date.now(),ok=false,deep=false,path=location.pathname,isP=/\/products\//.test(path),first=false;
+try{var n=+(sessionStorage.getItem('snh_pv')||0);if(isP){first=n===0;sessionStorage.setItem('snh_pv',String(n+1));}}catch(e){}
+var P=window.SNHPopups={taken:null,off:/^\/(cart|checkout|checkouts|account)(\/|$)/.test(path)||(isP&&first),ready:function(){return ok},
+claim:function(n){if(P.off||!ok||P.taken)return false;try{if(sessionStorage.getItem('snh_pop')||+(localStorage.getItem('snh_pop_until')||0)>Date.now())return false;sessionStorage.setItem('snh_pop',n);localStorage.setItem('snh_pop_until',String(Date.now()+14*864e5))}catch(e){}P.taken=n;return true},
+when:function(f){ok?f():q.push(f)}};
+function fire(){if(ok||P.off)return;ok=true;removeEventListener('scroll',os);document.removeEventListener('mouseout',ex);q.splice(0).forEach(function(f){try{f()}catch(e){}})}
+function chk(){if(deep&&Date.now()-t0>=25000)fire()}
+function os(){var d=document.documentElement;if((scrollY+innerHeight)/Math.max(d.scrollHeight,1)>=.4){deep=true;chk()}}
+function ex(e){if(!e.relatedTarget&&e.clientY<=0&&Date.now()-t0>8000&&matchMedia('(hover:hover) and (min-width:1000px)').matches)fire()}
+addEventListener('scroll',os,{passive:true});document.addEventListener('mouseout',ex);setInterval(chk,1000);})();</script>
     <script>window.SNH = window.SNH || {}; SNH.koko = {{ 'snh-koko.png' | asset_url | json }}; SNH.kokoImg = function (h) { h = Math.min(h || 14, 20); return '<img class="snh-koko" src="' + SNH.koko + '" alt="Koko" width="' + Math.round(h * 215 / 98) + '" height="' + h + '" style="height:' + h + 'px;max-height:' + h + 'px;width:auto" loading="lazy" decoding="async">'; };</script>
     {%- render 'snh-prefs' -%}
     {%- capture snh_cl -%}{% render 'snh-clean-list' %}{%- endcapture -%}

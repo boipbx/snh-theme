@@ -73,7 +73,8 @@
     },
     "snh_onboarding": {
       "type": "snh-onboarding-prompt",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "email-capture": {
       "type": "snh-email-capture",

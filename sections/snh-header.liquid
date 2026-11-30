@@ -326,6 +326,7 @@
                 <li><a class="mm__go" href="{% if b.settings.url contains '#elite' %}{% render 'snh-elite-url' %}{% else %}{{ b.settings.url | default: '#' }}{% endif %}">{{ b.settings.label | escape }}</a></li>
             {%- endcase -%}
           {%- endfor -%}
+          <li><a class="mm__go" href="/?snh-quiz=open">Find my stack (quiz)</a></li>
           {%- if shop.customer_accounts_enabled -%}<li><a class="mm__go" href="{{ routes.account_url }}" data-acp-open aria-controls="acp">{% if customer %}My account{% else %}Sign in{% endif %}</a></li>{%- endif -%}
         </ul>
         {%- assign mpromos = section.blocks | where: 'type', 'mobile_promo' -%}
