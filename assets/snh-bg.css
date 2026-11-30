@@ -1,48 +1,48 @@
-/* SNH site background (30 Nov 2026, Khizer's request): a faded warm white page with a slow, very soft orange ambience
-   instead of flat white. Easy on the eye while scrolling; never loud.
-   - Base: #FBF8F4. Cards, product images, modals, the basket, form fields stay pure white (their own backgrounds).
-   - Ambient: ONE fixed full-viewport layer (.snh-amb, layout/theme.liquid) behind all content, pointer-events none,
-     three huge radial gradients in SNH orange at 5.5 % / 4 % / 3 % opacity, off-centre (top-left, bottom-right,
-     right-middle). Each drifts with transform only (translate3d + a little scale), 46 s / 58 s / 52 s ease-in-out
-     alternate, so the pattern never visibly repeats. GPU-only: no filter, no backdrop-filter, no scroll listeners.
-   - Phones: same effect at 70 % strength. Reduced motion: the same gradients, still.
-   - Page-level section backgrounds become transparent so the ambience shows through; dark sections, the header, the
-     footer and the announcement bar keep their own backgrounds; "cream" sections keep a translucent cream tone.
-   Text stays ≥ 4.5:1: the deepest shaded point is about #F7EAE2; body text #17130F is 16:1 on it, muted text 5.6:1. */
-/* 30 Nov (urgent): only collection + search pages carry body.snh-amb-on (layout/theme.liquid); max opacity .045.
-   Every other storefront page is body.snh-plain: plain white, no ambient layer. */
-body.snh-amb-on { background: #FBF8F4; }
-html:has(body.snh-plain), body.snh-plain { background: #FFFFFF; }
-.snh-amb { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
-.snh-amb::before, .snh-amb::after, .snh-amb > i { content: ""; position: absolute; display: block; border-radius: 50%; will-change: transform; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
-.snh-amb::before { width: 80vmax; height: 80vmax; left: -26vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(224, 82, 28, .045), rgba(224, 82, 28, .022) 45%, transparent 100%); animation-name: snhAmbA; animation-duration: 46s; }
-.snh-amb::after { width: 84vmax; height: 84vmax; right: -30vmax; bottom: -34vmax; background: radial-gradient(closest-side, rgba(240, 140, 70, .033), rgba(240, 140, 70, .016) 45%, transparent 100%); animation-name: snhAmbB; animation-duration: 58s; }
-.snh-amb > i { width: 56vmax; height: 56vmax; right: -18vmax; top: 22vh; background: radial-gradient(closest-side, rgba(224, 82, 28, .025), transparent 100%); animation-name: snhAmbC; animation-duration: 52s; }
-@keyframes snhAmbA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(14vmax, 10vmax, 0) scale(1.08); } }
-@keyframes snhAmbB { from { transform: translate3d(0, 0, 0) scale(1.06); } to { transform: translate3d(-16vmax, -9vmax, 0) scale(.96); } }
-@keyframes snhAmbC { from { transform: translate3d(0, 0, 0) scale(.95); } to { transform: translate3d(-12vmax, 14vh, 0) scale(1.05); } }
-@media (max-width: 767px) { .snh-amb { opacity: .7; } }
-@media (prefers-reduced-motion: reduce) { .snh-amb::before, .snh-amb::after, .snh-amb > i { animation: none; } }
+/* SNH page background (1 Dec 2026, MEGA item 4: Khizer's request, modelled on the home "Not sure what to buy?" band).
+   ONLY collection pages (incl. Bundle offers) and search results carry body.snh-amb-on (layout/theme.liquid sets it per
+   template, so it cannot leak). Every other page is body.snh-plain: pure white, no layer.
+   - Base #FFF7F1 + a strong warm glow from the top-left (rgba(232,113,43,.28)) and a softer one right-middle
+     (rgba(255,150,80,.18)).
+   - iOS / in-app WebKit: background-attachment scroll (fixed fails there), static.
+   - Desktop + Android with motion allowed: the same two gradients live on one fixed layer (.snh-amb::before) that
+     drifts slowly (50 s, transform only); reduced motion: static.
+   - Every wrapper between body and the cards is transparent; cards are white with a subtle shadow; the sticky filter
+     bar is translucent white (solid where backdrop-filter is missing).
+   - Muted text on these pages is a little darker so it keeps 4.5:1 at the glow peak. */
+body.snh-plain, html:has(body.snh-plain) { background: #FFFFFF; }
+body.snh-plain .snh-amb { display: none; }
 
-/* page-level surfaces let the ambience through (content blocks inside them keep their own white) */
-body.snh-amb-on :is(.shopify-section:not(.shopify-section-group-header-group):not(.shopify-section-group-footer-group):not(.shopify-section-group-overlay-group),
-  .snh-sec, .v2.v-section:not(.v-section--dark):not(.v-section--cream), .v-section:not(.v-section--dark):not(.v-section--cream),
-  .v2.sp, .sp-sec:not(.sp-sec--cream), .scp, .colhero, .shopify-section--main-collection) { background-color: transparent; }
-body.snh-amb-on :is(.v-section--cream, .sp-sec--cream) { background-color: rgba(245, 238, 228, .55); }
+body.snh-amb-on {
+  background-color: #FFF7F1;
+  background-image: radial-gradient(60vmax circle at 0% 0%, rgba(232, 113, 43, .28), transparent 60%),
+                    radial-gradient(50vmax circle at 100% 60%, rgba(255, 150, 80, .18), transparent 60%);
+  background-attachment: fixed, fixed; background-repeat: no-repeat;
+}
+@supports (-webkit-touch-callout: none) { body.snh-amb-on { background-attachment: scroll, scroll; } }
+.snh-amb { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports not (-webkit-touch-callout: none) {
+    body.snh-amb-on { background-image: none; }
+    body.snh-amb-on .snh-amb { display: block; contain: strict; }
+    body.snh-amb-on .snh-amb::before { content: ""; position: absolute; inset: -10vmax; will-change: transform;
+      background: radial-gradient(60vmax circle at 10vmax 10vmax, rgba(232, 113, 43, .28), transparent 60%),
+                  radial-gradient(50vmax circle at calc(100% - 10vmax) 60%, rgba(255, 150, 80, .18), transparent 60%);
+      animation: snhGlowDrift 50s ease-in-out infinite alternate; }
+  }
+}
+@keyframes snhGlowDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(4vmax, 3vmax, 0); } }
 
-
-/* 30 Nov (mobile round, Khizer): collection + search pages only (body.snh-amb-on). White base with a clearly visible but
-   soft orange glow: top-right rgba(232,113,43,.16) fading out by 65 %, bottom-left rgba(255,170,110,.12). Slow drift
-   (54 s / 60 s, transform only), static on reduced motion, the same strength on phones. Cards stay pure white. */
-body.snh-amb-on { background: #FFFFFF; }
-body.snh-amb-on .snh-amb { opacity: 1 !important; }
-body.snh-amb-on .snh-amb > i { display: none; }
-body.snh-amb-on .snh-amb::before { width: 120vmax; height: 120vmax; left: auto; right: -55vmax; top: -60vmax; background: radial-gradient(closest-side, rgba(232, 113, 43, .16), rgba(232, 113, 43, .07) 40%, transparent 65%); animation-name: snhGlowA; animation-duration: 54s; }
-body.snh-amb-on .snh-amb::after { width: 110vmax; height: 110vmax; right: auto; left: -50vmax; bottom: -55vmax; background: radial-gradient(closest-side, rgba(255, 170, 110, .12), rgba(255, 170, 110, .05) 40%, transparent 65%); animation-name: snhGlowB; animation-duration: 60s; }
-@keyframes snhGlowA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-10vmax, 8vmax, 0) scale(1.06); } }
-@keyframes snhGlowB { from { transform: translate3d(0, 0, 0) scale(1.04); } to { transform: translate3d(9vmax, -7vmax, 0) scale(.97); } }
-@media (prefers-reduced-motion: reduce) { body.snh-amb-on .snh-amb::before, body.snh-amb-on .snh-amb::after { animation: none; } }
-body.snh-amb-on .pc, body.snh-amb-on .card, body.snh-amb-on .art-tile { background-color: #FFFFFF; }
-/* the page-level sections let the glow through on collection + search pages (an older rule painted the main
-   collection section white); cards, the sticky filter bar and modals keep their own white */
-body.snh-amb-on :is(.shopify-section--main-collection, .shopify-section--main-search, .shopify-section:not(.shopify-section-group-header-group):not(.shopify-section-group-footer-group):not(.shopify-section-group-overlay-group)) { background-color: transparent !important; }
+/* transparent wrappers from body to the grid */
+body.snh-amb-on :is(main, #MainContent, .shopify-section:not(.shopify-section-group-header-group):not(.shopify-section-group-footer-group):not(.shopify-section-group-overlay-group),
+  .shopify-section--main-collection, .shopify-section--main-search, .page-width, .container, .colhero, .colhero__head, .snh-col, .snh-sec,
+  .product-list, #product-grid, [class*="product-grid"], .collection, .main-search, .search-results, .v2.v-section:not(.v-section--dark), .v-section:not(.v-section--dark)) { background-color: transparent !important; background-image: none; }
+/* cards pop: white with a subtle shadow */
+body.snh-amb-on :is(.pc, .card.pc, .art-tile) { background-color: #FFFFFF !important; box-shadow: 0 1px 2px rgba(23, 19, 15, .06), 0 6px 18px -8px rgba(23, 19, 15, .16); }
+/* sticky filter bar: translucent white */
+body.snh-amb-on :is(.snh-bar-form, .snh-bar) { background-color: #FFFFFF !important; }
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  body.snh-amb-on :is(.snh-bar-form, .snh-bar) { background-color: rgba(255, 255, 255, .85) !important; -webkit-backdrop-filter: saturate(1.2) blur(10px); backdrop-filter: saturate(1.2) blur(10px); }
+}
+/* text keeps 4.5:1 at the glow peak */
+body.snh-amb-on { --grey-2: #57524C; --grey-1: #4A4540; }
+body.snh-amb-on :is(.colhero__count, .breadcrumbs, .breadcrumb, .colhero__crumbs, .colhero__crumbs a, .snh-mtrig__n, .snh-find__count, .pc__was) { color: #57524C !important; }
