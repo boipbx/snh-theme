@@ -1,0 +1,32 @@
+/* SNH site background (30 Nov 2026, Khizer's request): a faded warm white page with a slow, very soft orange ambience
+   instead of flat white. Easy on the eye while scrolling; never loud.
+   - Base: #FBF8F4. Cards, product images, modals, the basket, form fields stay pure white (their own backgrounds).
+   - Ambient: ONE fixed full-viewport layer (.snh-amb, layout/theme.liquid) behind all content, pointer-events none,
+     three huge radial gradients in SNH orange at 5.5 % / 4 % / 3 % opacity, off-centre (top-left, bottom-right,
+     right-middle). Each drifts with transform only (translate3d + a little scale), 46 s / 58 s / 52 s ease-in-out
+     alternate, so the pattern never visibly repeats. GPU-only: no filter, no backdrop-filter, no scroll listeners.
+   - Phones: same effect at 70 % strength. Reduced motion: the same gradients, still.
+   - Page-level section backgrounds become transparent so the ambience shows through; dark sections, the header, the
+     footer and the announcement bar keep their own backgrounds; "cream" sections keep a translucent cream tone.
+   Text stays ≥ 4.5:1: the deepest shaded point is about #F7EAE2; body text #17130F is 16:1 on it, muted text 5.6:1. */
+/* 30 Nov (urgent): only collection + search pages carry body.snh-amb-on (layout/theme.liquid); max opacity .045.
+   Every other storefront page is body.snh-plain: plain white, no ambient layer. */
+body.snh-amb-on { background: #FBF8F4; }
+html:has(body.snh-plain), body.snh-plain { background: #FFFFFF; }
+.snh-amb { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.snh-amb::before, .snh-amb::after, .snh-amb > i { content: ""; position: absolute; display: block; border-radius: 50%; will-change: transform; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+.snh-amb::before { width: 80vmax; height: 80vmax; left: -26vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(224, 82, 28, .045), rgba(224, 82, 28, .022) 45%, transparent 100%); animation-name: snhAmbA; animation-duration: 46s; }
+.snh-amb::after { width: 84vmax; height: 84vmax; right: -30vmax; bottom: -34vmax; background: radial-gradient(closest-side, rgba(240, 140, 70, .033), rgba(240, 140, 70, .016) 45%, transparent 100%); animation-name: snhAmbB; animation-duration: 58s; }
+.snh-amb > i { width: 56vmax; height: 56vmax; right: -18vmax; top: 22vh; background: radial-gradient(closest-side, rgba(224, 82, 28, .025), transparent 100%); animation-name: snhAmbC; animation-duration: 52s; }
+@keyframes snhAmbA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(14vmax, 10vmax, 0) scale(1.08); } }
+@keyframes snhAmbB { from { transform: translate3d(0, 0, 0) scale(1.06); } to { transform: translate3d(-16vmax, -9vmax, 0) scale(.96); } }
+@keyframes snhAmbC { from { transform: translate3d(0, 0, 0) scale(.95); } to { transform: translate3d(-12vmax, 14vh, 0) scale(1.05); } }
+@media (max-width: 767px) { .snh-amb { opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .snh-amb::before, .snh-amb::after, .snh-amb > i { animation: none; } }
+
+/* page-level surfaces let the ambience through (content blocks inside them keep their own white) */
+body.snh-amb-on :is(.shopify-section:not(.shopify-section-group-header-group):not(.shopify-section-group-footer-group):not(.shopify-section-group-overlay-group),
+  .snh-sec, .v2.v-section:not(.v-section--dark):not(.v-section--cream), .v-section:not(.v-section--dark):not(.v-section--cream),
+  .v2.sp, .sp-sec:not(.sp-sec--cream), .scp, .colhero, .shopify-section--main-collection) { background-color: transparent; }
+body.snh-amb-on :is(.v-section--cream, .sp-sec--cream) { background-color: rgba(245, 238, 228, .55); }
+

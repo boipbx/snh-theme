@@ -74,13 +74,13 @@
     </div>
 
     <div class="snh-np__art">
+      {%- comment -%} 30 Nov (mobile round): the brand video plays in the media strip. The poster is a real frame of the
+        clip; the video stays invisible until it is actually playing, so a blocked autoplay shows the poster, never a
+        frozen half-frame. Reduced motion: poster only. {%- endcomment -%}
+      <img class="snh-np__poster" data-np-src="{{ 'snh-brand-poster.jpg' | asset_url }}" alt="" decoding="async" width="800" height="450">
+      <video class="snh-np__vid" data-np-video data-src="{{ 'snh-brand-loop.mp4' | asset_url }}" muted loop playsinline preload="metadata" aria-hidden="true"></video>
       {%- assign clip = section.settings.media_url | default: 'https://cdn.shopify.com/s/files/1/0258/9625/5550/files/0907-ezgif.com-optiwebp.webp?v=1788855600' -%}
-      {%- if clip != blank -%}
-        {%- comment -%}data-src: fetched only when the popup opens (DESIGN.md: never on first paint){%- endcomment -%}
-        <img data-np-src="{{ clip }}" alt="" decoding="async" width="500" height="625">
-      {%- elsif img != blank -%}
-        <img data-np-src="{{ img | image_url: width: 1000 }}" alt="" decoding="async" width="500" height="625">
-      {%- endif -%}
+
       {%- if section.settings.caption != blank -%}
         <span class="snh-np__caption">{{ section.settings.caption }}</span>
       {%- endif -%}
@@ -362,6 +362,34 @@
     #{{ nid }} .snh-np__perks { margin-bottom: 12px; }
     #{{ nid }} .snh-np__form > input[type="email"], #{{ nid }} .snh-np__form > .snh-np__go { flex: 1 1 100%; inline-size: 100%; }
   }
+  /* 30 Nov (mobile round): media = poster + brand video; desktop keeps the 560px two-column modal with the video
+     on the media side. Phones: a bottom sheet (max 52vh, 16px top radius, drag handle), a 96px video strip with the
+     40px close inside it, a 20px/800 headline, the 3 benefits as one row of chips, email + Get alerts stacked at 48px,
+     the consent on 2 lines at 12px, a centred "No thanks". Everything fits without scrolling at 390x844. */
+  #{{ nid }} .snh-np__art { position: relative; overflow: hidden; background: #17130F; }
+  #{{ nid }} .snh-np__poster, #{{ nid }} .snh-np__vid { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 35%; }
+  #{{ nid }} .snh-np__vid { opacity: 0; transition: opacity .25s ease; }
+  #{{ nid }} .snh-np__vid.is-playing { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { #{{ nid }} .snh-np__vid { display: none; } }
+  #{{ nid }} .snh-np__fine { white-space: normal; overflow: visible; text-overflow: clip; }
+  #{{ nid }} .snh-np__more { justify-items: center; display: grid; }
+  @media screen and (max-width: 749px) {
+    #{{ nid }} .snh-np__card { max-block-size: 52vh; border-radius: 16px 16px 0 0; grid-template-rows: 96px auto; overflow-x: hidden; overflow-y: auto; }
+    #{{ nid }} .snh-np__card::before { content: ""; position: absolute; z-index: 3; inset-block-start: 6px; inset-inline-start: 50%; inline-size: 36px; block-size: 4px; margin-inline-start: -18px; border-radius: 2px; background: rgba(255, 255, 255, .85); }
+    #{{ nid }} .snh-np__art { block-size: 96px; }
+    #{{ nid }} .snh-np__x { inline-size: 40px !important; block-size: 40px !important; inset-block-start: 10px !important; inset-inline-end: 10px !important; z-index: 4; }
+    #{{ nid }} .snh-np__card { border-radius: 16px 16px 0 0 !important; }
+    #{{ nid }} .snh-np__panel { padding: 12px 16px calc(8px + env(safe-area-inset-bottom)); }
+    #{{ nid }} .snh-np__title { font-size: 20px; font-weight: 800; line-height: 1.15; margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    #{{ nid }} .snh-np__perks { display: grid; gap: 6px; margin: 0 0 10px; }
+    #{{ nid }} .snh-np__perks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; gap: 8px; font-size: 14px; line-height: 18px; white-space: nowrap; }
+    #{{ nid }} .snh-np__pi { inline-size: 18px; block-size: 18px; }
+    #{{ nid }} .snh-np__pi svg { inline-size: 11px; block-size: 11px; }
+    #{{ nid }} .snh-np__form { gap: 8px; }
+    #{{ nid }} .snh-np__form > input[type="email"], #{{ nid }} .snh-np__form > .snh-np__go { min-block-size: 48px; block-size: 48px; }
+    #{{ nid }} .snh-np__fine { margin: 8px 0 0; font-size: 12px; line-height: 1.3; }
+    #{{ nid }} .snh-np__no { min-height: 32px; }
+  }
 </style>
 
 <script>
@@ -380,10 +408,20 @@
       img.src = img.getAttribute('data-np-src');
       img.removeAttribute('data-np-src');
     });
+    var v = el.querySelector('[data-np-video]');
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (v && !still) {
+      if (v.getAttribute('data-src')) { v.src = v.getAttribute('data-src'); v.removeAttribute('data-src'); }
+      v.muted = true;
+      v.addEventListener('playing', function () { v.classList.add('is-playing'); });
+      ['pause', 'stalled', 'error'].forEach(function (t) { v.addEventListener(t, function () { if (v.paused || t === 'error') v.classList.remove('is-playing'); }); });
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () { v.classList.remove('is-playing'); });
+    }
     el.hidden = false;
     requestAnimationFrame(function () { el.classList.add('is-open'); });
   }
   function close() {
+    var cv = el.querySelector('[data-np-video]'); if (cv && !cv.paused) cv.pause();
     /* 30 Nov: a dismissal pauses the auto popup for 14 days (a subscribe stops it for good: theme:popup-filled) */
     try { localStorage.setItem('snh_np_until', String(Date.now() + 14 * 864e5)); } catch (e) {}
     el.classList.remove('is-open');
