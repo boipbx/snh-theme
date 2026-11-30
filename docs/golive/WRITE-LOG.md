@@ -1187,3 +1187,15 @@ Allowed Admin writes this round: Shopify Files uploads and `metafieldsSet` on `c
 | 21:02 | push 8ee9f09 | clean image sizes (`snh-clean-img`, `snh-v2-card`, `snh-v2-minis`, `snh-compare-item`) | cards on phones fetched the 800px cut-out; minis and compare 800px | cards 300–800 srcset (600 default), minis 240, compare 400 | `git revert 8ee9f09` |
 
 Test basket only (one creatine line, cleared afterwards); /checkout never visited. Filter tests: `docs/golive/clean-cards-2026-11-30/filters/RESULTS.md` (before 5–8 passes per run, after every check passes). No revert was needed: nothing broke live. Lighthouse mobile: home median 50 (= baseline), product median 48.5 over 6 runs (baseline 54; see the README for why).
+
+# 30 Nov 2026 (night): urgent fix round: clean frameless images, badge overlay, background scope, Buy it now
+Step 0 (real domain www.sportsnutritionhub.lk): every commit up to edbd05e was live (asset markers checked one by one). No theme asset is over 256 KiB (only videos / reference PNGs outside the theme folders). Pages are `cf-cache-status: DYNAMIC` on www; myshopify 301s to www, so both serve the same build. Cause: the cut-out run covered only the first + flavour images and 109 of those failed review, so 444 other gallery images and many card images still showed the SNH frame. Backups: `docs/golive/backup-urgent-2026-11-30/` (theme files + `custom.clean_images-before-round2.json`). Details: `docs/golive/urgent-2026-11-30/README.md`.
+| time (LK) | what | object | before | after | revert |
+|---|---|---|---|---|---|
+| 21:27 | push 3a7fefe | product gallery mark (`snh-product.css`) | 52px mark; certified products' photos shrunk and pushed down-left | 36px (30px phones) overlay, photo untouched | `git revert 3a7fefe` |
+| 21:27 | push 5c7271e | background scope (`layout/theme.liquid`, `snh-bg.css`) | ambience + #FBF8F4 on every page | only collection + search (max opacity .045); all other pages #FFFFFF, no layer; body `tpl-<template>` | `git revert 5c7271e` |
+| 21:30 | push 771e53b | Buy it now (`snh-v2-ship.css`, `snh-quick.js`) | bare text link; none in quick view | 48px full-width outlined pill 8px under Add to basket; quick view too | `git revert 771e53b` |
+| 21:35 | Admin: `stagedUploadsCreate` + `fileCreate` | 470 files `clean-f-<mediaId>.webp` (frame-only crops: cropped inside the SNH frame, own background, no mask, no repaint, no upscale; list `urgent-2026-11-30/uploaded-files.json`) | - | READY | delete those files in Admin → Files (filter `clean-f-`) after reverting the metafields |
+| 21:37 | push 7f02418 | `clean-f-` handling (card, gallery, quick view, basket) | - | contained, no float shadow | `git revert 7f02418` |
+| 21:38 | Admin: `metafieldsSet` | `custom.clean_images` on 166 products (480 entries; `urgent-2026-11-30/clean_images-written.json`) | values in the backup | crop where no reviewed cut-out exists | re-set from `backup-urgent-2026-11-30/custom.clean_images-before-round2.json` |
+| 21:42 | push a701e3a | card mark on phones (`snh-v2-ship.css`) | 36px at 390 | 30px | `git revert a701e3a` |
