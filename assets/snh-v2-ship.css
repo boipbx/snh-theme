@@ -215,7 +215,8 @@
    - Full-height layers use dvh (dynamic viewport: in-app browser bars) with the vh value as the fallback. */
 @media (max-width: 767px) {
   .colhero__media, .colhero--bleed .colhero__media { max-height: 40vh; max-height: 40dvh; }
-  .colhero__media img, .colhero__media picture, .colhero__media picture img { width: 100%; height: 100%; max-height: 40vh; max-height: 40dvh; object-fit: cover; object-position: 50% 100%; }
+  .colhero .colhero__media .colhero__pic, .colhero--bleed .colhero__media .colhero__pic { display: block; width: 100%; height: 40vh; height: 40dvh; }
+  .colhero .colhero__media .colhero__pic img, .colhero--bleed .colhero__media .colhero__pic img { width: 100% !important; height: 100% !important; max-height: none !important; object-fit: cover !important; object-position: 50% 100% !important; }
 }
 .qzb__cta { max-width: 100%; height: auto; min-height: 56px; padding-top: 10px; padding-bottom: 10px; white-space: normal; text-align: center; line-height: 1.2; box-sizing: border-box; }
 .qzb__cta > span { min-width: 0; overflow-wrap: anywhere; }
