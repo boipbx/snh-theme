@@ -1020,8 +1020,9 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
       var form = bar.closest('form');
       if (!form) return;
 
-      var applyT;
-      function apply() { clearTimeout(applyT); applyT = setTimeout(applyNow, 0); }
+      var applyT, quietUntil = 0, goSeq = 0;
+      /* a Clear / chip tap blurs a typed price field, and the late change event must not re-apply what was just cleared */
+      function apply() { if (Date.now() < quietUntil) return; clearTimeout(applyT); applyT = setTimeout(applyNow, 0); }
       function applyNow() {
         var params = [];
         Array.prototype.forEach.call(form.elements, function (el) {
@@ -1040,11 +1041,13 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
       /* Only the grid changes, so only the grid is fetched and swapped. The
          bar keeps its rail scroll position and the page does not jump. */
       function go(url) {
+        var seq = ++goSeq;
         bar.classList.add('is-busy');
         var fetchUrl = url + (url.indexOf('?') === -1 ? '?' : '&') + 'section_id={{ section.id }}';
         fetch(fetchUrl, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
           .then(function (r) { return r.text(); })
           .then(function (html) {
+            if (seq !== goSeq) return; /* a newer request is on its way: only the latest result is shown */
             var doc = new DOMParser().parseFromString(html, 'text/html');
             var fresh = doc.querySelector(GRID);
             var current = document.querySelector(GRID);
@@ -1140,6 +1143,7 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
         var link = e.target.closest('.snh-active__clear, .snh-chip, .snh-sheet__clear');
         if (link && link.getAttribute('href')) {
           e.preventDefault();
+          clearTimeout(applyT); quietUntil = Date.now() + 600;
           go(link.getAttribute('href'));
           return;
         }
