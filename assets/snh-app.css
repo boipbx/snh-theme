@@ -1062,6 +1062,7 @@ a.wk__nm:hover { color: var(--v-accent); text-decoration: underline; text-underl
   .qz__tile { grid-template-columns: 48px minmax(0, 1fr); align-items: center; justify-items: start; padding: 10px 40px 10px 12px; min-height: 68px; }
 }
 @media (min-width: 600px) { .qz__tile { justify-items: center; text-align: center; padding: 18px 14px 16px; } }
-.quiz__nav { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
-.quiz__nav [data-quiz-next], .quiz__nav [data-quiz-save] { margin-left: auto; min-width: 140px; }
+.quiz__nav { display: flex; align-items: center; gap: 8px 16px; flex-wrap: nowrap; }
+.quiz__nav [data-quiz-next], .quiz__nav [data-quiz-save] { margin-left: auto; min-width: 0; padding-inline: 22px; white-space: nowrap; }
+.quiz__nav .quiz__skip, .quiz__nav [data-quiz-back] { margin-left: 0; white-space: nowrap; }
 .quiz__nav .quiz__skip, .quiz__nav [data-quiz-back] { min-height: 44px; padding: 0; border: 0; background: none !important; box-shadow: none !important; font: 600 14px/1 var(--sans); color: rgba(23, 19, 15, .7); text-decoration: underline; text-underline-offset: 4px; }
