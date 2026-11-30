@@ -30,3 +30,16 @@ body.snh-amb-on :is(.shopify-section:not(.shopify-section-group-header-group):no
   .v2.sp, .sp-sec:not(.sp-sec--cream), .scp, .colhero, .shopify-section--main-collection) { background-color: transparent; }
 body.snh-amb-on :is(.v-section--cream, .sp-sec--cream) { background-color: rgba(245, 238, 228, .55); }
 
+
+/* 30 Nov (mobile round, Khizer): collection + search pages only (body.snh-amb-on). White base with a clearly visible but
+   soft orange glow: top-right rgba(232,113,43,.16) fading out by 65 %, bottom-left rgba(255,170,110,.12). Slow drift
+   (54 s / 60 s, transform only), static on reduced motion, the same strength on phones. Cards stay pure white. */
+body.snh-amb-on { background: #FFFFFF; }
+body.snh-amb-on .snh-amb { opacity: 1 !important; }
+body.snh-amb-on .snh-amb > i { display: none; }
+body.snh-amb-on .snh-amb::before { width: 120vmax; height: 120vmax; left: auto; right: -55vmax; top: -60vmax; background: radial-gradient(closest-side, rgba(232, 113, 43, .16), rgba(232, 113, 43, .07) 40%, transparent 65%); animation-name: snhGlowA; animation-duration: 54s; }
+body.snh-amb-on .snh-amb::after { width: 110vmax; height: 110vmax; right: auto; left: -50vmax; bottom: -55vmax; background: radial-gradient(closest-side, rgba(255, 170, 110, .12), rgba(255, 170, 110, .05) 40%, transparent 65%); animation-name: snhGlowB; animation-duration: 60s; }
+@keyframes snhGlowA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-10vmax, 8vmax, 0) scale(1.06); } }
+@keyframes snhGlowB { from { transform: translate3d(0, 0, 0) scale(1.04); } to { transform: translate3d(9vmax, -7vmax, 0) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { body.snh-amb-on .snh-amb::before, body.snh-amb-on .snh-amb::after { animation: none; } }
+body.snh-amb-on .pc, body.snh-amb-on .card, body.snh-amb-on .art-tile { background-color: #FFFFFF; }
