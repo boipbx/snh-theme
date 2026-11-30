@@ -13,8 +13,17 @@
   if settings.snh_use_clean_images == false or product.tags contains 'orig-images'
     assign ci_on = false
   endif
+  assign ci_card = product.metafields.custom.card_image.value
+  if ci_on and media == blank and ci_card != blank
+    if width == 'base'
+      assign ci_out = ci_card | image_url
+    else
+      assign ci_w = width | default: 800
+      assign ci_out = ci_card | image_url: width: ci_w
+    endif
+  endif
   assign ci_list = product.metafields.custom.clean_images.value
-  if ci_on and ci_list != blank and ci_list.size == product.media.size
+  if ci_out == blank and ci_on and ci_list != blank and ci_list.size == product.media.size
     assign ci_target = media | default: product.featured_media
     assign ci_idx = -1
     for m in product.media
