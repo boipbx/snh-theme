@@ -206,14 +206,23 @@
         <span class="card__img">{{ 'product-1' | placeholder_svg_tag: 'card__ph' }}</span>
       {%- endif -%}
     </a>
-    {%- if saving > 0 and product.available -%}
-      <span class="pc__badge">Save {{ saving | money_without_trailing_zeros }}</span>
-    {%- elsif note != blank -%}
-      <span class="pc__badge pc__badge--note">{{ note | escape }}</span>
-    {%- endif -%}
-    {%- if status_list.size > 0 -%}
-      <ul class="pc__status" role="list">{%- for b in status_list limit: 2 -%}<li class="pc__st pc__st--{{ b | handleize }}">{{ b | escape }}</li>{%- endfor -%}</ul>
-    {%- endif -%}
+    {%- comment -%} 1 Dec (MEGA item 3): ONE status chip, top-left over the image margin: Sold out > New. Products whose
+      card art already shows a printed "NEW" (snippets/snh-baked-new) don't get a second one. {%- endcomment -%}
+    {%- liquid
+      assign pc_chip_st = ''
+      if product.available == false
+        assign pc_chip_st = 'Sold out'
+      elsif note == 'New'
+        capture pc_baked
+          render 'snh-baked-new'
+        endcapture
+        assign pc_baked_key = ',' | append: product.handle | append: ','
+        unless pc_baked contains pc_baked_key
+          assign pc_chip_st = 'New'
+        endunless
+      endif
+    -%}
+    {%- if pc_chip_st != '' -%}<span class="pc__st1 pc__st1--{{ pc_chip_st | handleize }}">{{ pc_chip_st }}</span>{%- endif -%}
     {%- if chip != blank -%}<span class="pc__chip">{{ chip }}</span>{%- endif -%}
     {%- comment -%} 30 Nov: the official Informed Sport circle mark (assets/snh-informed-sport-white.png, unaltered, its
       one-colour version) on a black disc; top-right inside the image area, 32px phones / 40px desktop {%- endcomment -%}
@@ -240,15 +249,15 @@
     <div class="pc__foot pc__foot--req"><p class="pc__req">{{ price_note | escape }}</p></div>
     {%- else -%}
     <div class="pc__foot">
+      {%- if product.available == false -%}
+      <p class="pc__price pc__price--out">Sold out</p>
+      {%- else -%}
       <p class="pc__price{% if saving > 0 %} pc__price--sale{% endif %}">
         <span class="pc__now">{% if product.price_varies %}<span class="pc__from">From </span>{% endif %}{{ product.price | money_without_trailing_zeros }}</span>
         {%- if saving > 0 -%}<s class="pc__was"><span class="v-sr">Was </span>{{ retail | money_without_trailing_zeros }}</s>{%- endif -%}
       </p>
-      {%- if product.available == false -%}
-        <p class="pc__note pc__note--out">Sold out</p>
-      {%- elsif saving > 0 -%}
-        <p class="pc__note pc__save">Save {{ saving | money_without_trailing_zeros }}</p>
       {%- endif -%}
+      <p class="pc__note pc__save"{% if saving <= 0 or product.available == false %} aria-hidden="true"{% endif %}>{% if saving > 0 and product.available %}Save {{ saving | money_without_trailing_zeros }}{% else %}&nbsp;{% endif %}</p>
     </div>
     {%- endif -%}
   </div>

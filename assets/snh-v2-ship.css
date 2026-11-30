@@ -168,3 +168,36 @@
 .sp-btn[data-sp-buynow][hidden] { display: none !important; }
 .sp-buttons:has(> [data-sp-buynow]) { row-gap: 8px !important; }
 .sp-buttons > .sp-btn[data-sp-buynow] { margin-top: 0 !important; }
+
+/* ── 1 Dec (MEGA item 3): card layout. 1:1 image box → name (2 lines, fixed height) → price row (price + small struck
+   compare-at) → the green saving line (its height is always reserved, so every card in a row is the same height).
+   Overlays are absolute inside the image box, over its margins, and never move or resize the image:
+   top-left ONE status chip (Sold out > New) · top-right Informed Sport (certified tag only; 32px phones / 38px desktop,
+   8px in) · bottom-left flavours chip · bottom-right quick-add. Sold out: image .5 + grayscale(.6), muted name, the price
+   replaced by "Sold out", no quick-add, still clickable. ── */
+.pc { display: flex; flex-direction: column; height: 100%; }
+.pc .pc__body { display: flex; flex-direction: column; flex: 1 1 auto; }
+.pc .pc__name { height: 2.6em; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.pc .pc__foot { margin-top: auto; }
+.pc .pc__price { display: flex; align-items: baseline; gap: 6px; flex-wrap: nowrap; white-space: nowrap; min-height: 1.4em; }
+.pc .pc__was { font-size: .8em; color: rgba(23, 19, 15, .5); }
+.pc .pc__note.pc__save { display: block !important; min-height: 1.35em; margin: 2px 0 0; color: #1E7B45; font-size: 13px; line-height: 1.35; }
+.pc .pc__status, .pc .pc__badge, .pc .pc__badge--note { display: none !important; }
+.pc .pc__st1 { position: absolute; z-index: 4; top: 8px; left: 8px; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: #17130F; color: #fff; font: 700 11px/1 var(--sans, inherit); letter-spacing: .02em; }
+.pc .pc__st1--sold-out { background: rgba(255, 255, 255, .94); color: #17130F; box-shadow: inset 0 0 0 1px rgba(23, 19, 15, .18); }
+.pc .pc__inf { top: 8px; right: 8px; width: 38px; height: 38px; }
+.pc .pc__chip { left: 8px; bottom: 8px; }
+.pc .pc__plus { right: 8px; bottom: 8px; }
+.pc--out .card__tile .card__img img { opacity: .5 !important; filter: grayscale(.6) !important; }
+.pc--out .pc__name, .pc--out .pc__name a { color: rgba(23, 19, 15, .55); }
+.pc--out .pc__price--out { color: rgba(23, 19, 15, .55); font-weight: 600; }
+.pc--out .pc__plus { display: none !important; }
+.art-tile { height: 100%; display: flex; }
+.art-tile__in { height: 100%; width: 100%; }
+@media (max-width: 749px) {
+  .pc .pc__inf { top: 8px; right: 8px; width: 32px; height: 32px; }
+  .pc .pc__st1 { top: 6px; left: 6px; height: 20px; padding: 0 7px; font-size: 10.5px; }
+  .pc .pc__chip { left: 6px; bottom: 6px; }
+  .pc .pc__plus { right: 6px; bottom: 6px; }
+  .pc .pc__note.pc__save { font-size: 12px; }
+}
