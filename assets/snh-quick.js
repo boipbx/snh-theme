@@ -57,7 +57,7 @@
     var opts = p.options.length === 1 && p.variants.length === 1 && p.variants[0].title === 'Default Title' ? [] : p.options;
     var fixed = opts.filter(function (o) { return (o.values || []).length === 1; }).map(function (o) { return o.values[0]; });
     b.innerHTML =
-      '<div class="sqb__head"><span class="sqb__img' + (cpic ? ' is-clean' : '') + '">' + (pic ? '<img src="' + esc(img(pic, 300)) + '" alt="" width="96" height="96">' : '') + '</span>' +
+      '<div class="sqb__head"><span class="sqb__img' + (cpic ? ' is-clean' + (/clean-f-/.test(cpic) ? ' is-flat' : '') : '') + '">' + (pic ? '<img src="' + esc(img(pic, 300)) + '" alt="" width="96" height="96">' : '') + '</span>' +
       '<div><p class="sqb__t" id="sqb-t">' + esc(short(p.title, p.vendor)) + '</p>' +
       '<p class="sqb__price"><b>' + rs(price) + '</b>' + (cmp && cmp > price ? '<s><span class="v-sr">Was </span>' + rs(cmp) + '</s>' : '') + '</p>' +
       /* 27 Nov: an option with only one value is not a choice: shown as muted text under the price, no selector */

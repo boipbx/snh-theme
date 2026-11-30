@@ -167,3 +167,7 @@
 .sp-btn[data-sp-buynow][hidden] { display: none !important; }
 .sp-buttons:has(> [data-sp-buynow]) { row-gap: 8px !important; }
 .sp-buttons > .sp-btn[data-sp-buynow] { margin-top: 0 !important; }
+
+/* 30 Nov (urgent): clean-f-<mediaId> files are frame-only crops (the photo's own background kept, no SNH frame/logo):
+   shown contained in the same square, no float shadow */
+.card__img.is-flat img, .sqb__img.is-flat img, .is-flat > img, .sp-slide--flat > img { filter: none !important; }
