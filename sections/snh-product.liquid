@@ -154,9 +154,9 @@
                 {%- unless gal_fits -%}{%- capture gal_fits -%}{% render 'snh-clean-fit' %}{%- endcapture -%}{%- endunless -%}
                 {%- assign sfit_probe = cfn | split: '.' | first | prepend: ',' | append: ':' -%}
                 {%- assign sfit_parts = gal_fits | split: sfit_probe -%}
-                {%- if sfit_parts.size > 1 -%}{%- assign sfit = sfit_parts[1] | split: ',' | first -%}{%- endif -%}
+                {%- if sfit_parts.size > 1 -%}{%- assign sfit = sfit_parts[1] | split: ',' | first | split: '|' -%}{%- endif -%}
               {%- endif -%}
-              <li class="sp-slide{{ sclass }}" data-sp-slide="{{ gi }}" data-media="{{ media.id }}"{% if media.id == gal_active.id %} data-active{% endif %}{% if sfit != '' %} style="--fit: {{ sfit }}"{% endif %}>
+              <li class="sp-slide{{ sclass }}" data-sp-slide="{{ gi }}" data-media="{{ media.id }}"{% if media.id == gal_active.id %} data-active{% endif %}{% if sfit != '' %} style="--fit: {{ sfit[0] }}; --fx: {{ sfit[1] }}%; --fy: {{ sfit[2] }}%"{% endif %}>
                 {%- comment -%} 14 Nov: every image sits whole inside the square frame (object-fit: contain), never zoomed or
                   cropped. Product photos use the clean copy from custom.clean_images when there is one; info images always
                   show the original file in full. Tap / click opens the full-screen viewer (assets/snh-zoom.js). {%- endcomment -%}

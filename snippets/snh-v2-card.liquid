@@ -202,10 +202,10 @@
           assign fit_parts = fit_all | split: fit_probe
           assign fit_val = ''
           if fit_parts.size > 1
-            assign fit_val = fit_parts[1] | split: ',' | first
+            assign fit_val = fit_parts[1] | split: ',' | first | split: '|'
           endif
         -%}
-        <span class="card__img is-clean{% if clean1 contains 'clean-f-' %} is-flat{% endif %}"{% if fit_val != '' %} style="--fit: {{ fit_val }}"{% endif %}><img src="{{ clean1 }}{{ cj }}width=600" srcset="{{ clean1 }}{{ cj }}width=300 300w, {{ clean1 }}{{ cj }}width=400 400w, {{ clean1 }}{{ cj }}width=600 600w, {{ clean1 }}{{ cj }}width=800 800w" sizes="{{ img_sizes }}" alt="" width="600" height="600" {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} data-no-lift></span>
+        <span class="card__img is-clean{% if clean1 contains 'clean-f-' %} is-flat{% endif %}"{% if fit_val != '' %} style="--fit: {{ fit_val[0] }}; --fx: {{ fit_val[1] }}%; --fy: {{ fit_val[2] }}%"{% endif %}><img src="{{ clean1 }}{{ cj }}width=600" srcset="{{ clean1 }}{{ cj }}width=300 300w, {{ clean1 }}{{ cj }}width=400 400w, {{ clean1 }}{{ cj }}width=600 600w, {{ clean1 }}{{ cj }}width=800 800w" sizes="{{ img_sizes }}" alt="" width="600" height="600" {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} data-no-lift></span>
       {%- elsif img1 -%}
         <span class="card__img{% if framed1 %} is-framed{% endif %}">
           {%- if eager -%}

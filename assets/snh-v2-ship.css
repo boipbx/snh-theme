@@ -206,3 +206,13 @@
 .pc .card__tile .card__img.is-clean:not(.is-flat) img { transform: scale(var(--fit, 1.22)) !important; }
 .pc .card__tile .card__img.is-flat img { transform: scale(var(--fit, 1.04)) !important; }
 .sp-slides .sp-slide.sp-slide.sp-slide--clean > img, .sp-slides .sp-slide.sp-slide--clean:not(.sp-slide--flat) > img { transform: scale(calc(var(--fit, 1.22) * .936)) !important; }
+
+/* per-image fit v2: the img box is square (same visible size: the square files are limited by height anyway), so the
+   measured offsets (% of the file) can centre the solid product before it is scaled to fill the box */
+.pc .card__tile .card__img img, .pc .card__tile .card__img.is-clean img, .pc .card__tile .card__img.is-framed img, .pc--sis .card__tile .card__img.is-clean img { top: 4% !important; left: 8% !important; width: 84% !important; height: 84% !important; }
+.pc .card__tile .card__img.is-clean:not(.is-flat) img { transform: scale(var(--fit, 1.22)) translate(var(--fx, 0%), var(--fy, 0%)) !important; }
+.pc .card__tile .card__img.is-flat img { transform: scale(var(--fit, 1.04)) translate(var(--fx, 0%), var(--fy, 0%)) !important; }
+.sp-slides .sp-slide.sp-slide.sp-slide--clean > img, .sp-slides .sp-slide.sp-slide--clean:not(.sp-slide--flat) > img { transform: scale(calc(var(--fit, 1.22) * .936)) translate(var(--fx, 0%), var(--fy, 0%)) !important; }
+@media screen and (max-width: 749px) {
+  .pc .card__tile .card__img img, .pc .card__tile .card__img.is-clean img, .pc .card__tile .card__img.is-framed img, .pc--sis .card__tile .card__img.is-clean img { top: 3% !important; left: 8.5% !important; width: 83% !important; height: 83% !important; }
+}
