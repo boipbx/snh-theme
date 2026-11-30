@@ -584,14 +584,12 @@
 /* ── 30 Nov: Informed Sport mark on the main product image (certified products only, sections/snh-product.liquid):
    the same official mark as the cards, 52px (48px on phones), top-right; the image counter moves to the top-left and
    the photos get a little top/right room so the mark never covers the product or the SNH frame logo. ── */
-.sp-inf { position: absolute; top: 12px; right: 12px; z-index: 3; width: 52px; height: 52px; border-radius: 50%; background: #0E0E0E; overflow: hidden; box-shadow: 0 2px 10px rgba(14, 14, 14, .28); pointer-events: none; }
+/* 30 Nov (urgent): a pure overlay, 36px (30px phones), 10px in; the photo is never shrunk or moved for it */
+.sp-inf { position: absolute; top: 10px; right: 10px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; background: #0E0E0E; overflow: hidden; box-shadow: 0 2px 10px rgba(14, 14, 14, .28); pointer-events: none; }
 .sp-inf img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .sp-gal.sp-gal--inf:not(.sp-gal--single) .sp-count { right: auto; left: 12px; }
-.sp-gal--inf .sp-slide { --pad: 3%; }
-.sp-gal--inf .sp-slide:not(.sp-slide--clean) > img { top: calc(var(--pad) + 52px) !important; right: auto; left: var(--pad); width: calc(100% - 2 * var(--pad) - 52px) !important; height: calc(100% - 2 * var(--pad) - 52px) !important; }
 @media (max-width: 767px) {
-  .sp-inf { width: 48px; height: 48px; top: 10px; right: 10px; }
-  .sp-gal--inf .sp-slide:not(.sp-slide--clean) > img { top: calc(var(--pad) + 46px) !important; width: calc(100% - 2 * var(--pad) - 46px) !important; height: calc(100% - 2 * var(--pad) - 46px) !important; }
+  .sp-inf { width: 30px; height: 30px; top: 10px; right: 10px; }
 }
 
 /* ── 30 Nov: clean "floating" cut-outs in the gallery and thumbnails (custom.clean_images): contained, centred, a soft

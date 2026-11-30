@@ -193,7 +193,7 @@
       {%- capture clean1 -%}{% render 'snh-clean-img', product: product, width: 'base' %}{%- endcapture -%}{%- assign clean1 = clean1 | strip -%}
       {%- if clean1 != blank -%}
         {%- assign cj = '?' -%}{%- if clean1 contains '?' -%}{%- assign cj = '&' -%}{%- endif -%}
-        <span class="card__img is-clean"><img src="{{ clean1 }}{{ cj }}width=600" srcset="{{ clean1 }}{{ cj }}width=300 300w, {{ clean1 }}{{ cj }}width=400 400w, {{ clean1 }}{{ cj }}width=600 600w, {{ clean1 }}{{ cj }}width=800 800w" sizes="{{ img_sizes }}" alt="" width="600" height="600" {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} data-no-lift></span>
+        <span class="card__img is-clean{% if clean1 contains 'clean-f-' %} is-flat{% endif %}"><img src="{{ clean1 }}{{ cj }}width=600" srcset="{{ clean1 }}{{ cj }}width=300 300w, {{ clean1 }}{{ cj }}width=400 400w, {{ clean1 }}{{ cj }}width=600 600w, {{ clean1 }}{{ cj }}width=800 800w" sizes="{{ img_sizes }}" alt="" width="600" height="600" {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} data-no-lift></span>
       {%- elsif img1 -%}
         <span class="card__img{% if framed1 %} is-framed{% endif %}">
           {%- if eager -%}

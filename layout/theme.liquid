@@ -132,6 +132,9 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {{- 'snh-design-system.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'snh-v2.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'snh-v2-ship.css' | asset_url | stylesheet_tag: preload: true -}}
+    {%- comment -%} 30 Nov (urgent): the warm base + orange ambience only on collection pages (incl. Bundle offers) and search
+      results; every other template is plain white. body class tpl-<template> keeps it from leaking. {%- endcomment -%}
+    {%- assign snh_amb = false -%}{%- if template.name == 'collection' or template.name == 'search' -%}{%- assign snh_amb = true -%}{%- endif -%}
     {%- unless template.name == 'password' or template.name == 'gift_card' -%}{{- 'snh-bg.css' | asset_url | stylesheet_tag -}}{%- endunless -%}
     <script src="{{ 'snh-design-system.js' | asset_url }}" defer></script>
     <style>:root { --snh-logo: url("{{ 'snh-logo-mark.png' | asset_url }}"); }</style>
@@ -161,9 +164,9 @@ addEventListener('scroll',os,{passive:true});document.addEventListener('mouseout
     {%- if template contains 'customers' -%}<script src="{{ 'snh-phone.js' | asset_url }}" defer></script>{%- endif -%}
   </head>
 
-  <body class="{% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}{% unless template.name == 'password' or template.name == 'gift_card' %} snh-amb-on{% endunless %}">
+  <body class="{% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %} tpl-{{ template.name | handleize }}{% if snh_amb %} snh-amb-on{% elsif template.name != 'password' and template.name != 'gift_card' %} snh-plain{% endif %}">
     {%- comment -%} 30 Nov: the slow orange ambience behind every storefront page (assets/snh-bg.css) {%- endcomment -%}
-    {%- unless template.name == 'password' or template.name == 'gift_card' -%}<div class="snh-amb" aria-hidden="true"><i></i></div>{%- endunless -%}
+    {%- if snh_amb -%}<div class="snh-amb" aria-hidden="true"><i></i></div>{%- endif -%}
     {%- render 'shadow-dom-templates' -%}
 
     <a href="#main" class="skip-to-content sr-only">{{ 'general.accessibility.skip_to_content' | t }}</a>

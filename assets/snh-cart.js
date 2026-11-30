@@ -338,7 +338,7 @@
   function cleanOne(im) {
     var h = im.getAttribute('data-clean-h'), v = im.getAttribute('data-clean-v'); if (!h) return;
     (cleanMaps[h] = cleanMaps[h] || fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean').then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; }))
-      .then(function (m) { var u = (m.v && v && m.v[v]) || ''; if (!u) return; im.srcset = ''; im.src = img(u, 240); var w = im.parentNode; if (w) { w.classList.add('is-clean'); w.classList.remove('is-framed'); } });
+      .then(function (m) { var u = (m.v && v && m.v[v]) || ''; if (!u) return; im.srcset = ''; im.src = img(u, 240); var w = im.parentNode; if (w) { w.classList.add('is-clean'); if (/clean-f-/.test(u)) w.classList.add('is-flat'); w.classList.remove('is-framed'); } });
   }
   /* inside the closed basket drawer nothing is fetched; the swap runs when the drawer opens */
   function drawerOpen(d) { return !!(d.open || d.hasAttribute('open')); }
