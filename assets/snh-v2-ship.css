@@ -151,3 +151,19 @@
 @media screen and (max-width: 749px) {
   .pc .card__img img, .pc .card__img.is-clean img, .pc .card__img.is-framed img, .pc--sis .card__img.is-clean img { top: 13% !important; left: 9% !important; width: 82% !important; height: 62% !important; }
 }
+
+/* 30 Nov (urgent): "Buy it now" is a visible full-width secondary button on the product page and in quick view: 48px,
+   white, 1.5px ink border, ink text, pill, centred; light grey on hover; 8px under "Add to basket" (stays orange). */
+.sp-btn[data-sp-buynow], .sqb__buy {
+  display: flex !important; align-items: center !important; justify-content: center !important; width: 100% !important;
+  height: 48px !important; min-height: 48px !important; margin: 8px 0 0 !important; padding: 0 20px !important;
+  border: 1.5px solid #17130F !important; border-radius: 999px !important; background: #FFFFFF !important;
+  color: #17130F !important; box-shadow: none !important; font: 600 16px/1 var(--sans, inherit) !important;
+  text-align: center !important; text-decoration: none !important; cursor: pointer; transition: background-color .15s ease;
+}
+.sp-btn[data-sp-buynow] > span, .sqb__buy > span { text-decoration: none !important; color: inherit !important; }
+.sp-btn[data-sp-buynow]:hover, .sqb__buy:hover { background: #F1F1F1 !important; }
+.sp-btn[data-sp-buynow]:focus-visible, .sqb__buy:focus-visible { outline: 2px solid #17130F !important; outline-offset: 2px !important; }
+.sp-btn[data-sp-buynow][hidden] { display: none !important; }
+.sp-buttons:has(> [data-sp-buynow]) { row-gap: 8px !important; }
+.sp-buttons > .sp-btn[data-sp-buynow] { margin-top: 0 !important; }

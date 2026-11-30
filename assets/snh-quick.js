@@ -36,6 +36,8 @@
       if (plan) { state.plan = plan.getAttribute('data-sqb-plan') === 'sub'; paint(); return; }
       var go = e.target.closest('[data-sqb-add]');
       if (go && !go.disabled) add(go);
+      var buy = e.target.closest('[data-sqb-buy]');
+      if (buy && !buy.disabled) buyNow();
     });
     dlg.addEventListener('close', function () { if (state && state.from) try { state.from.focus(); } catch (e) {} });
   }
@@ -71,8 +73,18 @@
         '<button type="button" class="sqb__pill' + (state.plan ? ' is-on' : '') + '" data-sqb-plan="sub" aria-pressed="' + state.plan + '">' + esc(plans[0].name) + '</button></div></fieldset>' : '') + '</div>' +
       '<div class="sqb__foot"><div class="sqb__qty" role="group" aria-label="Quantity"><button type="button" data-sqb-q="-1" aria-label="Decrease quantity">' + ICO_MINUS + '</button><output aria-live="polite">' + state.qty + '</output><button type="button" data-sqb-q="1" aria-label="Increase quantity">' + ICO_PLUS + '</button></div>' +
       '<button type="button" class="sqb__add" data-sqb-add' + (v && v.available ? '' : ' disabled') + '>' + (!v ? 'Choose an option' : v.available ? 'Add to basket · ' + rs(price * state.qty) : 'Sold out') + '</button></div>' +
+      (v && v.available ? '<button type="button" class="sqb__buy" data-sqb-buy>Buy it now</button>' : '') +
       '<a class="sqb__more" href="' + esc(root.replace(/\/$/, '') + '/products/' + p.handle + (v ? '?variant=' + v.id : '')) + '">Full details</a>' +
       (v && v.available && typeof v.inventory_quantity === 'number' && v.inventory_quantity > 0 && v.inventory_quantity <= 5 ? '<p class="sqb__low">Only ' + v.inventory_quantity + ' left</p>' : '');
+  }
+  /* 30 Nov (urgent): Buy it now = Shopify's own cart add with return_to /checkout (same as the product page form) */
+  function buyNow() {
+    var v = variantOf(), p = state.p, plans = (p.selling_plan_groups || [])[0]; if (!v) return;
+    var f = document.createElement('form'); f.method = 'post'; f.action = root + 'cart/add'; f.hidden = true;
+    var put = function (n, val) { var i = document.createElement('input'); i.type = 'hidden'; i.name = n; i.value = val; f.appendChild(i); };
+    put('id', v.id); put('quantity', state.qty); put('return_to', '/checkout');
+    if (state.plan && plans && plans.selling_plans[0]) put('selling_plan', plans.selling_plans[0].id);
+    document.body.appendChild(f); f.submit();
   }
   function add(btn) {
     var v = variantOf(), p = state.p, plans = (p.selling_plan_groups || [])[0];
