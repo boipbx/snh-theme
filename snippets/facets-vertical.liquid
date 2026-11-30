@@ -1132,6 +1132,13 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
         window.addEventListener('popstate', function () { window.location.reload(); });
       }
 
+      /* 1 Dec (MEGA item 5): on touch screens the tap on Clear / a chip blurs a typed price field first, and its change
+         event used to run before the click; arming the quiet window on pointerdown keeps the cleared filter cleared */
+      ['pointerdown', 'touchstart', 'mousedown'].forEach(function (t) {
+        bar.addEventListener(t, function (e) {
+          if (e.target.closest && e.target.closest('.snh-active__clear, .snh-chip, .snh-sheet__clear')) { clearTimeout(applyT); quietUntil = Date.now() + 900; }
+        }, { capture: true, passive: true });
+      });
       bar.addEventListener('change', function (e) {
         var el = e.target;
         if (!el.name || el.hasAttribute('data-snh-quick') || el.hasAttribute('data-snh-listfind')) return;
