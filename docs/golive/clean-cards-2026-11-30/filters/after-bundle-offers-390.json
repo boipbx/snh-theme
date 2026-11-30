@@ -1,0 +1,112 @@
+[
+ {
+  "name": "initial count matches the cards",
+  "ok": true,
+  "note": "54 products / cards 50"
+ },
+ {
+  "name": "sheet opens with scroll lock",
+  "ok": true,
+  "note": "overflow=hidden"
+ },
+ {
+  "name": "availability: in stock",
+  "ok": true,
+  "note": "count 54→51, cards 50, url ?filter.v.availability=1&sort_by=best-selling"
+ },
+ {
+  "name": "Back restores the previous state",
+  "ok": true,
+  "note": "url \"\", count 54"
+ },
+ {
+  "name": "brand filter present",
+  "ok": false,
+  "note": "none"
+ },
+ {
+  "name": "clear all after brand",
+  "ok": false,
+  "note": "no visible Clear all"
+ },
+ {
+  "name": "price: max set",
+  "ok": true,
+  "note": "count 54→5, cards 5, url ?filter.v.price.lte=9000&sort_by=best-selling"
+ },
+ {
+  "name": "clear all after price",
+  "ok": true,
+  "note": "count 54 (start 54), cards 50, url \"\""
+ },
+ {
+  "name": "tag: ABE",
+  "ok": true,
+  "note": "count 54→2, cards 2, url ?filter.p.tag=ABE&sort_by=best-selling"
+ },
+ {
+  "name": "clear all after tag",
+  "ok": true,
+  "note": "count 54 (start 54), cards 50, url \"\""
+ },
+ {
+  "name": "product type filter offered",
+  "ok": true,
+  "note": "not configured in Search & Discovery (n/a)"
+ },
+ {
+  "name": "sort: manual",
+  "ok": true,
+  "note": "count 54→54, cards 50, url ?sort_by=manual"
+ },
+ {
+  "name": "sort: most-relevant",
+  "ok": true,
+  "note": "count 54→54, cards 50, url ?sort_by=most-relevant"
+ },
+ {
+  "name": "sort: best-selling",
+  "ok": true,
+  "note": "count 54→54, cards 50, url ?sort_by=best-selling"
+ },
+ {
+  "name": "sort: title-ascending",
+  "ok": true,
+  "note": "count 54→54, cards 50, url ?sort_by=title-ascending"
+ },
+ {
+  "name": "sort: title-descending",
+  "ok": true,
+  "note": "count 54→54, cards 50, url ?sort_by=title-descending"
+ },
+ {
+  "name": "sort: price-ascending",
+  "ok": true,
+  "note": "count 54→54, cards 50, url ?sort_by=price-ascending"
+ },
+ {
+  "name": "sort: price-descending",
+  "ok": true,
+  "note": "count 54→54, cards 50, url ?sort_by=price-descending"
+ },
+ {
+  "name": "sort: created-ascending",
+  "ok": true,
+  "note": "count 54→54, cards 50, url ?sort_by=created-ascending"
+ },
+ {
+  "name": "sort: created-descending",
+  "ok": true,
+  "note": "count 54→54, cards 50, url ?sort_by=created-descending"
+ },
+ {
+  "name": "after Clear all, sorting sends no old filter",
+  "ok": true,
+  "note": "url ?sort_by=created-descending"
+ },
+ {
+  "name": "no page JS errors",
+  "ok": true,
+  "note": ""
+ }
+]

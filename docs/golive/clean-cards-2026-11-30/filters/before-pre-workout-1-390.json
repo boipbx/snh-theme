@@ -1,0 +1,117 @@
+[
+ {
+  "name": "initial count matches the cards",
+  "ok": true,
+  "note": "33 products / cards 33"
+ },
+ {
+  "name": "sheet opens with scroll lock",
+  "ok": true,
+  "note": "overflow=hidden"
+ },
+ {
+  "name": "availability: in stock",
+  "ok": false,
+  "note": "count 33→33, cards 30, url ?filter.v.availability=1&sort_by=best-selling"
+ },
+ {
+  "name": "Back restores the previous state",
+  "ok": true,
+  "note": "url \"\", count 33"
+ },
+ {
+  "name": "brand: Applied Nutrition",
+  "ok": false,
+  "note": "count 33→33, cards 10, url ?filter.p.vendor=Applied%20Nutrition&sort_by=best-selling"
+ },
+ {
+  "name": "clear all after brand",
+  "ok": true,
+  "note": "count 33 (start 33), cards 33, url \"\""
+ },
+ {
+  "name": "price: max set",
+  "ok": false,
+  "note": "count 33→33, cards 8, url ?filter.v.price.lte=9000&sort_by=best-selling"
+ },
+ {
+  "name": "clear all after price",
+  "ok": false,
+  "note": "no visible Clear all"
+ },
+ {
+  "name": "tag: 25 Servings",
+  "ok": false,
+  "note": "count 33→0, cards 0, url ?filter.v.price.lte=9000&filter.p.tag=25%20Servings&sort_by=best-selling"
+ },
+ {
+  "name": "clear all after tag",
+  "ok": false,
+  "note": "no visible Clear all"
+ },
+ {
+  "name": "product type filter offered",
+  "ok": true,
+  "note": "not configured in Search & Discovery (n/a)"
+ },
+ {
+  "name": "sort: manual",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: most-relevant",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: best-selling",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: title-ascending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: title-descending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: price-ascending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: price-descending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: created-ascending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "sort: created-descending",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "brand + in stock",
+  "ok": false,
+  "note": "action failed: TimeoutError: locator.check: Timeout 30000ms exceeded."
+ },
+ {
+  "name": "clear all after two filters",
+  "ok": false,
+  "note": "no visible Clear all"
+ },
+ {
+  "name": "no page JS errors",
+  "ok": true,
+  "note": ""
+ }
+]

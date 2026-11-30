@@ -1,0 +1,200 @@
+== whey-protein 390
+PASS initial count matches the cards · 39 products / cards 39
+PASS sheet opens with scroll lock · overflow=hidden
+FAIL availability: in stock · count 39→39, cards 32, url ?filter.v.availability=1&sort_by=manual
+PASS Back restores the previous state · url "", count 39
+FAIL brand: Applied Nutrition · count 39→39, cards 19, url ?filter.p.vendor=Applied%20Nutrition&sort_by=manual
+PASS clear all after brand · count 39 (start 39), cards 39, url ""
+FAIL price: max set · count 39→39, cards 4, url ?filter.v.price.lte=9000&sort_by=manual
+FAIL clear all after price · no visible Clear all
+FAIL tag: 132g · count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=manual
+PASS clear all after tag · count 39 (start 39), cards 39, url ""
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+FAIL sort: manual · count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=manual
+FAIL sort: most-relevant · count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=most-relevant
+FAIL sort: best-selling · count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=best-selling
+FAIL sort: title-ascending · count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=title-ascending
+FAIL sort: title-descending · count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=title-descending
+FAIL sort: price-ascending · count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=price-ascending
+FAIL sort: price-descending · count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=price-descending
+FAIL sort: created-ascending · count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=created-ascending
+FAIL sort: created-descending · count 39→39, cards 1, url ?filter.v.price.lte=9000&filter.p.tag=132g&sort_by=created-descending
+FAIL brand + in stock · count 39→39, cards 1, url ?filter.p.vendor=Applied%20Nutrition&filter.v.availability=1&filter.v.price.lte=
+PASS clear all after two filters · count 39 (start 39), cards 39, url ""
+PASS no page JS errors
+SUMMARY whey-protein 390 8/23
+== whey-protein 1440
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not stable[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    56 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not stable[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+    at clearAll (/tmp/claude-0/-home-user-snh-theme/d130eecc-d291-5e4b-a85e-8064048c6a9b/scratchpad/pol/ftest.js:38:16)
+    at async /tmp/claude-0/-home-user-snh-theme/d130eecc-d291-5e4b-a85e-8064048c6a9b/scratchpad/pol/ftest.js:55:3 {
+  log: [
+    "  - waiting for locator('.snh-sheet__clear, .snh-active__clear').visible().first()",
+    '    - locator resolved to <a class="snh-active__clear" href="/collections/whey-protein">Clear all</a>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not stable',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not stable',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    56 × waiting for element to be visible, enabled and stable',
+    '       - element is not stable',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+Node.js v22.23.5
+== creatine 390
+PASS initial count matches the cards · 27 products / cards 27
+PASS sheet opens with scroll lock · overflow=hidden
+FAIL availability: in stock · count 27→27, cards 24, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 27
+FAIL brand: Applied Nutrition · count 27→27, cards 10, url ?filter.p.vendor=Applied%20Nutrition&sort_by=best-selling
+PASS clear all after brand · count 27 (start 27), cards 27, url ""
+FAIL price: max set · count 27→27, cards 9, url ?filter.v.price.lte=9000&sort_by=best-selling
+FAIL clear all after price · no visible Clear all
+FAIL tag: 30 Servings · count 27→0, cards 0, url ?filter.v.price.lte=9000&filter.p.tag=30%20Servings&sort_by=best-selling
+FAIL clear all after tag · no visible Clear all
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+FAIL sort: manual · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: most-relevant · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: best-selling · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL brand + in stock · action failed: TimeoutError: locator.check: Timeout 30000ms exceeded.
+FAIL clear all after two filters · no visible Clear all
+PASS no page JS errors
+SUMMARY creatine 390 6/23
+== creatine 1440
+PASS initial count matches the cards · 27 products / cards 27
+FAIL availability: in stock · count 27→27, cards 24, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 27
+FAIL brand: Applied Nutrition · count 27→27, cards 10, url ?filter.p.vendor=Applied%20Nutrition&sort_by=best-selling
+PASS clear all after brand · count 27 (start 27), cards 27, url ""
+FAIL price: max set · count 27→27, cards 9, url ?filter.v.price.lte=9000&sort_by=best-selling
+FAIL clear all after price · no visible Clear all
+FAIL tag: 30 Servings · count 27→0, cards 0, url ?filter.v.price.lte=9000&filter.p.tag=30%20Servings&sort_by=best-selling
+FAIL clear all after tag · no visible Clear all
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+FAIL sort: manual · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: most-relevant · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: best-selling · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL brand + in stock · action failed: TimeoutError: locator.check: Timeout 30000ms exceeded.
+FAIL clear all after two filters · no visible Clear all
+PASS no page JS errors
+SUMMARY creatine 1440 5/22
+== pre-workout-1 390
+PASS initial count matches the cards · 33 products / cards 33
+PASS sheet opens with scroll lock · overflow=hidden
+FAIL availability: in stock · count 33→33, cards 30, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 33
+FAIL brand: Applied Nutrition · count 33→33, cards 10, url ?filter.p.vendor=Applied%20Nutrition&sort_by=best-selling
+PASS clear all after brand · count 33 (start 33), cards 33, url ""
+FAIL price: max set · count 33→33, cards 8, url ?filter.v.price.lte=9000&sort_by=best-selling
+FAIL clear all after price · no visible Clear all
+FAIL tag: 25 Servings · count 33→0, cards 0, url ?filter.v.price.lte=9000&filter.p.tag=25%20Servings&sort_by=best-selling
+FAIL clear all after tag · no visible Clear all
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+FAIL sort: manual · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: most-relevant · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: best-selling · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL brand + in stock · action failed: TimeoutError: locator.check: Timeout 30000ms exceeded.
+FAIL clear all after two filters · no visible Clear all
+PASS no page JS errors
+SUMMARY pre-workout-1 390 6/23
+== pre-workout-1 1440
+PASS initial count matches the cards · 33 products / cards 33
+FAIL availability: in stock · count 33→33, cards 30, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 33
+FAIL brand: Applied Nutrition · count 33→33, cards 10, url ?filter.p.vendor=Applied%20Nutrition&sort_by=best-selling
+PASS clear all after brand · count 33 (start 33), cards 33, url ""
+FAIL price: max set · count 33→33, cards 8, url ?filter.v.price.lte=9000&sort_by=best-selling
+FAIL clear all after price · no visible Clear all
+FAIL tag: 25 Servings · count 33→0, cards 0, url ?filter.v.price.lte=9000&filter.p.tag=25%20Servings&sort_by=best-selling
+FAIL clear all after tag · no visible Clear all
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+FAIL sort: manual · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: most-relevant · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: best-selling · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL brand + in stock · action failed: TimeoutError: locator.check: Timeout 30000ms exceeded.
+FAIL clear all after two filters · no visible Clear all
+PASS no page JS errors
+SUMMARY pre-workout-1 1440 5/22
+== bundle-offers 390
+PASS initial count matches the cards · 54 products / cards 50
+PASS sheet opens with scroll lock · overflow=hidden
+PASS availability: in stock · count 54→54, cards 50, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 54
+FAIL brand filter present · none
+FAIL clear all after brand · no visible Clear all
+PASS price: max set · count 54→54, cards 5, url ?filter.v.price.lte=9000&sort_by=best-selling
+FAIL clear all after price · no visible Clear all
+FAIL tag: ABE · count 54→0, cards 0, url ?filter.v.price.lte=9000&filter.p.tag=ABE&sort_by=best-selling
+FAIL clear all after tag · no visible Clear all
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+FAIL sort: manual · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: most-relevant · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: best-selling · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+PASS no page JS errors
+SUMMARY bundle-offers 390 7/21
+== bundle-offers 1440
+PASS initial count matches the cards · 54 products / cards 50
+PASS availability: in stock · count 54→54, cards 50, url ?filter.v.availability=1&sort_by=best-selling
+PASS Back restores the previous state · url "", count 54
+FAIL brand filter present · none
+FAIL clear all after brand · no visible Clear all
+PASS price: max set · count 54→54, cards 5, url ?filter.v.price.lte=9000&sort_by=best-selling
+FAIL clear all after price · no visible Clear all
+FAIL tag: ABE · count 54→0, cards 0, url ?filter.v.price.lte=9000&filter.p.tag=ABE&sort_by=best-selling
+FAIL clear all after tag · no visible Clear all
+PASS product type filter offered · not configured in Search & Discovery (n/a)
+FAIL sort: manual · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: most-relevant · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: best-selling · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: title-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: price-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-ascending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+FAIL sort: created-descending · action failed: TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+PASS no page JS errors
+SUMMARY bundle-offers 1440 6/20
+DONE
