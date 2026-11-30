@@ -6,7 +6,7 @@
   <ul class="minis{% if class %} {{ class }}{% endif %}">
     {%- for p in collection.products limit: limit -%}
       <li><a class="mini" href="{{ p.url }}">
-        {%- capture cl -%}{% render 'snh-clean-img', product: p %}{%- endcapture -%}{%- assign cl = cl | strip -%}
+        {%- capture cl -%}{% render 'snh-clean-img', product: p, width: 240 %}{%- endcapture -%}{%- assign cl = cl | strip -%}
         {%- if cl != blank -%}
           <img src="{{ cl }}" alt="" width="240" height="240" loading="lazy" data-no-lift>
         {%- elsif p.featured_image -%}

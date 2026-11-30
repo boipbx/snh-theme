@@ -4,7 +4,7 @@
   clean-<mediaId>.webp is the cut-out, any other entry is the original media itself). Outputs the URL or nothing.
   The original Shopify media are never touched (Google / Shopping keep them). Off when Theme settings → "Use clean
   product images" is off, or the product has the tag orig-images.
-  product, width (optional, default 800), media (optional: a media object to look up instead of the featured one)
+  product, width (optional, default 800; 'base' = the URL without a width, for building a srcset), media (optional: a media object to look up instead of the featured one)
 {%- endcomment -%}
 {%- comment -%} The metafield list drop cannot be indexed, so it is walked to the media position. {%- endcomment -%}
 {%- liquid
@@ -27,8 +27,12 @@
       if forloop.index0 == ci_idx
         assign ci_name = ci_entry | image_url: width: 10 | split: '?' | first | split: '/' | last
         if ci_name contains 'clean-'
-          assign ci_w = width | default: 800
-          assign ci_out = ci_entry | image_url: width: ci_w
+          if width == 'base'
+            assign ci_out = ci_entry | image_url
+          else
+            assign ci_w = width | default: 800
+            assign ci_out = ci_entry | image_url: width: ci_w
+          endif
         endif
         break
       endif
