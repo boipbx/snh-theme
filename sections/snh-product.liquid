@@ -36,6 +36,10 @@
   if product.tags contains 'orig-images'
     assign use_clean = false
   endif
+  assign sp_pt = product.type | downcase
+  if sp_pt contains 'bundle'
+    assign use_clean = false
+  endif
   if use_clean and ci_mf != blank and ci_mf.value.size == product.media.size
     assign ci_ok = true
   endif

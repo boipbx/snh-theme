@@ -9,6 +9,10 @@
   if settings.snh_use_clean_images == false or product.tags contains 'orig-images'
     assign on = false
   endif
+  assign pt = product.type | downcase
+  if pt contains 'bundle'
+    assign on = false
+  endif
   assign list = product.metafields.custom.clean_images.value
   assign ok = false
   if on and list != blank and list.size == product.media.size

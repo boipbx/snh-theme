@@ -13,6 +13,10 @@
   if settings.snh_use_clean_images == false or product.tags contains 'orig-images'
     assign ci_on = false
   endif
+  assign ci_pt = product.type | downcase
+  if ci_pt contains 'bundle'
+    assign ci_on = false
+  endif
   assign ci_card = product.metafields.custom.card_image.value
   if ci_on and media == blank and ci_card != blank
     if width == 'base'
