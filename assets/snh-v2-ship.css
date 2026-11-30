@@ -140,7 +140,7 @@
 .art-tile { height: 100%; }
 .art-tile__in { height: 100%; }
 @media (max-width: 767px) {
-  .pc .pc__inf, .pc--bundle .pc__inf { width: 30px; height: 30px; }
+  .pc .pc__inf, .pc--bundle .pc__inf, .pc__frame .pc__inf { width: 30px !important; height: 30px !important; }
   .pc .card__img, .pc .card__img.is-clean, .pc .card__img.is-framed { padding: 13% 9% 25% !important; } /* the bottom band holds the flavours chip and the + without touching the pack */
   .pc .pc__frame:has(.pc__badge--note) .pc__status { top: 38px !important; }
 }
