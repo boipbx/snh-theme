@@ -334,11 +334,17 @@
 
   /* 30 Nov: clean "floating" cut-outs in the basket (lines + suggestions): custom.clean_images via ?view=snh-clean */
   var cleanMaps = {};
+  /* the view is fetched only once the picture is on screen (drawer opened / cart page scrolled), never on page load */
+  function cleanOne(im) {
+    var h = im.getAttribute('data-clean-h'), v = im.getAttribute('data-clean-v'); if (!h) return;
+    (cleanMaps[h] = cleanMaps[h] || fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean').then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; }))
+      .then(function (m) { var u = (m.v && v && m.v[v]) || ''; if (!u) return; im.srcset = ''; im.src = img(u, 240); var w = im.parentNode; if (w) { w.classList.add('is-clean'); w.classList.remove('is-framed'); } });
+  }
+  var cleanIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { cleanIO.unobserve(e.target); cleanOne(e.target); } }); }) : null;
   function cleanSwap(scope) {
     $$('img[data-clean-h]:not([data-clean-done])', scope).forEach(function (im) {
-      var h = im.getAttribute('data-clean-h'), v = im.getAttribute('data-clean-v'); im.setAttribute('data-clean-done', '1'); if (!h) return;
-      (cleanMaps[h] = cleanMaps[h] || fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean').then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; }))
-        .then(function (m) { var u = (m.v && v && m.v[v]) || ''; if (!u) return; im.srcset = ''; im.src = img(u, 240); var w = im.parentNode; if (w) { w.classList.add('is-clean'); w.classList.remove('is-framed'); } });
+      im.setAttribute('data-clean-done', '1');
+      if (cleanIO) cleanIO.observe(im); else cleanOne(im);
     });
   }
   Cart.prototype.enrich = function (cart) {
