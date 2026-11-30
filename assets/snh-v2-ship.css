@@ -112,3 +112,20 @@
 }
 .sqb__foot, .sqb .sqb__foot { box-shadow: none; border-top: 1px solid rgba(23, 19, 15, .06); }
 .sqb__body .sqb__more { padding-left: 0; padding-right: 0; justify-content: flex-start; align-self: flex-start; }
+
+/* ── 30 Nov: INFORMED SPORT mark on product cards. The official circle mark (snh-informed-sport-white.png, unaltered:
+   its one-colour white version) on a black disc, so it reads as the official black ring; 32px on phones, 40px on
+   desktop, 10px from the top and right edges of the image area, a soft drop shadow only. On certified cards the photo
+   sits a little lower/left so the SNH frame corner and logo never meet the mark; status chips go to the left.
+   Bundle cards keep it top-left (their photo's green BUNDLE ribbon is top-right). ── */
+.pc__inf { top: 10px; right: 10px; left: auto; width: 40px; height: 40px; padding: 0; border-radius: 50%; background: #0E0E0E; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(14, 14, 14, .28); }
+.pc__inf img { width: 100%; height: 100%; object-fit: contain; filter: none; display: block; }
+.mqd .pc__inf, .sisx .pc__inf, [data-surface="dark"] .pc__inf { background: #0E0E0E; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 2px 8px rgba(0, 0, 0, .35); }
+.pc--inf:not(.pc--bundle) .card__img { box-sizing: border-box; padding: 54px 54px 6px 6px; }
+.pc--inf .pc__frame .pc__status { top: 10px; right: auto; left: 10px; }
+.pc--bundle .pc__inf, .pc--bundle .pc__frame:not(:has(.pc__badge--note)) .pc__inf { right: auto; left: 10px; top: 10px; }
+@media (max-width: 767px) {
+  .pc__inf, .pc--bundle .pc__inf { width: 32px; height: 32px; top: 10px; }
+  .pc--inf:not(.pc--bundle) .card__img { padding: 44px 44px 4px 4px; }
+}
