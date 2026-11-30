@@ -132,6 +132,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {{- 'snh-design-system.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'snh-v2.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'snh-v2-ship.css' | asset_url | stylesheet_tag: preload: true -}}
+    {%- unless template.name == 'password' or template.name == 'gift_card' -%}{{- 'snh-bg.css' | asset_url | stylesheet_tag -}}{%- endunless -%}
     <script src="{{ 'snh-design-system.js' | asset_url }}" defer></script>
     <style>:root { --snh-logo: url("{{ 'snh-logo-mark.png' | asset_url }}"); }</style>
     {%- comment -%} 14 Nov: one gate for every auto-shown popup (onboarding prompt, newsletter, campaign promos). At most one per
@@ -147,7 +148,9 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {%- if template contains 'customers' -%}<script src="{{ 'snh-phone.js' | asset_url }}" defer></script>{%- endif -%}
   </head>
 
-  <body class="{% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}">
+  <body class="{% if settings.zoom_image_on_hover %}zoom-image--enabled{% endif %}{% unless template.name == 'password' or template.name == 'gift_card' %} snh-amb-on{% endunless %}">
+    {%- comment -%} 30 Nov: the slow orange ambience behind every storefront page (assets/snh-bg.css) {%- endcomment -%}
+    {%- unless template.name == 'password' or template.name == 'gift_card' -%}<div class="snh-amb" aria-hidden="true"><i></i></div>{%- endunless -%}
     {%- render 'shadow-dom-templates' -%}
 
     <a href="#main" class="skip-to-content sr-only">{{ 'general.accessibility.skip_to_content' | t }}</a>
