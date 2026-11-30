@@ -188,7 +188,7 @@
 .pc .pc__inf { top: 8px; right: 8px; width: 38px; height: 38px; }
 .pc .pc__chip { left: 8px; bottom: 8px; }
 .pc .pc__plus { right: 8px; bottom: 8px; }
-.pc--out .card__tile .card__img img { opacity: .5 !important; filter: grayscale(.6) !important; }
+.pc.pc--out .card__tile .card__img img, .pc.pc--out .card__tile .card__img.is-clean img, .pc.pc--out .card__tile .card__img.is-framed img { opacity: .5 !important; filter: grayscale(.6) !important; }
 .pc--out .pc__name, .pc--out .pc__name a { color: rgba(23, 19, 15, .55); }
 .pc--out .pc__price--out { color: rgba(23, 19, 15, .55); font-weight: 600; }
 .pc--out .pc__plus { display: none !important; }
