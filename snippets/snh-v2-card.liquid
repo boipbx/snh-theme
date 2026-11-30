@@ -192,7 +192,7 @@
     <a class="card__tile pc__shot" href="{{ product.url }}" aria-label="{{ title_full }}" tabindex="-1">
       {%- capture clean1 -%}{% render 'snh-clean-img', product: product %}{%- endcapture -%}{%- assign clean1 = clean1 | strip -%}
       {%- if clean1 != blank -%}
-        <span class="card__img is-clean"><img src="{{ clean1 }}" alt="" width="700" height="700" {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} data-no-lift></span>
+        {%- capture clean4 -%}{% render 'snh-clean-img', product: product, width: 400 %}{%- endcapture -%}<span class="card__img is-clean"><img src="{{ clean1 }}" srcset="{{ clean4 | strip }} 400w, {{ clean1 }} 800w" sizes="{{ img_sizes }}" alt="" width="800" height="800" {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} data-no-lift></span>
       {%- elsif img1 -%}
         <span class="card__img{% if framed1 %} is-framed{% endif %}">
           {%- if eager -%}

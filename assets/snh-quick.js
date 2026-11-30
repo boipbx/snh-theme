@@ -12,6 +12,9 @@
   function img(u, w) { if (!u) return ''; u = u.indexOf('//') === 0 ? 'https:' + u : u; return u + (u.indexOf('?') > -1 ? '&' : '?') + 'width=' + w; }
   // the live titles start with the vendor in capitals ("APPLIED NUTRITION Flavored Creatine…"): the brand line shows it
   function short(t, v) { if (!v) return t; var low = t.toLowerCase(), vl = v.toLowerCase(); var r = low.indexOf(vl) === 0 ? t.slice(v.length).replace(/^\s*(nutrition)?\s+/i, '') : t; return r || t; }
+  /* 30 Nov: the clean "floating" cut-out per variant (custom.clean_images via /products/<handle>?view=snh-clean) */
+  var cleanCache = {};
+  function cleanMap(h) { return cleanCache[h] || (cleanCache[h] = fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean', { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; })); }
   function get(h) { return cache[h] || (cache[h] = fetch(root + 'products/' + encodeURIComponent(h) + '.js', { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })); }
 
   /* 26 Nov: same stroke icons as the product page stepper, so − and + sit on the exact centre line */
@@ -47,11 +50,12 @@
     if (must) state.plan = true;
     var planAlloc = v && state.plan && plans[0] ? (v.selling_plan_allocations || []).filter(function (a) { return a.selling_plan_id === plans[0].id; })[0] : null;
     var price = planAlloc ? planAlloc.price : v ? v.price : p.price, cmp = planAlloc ? planAlloc.compare_at_price || v.price : v && v.compare_at_price;
-    var pic = (v && v.featured_image && v.featured_image.src) || p.featured_image;
+    var cm = state.clean || {}, cpic = v && cm.v && cm.v[v.id];
+    var pic = cpic || (v && v.featured_image && v.featured_image.src) || p.featured_image;
     var opts = p.options.length === 1 && p.variants.length === 1 && p.variants[0].title === 'Default Title' ? [] : p.options;
     var fixed = opts.filter(function (o) { return (o.values || []).length === 1; }).map(function (o) { return o.values[0]; });
     b.innerHTML =
-      '<div class="sqb__head"><span class="sqb__img">' + (pic ? '<img src="' + esc(img(pic, 300)) + '" alt="" width="96" height="96">' : '') + '</span>' +
+      '<div class="sqb__head"><span class="sqb__img' + (cpic ? ' is-clean' : '') + '">' + (pic ? '<img src="' + esc(img(pic, 300)) + '" alt="" width="96" height="96">' : '') + '</span>' +
       '<div><p class="sqb__t" id="sqb-t">' + esc(short(p.title, p.vendor)) + '</p>' +
       '<p class="sqb__price"><b>' + rs(price) + '</b>' + (cmp && cmp > price ? '<s><span class="v-sr">Was </span>' + rs(cmp) + '</s>' : '') + '</p>' +
       /* 27 Nov: an option with only one value is not a choice: shown as muted text under the price, no selector */
@@ -84,7 +88,7 @@
     state = { p: null, sel: [], qty: 1, plan: false, from: from };
     dlg.querySelector('[data-sqb-body]').innerHTML = '<p class="sqb__wait">Loading options…</p>';
     if (!dlg.open) dlg.showModal();
-    return get(handle).then(function (p) {
+    return Promise.all([get(handle), cleanMap(handle)]).then(function (two) { var p = two[0]; state.clean = two[1];
       var first = p.variants.filter(function (v) { return v.available; })[0] || p.variants[0];
       p.options = (p.options || []).map(function (o, i) { return typeof o === 'string' ? { name: o, values: p.variants.map(function (v) { return v.options[i]; }).filter(function (x, k, a) { return a.indexOf(x) === k; }) } : o; });
       state.p = p; state.sel = first.options.slice(); state.plan = !!p.requires_selling_plan;

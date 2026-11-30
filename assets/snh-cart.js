@@ -317,7 +317,7 @@
     var variant = it.variant_title && it.variant_title !== 'Default Title' ? it.variant_title : '';
     var was = it.original_line_price > it.final_line_price ? it.original_line_price : 0;
     return '<li class="sline" data-line="' + n + '" data-key="' + esc(it.key) + '" data-handle="' + esc(it.handle) + '" data-vid="' + it.variant_id + '">' +
-      '<a class="sline__img' + (framed(it.image) ? ' is-framed' : '') + '" href="' + esc(it.url) + '" tabindex="-1">' + (it.image ? '<img src="' + esc(img(it.image, 200)) + '" alt="" width="88" height="88" loading="lazy" data-v2-lift>' : '') + '</a>' +
+      '<a class="sline__img' + (framed(it.image) ? ' is-framed' : '') + '" href="' + esc(it.url) + '" tabindex="-1">' + (it.image ? '<img src="' + esc(img(it.image, 200)) + '" alt="" width="88" height="88" loading="lazy" data-clean-h="' + esc(it.handle) + '" data-clean-v="' + it.variant_id + '">' : '') + '</a>' +
       '<div class="sline__b">' +
         '<a class="sline__t" href="' + esc(it.url) + '">' + esc(shortTitle(it.product_title, it.vendor)) + '</a>' +
         (variant ? '<p class="sline__v">' + esc(variant) + '</p>' : '') +
@@ -331,7 +331,18 @@
       '</div></li>';
   };
   // compare-at prices aren't in /cart.js: one /products/<handle>.js per product (cached) fills the "was" price
+
+  /* 30 Nov: clean "floating" cut-outs in the basket (lines + suggestions): custom.clean_images via ?view=snh-clean */
+  var cleanMaps = {};
+  function cleanSwap(scope) {
+    $$('img[data-clean-h]:not([data-clean-done])', scope).forEach(function (im) {
+      var h = im.getAttribute('data-clean-h'), v = im.getAttribute('data-clean-v'); im.setAttribute('data-clean-done', '1'); if (!h) return;
+      (cleanMaps[h] = cleanMaps[h] || fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean', { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; }))
+        .then(function (m) { var u = (m.v && v && m.v[v]) || ''; if (!u) return; im.srcset = ''; im.src = u; var w = im.parentNode; if (w) { w.classList.add('is-clean'); w.classList.remove('is-framed'); } });
+    });
+  }
   Cart.prototype.enrich = function (cart) {
+    cleanSwap(this.el);
     var self = this;
     cart.items.forEach(function (it) {
       self.product(it.handle).then(function (p) {
@@ -537,19 +548,19 @@
       }
       if (!cards.length) { box.hidden = true; box.innerHTML = ''; return; }
       box.innerHTML = '<p class="scd__bh">' + head + '</p><ul class="ssugs ssugs--two" role="list">' + cards.join('') + '</ul>';
-      box.hidden = false;
+      box.hidden = false; cleanSwap(box);
       self.emit('suggest', d);
     });
   };
   // compact carousel card: image, name, price, +
   Cart.prototype.card = function (p, why) {
-    return '<li class="ssug"><a class="ssug__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 200)) + '" alt="" width="96" height="96" loading="lazy" data-v2-lift>' : '') + '</a>' +
+    return '<li class="ssug"><a class="ssug__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 200)) + '" alt="" width="96" height="96" loading="lazy" data-clean-h="' + esc(p.handle || String(p.url || '').split('/products/')[1] || '') + '" data-clean-v="' + (p.vid || '') + '">' : '') + '</a>' +
       '<a class="ssug__t" href="' + esc(p.url) + '">' + esc(shortTitle(p.title, p.vendor)) + '</a>' +
       '<span class="ssug__f"><span class="ssug__p">' + rs(p.price) + (why ? '<i>' + esc(why) + '</i>' : '') + '</span>' +
       (p.multi ? '<button type="button" class="ssug__add" data-v2-pick="' + esc(p.handle || String(p.url).split('/products/')[1]) + '" aria-haspopup="dialog" aria-label="Choose options for ' + esc(p.title) + '">' + icons.plus + '</button>' : '<button type="button" class="ssug__add" data-add="' + p.vid + '" aria-label="Add ' + esc(p.title) + ' to basket, ' + rs(p.price) + '">' + icons.plus + '</button>') + '</span></li>';
   };
   Cart.prototype.mini = function (p, helper) {
-    return '<li class="smini"><a class="smini__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 160)) + '" alt="" width="64" height="64" loading="lazy" data-v2-lift>' : '') + '</a>' +
+    return '<li class="smini"><a class="smini__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 160)) + '" alt="" width="64" height="64" loading="lazy" data-clean-h="' + esc(p.handle || String(p.url || '').split('/products/')[1] || '') + '" data-clean-v="' + (p.vid || '') + '">' : '') + '</a>' +
       '<span class="smini__b"><a class="smini__t" href="' + esc(p.url) + '">' + esc(shortTitle(p.title, p.vendor)) + '</a><span class="smini__p">' + rs(p.price) + (helper ? ' · <i>' + esc(helper) + '</i>' : '') + '</span></span>' +
       (p.multi ? '<button type="button" class="smini__add" data-v2-pick="' + esc(p.handle || String(p.url).split('/products/')[1]) + '" aria-haspopup="dialog" aria-label="Choose options for ' + esc(p.title) + '">' + icons.plus + '</button>' : '<button type="button" class="smini__add" data-add="' + p.vid + '" aria-label="Add ' + esc(p.title) + ' to basket">' + icons.plus + '</button>') + '</li>';
   };
@@ -878,7 +889,7 @@
      the seeds, recently viewed. Cards add in one tap (single variant) or open the quick-buy sheet. */
   function wcard(p) {
     var multi = p.multi || (p.nv > 1);
-    return '<li class="ssug"><a class="ssug__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 300)) + '" alt="" width="150" height="150" loading="lazy" data-v2-lift>' : '') + '</a>' +
+    return '<li class="ssug"><a class="ssug__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 300)) + '" alt="" width="150" height="150" loading="lazy" data-clean-h="' + esc(p.handle || String(p.url || '').split('/products/')[1] || '') + '" data-clean-v="' + (p.vid || '') + '">' : '') + '</a>' +
       '<a class="ssug__t" href="' + esc(p.url) + '">' + esc(shortTitle(p.title, p.vendor)) + '</a>' +
       '<span class="ssug__f"><span class="ssug__p">' + rs(p.price) + (p.why ? '<i>' + esc(p.why) + '</i>' : '') + '</span>' +
       (multi ? '<button type="button" class="ssug__add" data-v2-pick="' + esc(p.handle) + '" aria-haspopup="dialog" aria-label="Choose options for ' + esc(p.title) + '">' + icons.plus + '</button>'
@@ -911,7 +922,7 @@
           el.setAttribute('data-reco-decision', JSON.stringify(d.log));
           if (!d.items.length) return;
           var head = el.getAttribute('data-heading') || (kind === 'pdp' ? 'Goes well with' : kind === 'account' ? 'Picked for you' : seeds.length ? 'Goes with what you looked at' : 'Bestsellers right now');
-          el.innerHTML = '<p class="snh-reco__h">' + esc(head) + '</p><ul class="ssugs snh-reco__list" role="list">' + d.items.map(wcard).join('') + '</ul>';
+          el.innerHTML = '<p class="snh-reco__h">' + esc(head) + '</p><ul class="ssugs snh-reco__list" role="list">' + d.items.map(wcard).join('') + '</ul>'; cleanSwap(el);
           el.hidden = false;
           el.dispatchEvent(new CustomEvent('snh-reco:render', { bubbles: true, detail: d }));
         });
