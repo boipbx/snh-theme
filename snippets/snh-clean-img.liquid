@@ -15,9 +15,16 @@
   assign ci_list = product.metafields.custom.clean_images.value
   if ci_on and ci_list != blank and ci_list.size == product.media.size
     assign ci_target = media | default: product.featured_media
+    assign ci_idx = -1
     for m in product.media
       if m.id == ci_target.id
-        assign ci_entry = ci_list[forloop.index0]
+        assign ci_idx = forloop.index0
+        break
+      endif
+    endfor
+    # a metafield list drop can't be indexed, so walk it to the same position
+    for ci_entry in ci_list
+      if forloop.index0 == ci_idx
         assign ci_name = ci_entry | image_url: width: 10 | split: '?' | first | split: '/' | last
         if ci_name contains 'clean-'
           assign ci_w = width | default: 800

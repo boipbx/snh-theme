@@ -15,8 +15,23 @@
     assign ok = true
   endif
 -%}
-{"d":{"set":{{ settings.snh_use_clean_images | json }},"n":{{ list.size | json }},"mn":{{ product.media.size | json }},"e0":{{ list[0] | image_url: width: 10 | json }},"t":{{ list[0] | json | escape | json }}},"m":{
-{%- if ok -%}{%- assign first = true -%}{%- for m in product.media -%}{%- assign e = list[forloop.index0] -%}{%- assign nm = e | image_url: width: 10 | split: '?' | first | split: '/' | last -%}{%- if nm contains 'clean-' -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}"{{ m.id }}":{{ e | image_url: width: 600 | json }}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- liquid
+  # a metafield list drop can't be indexed: collect each entry's name and 600px URL in media order, then split
+  assign ci_names = ''
+  assign ci_urls = ''
+  if ok
+    for ce in list
+      assign cn = ce | image_url: width: 10 | split: '?' | first | split: '/' | last
+      assign ci_names = ci_names | append: cn | append: '|'
+      assign cu = ce | image_url: width: 600
+      assign ci_urls = ci_urls | append: cu | append: '|'
+    endfor
+  endif
+  assign ci_n = ci_names | split: '|'
+  assign ci_u = ci_urls | split: '|'
+-%}
+{"m":{
+{%- if ok -%}{%- assign first = true -%}{%- for m in product.media -%}{%- assign nm = ci_n[forloop.index0] -%}{%- if nm contains 'clean-' -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}"{{ m.id }}":{{ ci_u[forloop.index0] | json }}{%- endif -%}{%- endfor -%}{%- endif -%}
 },"v":{
-{%- if ok -%}{%- assign first = true -%}{%- for v in product.variants -%}{%- assign vm = v.featured_media | default: product.featured_media -%}{%- for m in product.media -%}{%- if m.id == vm.id -%}{%- assign e = list[forloop.index0] -%}{%- assign nm = e | image_url: width: 10 | split: '?' | first | split: '/' | last -%}{%- if nm contains 'clean-' -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}"{{ v.id }}":{{ e | image_url: width: 600 | json }}{%- endif -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endif -%}
+{%- if ok -%}{%- assign first = true -%}{%- for v in product.variants -%}{%- assign vm = v.featured_media | default: product.featured_media -%}{%- for m in product.media -%}{%- if m.id == vm.id -%}{%- assign nm = ci_n[forloop.index0] -%}{%- if nm contains 'clean-' -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}"{{ v.id }}":{{ ci_u[forloop.index0] | json }}{%- endif -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endif -%}
 }}
