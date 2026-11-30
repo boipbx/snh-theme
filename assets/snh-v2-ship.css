@@ -171,3 +171,22 @@
 /* 30 Nov (urgent): clean-f-<mediaId> files are frame-only crops (the photo's own background kept, no SNH frame/logo):
    shown contained in the same square, no float shadow */
 .card__img.is-flat img, .sqb__img.is-flat img, .is-flat > img, .sp-slide--flat > img { filter: none !important; }
+
+/* 30 Nov (mobile round): products fill their image area. One box for every card: 4% top, 6% sides, 84% tall (the 12%
+   band underneath holds the flavours chip and the +). Clean cut-outs carry an 18% built-in margin (product = 82% of the
+   file), so they are scaled 1/0.82 = 1.22 to fill the box; frame-only crops and originals fill it with object-fit contain.
+   The product's long side ends at ~84% of the image area; it is never cropped (the box stays inside the tile). */
+.pc .card__tile .card__img img, .pc .card__tile .card__img.is-clean img, .pc .card__tile .card__img.is-framed img, .pc--sis .card__tile .card__img.is-clean img {
+  position: absolute !important; top: 4% !important; left: 6% !important; width: 88% !important; height: 84% !important; object-fit: contain !important; }
+.pc .card__tile .card__img.is-clean:not(.is-flat) img { transform: scale(1.22) !important; transform-origin: 50% 50%; }
+.pc .card__tile .card__img.is-clean:not(.is-flat) img { filter: drop-shadow(0 10px 14px rgba(23, 19, 15, .14)); }
+@media screen and (max-width: 749px) {
+  .pc .card__tile .card__img img, .pc .card__tile .card__img.is-clean img, .pc .card__tile .card__img.is-framed img, .pc--sis .card__tile .card__img.is-clean img { top: 4% !important; left: 6% !important; width: 88% !important; height: 82% !important; }
+  .pc .pc__chip { left: 6px; bottom: 6px; height: 20px; padding: 0 6px; font-size: 11px; }
+  .pc .pc__plus { right: 6px; bottom: 6px; width: 28px; height: 28px; }
+  .pc .pc__inf, .pc--bundle .pc__inf, .pc__frame .pc__inf { top: 6px !important; right: 6px !important; }
+  .pc .pc__badge--note, .pc .pc__status { top: 6px !important; left: 6px !important; }
+}
+/* product gallery: the cut-out's pack fills ~88% of the slide; quick view thumbnail likewise */
+.sp-slides .sp-slide.sp-slide--clean:not(.sp-slide--flat) > img { transform: scale(1.14) !important; transform-origin: 50% 50%; }
+.sqb__img.is-clean:not(.is-flat) img { transform: scale(1.2); transform-origin: 50% 50%; }
