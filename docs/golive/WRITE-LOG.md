@@ -1154,3 +1154,14 @@ Basket test (cart only, never checkout): `docs/golive/ship-2026-11-27/basket-tes
 | 04:30 | push ba1a08f | Compare heading on phones (snh-compare.liquid) | 13px (phone text floor) | 24px | `git revert ba1a08f` |
 
 Lighthouse mobile after all merges: home median 50 (25 Nov baseline 36), product median 36 (no earlier baseline). Details: `docs/golive/ship-2026-11-27/README.md`.
+
+# 30 Nov 2026: site background + Informed Sport mark (live theme `feat/theme-v2`, theme files only, no Admin writes)
+Backups: `docs/golive/backup-bg-badge-2026-11-30/`. Screenshots: `docs/golive/bg-badge-2026-11-30/`. Verification: pre-merge preview (CSS + markup injected into the live page), Theme Check (0 errors in changed files), then after each push: asset live, pages 200 / no Liquid errors / element present, headless screenshots at 390 + 1440 (no fallback needed), no sideways scroll.
+| time (LK) | what | object | before | after | revert |
+|---|---|---|---|---|---|
+| 20:55 | push 7b2672d | site background: new `assets/snh-bg.css`, `layout/theme.liquid` (body class `snh-amb-on`, one `.snh-amb` layer, stylesheet) | flat #F6F4F1 canvas, white sections | #FBF8F4 base + 3 soft orange radial gradients (5.5 / 4 / 3 %), drifting 46 / 58 / 52 s, transform only; 70 % on phones; still with reduced motion; page-level sections transparent | `git revert 7b2672d` |
+| 21:20 | push 37b8e62 | Informed Sport mark on cards (`snh-v2-card.liquid`, `snh-v2-ship.css`) | mark forced black on a yellow disc, over the SNH frame logo; substring tag match; hidden when sold out | official mark (unaltered file) on a black disc, 32/40px top-right; exact tag "Informed Sports" / "informed-sport"; shown when sold out; photo clears it | `git revert 37b8e62` |
+| 21:30 | push f612d0c | mark on the product gallery (`snh-product.liquid`, `snh-product.css`) | none | 52px (48 phones) top-right of the main image on certified products; counter moved left | `git revert f612d0c` |
+| 21:40 | push 662d7aa | no mark on search results (`snh-v2-card.liquid`) | mark on search cards | none | `git revert 662d7aa` |
+
+Audit: 52 products carry the mark (48 before + 4 sold-out certified ones that used to lose it), 0 removed, 116 to confirm (ABE Pump stale in the collection + 115 that mention Informed Sport): `docs/golive/INFORMED-SPORT-LIST.md`. Lighthouse mobile: home 53/49/50 (median 50; last round 50), product 54/50/55 (median 54; last round 36); CLS 0 on all runs. Scroll: 60 fps with or without the ambience (median frame 16.7 ms, p95 16.8 ms, 0 long frames).
