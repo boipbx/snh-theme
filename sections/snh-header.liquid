@@ -254,8 +254,8 @@
                     {%- if c != blank -%}
                       {%- assign cimg = b.settings[ik] | default: c.image | default: c.products.first.featured_image -%}
                       <a class="v-offer" href="{{ c.url }}">
-                        {%- if cimg != blank -%}{{ cimg | image_url: width: 600 | image_tag: width: 300, height: 300, loading: 'lazy', alt: '' }}{%- else -%}<span class="v-offer__ph">Bundle</span>{%- endif -%}
-                        <span class="v-offer__b"><span class="v-offer__t">{{ c.title | escape }}</span><span class="v-offer__n">{{ c.products_count }} bundles</span></span></a>
+                        {%- capture ocover -%}{% render 'snh-offer-img', handle: c.handle %}{%- endcapture -%}{%- assign ocover = ocover | strip -%}{%- if ocover != blank -%}<img class="v-offer__cover" src="{{ ocover }}" alt="" width="300" height="300" loading="lazy">{%- elsif cimg != blank -%}{{ cimg | image_url: width: 600 | image_tag: width: 300, height: 300, loading: 'lazy', alt: '' }}{%- else -%}<span class="v-offer__ph">Bundle</span>{%- endif -%}
+                        <span class="v-offer__b"><span class="v-offer__t">{{ c.title | escape }}</span><span class="v-offer__n">{{ c.products_count }} bundle{% if c.products_count != 1 %}s{% endif %}</span></span></a>
                     {%- endif -%}
                   {%- endfor -%}
                 </div>
@@ -390,8 +390,8 @@
                     {%- if c != blank -%}
                       {%- assign cimg = b.settings[ik] | default: c.image | default: c.products.first.featured_image -%}
                       <a class="v-offer" href="{{ c.url }}">
-                        {%- if cimg != blank -%}{{ cimg | image_url: width: 400 | image_tag: width: 200, height: 200, loading: 'lazy', alt: '' }}{%- else -%}<span class="v-offer__ph">Bundle</span>{%- endif -%}
-                        <span class="v-offer__b"><span class="v-offer__t">{{ c.title | escape }}</span><span class="v-offer__n">{{ c.products_count }} bundles</span></span></a>
+                        {%- capture ocover -%}{% render 'snh-offer-img', handle: c.handle %}{%- endcapture -%}{%- assign ocover = ocover | strip -%}{%- if ocover != blank -%}<img class="v-offer__cover" src="{{ ocover }}" alt="" width="200" height="200" loading="lazy">{%- elsif cimg != blank -%}{{ cimg | image_url: width: 400 | image_tag: width: 200, height: 200, loading: 'lazy', alt: '' }}{%- else -%}<span class="v-offer__ph">Bundle</span>{%- endif -%}
+                        <span class="v-offer__b"><span class="v-offer__t">{{ c.title | escape }}</span><span class="v-offer__n">{{ c.products_count }} bundle{% if c.products_count != 1 %}s{% endif %}</span></span></a>
                     {%- endif -%}
                   {%- endfor -%}
                 </div>

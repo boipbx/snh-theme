@@ -9,6 +9,10 @@
   if settings.snh_use_clean_images == false or product.tags contains 'orig-images'
     assign on = false
   endif
+  assign pt = product.type | downcase
+  if pt contains 'bundle'
+    assign on = false
+  endif
   assign list = product.metafields.custom.clean_images.value
   assign ok = false
   if on and list != blank and list.size == product.media.size
@@ -34,4 +38,4 @@
 {%- if ok -%}{%- assign first = true -%}{%- for m in product.media -%}{%- assign nm = ci_n[forloop.index0] -%}{%- if nm contains 'clean-' -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}"{{ m.id }}":{{ ci_u[forloop.index0] | json }}{%- endif -%}{%- endfor -%}{%- endif -%}
 },"v":{
 {%- if ok -%}{%- assign first = true -%}{%- for v in product.variants -%}{%- assign vm = v.featured_media | default: product.featured_media -%}{%- for m in product.media -%}{%- if m.id == vm.id -%}{%- assign nm = ci_n[forloop.index0] -%}{%- if nm contains 'clean-' -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}"{{ v.id }}":{{ ci_u[forloop.index0] | json }}{%- endif -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endif -%}
-}}
+},"c":{% assign cc = product.metafields.custom.card_image.value %}{% if on and cc != blank %}{{ cc | image_url: width: 240 | json }}{% else %}""{% endif %}}

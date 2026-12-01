@@ -1208,3 +1208,19 @@ Tested like a phone: Playwright WebKit with the iPhone 13 profile (390x844, DPR 
 | 01:13–01:14 | push 847b0ac, 1dc0208 | email popup (`newsletter-popup.liquid`, new asset `snh-brand-poster.jpg` = a frame of `snh-brand-loop.mp4`) | still image, 120px strip, ellipsised consent, left "No thanks" | brand video (poster until playing; none on reduced motion); phone sheet 423px (50vh), 16px radius + handle, 96px strip, 40px close, 20px headline, 48px fields, 2-line consent, centred No thanks; desktop 560px with the video | `git revert 1dc0208 847b0ac` |
 | 01:16–01:19 | push 01aa2ee, 9b29189 | collection + search glow (`snh-bg.css`) | glow invisible (main collection section painted white) | white base, top-right rgba(232,113,43,.16) + bottom-left rgba(255,170,110,.12), 54/60 s drift; peak #FCEFE7 (phone) / #FCECE3 (1440) | `git revert 9b29189 01aa2ee` |
 Popup trigger (unchanged, verified on the phone): nothing at 10 s or at 13 s + 50 % scroll; opens after 25 s + 40 % scroll; never on the session's first product view.
+
+# 1 Dec 2026: MEGA FIX (storefront consistency on every device)
+Checklist: `docs/golive/MEGA-FIX-CHECKLIST.md`. Evidence: `docs/golive/mega-fix/<item>/`. Backups: `docs/golive/backup-mega-2026-12-01/` (theme files, removed file list, `custom.clean_images` + `custom.card_image` before).
+| time (LK) | what | object | before | after | revert |
+|---|---|---|---|---|---|
+| 01:20–01:45 | Admin: `stagedUploadsCreate` + `fileCreate` | 587 + 74 files `clean-c-<mediaId>.webp` / `clean-cb-<mediaId>.webp` (pre-built card images; lists in `mega-fix/1-card-images/`) | - | READY | delete them in Admin → Files after reverting the metafields |
+| 01:55–02:40 | Admin: `metafieldsSet` | `custom.card_image` (211 products) + `custom.clean_images` (213), patch for 59 crop rebuilds, 2 card_image re-pointed | backup JSON | card images | re-set from `backup-mega-2026-12-01/custom.clean_images-card_image-before*.json` |
+| 01:51 | push 0dc788a | item 1 theme: plain contain, card_image first, per-image scale snippet removed | runtime scale/offset | pre-built images | `git revert 0dc788a` |
+| 01:57 | push 7fbeee8 | item 2: bundles untouched | 36 bundle cards on cut-outs | designer thumbnails | `git revert 7fbeee8` |
+| 02:02–02:07 | push 41660c8, 3e0cd48, 8232540 | item 3: card layout | several chips, moving marks | one status chip, fixed overlays, sold-out look | `git revert 8232540 3e0cd48 41660c8` |
+| 02:08–02:22 | push fdaee32 (did not sync: nested @media/@supports), 5509771 | item 4: collection/search glow | faint glow | #FFF7F1 + strong warm glow | `git revert 5509771 fdaee32` |
+| 02:27 | push af559a5 | item 6: Offers covers (4 new assets) | old shop images | Hammad's covers | `git revert af559a5` |
+| 02:30–02:37 | push 4cdd105, 8fc9b7e | item 7: mobile hero 40vh, quiz button, dvh | hero ~56 % of the screen | 40 %, text kept | `git revert 8fc9b7e 4cdd105` |
+| 02:42–02:55 | push 040e780, 004d3c8, d55bc0b, aac5f1b, 676bd0b | item 5: filters (touch clear, sheet stacking, brand tiles) | sheet half-height over a blank page; typed price came back after Clear on touch | bottom sheet over the dimmed page; clean clears | `git revert 676bd0b aac5f1b d55bc0b 004d3c8 040e780` |
+| 02:57 | push c532e78 | item 8: search rows on card images; removed snh-clean-list + 248 pc-*.webp | dead files | - | `git revert c532e78` (restores the files) |
+| 10:23 | push d7193ac | item 8: dead card rules removed from snh-v2.css | conflicting rules | - | `git revert d7193ac` |

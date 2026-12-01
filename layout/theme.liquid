@@ -157,8 +157,6 @@ function ex(e){if(!e.relatedTarget&&e.clientY<=0&&Date.now()-t0>8000&&matchMedia
 addEventListener('scroll',os,{passive:true});document.addEventListener('mouseout',ex);setInterval(chk,1000);})();</script>
     <script>window.SNH = window.SNH || {}; SNH.koko = {{ 'snh-koko.png' | asset_url | json }}; SNH.kokoImg = function (h) { h = Math.min(h || 14, 20); return '<img class="snh-koko" src="' + SNH.koko + '" alt="Koko" width="' + Math.round(h * 215 / 98) + '" height="' + h + '" style="height:' + h + 'px;max-height:' + h + 'px;width:auto" loading="lazy" decoding="async">'; };</script>
     {%- render 'snh-prefs' -%}
-    {%- capture snh_cl -%}{% render 'snh-clean-list' %}{%- endcapture -%}
-    {%- comment -%} 18 Nov: window.SNHClean (cleaned pc-*.webp thumbnails in search) switched off: search shows the original image {%- endcomment -%}
     <script src="{{ 'snh-v2.js' | asset_url }}" defer></script>
     <script src="{{ 'snh-quick.js' | asset_url }}" defer></script>
     {%- if template contains 'customers' -%}<script src="{{ 'snh-phone.js' | asset_url }}" defer></script>{%- endif -%}

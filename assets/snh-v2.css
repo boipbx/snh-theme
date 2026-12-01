@@ -1400,10 +1400,6 @@ product-card.card { display: flex; flex-direction: column; min-width: 0; height:
 .card__img { position: absolute; inset: 0; display: block; transition: opacity 320ms var(--ease), transform 420ms var(--ease); }
 .card__img img, .card__img svg { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transform: scale(.8); }
 /* assets/snh-v2.js sizes each pack from its pixels; hold the image back until then (no jump) */
-.v-lift .card__img img[data-v2-lift] { opacity: 0; transition: opacity 260ms var(--ease); }
-.v-lift .card__img img[data-v2-lift].is-ready { opacity: 1; }
-/* SNH's framed packshots: scale past the orange frame and its logo, the pack stays centred */
-.card__img.is-framed img { transform: scale(1.12); }
 .card__img--alt { opacity: 0; }
 @media (hover: hover) and (min-width: 900px) {
   .card:hover .card__img { transform: scale(1.03); }
@@ -2630,11 +2626,6 @@ html[data-offer] .pc--out .pc__frame::after { display: none; }
    product tiles so it reads at a glance; white disc where the card sits on a dark band. */
 .pc { border-radius: 16px; }
 .pc .card__tile { border-radius: 16px 16px 0 0 !important; }
-.pc__inf { position: absolute; top: 12px; right: 12px; z-index: 4; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #FFD23F; box-shadow: 0 4px 12px -4px rgba(14,14,14,.35), 0 0 0 2px rgba(255,255,255,.9); }
-.pc__inf img { width: 32px; height: 32px; object-fit: contain; filter: brightness(0); }
-.mqd .pc__inf, .sisx .pc__inf, [data-surface="dark"] .pc__inf { background: #fff; }
-.pc__frame:has(.pc__inf) .pc__status { top: 58px; }
-@media (max-width: 767px) { .pc__inf { top: 10px; right: 10px; width: 32px; height: 32px; } .pc__inf img { width: 27px; height: 27px; } .pc__frame:has(.pc__inf) .pc__status { top: 50px; } }
 /* product name: bigger and bolder */
 .pc__name { height: auto; min-height: 2.6em; font: 700 17px/1.3 var(--sans); letter-spacing: -.01em; }
 @media (max-width: 767px) { .pc__name { font-size: 15.5px; } }
@@ -2693,18 +2684,6 @@ html[data-offer] .pc--out .pc__frame::after { display: none; }
   @media (prefers-reduced-motion: reduce) { form.snh-bar-form { transition: none; } }
 }
 
-/* 14 Nov: bundle cards — the photo's own green "BUNDLE" ribbon sits top right, so the Informed Sport badge moves to the
-   left, stacked under the "Save Rs" pill (or in its place when there is no saving). Nothing overlaps. */
-.pc--bundle .pc__inf { right: auto; left: 12px; top: 12px; }
-.pc--bundle .pc__frame:has(.pc__badge) .pc__inf { top: 46px; }
-.pc--bundle .pc__frame:has(.pc__inf) .pc__status { top: 12px; }
-@media (max-width: 767px) {
-  .pc--bundle .pc__inf { left: 10px; top: 10px; }
-  .pc--bundle .pc__frame:has(.pc__badge) .pc__inf { top: 40px; }
-  .pc--bundle .pc__frame:has(.pc__inf) .pc__status { top: 10px; }
-}
-/* 14 Nov: SiS cards — the clean cut-out fills ~86 % of the square tile (other brands keep the 80 % look) */
-.pc--sis .card__img.is-clean img { transform: none; }
 
 /* 14 Nov: Sunday ONLINE SiS deal — "−15% online today" on SiS cards, Sundays only (html[data-sun-deal] is set by the
    inline loader in layout/theme.liquid from the Asia/Colombo weekday). Sits bottom-left, above the flavours chip. */
@@ -2781,10 +2760,8 @@ html[data-sun-deal] .pc--sis:not(.pc--out) .pc__frame:has(.pc__chip)::after { bo
 /* 18 Nov: card and list thumbnails show the original Shopify image, whole: contain in the 1:1 tile at about 85 %,
    centred; no zoom, no trim, no clip (the cleaned assets/pc-*.webp copies are no longer used anywhere) */
 .card__img { display: grid !important; place-items: center; }
-.card__img img, .card__img.is-framed img, .card__img.is-clean img, .pc--sis .card__img.is-clean img { width: 85% !important; height: 85% !important; object-fit: contain !important; transform: none !important; clip-path: none !important; filter: none !important; }
 img[data-v2-lift], .sline__img img, .smini__img img, .ssug__img img, .oimg img, .hs__img img, .elpromo__img img, .sp-sticky__img img, .mini img, .cmpx__pic img,
 .sline__img.is-framed img, .smini__img.is-framed img, .ssug__img.is-framed img, .oimg.is-framed img { object-fit: contain !important; transform: none !important; clip-path: none !important; }
-.v-lift .card__img img[data-v2-lift] { opacity: 1; }
 
 /* ── Heading accent style (23 Nov 2026; Theme settings → Typography → "Heading accent style") ──
    Orange (default): the highlighted heading word keeps the heading's own font, weight and size, upright, in SNH orange.
