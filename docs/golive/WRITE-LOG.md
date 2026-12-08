@@ -1224,3 +1224,10 @@ Checklist: `docs/golive/MEGA-FIX-CHECKLIST.md`. Evidence: `docs/golive/mega-fix/
 | 02:42–02:55 | push 040e780, 004d3c8, d55bc0b, aac5f1b, 676bd0b | item 5: filters (touch clear, sheet stacking, brand tiles) | sheet half-height over a blank page; typed price came back after Clear on touch | bottom sheet over the dimmed page; clean clears | `git revert 676bd0b aac5f1b d55bc0b 004d3c8 040e780` |
 | 02:57 | push c532e78 | item 8: search rows on card images; removed snh-clean-list + 248 pc-*.webp | dead files | - | `git revert c532e78` (restores the files) |
 | 10:23 | push d7193ac | item 8: dead card rules removed from snh-v2.css | conflicting rules | - | `git revert d7193ac` |
+
+# 8 Dec 2026: Essential Pre-Workout Winter Berry / flavour label
+| time | what | object | before | after | revert |
+|---|---|---|---|---|---|
+| - | Admin product media / variants / clean_images | RAW Essential Pre-Workout | - | **no write**: no real Winter Berry photo exists (see `winterberry-fix/README.md`) | - |
+| 8 Dec | push bac0cf0 | backup only | - | - | - |
+| 8 Dec | push d70be34 | `snh-product.js` + `.sp-nophoto` CSS: "Photo shows another flavour" label removed | label on variants without a photo | main image, no label | `git revert d70be34` |
