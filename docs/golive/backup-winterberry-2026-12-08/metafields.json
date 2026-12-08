@@ -1,0 +1,10 @@
+{
+ "custom.clean_images": {
+  "type": "list.file_reference",
+  "value": "[\"gid://shopify/MediaImage/47277742719230\",\"gid://shopify/MediaImage/47277796786430\",\"gid://shopify/MediaImage/47277742751998\",\"gid://shopify/MediaImage/47277796753662\",\"gid://shopify/MediaImage/47276207767806\",\"gid://shopify/MediaImage/47277742817534\",\"gid://shopify/MediaImage/47277742850302\",\"gid://shopify/MediaImage/47277742883070\",\"gid://shopify/MediaImage/47277742915838\",\"gid://shopify/MediaImage/47277742981374\",\"gid://shopify/MediaImage/47276207833342\",\"gid://shopify/MediaImage/47276207800574\"]"
+ },
+ "custom.card_image": {
+  "type": "file_reference",
+  "value": "gid://shopify/MediaImage/47277742719230"
+ }
+}
