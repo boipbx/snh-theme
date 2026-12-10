@@ -51,25 +51,11 @@
       ],
       "disabled": true,
       "settings": {
-        "full_width": true,
-        "subheading": "",
         "title": "FAQ",
         "content": "<p>Our customer support is available</p><p>Everyday: 10am-7.00pm.</p>",
-        "team_avatar_width": 160,
         "support_hours": "",
-        "answer_time": "",
         "button_text": "CONTACT FOR MORE",
-        "button_url": "shopify://pages/delivery-and-shipping",
-        "text_position": "center",
-        "background": "#f0f0f0",
-        "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "button_background": "#e0521c",
-        "button_text_color": "",
-        "accordion_background": "",
-        "accordion_text_color": ""
+        "button_url": "shopify://pages/contact-us"
       }
     }
   },
