@@ -11,10 +11,6 @@
   "sections": {
     "main": {
       "type": "snh-brands-page",
-      "settings": {
-        "title": "Shop by brand",
-        "lead": "Every brand we stock, from the ones we distribute ourselves to the specialists."
-      },
       "blocks": {
         "brand_rU8iUW": {
           "type": "brand",
@@ -107,7 +103,7 @@
         "brand_KjeDeM": {
           "type": "brand",
           "settings": {
-            "collection": "ehplabs",
+            "collection": "ehp-labs",
             "name": "",
             "image": "shopify://shop_images/brand_logos_1.png"
           }
@@ -162,11 +158,14 @@
         "brand_HNyEFE",
         "brand_Y6bdrj",
         "brand_dejwC3"
-      ]
+      ],
+      "settings": {
+        "title": "Shop by brand",
+        "lead": "Every brand we stock, from the ones we distribute ourselves to the specialists."
+      }
     }
   },
   "order": [
     "main"
   ]
 }
-

@@ -1,5 +1,11 @@
 /*
- * Round 17: wholesale page (v2, /pages/wholesale-1). Sections: snh-biz-*.
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
  */
 {
   "sections": {
@@ -21,9 +27,6 @@
     },
     "trust": {
       "type": "snh-biz-trust",
-      "settings": {
-        "label": "Why buy wholesale from SNH"
-      },
       "blocks": {
         "item_1": {
           "type": "item",
@@ -67,7 +70,10 @@
         "item_3",
         "item_4",
         "item_5"
-      ]
+      ],
+      "settings": {
+        "label": "Why buy wholesale from SNH"
+      }
     },
     "intro": {
       "type": "snh-biz-copy",
@@ -82,13 +88,6 @@
     },
     "who": {
       "type": "snh-biz-cards",
-      "settings": {
-        "eyebrow": "Who it's for",
-        "heading": "Built for the people who *keep Sri Lanka training*",
-        "intro": "<p>Our wholesale accounts are set up around how you actually sell, from a reception shelf to a full retail floor.</p>",
-        "columns": "5",
-        "style": "cream"
-      },
       "blocks": {
         "card_1": {
           "type": "card",
@@ -137,16 +136,17 @@
         "card_3",
         "card_4",
         "card_5"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Who it's for",
+        "heading": "Built for the people who *keep Sri Lanka training*",
+        "intro": "<p>Our wholesale accounts are set up around how you actually sell, from a reception shelf to a full retail floor.</p>",
+        "columns": "5",
+        "style": "cream"
+      }
     },
     "stock": {
       "type": "snh-biz-tiles",
-      "settings": {
-        "eyebrow": "The range",
-        "heading": "What you can *stock*",
-        "intro": "<p>Choose from the full SNH catalogue. Each category below links to the live range, so you can see every flavour and size before you ask for prices.</p>",
-        "style": "white"
-      },
       "blocks": {
         "tile_1": {
           "type": "tile",
@@ -167,7 +167,7 @@
         "tile_3": {
           "type": "tile",
           "settings": {
-            "collection": "pre-workout-1",
+            "collection": "pre-workout",
             "label": "Pre-workout",
             "text": "Stim and stim-free formulas"
           }
@@ -175,7 +175,7 @@
         "tile_4": {
           "type": "tile",
           "settings": {
-            "collection": "mass-gainer",
+            "collection": "mass-gainers",
             "label": "Mass gainers",
             "text": "High-calorie gainers"
           }
@@ -199,7 +199,7 @@
         "tile_7": {
           "type": "tile",
           "settings": {
-            "collection": "vitamins-minerals",
+            "collection": "vitamins-wellness",
             "label": "Vitamins and wellness",
             "text": "Daily health and immunity"
           }
@@ -215,7 +215,7 @@
         "tile_9": {
           "type": "tile",
           "settings": {
-            "collection": "accessories-1",
+            "collection": "accessories",
             "label": "Accessories",
             "text": "Shakers and gym gear"
           }
@@ -231,7 +231,13 @@
         "tile_7",
         "tile_8",
         "tile_9"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "The range",
+        "heading": "What you can *stock*",
+        "intro": "<p>Choose from the full SNH catalogue. Each category below links to the live range, so you can see every flavour and size before you ask for prices.</p>",
+        "style": "white"
+      }
     },
     "lines": {
       "type": "snh-biz-products",
@@ -250,17 +256,6 @@
     },
     "brands": {
       "type": "snh-brand-marquee",
-      "settings": {
-        "heading": "Brands we *supply*",
-        "show_count": false,
-        "count": "",
-        "link_label": "All brands",
-        "link_url": "/pages/shop-by-brand",
-        "speed": 35,
-        "direction": "left",
-        "two_rows": true,
-        "logo_height": 40
-      },
       "blocks": {
         "logo_1": {
           "type": "logo",
@@ -407,15 +402,21 @@
         "logo_11",
         "logo_12",
         "logo_13"
-      ]
+      ],
+      "settings": {
+        "heading": "Brands we *supply*",
+        "show_count": false,
+        "count": "",
+        "link_label": "All brands",
+        "link_url": "/pages/shop-by-brand",
+        "speed": 35,
+        "direction": "left",
+        "two_rows": true,
+        "logo_height": 40
+      }
     },
     "how": {
       "type": "snh-biz-steps",
-      "settings": {
-        "eyebrow": "How it works",
-        "heading": "From application to *delivery* in four steps",
-        "style": "ink"
-      },
       "blocks": {
         "step_1": {
           "type": "step",
@@ -451,17 +452,15 @@
         "step_2",
         "step_3",
         "step_4"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "From application to *delivery* in four steps",
+        "style": "ink"
+      }
     },
     "benefits": {
       "type": "snh-biz-cards",
-      "settings": {
-        "eyebrow": "Partner benefits",
-        "heading": "What a wholesale account *gives you*",
-        "columns": "3",
-        "style": "white",
-        "outro": "<p>Terms depend on your business type and order volume, and we confirm them in writing when your account is approved. Ready to start? <a href=\"#biz-form\">Apply for a wholesale account</a>, or browse <a href=\"/collections/whey-protein\">whey protein</a>, <a href=\"/collections/creatine\">creatine</a> and the <a href=\"/collections/sis\">Science in Sport range</a>.</p>"
-      },
       "blocks": {
         "card_1": {
           "type": "card",
@@ -519,7 +518,14 @@
         "card_4",
         "card_5",
         "card_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Partner benefits",
+        "heading": "What a wholesale account *gives you*",
+        "outro": "<p>Terms depend on your business type and order volume, and we confirm them in writing when your account is approved. Ready to start? <a href=\"#biz-form\">Apply for a wholesale account</a>, or browse <a href=\"/collections/whey-protein\">whey protein</a>, <a href=\"/collections/creatine\">creatine</a> and the <a href=\"/collections/sis\">Science in Sport range</a>.</p>",
+        "columns": "3",
+        "style": "white"
+      }
     },
     "why": {
       "type": "snh-biz-copy",
@@ -540,23 +546,15 @@
         "point_1": "No obligation and no fee to apply",
         "point_2": "A reply within one working day",
         "point_3": "Trade prices for approved accounts",
+        "msg_placeholder": "Order frequency, delivery location or anything else we should know",
         "submit": "Send wholesale enquiry",
         "ok_heading": "Thank you, your wholesale enquiry is in",
         "ok_text": "<p>Here is what happens next:</p><ul><li>Our wholesale team reviews your details, usually within one working day.</li><li>If we are a good fit, we send your trade price list and confirm your account terms.</li><li>Need it sooner? WhatsApp us and mention your business name.</li></ul>",
-        "ok_label": "Browse the range",
-        "msg_placeholder": "Order frequency, delivery location or anything else we should know"
+        "ok_label": "Browse the range"
       }
     },
     "faq": {
       "type": "snh-faq",
-      "settings": {
-        "eyebrow": "Wholesale FAQ",
-        "heading": "Wholesale *questions*",
-        "lead": "Call or WhatsApp [whatsapp] for anything not covered here.",
-        "show_cta": true,
-        "cta": "Talk to the wholesale team",
-        "style": "dark"
-      },
       "blocks": {
         "question_1": {
           "type": "question",
@@ -608,7 +606,15 @@
         "question_4",
         "question_5",
         "question_6"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "Wholesale FAQ",
+        "heading": "Wholesale *questions*",
+        "lead": "Call or WhatsApp [whatsapp] for anything not covered here.",
+        "show_cta": true,
+        "cta": "Talk to the wholesale team",
+        "style": "dark"
+      }
     }
   },
   "order": [
@@ -626,4 +632,3 @@
     "faq"
   ]
 }
-

@@ -47,6 +47,7 @@
             "text": "Loaded protein, pre-workout and more, now in store and online.",
             "cta": "Shop RYSE",
             "link": "/collections/ryse",
+            "collection": "ryse",
             "start": "",
             "end": "2026-12-31",
             "tiers": "",
@@ -54,8 +55,7 @@
             "sports": "",
             "diets": "",
             "bought": "",
-            "priority": 4,
-            "collection": "ryse"
+            "priority": 4
           }
         },
         "promo_vegan": {
@@ -65,6 +65,7 @@
             "text": "Vegan protein picks that mix smooth and hit your target.",
             "cta": "Shop plant protein",
             "link": "/collections/vegan-protein",
+            "collection": "vegan-protein",
             "start": "",
             "end": "",
             "tiers": "",
@@ -72,8 +73,7 @@
             "sports": "",
             "diets": "vegan, lactose-free",
             "bought": "",
-            "priority": 6,
-            "collection": "vegan-protein"
+            "priority": 6
           }
         },
         "promo_match": {
@@ -83,6 +83,7 @@
             "text": "Gels and electrolytes for back-to-back games in the heat.",
             "cta": "Shop match-day fuel",
             "link": "/collections/hydration-recovery",
+            "collection": "electrolytes",
             "start": "",
             "end": "",
             "tiers": "",
@@ -90,8 +91,7 @@
             "sports": "cricket, padel, football, rugby, running",
             "diets": "",
             "bought": "",
-            "priority": 5,
-            "collection": "hydration-recovery"
+            "priority": 5
           }
         },
         "promo_creatine": {
@@ -101,6 +101,7 @@
             "text": "You already take creatine. Whey alongside it covers your recovery.",
             "cta": "Shop whey",
             "link": "/collections/whey-protein",
+            "collection": "whey-protein",
             "start": "",
             "end": "",
             "tiers": "",
@@ -108,8 +109,7 @@
             "sports": "",
             "diets": "none, vegetarian",
             "bought": "creatine",
-            "priority": 5,
-            "collection": "whey-protein"
+            "priority": 5
           }
         },
         "promo_dec": {
@@ -119,6 +119,7 @@
             "text": "Keep the streak going over the holidays: everything for home and gym sessions.",
             "cta": "Shop training",
             "link": "/collections/train-perform",
+            "collection": "train-perform",
             "start": "2026-12-01",
             "end": "2026-12-31",
             "tiers": "",
@@ -126,8 +127,7 @@
             "sports": "",
             "diets": "",
             "bought": "",
-            "priority": 7,
-            "collection": "train-perform"
+            "priority": 7
           }
         },
         "promo_gold": {
@@ -137,6 +137,7 @@
             "text": "As a Gold member you see new arrivals first.",
             "cta": "See what's new",
             "link": "/collections/new-arrivals",
+            "collection": "new-arrivals",
             "start": "",
             "end": "",
             "tiers": "gold",
@@ -144,8 +145,7 @@
             "sports": "",
             "diets": "",
             "bought": "",
-            "priority": 6,
-            "collection": "new-arrivals"
+            "priority": 6
           }
         }
       },
