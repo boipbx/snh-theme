@@ -1,0 +1,87 @@
+# Storefront rebuild — live checklist
+
+Branch: `rebuild/storefront-v3` (from `feat/theme-v2` at d168a48). Started 12 Dec 2026.
+On any resume: read this file first, continue from the first item that is not PASS or BLOCKED.
+Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact reason).
+
+## 0. Setup
+| # | Item | Status | Evidence / note |
+|---|------|--------|-----------------|
+| 0.1 | Branch `rebuild/storefront-v3` created from `feat/theme-v2` and pushed | PASS | pushed to origin |
+| 0.2 | Branch connected to Shopify as a NEW UNPUBLISHED theme | BLOCKED | 3 attempts, see REBUILD-DECISIONS.md D1. Needs Pabasara: connect the branch in Shopify admin. |
+| 0.3 | Skills loaded (Shopify editing-themes; frontend-design) | PASS | editing-themes loaded; no frontend-design skill exists in this session (D2) |
+| 0.4 | `reference-safecourt.md` written from the two PDFs | PASS | docs/golive/reference-safecourt.md |
+| 0.5 | `reference-snh-core.md` written, tokens pulled from CSS | PASS | docs/golive/reference-snh-core.md |
+| 0.6 | BEFORE screenshots of the live site, 390 / 768 / 1440 | PASS | docs/golive/rebuild/before/ (51 shots) |
+| 0.7 | Lighthouse mobile baseline on live (home, collection, product; 3 runs each) | PASS | Live medians (mobile, 3 runs): home 54 (LCP 3.8s, TBT 988ms, CLS 0), collection 56 (LCP 4.2s, TBT 1063ms, CLS 0.03), product 53 (LCP 4.5s, TBT 824ms, CLS 0). Note: other test runs shared the machine during this baseline |
+| 0.8 | Local test harness (live HTML + branch assets + branch Liquid) on 5 browsers | PASS | scratch harness, method in D1 |
+
+## 1. Design system
+| # | Item | Status | Evidence / note |
+|---|------|--------|-----------------|
+| 1.1 | `assets/snh-ds.css` created (tokens, button, link, chip, input) | PASS | commit 8996030 |
+| 1.2 | Old override layers removed, listed | PASS | 917 rules/blocks removed + type snap (349 sizes, 7 weights, 22 italics); docs/golive/rebuild/OLD-CSS-REMOVED.md |
+| 1.3 | Eyebrows removed site-wide, listed | PASS | 110 removed, docs/golive/rebuild/EYEBROWS-REMOVED.md; cart/PDP script-drawn ones go with parts 3 and 4 |
+| 1.4 | Every CSS/JS file under 256 KB, no nested at-rules | PASS | Largest: theme.css 225 KB, snh-v2.css 224 KB, theme.js 224 KB. 2 nested at-rules flattened (efd93d4) |
+
+## 2. Product card
+| # | Item | Status | Evidence / note |
+|---|------|--------|-----------------|
+| 2.1 | Brand + name line (no repeat when title starts with brand) | PASS | snippets/snh-brand-name.liquid, checked on all 276 titles |
+| 2.2 | Image box 1:1, product about 80%, no transforms | PASS | rebuild/after/cards/ |
+| 2.3 | Price row with green "Save X%" pill on sale only | PASS | rebuild/after/cards/c-bundle-* |
+| 2.4 | Meta line: stars + count (when reviews exist), flavour count | PASS | rebuild/after/cards/c-whey-* |
+| 2.5 | Overlays: status chip top-left, Informed Sport top-right, quick-add bottom-right | PASS | Bundle chip skipped when the photo already has the printed ribbon (D5) |
+| 2.6 | Sold out: image 50%, chip, no quick-add, still a link | PASS | Sold-out card: chip, photo at 50%, no quick-add, still a link. rebuild/after/cards/soldout-iphone.jpg, soldout-chrome.jpg (search "critical greens") |
+| 2.7 | Equal heights; Whey protein, Vitamins & Wellness, Bundle offers, search "magnesium" on 5 browsers | PASS | 20 runs: equal heights, overflow 0, no broken images; rebuild/after/cards/ |
+
+## 3. Product page
+| # | Item | Status | Evidence / note |
+|---|------|--------|-----------------|
+| 3.1 | Gallery (swipe, arrows, thumbnails, zoom, selected flavour first, no labels) | PASS | Swipe = native scroll-snap; arrows on desktop; thumbnails under; tap opens full-screen viewer (chrome + iPhone); only Informed Sport mark on the photo. docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.2 | Rating line, title (brand + name), price block, Koko line, per-serving line | PASS | Rating hidden when no reviews (whey, bundle, greens). docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.3 | Benefit lines with icons | PASS | From custom.key_benefits or first description bullets; skipped on the bundle (none). six-products-facts.txt |
+| 3.4 | Options: size segmented, flavour pills with label, sold-out styling | PASS | Single-value option shows as a label only (D9). docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.5 | Flavour change updates image, price, stock line AND sticky thumbnail | PASS | docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.6 | Stock line; CTA "Add to basket · Rs X" 52px; outlined "Buy it now" | PASS | docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.7 | Trust row with real thresholds | PASS | Threshold from theme setting (Rs 17,000) |
+| 3.8 | Add-on toggle | PASS | Shown on SiS Hydro (GO gel Rs 999) and creatine (shaker); hidden when nothing relevant or sold out (D9) |
+| 3.9 | "Save with a bundle" row | PASS | Shows on SiS Hydro and Revive Magnesium (custom.in_bundles); hidden elsewhere |
+| 3.10 | Accordions closed by default | PASS | Native details, all closed, same on every size; order Description, How to use, Ingredients & nutrition, Delivery & returns, FAQ, then merchant tabs |
+| 3.11 | Reviews styled; "Complete your routine" 4 cards | PASS | Judge.me on DS tokens; one row, 4 cards (D10) |
+| 3.12 | Sticky bar: selected variant thumb, hides near main button, never covers page end | PASS | docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.13 | Removed: brand eyebrow, photo labels, duplicate meta lines, filler sub-headings | PASS | Also switched off: stats band, compare table, second recs row, TikTok, guides, recently viewed, why-us, store FAQ (D10) |
+| 3.14 | Checked on the 6 product types on 5 browsers | PASS | 6 products x 5 browsers: overflow 0, console errors 0, broken images 0, one font (Inter). six-products-facts.txt + screenshots |
+
+## 4. Basket
+| # | Item | Status | Evidence / note |
+|---|------|--------|-----------------|
+| 4.1 | Bug: "Rs 0 away" with empty bar | PASS | live page still carries the broken settings JSON (cfgBroken: true) and the basket is correct: Rs 8,001 away, 53% fill, truck at 53%, 269 points, ghost line not drawn and removed. iPhone, in-app, Firefox, Chrome |
+| 4.2 | Bug: quantity 0 / Rs 0 line rendered | PASS | Zero-quantity line never drawn and purged from the cart; iPhone, in-app, Firefox, Chrome |
+| 4.3 | Bug: "Sign in to earn NaN points" | PASS | Points line shows a real number or is hidden |
+| 4.4 | Bug: truck icon at the start of an empty bar | PASS | Truck rides the end of the fill (checked by position on 5 browsers) |
+| 4.5 | Drawer design: header, tracker, line items, suggestion row, footer | PASS | docs/golive/rebuild/after/basket/ (47 checks per browser) |
+| 4.6 | Basket page uses the same parts | PASS | Same renderer and parts; items left / summary right on desktop, stacked on phones |
+| 4.7 | Basket tests (never checkout) on 5 browsers, every state screenshotted | PASS | 47 checks x 5 browsers, 0 FAIL: rebuild/after/basket/basket-test.txt + 40 screenshots. iPhone, in-app and Firefox on the real cart; Chrome and Pixel on a simulated cart with real product data because the store refused cart writes from Chromium (HTTP 429) on 2 attempts (D11) |
+
+## 5. Re-check of every page in scope
+| # | Item | Status | Evidence / note |
+|---|------|--------|-----------------|
+| 5.1 | Home, collections, search, product pages, drawer, basket page, sign-in: 5 browsers, no sideways scroll at 390, no console errors | PASS | 8 pages x 5 browsers (home, whey, vitamins, bundles, search, product, sign-in, basket page; drawer in 4.7): sideways scroll 0, one font (Inter), no italics, no eyebrows, uneven card rows 0, broken images 0 (4 home hero slides are lazy-loaded, same as live). Console: only third-party messages (TikTok frame, Google sign-in, embed permissions). rebuild/after/recheck-facts.txt + rebuild/after/recheck/ |
+
+## 6. QA gate and ship
+| # | Item | Status | Evidence / note |
+|---|------|--------|-----------------|
+| 6.1 | Critique → fix → re-shoot per part, before/after pairs saved | PASS | rebuild/CRITIQUE.md (rounds per part) + 10 pairs in rebuild/pairs/ |
+| 6.2 | Lighthouse on the preview theme not worse than live | BLOCKED | No preview theme (0.2, D1: API token has no theme scope; themeDuplicate and themeCreate refused; the other connector is a different store). Live baseline is recorded in 0.7; the after-run needs the theme ID |
+| 6.3 | Merge to `feat/theme-v2` in 4 steps with live checks | BLOCKED | Not merged on purpose (D15): the branch has never been rendered by Shopify itself, and 6.2 cannot be shown. feat/theme-v2 is untouched |
+| 6.4 | Report (12 lines) + screenshots sent | PASS | Report and screenshots sent in the session |
+
+## For Pabasara
+1. Connect branch `rebuild/storefront-v3` as an unpublished theme: Shopify admin → Online Store → Themes → Add theme → Connect from GitHub → boipbx/snh-theme → `rebuild/storefront-v3`. Send the theme ID (the number in the preview link). Do not publish it. This unblocks 0.2, 6.2 (Lighthouse after) and 6.3 (the 4-step merge).
+2. The live basket bug ("Rs 0 away", "NaN points", Rs 0 line) is still on the live site. The fix is one small commit (53806d4) and can go live on its own if you say so.
+3. On the preview theme, one look is needed at things the test rig cannot show: "Only X left" stock line, the add-on toggle on SiS Hydro Tablets, and text sizes on pages whose styles live in Liquid (wholesale, quiz, register, Elite).
+4. Product data gaps (not changed, your call): FAQ and ingredients metafields are mostly empty, so those accordions are hidden on most products; `custom.in_bundles` is empty on Essential Pre-Workout (the page now finds its bundles by description).
+5. A few packshots (for example SiS Rego Whey) have a wide white margin in the source photo and look smaller on cards. Needs new photos.
+6. The "ALSO IN THIS BUNDLE:" box on bundle pages is your own Custom Liquid block with its own styles; left as is.
+7. Switched off on product pages (still in the templates, one click to bring back): stats band, compare table, second recommendations row, TikTok, guides, recently viewed, why-us, store FAQ.

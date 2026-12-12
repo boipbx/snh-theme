@@ -1231,3 +1231,26 @@ Checklist: `docs/golive/MEGA-FIX-CHECKLIST.md`. Evidence: `docs/golive/mega-fix/
 | - | Admin product media / variants / clean_images | RAW Essential Pre-Workout | - | **no write**: no real Winter Berry photo exists (see `winterberry-fix/README.md`) | - |
 | 8 Dec | push bac0cf0 | backup only | - | - | - |
 | 8 Dec | push d70be34 | `snh-product.js` + `.sp-nophoto` CSS: "Photo shows another flavour" label removed | label on variants without a photo | main image, no label | `git revert d70be34` |
+
+## 12 Dec 2026 — Storefront rebuild (branch `rebuild/storefront-v3`, NOT live)
+
+All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is untouched. Revert any one with `git revert <hash>` on the branch. No Shopify data was written.
+
+| Commit | What | Revert |
+|---|---|---|
+| fd32e37 | Checklist and decisions log | `git revert fd32e37` |
+| aa41813 | Reference notes (Safecourt, SNH CORE) | `git revert aa41813` |
+| 8f928d2 | BEFORE screenshots | `git revert 8f928d2` |
+| 53806d4 | Basket: config JSON fix, number guards, no 0-quantity line, no NaN points | `git revert 53806d4` |
+| 8996030 | snh-ds.css added; snh-design-system.css and snh-bg.css removed; layout loads the new file | `git revert 8996030` |
+| 05c80c4 | snh-brand-name snippet | `git revert 05c80c4` |
+| e475937 | Product card rebuilt; 210 old card rules and fitCard JS removed | `git revert e475937` |
+| 00945da | Eyebrows removed (110), heading words ink, sections on page colour | `git revert 00945da` |
+| 2eaca8b | Product page top: Liquid order, gallery, buy box, sticky bar, add-on | `git revert 2eaca8b` |
+| 07b4d7d | Product page: accordions (native details, all closed), Judge.me on DS, filler sections disabled in 16 templates, compare table not rendered, dead photo probe + old tab/clamp/sticky CSS removed, evidence | `git revert 07b4d7d` |
+| efd93d4 | Design system: 25 Nov + 27 Nov button layers removed, .v-btn aliased to DS, 349 sizes / 7 weights / 22 italics snapped in 12 SNH stylesheets, 2 nested at-rules flattened, OLD-CSS-REMOVED.md | `git revert efd93d4` |
+| 2c60583 | Basket drawer + page: snh-cart.css rewritten (398 old rules out), snh-cart.js line/upsell/totals markup, cart-drawer.liquid + snh-cart-page.liquid headers, evidence | `git revert 2c60583` |
+| a6e83bc | Type scale pass 2: 16 clamp() sizes in SNH stylesheets + 373 font sizes in 46 Liquid files snapped to 12/14/16/20/28/36 | `git revert a6e83bc` |
+| ba2fe77 | Product page: bundle row falls back to description match (same rule as the old buy-box block) when custom.in_bundles is empty | `git revert ba2fe77` |
+| 40649ea | Type scale pass 3: 97 rem + 138 clamp() font sizes and 239 font weights in Liquid style blocks / SNH stylesheets snapped | `git revert 40649ea` |
+| bacce89 | Docs only: pairs, CRITIQUE.md, sold-out evidence, D12-D15 | `git revert bacce89` |

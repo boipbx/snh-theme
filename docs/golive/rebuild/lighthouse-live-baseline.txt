@@ -1,0 +1,10 @@
+home 1 {"status":"ok","score":49,"fcp":2941,"lcp":4761,"tbt":988,"cls":0,"si":7528,"bytes":6677}
+home 2 {"status":"ok","score":59,"fcp":2789,"lcp":3734,"tbt":850,"cls":0,"si":6820,"bytes":6667}
+home 3 {"status":"ok","score":54,"fcp":2996,"lcp":3821,"tbt":1116,"cls":0,"si":7129,"bytes":6678}
+collection 1 {"status":"ok","score":53,"fcp":3307,"lcp":4923,"tbt":853,"cls":0.026,"si":4846,"bytes":6526}
+collection 2 {"status":"ok","score":56,"fcp":3164,"lcp":4139,"tbt":1074,"cls":0.026,"si":4362,"bytes":6460}
+collection 3 {"status":"ok","score":57,"fcp":2633,"lcp":4174,"tbt":1063,"cls":0,"si":4444,"bytes":6462}
+product 1 {"status":"ok","score":53,"fcp":3093,"lcp":4490,"tbt":824,"cls":0,"si":6787,"bytes":6738}
+product 2 {"status":"ok","score":53,"fcp":2862,"lcp":4631,"tbt":825,"cls":0,"si":6590,"bytes":6770}
+product 3 {"status":"ok","score":60,"fcp":3078,"lcp":3867,"tbt":694,"cls":0,"si":6604,"bytes":6750}
+MEDIANS {"home_median":{"score":54,"fcp":2941,"lcp":3821,"tbt":988,"cls":0,"si":7129,"bytes":6677},"collection_median":{"score":56,"fcp":3164,"lcp":4174,"tbt":1063,"cls":0.026,"si":4444,"bytes":6462},"product_median":{"score":53,"fcp":3078,"lcp":4490,"tbt":824,"cls":0,"si":6604,"bytes":6750}}
