@@ -203,7 +203,7 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var rs = function (c) { return 'Rs ' + Math.round(c / 100).toLocaleString('en-US'); };
   var list = function (s) { return String(s || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean); };
-  var short = function (d) { var t = String(d.t || ''), v = String(d.v || ''); if (v && t.toLowerCase().indexOf(v.toLowerCase() + ' ') === 0) t = t.slice(v.length + 1); if (d.sz && d.sv) t = t.replace(/\s*-?\s*\d+\s*Servings/i, '') + ' · ' + d.sv + ' servings'; return t; };
+  var short = function (d) { var t = String(d.t || ''), v = String(d.v || ''); if (v && t.toLowerCase().indexOf(v.toLowerCase() + ' ') === 0) t = t.slice(v.length + 1); t = t.replace(/^nutrition\s+/i, ''); if (d.sz && d.sv) t = t.replace(/\s*-?\s*\d+\s*Servings/i, '') + ' · ' + d.sv + ' servings'; return t; };
   var me = data[0], byH = {}; data.forEach(function (d) { byH[d.h] = d; });
   var saving = function (d) { return me.ps && d.ps && d.h !== me.h && d.ps < me.ps ? Math.round((1 - d.ps / me.ps) * 100) : 0; };
   /* drop sample/trial sizes (under 15 servings) when this product is a full size, and duplicate titles */
@@ -240,7 +240,7 @@
       ['Per serving', function (d) { if (!d.ps) return ''; var sv = saving(d); return '<b>' + rs(d.ps) + '</b>' + (sv ? '<br><span class="cmpx__save">Save ' + sv + '%</span>' : ''); }, function (d) { return Math.round(d.ps / 100); }],
       ['Servings', function (d) { return d.sv ? String(d.sv) : ''; }, function (d) { return d.sv; }],
       ['Flavours', function (d) { var f = list(d.fl); if (!f.length) return ''; return '<b>' + f.length + '</b><small>' + esc(f.slice(0, 3).join(', ')) + (f.length > 3 ? ' +' + (f.length - 3) : '') + '</small>'; }, function (d) { return d.fl; }],
-      ['Key specs', function (d) { var k = (d.kb || []).filter(Boolean).map(function (x) { return String(x).split(/[:.]/)[0].trim(); }).filter(Boolean).slice(0, 3); return k.length ? k.map(function (x) { return '<small>' + esc(x) + '</small>'; }).join('') : ''; }, function (d) { return (d.kb || []).join('|'); }],
+      ['Key specs', function (d) { var k = (d.kb || []).filter(Boolean).map(function (x) { return String(x).split(/:|\.(?=\s|$)/)[0].trim(); }).filter(Boolean).slice(0, 3); return k.length ? k.map(function (x) { return '<small>' + esc(x) + '</small>'; }).join('') : ''; }, function (d) { return (d.kb || []).join('|'); }],
       ['Rating', function (d) { return d.rc > 0 ? '<span class="cmpx__stars" aria-hidden="true">★</span> ' + esc(d.rv) + ' <span class="cmpx__na">(' + d.rc + ')</span>' : ''; }, function (d) { return d.rc ? d.rv : ''; }]
     ];
     var only = diff && diff.checked, real = cur.filter(Boolean), html = '';
