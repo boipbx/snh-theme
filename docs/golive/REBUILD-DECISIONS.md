@@ -92,3 +92,17 @@ The "Rs 0 away" / NaN points bug is live now (cause: a trailing comma in the bas
 - Basket: "View basket" link, click & collect note (drawer + page) and the delivery estimate line are back.
 - Kept from the rebuild where live and branch both have the feature but drawn differently: trust row texts, flavour count position on cards, accordions instead of desktop tabs, card name limit in CSS. Listed in FEATURE-RESTORE.md.
 - Test rig limits: it cannot run `snh-v2-bundles` or `snh-compare` itself (they need collection data), so for those two it shows the block Shopify rendered on live from the same unchanged snippet, under the branch CSS.
+
+## D18 — Real preview pass (12 Dec, third brief)
+- The preview theme (191605997822) is fed by `preview/storefront-v3`, which holds only the theme folders. After every push to `rebuild/storefront-v3` the preview branch is rebuilt with the three commands from the brief (tree of the 8 folders, one commit on top of the preview branch, push). No docs, screenshots or reports go there.
+- Checks now run against Shopify's own rendering: the test browser opens the store with `?preview_theme_id=191605997822`, confirms the theme ID on the page, and changes nothing in the page. Only `/checkout` is blocked.
+- The product-behaviour test still has one line that expects the cut-down section list from the first brief. Since D17 all sections are back on, so that one line reads FAIL by design; it is not a fault.
+- Two faults found on the real preview and fixed (small commits, backups in `backup-preview-fix-2026-12-12/`): the compare table cut key specs at a decimal point and left a stray brand word in one product name; the add-on toggle stayed hidden because its lookup ran before its lists had loaded and never asked again.
+- Rate limit: after about 25 minutes of page loads plus basket calls the store answered HTTP 429. Rule followed: stop, no retries, wait. Because of that the basket was verified with a real basket on iPhone only (empty, 1 item, unlocked). A first reading of "429" in one log was a false alarm (the text matched a counter); the later ones were real.
+- Stats band and "Frequently bought together": sections are enabled, but no product has the data, so nothing renders. Not a theme fault; listed for Pabasara.
+- `templates/page.contact.json` import error: left alone as instructed, listed for Pabasara.
+- Not merged. `feat/theme-v2` untouched.
+- Third fault found and fixed: the product count beside the collection heading had been cut with the eyebrows in the first rebuild. It is information, not decoration, so it is back as plain 14px text on desktop and tablet (phones already show it in the filter bar and the jump button).
+- Lighthouse: scores on this machine were lower today than when the 54 / 56 / 53 baseline was taken, for live as well, so live and preview were run side by side (same minutes). Medians live → preview: home 44 → 45, collection 49 → 46, product 42 → 45. The preview link adds a redirect that live does not have; with the theme cookie set first and no redirect, collection reads 47 → 53. Verdict: not worse.
+- Before/after images from the real preview are in `rebuild/pairs-preview/`.
+

@@ -1,0 +1,25 @@
+== iphone
+PASS button shows the price — Add to basket · Rs 12,999
+PASS stock line present — Only 3 left
+PASS flavour label updates — Size: 30 Servings | Flavour: Grape
+PASS main image follows the flavour — clean-c-39993864913150.webp → clean-cb-39096741232894.webp
+PASS sticky thumbnail follows the flavour — eseential.png → EssentialPre-WorkoutbyRAWfromSportsNutritionHub_1.png
+PASS sticky text names the flavour — RAW Essential Pre-Workout 30 Servings · GrapeRs 12,999
+PASS price and button stay in step — Rs 12,999 / Add to basket · Rs 12,999
+PASS URL carries the variant — ?variant=46336759824638
+PASS sold-out flavour: stock line — Sold out
+PASS sold-out flavour: button disabled, reads Sold out — Sold out
+PASS sold-out flavour: restock link, no quantity, no Buy it now — [true,true,true]
+PASS sold-out flavour: sticky button — Sold out
+PASS sticky hidden while the main button is in view
+PASS sticky shown after the main button scrolls away
+PASS sticky sits at the bottom (phone) — top 780 headerBottom 57 bottomGap 0
+PASS sticky hidden at the page end
+PASS accordions all closed on load — Description · How to use · Delivery & returns · Key Benefits · About the brand
+PASS an accordion opens on tap
+PASS accordion order follows the brief
+FAIL only the planned sections show — main > product_details > reviews > related > snh_faq > snh_why > snh_tiktok > snh_articles
+PASS "Complete your routine" has up to 4 cards — Complete your routine × 4
+PASS no eyebrows, no italic headings — 0/0
+PASS no sideways scroll
+PASS no console errors

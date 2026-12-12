@@ -8,7 +8,7 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
 | 0.1 | Branch `rebuild/storefront-v3` created from `feat/theme-v2` and pushed | PASS | pushed to origin |
-| 0.2 | Branch connected to Shopify as a NEW UNPUBLISHED theme | BLOCKED | 3 attempts, see REBUILD-DECISIONS.md D1. Needs Pabasara: connect the branch in Shopify admin. |
+| 0.2 | Branch connected to Shopify as a NEW UNPUBLISHED theme | PASS | Connected by Pabasara as theme 191605997822 through branch preview/storefront-v3 (theme folders only; the full branch is over Shopify's 50 MB limit). D18 |
 | 0.3 | Skills loaded (Shopify editing-themes; frontend-design) | PASS | editing-themes loaded; no frontend-design skill exists in this session (D2) |
 | 0.4 | `reference-safecourt.md` written from the two PDFs | PASS | docs/golive/reference-safecourt.md |
 | 0.5 | `reference-snh-core.md` written, tokens pulled from CSS | PASS | docs/golive/reference-snh-core.md |
@@ -73,8 +73,8 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
 | 6.1 | Critique → fix → re-shoot per part, before/after pairs saved | PASS | rebuild/CRITIQUE.md (rounds per part) + 10 pairs in rebuild/pairs/ |
-| 6.2 | Lighthouse on the preview theme not worse than live | BLOCKED | No preview theme (0.2, D1: API token has no theme scope; themeDuplicate and themeCreate refused; the other connector is a different store). Live baseline is recorded in 0.7; the after-run needs the theme ID |
-| 6.3 | Merge to `feat/theme-v2` in 4 steps with live checks | BLOCKED | Not merged on purpose (D15): the branch has never been rendered by Shopify itself, and 6.2 cannot be shown. feat/theme-v2 is untouched |
+| 6.2 | Lighthouse on the preview theme not worse than live | PASS | see 8.11 |
+| 6.3 | Merge to `feat/theme-v2` in 4 steps with live checks | WAITING for Pabasara's go | Not merged on purpose (D15): the branch has never been rendered by Shopify itself, and 6.2 cannot be shown. feat/theme-v2 is untouched |
 | 6.4 | Report (12 lines) + screenshots sent | PASS | Report and screenshots sent in the session |
 
 ## 7. Import fix and feature restore (12 Dec, second brief)
@@ -89,6 +89,23 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 | 7.7 | Feature inventory, everything missing restored | PASS | docs/golive/FEATURE-RESTORE.md |
 | 7.8 | Rig check at 390 and 1440 on the 5 products; basket re-test | PASS | sideways scroll 0, console errors 0, broken images 0; basket 47/47. rebuild/after/restore/restore-facts.txt |
 
+## 8. Real preview pass (12 Dec, third brief). Theme 191605997822, branch preview/storefront-v3
+| # | Item | Status | Evidence / note |
+|---|------|--------|-----------------|
+| 8.1 | Preview theme active in the checks (theme ID read from the page) | PASS | every run asserts Shopify.theme.id = 191605997822, role unpublished |
+| 8.2 | 8 pages × 5 browsers on the real preview (home, 3 collections, search, product, sign-in, basket page) | PASS | sideways scroll 0 everywhere; own console errors 0 (only Klaviyo, TikTok, Clarity, Google sign-in noise). rebuild/after/preview/real-p5-*.txt |
+| 8.3 | 5 products × 5 browsers (Critical Whey 2KG, Creatine, Essential Pre-Workout, Strength & Skin Duo, sold-out Critical Greens) | PASS | compare table renders for real (2 columns on phones, 3 on desktop; none on the bundle), restock link on sold-out, bundle block, pickup line, points line, all restored parts. real-r5-*.txt |
+| 8.4 | Product page behaviour × 5 browsers (flavour change, sold-out flavour, sticky bar, accordions) | PASS | 22 to 24 checks pass per browser; the one FAIL line is the old test expectation of the cut-down section list (D18) |
+| 8.5 | "Only X left" line | PASS | "Only 3 left" on Essential Pre-Workout |
+| 8.6 | Stats band, "Frequently bought together" | PASS (nothing to show) | sections are on; 0 of 279 products have custom.stats or complementary products, so Shopify renders nothing. For Pabasara 10 |
+| 8.7 | Add-on toggle (SiS Hydro Tablets, Creatine) | PASS after fix | was hidden on the preview; fixed in the commit logged in WRITE-LOG; now shows, button goes Rs 3,999 → Rs 4,998 when on |
+| 8.8 | Compare table content | PASS after fix | "3.2g" no longer cut to "3"; "NUTRITION Essential Pre-Workout" now "Essential Pre-Workout" |
+| 8.9 | Styles inside Liquid files (collections, search, basket page) | PASS | text sizes off the scale: 0 on those pages; left: Elite card and third-party widgets |
+| 8.10 | Basket drawer on the real preview, real basket | PASS on iPhone, others BLOCKED | iPhone WebKit: empty, 1 item, free delivery unlocked all pass (22 checks) with a real basket. Then the store answered HTTP 429 (rate limit) to basket calls and page loads, twice, so the remaining states and the other 4 browsers were not re-run on the preview (rule: stop on 429). Same basket files passed 47/47 in the rig (7.8). Basket page (empty) passed in all 5 browsers (8.2) |
+| 8.11 | Lighthouse mobile, preview vs live | PASS | Same machine, same minutes, 3 runs each, median, live → preview: home 44 → 45, collection 49 → 46 with the preview link's redirect and 47 → 53 without it, product 42 → 45. (The machine scores lower today than at the 54 / 56 / 53 baseline, for live too, so live was re-run alongside.) rebuild/after/preview/lighthouse-live-vs-preview.txt |
+| 8.11b | Product count beside the collection heading (desktop) | PASS after fix | was cut with the eyebrows; back as plain text |
+| 8.12 | Merge | WAITING | stopped before merging on purpose; waits for Pabasara's go |
+
 ## For Pabasara
 1. Connect branch `rebuild/storefront-v3` as an unpublished theme: Shopify admin → Online Store → Themes → Add theme → Connect from GitHub → boipbx/snh-theme → `rebuild/storefront-v3`. Send the theme ID (the number in the preview link). Do not publish it. This unblocks 0.2, 6.2 (Lighthouse after) and 6.3 (the 4-step merge).
 2. The live basket bug ("Rs 0 away", "NaN points", Rs 0 line) is still on the live site. The fix is one small commit (53806d4) and can go live on its own if you say so.
@@ -99,3 +116,7 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 7. (Done 12 Dec) All product page sections and the compare table are back on.
 8. Theme check lists 97 errors in old files that are the same on live (80 images without width/height, 12 references to files that do not exist, 5 missing translation keys, 1 blocking script). None blocks the import. Say if you want them fixed; it needs the preview theme to check each page.
 9. The brief mentions 18 product templates; the repo has 16 on both branches.
+10. `custom.stats` and "complementary products" are empty on all 279 active products, so the stats band and "Frequently bought together" show nothing (on live too). Filling them is product data, your call.
+11. `templates/page.contact.json` did not import into the preview theme ("Setting 'html' can't include Liquid syntax"). The same file is on live. Left alone as told; the contact page on the preview uses the default page template until this is fixed.
+12. The store rate-limits automated visits (HTTP 429) after a long test run. Basket states on the preview were checked with a real basket on iPhone only; please tap through the basket once on your own phone and desktop (add, change quantity, remove, bundle offer). Never needed: checkout.
+13. "Goes well with" on the product page uses its own small card (name, price, reason, add button), not the main product card. It is the live widget, restyled. Say if you want it switched to the main card.
