@@ -227,10 +227,15 @@
       var mainBtn = root.querySelector('[data-sp-add]');
       adBox.hidden = !!(mainBtn && mainBtn.disabled);
     }
+    /* the rules and lists it needs can still be loading at first idle time: when nothing comes back, ask again
+       (3 more times, 1.5s apart) instead of leaving the add-on hidden for the whole visit */
+    var addonTries = 0;
+    function addonAgain() { if (addonTries++ < 3) setTimeout(function () { adBox.__asked = false; loadAddon(); }, 1500); }
     function loadAddon() {
-      if (!adBox || adBox.__asked || !window.SNHCart || !window.SNHCart.addon) return;
+      if (!adBox || adBox.__asked) return;
+      if (!window.SNHCart || !window.SNHCart.addon) { addonAgain(); return; }
       adBox.__asked = true;
-      window.SNHCart.addon(adBox.getAttribute('data-handle')).then(drawAddon).catch(function () {});
+      window.SNHCart.addon(adBox.getAttribute('data-handle')).then(function (p) { if (p && p.vid) drawAddon(p); else addonAgain(); }).catch(addonAgain);
     }
     if (adBox) {
       var idleA = window.requestIdleCallback || function (f) { return setTimeout(f, 900); };
