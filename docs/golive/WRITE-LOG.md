@@ -1231,3 +1231,11 @@ Checklist: `docs/golive/MEGA-FIX-CHECKLIST.md`. Evidence: `docs/golive/mega-fix/
 | - | Admin product media / variants / clean_images | RAW Essential Pre-Workout | - | **no write**: no real Winter Berry photo exists (see `winterberry-fix/README.md`) | - |
 | 8 Dec | push bac0cf0 | backup only | - | - | - |
 | 8 Dec | push d70be34 | `snh-product.js` + `.sp-nophoto` CSS: "Photo shows another flavour" label removed | label on variants without a photo | main image, no label | `git revert d70be34` |
+
+## 12 Dec 2026 — Storefront rebuild (branch `rebuild/storefront-v3`, NOT live)
+
+All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is untouched. Revert any one with `git revert <hash>` on the branch. No Shopify data was written.
+
+| Commit | What | Revert |
+|---|---|---|
+| fd32e37 | Checklist and decisions log | `git revert fd32e37` |

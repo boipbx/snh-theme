@@ -1394,7 +1394,6 @@ a.hs__pts:hover { color: var(--white); }
 
 /* ---------- R5 · product card (one card everywhere) ---------- */
 .v-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-product-card.card { display: flex; flex-direction: column; min-width: 0; height: 100%; color: var(--ink); text-align: left; }
 .card__media { position: relative; }
 .card__tile { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--v-radius, 14px); background: #F5F2EC; }
 .card__img { position: absolute; inset: 0; display: block; transition: opacity 320ms var(--ease), transform 420ms var(--ease); }
@@ -1864,70 +1863,6 @@ body { line-height: 1.5; }
 
 /* ---------- product card (Round 11): your old card (OLD-COMPONENTS.md §1) in v2 type and spacing ----------
    bordered card · inset 1:1 tile · fixed-height text rows so a row of cards lines up */
-.pc { height: 100%; border: 1px solid #ECE6DD; border-radius: 12px; background: var(--white); overflow: hidden; transition: border-color 600ms var(--ease), box-shadow 700ms var(--ease), transform 700ms var(--ease); }
-.pc:hover { border-color: rgba(23, 19, 15, .16); transform: translateY(-3px); box-shadow: 0 16px 38px rgba(23, 19, 15, .08); }
-.pc__frame { position: relative; padding: 8px 8px 0; }
-.pc .card__tile { border-radius: 8px; }
-.pc:hover .card__img { transform: scale(1.04); }
-.pc__badge { position: absolute; top: 16px; left: 16px; z-index: 3; display: inline-flex; align-items: center; height: 28px; max-width: calc(100% - 32px); padding: 0 12px; border-radius: var(--pill); background: #C02A1B; color: var(--white); font: 600 12px/1.1 var(--sans); white-space: nowrap; }
-.pc__badge--note { background: var(--ink); }
-.pc__status { position: absolute; top: 16px; right: 16px; z-index: 3; display: grid; justify-items: end; gap: 4px; margin: 0; padding: 0; list-style: none; pointer-events: none; }
-.pc__st { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: var(--pill); background: rgba(23, 19, 15, .86); color: var(--white); font: 600 12px/1.1 var(--sans); }
-.pc__st--sold-out { background: var(--white); color: var(--grey-1); box-shadow: inset 0 0 0 1px var(--line); }
-.pc__chip { position: absolute; left: 16px; bottom: 8px; z-index: 3; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: var(--pill); background: rgba(255, 255, 255, .94); color: var(--ink); font: 500 12px/1.1 var(--sans); box-shadow: 0 1px 2px rgba(14, 14, 14, .08); pointer-events: none; }
-.pc__peek { position: absolute; right: 16px; bottom: 8px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(23, 19, 15, .1); border-radius: 50%; background: rgba(255, 255, 255, .94); color: var(--ink); cursor: pointer; box-shadow: 0 3px 12px rgba(23, 19, 15, .08); transition: transform var(--t) var(--ease), border-color var(--t) var(--ease); }
-.pc__peek:hover { transform: scale(1.06); border-color: rgba(23, 19, 15, .25); }
-.pc__peek svg { width: 16px; height: 16px; }
-.pc__body { display: flex; flex-direction: column; flex: 1; padding: 16px 16px 16px; }
-.pc__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 18px; }
-.pc__brand { min-width: 0; overflow: hidden; font: 600 12px/1.5 var(--sans); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; color: var(--grey-2); }
-.pc__rating { flex: none; display: inline-flex; align-items: center; gap: 4px; font: 600 12px/1.5 var(--sans); color: var(--ink); }
-.pc__star { color: #F2A93B; font-size: 13px; line-height: 1.1; }
-.pc__count { font-weight: 400; color: var(--grey-2); }
-.pc__name { height: 48px; margin: 8px 0 0; overflow: hidden; font: 600 16px/1.5 var(--sans); letter-spacing: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-wrap: pretty; }
-.pc__name a { color: inherit; }
-.pc__name a:hover { color: var(--v-accent); }
-.pc__sub { height: 20px; margin-top: 4px; overflow: hidden; font: 400 13px/1.5 var(--sans); white-space: nowrap; text-overflow: ellipsis; color: var(--grey-2); }
-.pc__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 16px; }
-.pc__price { display: inline-flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 44px; padding: 4px 16px; border-radius: 22px; background: #F2EEE7; }
-.pc__now { font: 600 16px/1.1 var(--sans); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.pc__from { font-weight: 400; font-size: 12px; color: var(--grey-2); }
-.pc__was { font: 400 12px/1.5 var(--sans); color: var(--grey-2); white-space: nowrap; }
-.pc__price--sale { background: rgba(192, 42, 27, .06); }
-.pc__price--sale .pc__now { color: #C02A1B; }
-.pc__add { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 6px 0 16px; border: 0; border-radius: var(--pill); background: var(--ink); color: var(--white); font: 600 14px/1.1 var(--sans); cursor: pointer; white-space: nowrap; transition: background-color var(--t) var(--ease); }
-.pc__add:hover { background: var(--v-accent); }
-.pc__add.is-added { background: #157A3A; }
-.pc__dot { display: block; width: 32px; height: 32px; border-radius: 50%; background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c0c0d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12m-5-5 5 5-5 5'/%3E%3C/svg%3E") center / 16px no-repeat; transition: transform var(--t) var(--ease); }
-.pc__add:hover .pc__dot { transform: translateX(2px); }
-.pc__sold { flex: none; display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: var(--pill); background: #F2EEE7; color: var(--grey-1); font: 600 14px/1.1 var(--sans); }
-.pc__koko { margin-top: 8px; font: 400 12px/1.5 var(--sans); color: var(--grey-2); }
-.pc__kk { display: inline-block; vertical-align: middle; height: 14px; width: auto; margin-top: -2px; }
-.pc__earn { display: block; margin-top: 12px; padding-top: 12px; border-top: 1px solid #ECE6DD; font: 400 12px/1.5 var(--sans); color: var(--grey-2); }
-.pc__earn strong { font-weight: 600; color: var(--v-accent); }
-a.pc__earn:hover strong { text-decoration: underline; text-underline-offset: 4px; }
-.pc--out { opacity: .72; }
-@container (max-width: 240px) { .pc__foot { flex-direction: column; align-items: stretch; } }
-.pc { container-type: inline-size; }
-@media (max-width: 767px) {
-  .pc, .pc:hover { transform: none; box-shadow: none; }
-  .pc__frame { padding: 6px 6px 0; }
-  .pc__badge, .pc__status { top: 12px; }
-  .pc__badge { left: 12px; height: 24px; padding: 0 8px; }
-  .pc__status { right: 12px; }
-  .pc__chip { left: 12px; }
-  .pc__peek { right: 12px; width: 32px; height: 32px; }
-  .pc__body { padding: 12px 12px 12px; }
-  .pc__name { height: 42px; font-size: 14px; }
-  .pc__sub { font-size: 12px; height: 18px; }
-  .pc__foot { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 12px; }
-  .pc__price { min-height: 40px; padding: 4px 12px; border-radius: 20px; }
-  .pc__add { justify-content: space-between; height: 40px; padding: 0 4px 0 14px; font-size: 13px; }
-  .pc__dot { width: 30px; height: 30px; background-size: 14px; }
-  .pc__sold { justify-content: center; height: 40px; }
-  .pc__earn { margin-top: 8px; padding-top: 8px; }
-}
-@media (prefers-reduced-motion: reduce) { .pc, .pc:hover { transition: none; transform: none; } .pc:hover .card__img { transform: none; } }
 
 /* Collection grid (Round 11): cards ordered by position so guide tiles land after rows 3, 5, then every 4 rows at
    2 / 3 / 4 columns (orders computed in sections/main-collection) */
@@ -2046,54 +1981,8 @@ a.hs__pts:hover .hs__pts-t { color: #FFF2E6; }
 
 /* Round 13: compact product card (snippets/snh-v2-card). Rows: brand · rating / name (2 lines) / meta / price +
    compare-at with Koko under it. Quick add is the round "+" on the image; points show on desktop hover only. */
-.pc__peek { display: none; }
-.pc__plus { position: absolute; right: 16px; bottom: 8px; z-index: 3; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--white); cursor: pointer; box-shadow: 0 4px 12px rgba(12, 12, 13, .18); transition: background-color var(--t) var(--ease), transform var(--t) var(--ease); }
-.pc__plus svg { width: 18px; height: 18px; }
-.pc__plus:hover { background: var(--v-accent); transform: scale(1.06); }
-.pc__plus.is-busy, .pc__plus[aria-busy="true"] { opacity: .6; }
-.pc__plus.is-added { background: #157A3A; }
-.pc__body { padding: 12px 16px 16px; }
-.pc__top { height: 18px; }
-.pc__brand { letter-spacing: .04em; }
-.pc__name { height: 48px; margin-top: 6px; }
-.pc__sub { height: 20px; margin-top: 2px; white-space: normal; text-overflow: clip; overflow: hidden; }
-.pc__per { white-space: nowrap; }
-.pc__foot { display: grid; justify-items: start; text-align: left; gap: 2px; margin-top: auto; padding-top: 12px; }
-.pc__price { flex-direction: row; justify-content: flex-start; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-height: 0; padding: 0; border-radius: 0; background: none; }
-.pc__price--sale { background: none; }
-.pc__now { font: 700 18px/1.3 var(--sans); }
-.pc__koko { height: 18px; margin: 0; overflow: hidden; font: 400 12px/1.5 var(--sans); white-space: nowrap; text-overflow: clip; color: var(--grey-2); }
-.pc__koko--out { font-weight: 600; color: var(--grey-1); }
-.pc__kk { letter-spacing: 0; }
-.pc__earn { max-height: 0; margin-top: 0; padding-top: 0; border-top: 0; overflow: hidden; opacity: 0; transition: max-height 300ms var(--ease), opacity 300ms var(--ease), margin 300ms var(--ease), padding 300ms var(--ease); }
-@media (hover: hover) and (min-width: 768px) {
-  .pc:hover .pc__earn, .pc:focus-within .pc__earn { max-height: 40px; margin-top: 8px; padding-top: 8px; border-top: 1px solid #ECE6DD; opacity: 1; }
-}
-@media (max-width: 767px) {
-  .pc__plus { right: 12px; width: 36px; height: 36px; }
-  .pc__body { padding: 10px 12px 12px; }
-  .pc__top { height: 16px; }
-  .pc__brand { font-size: 11px; letter-spacing: .04em; }
-  .pc__rating { font-size: 11px; gap: 2px; }
-  .pc__name { height: 42px; margin-top: 4px; }
-  .pc__sub { height: 36px; font-size: 12px; line-height: 1.5; }
-  .pc__foot { padding-top: 8px; }
-  .pc__now { font-size: 16px; }
-  .pc__koko { font-size: 11px; height: 17px; }
-  .pc__earn { display: none; }
-}
-/* names / brands are word-clamped by assets/snh-v2.js (fitCard); the CSS clamp stays as the no-JS fallback */
-.pc--tight .pc__count { display: none; }
-.pc__brand { text-overflow: ellipsis; } /* audit: a single long brand word at 320px ends in … instead of being cut mid-letter */
+/* names / brands are word-clamped by assets/snh-v2.js (fitCard); the CSS clamp stays as the no-JS fallback */ /* audit: a single long brand word at 320px ends in … instead of being cut mid-letter */
 /* Round 13 audit: the compact card on the type scale (sizes 12+, letter-spacing 0 / .06 / .12em, line-height 1.1 / 1.5) */
-.pc__brand { letter-spacing: .04em; }
-.pc__now { line-height: 1.1; }
-@media (max-width: 767px) {
-  .pc__brand { font-size: 12px; letter-spacing: 0; }
-  .pc__rating { font-size: 12px; }
-  .pc__koko { font-size: 12px; height: 18px; }
-  .pc__koko .pc__with { display: none; }
-}
 
 /* Round 14: SNH quick-buy sheet (assets/snh-quick.js) — bottom sheet on phones, centred card on desktop */
 .sqb { width: min(480px, 100vw); max-width: 100vw; max-height: 90vh; margin: auto; padding: 0; border: 0; border-radius: 20px; background: var(--white); color: var(--ink); font-family: var(--sans); box-shadow: 0 24px 60px rgba(12, 12, 13, .24); }
@@ -2188,26 +2077,7 @@ img.snh-koko { display: inline-block; width: auto; vertical-align: middle; margi
 
 /* Round 15: product card contrast. Warm tile edge to edge (pack shot on #F5F2EC), white body under a hairline,
    bold ink price, compare-at struck grey + the saving in orange, black quick-add. Structure unchanged. */
-.pc { border-color: #E3DCD0; background: #fff; }
-.pc:hover { border-color: #D6CDBE; box-shadow: 0 14px 32px -10px rgba(14, 14, 14, .18); }
-.pc__frame { padding: 0; }
-.pc .card__tile { border-radius: 0; background: #F5F2EC; }
-.pc .card__tile::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: #E3DCD0; }
-.pc__badge, .pc__status { top: 12px; }
-.pc__badge { left: 12px; }
-.pc__status { right: 12px; }
-.pc__chip { left: 12px; bottom: 12px; }
-.pc__plus { right: 12px; bottom: 12px; background: #0E0E0E; box-shadow: 0 6px 16px -6px rgba(14, 14, 14, .45); }
-.pc__brand { color: #5C574F; }
-.pc__now, .pc__price--sale .pc__now { font-weight: 700; font-size: 20px; color: #0E0E0E; }
-.pc__was { color: #6B665E; }
-.pc__save { font: 600 12px/1.5 var(--sans); color: #BF4512; white-space: nowrap; }
-@media (max-width: 767px) {
-  .pc__now, .pc__price--sale .pc__now { font-size: 18px; }
-  .pc__plus { right: 10px; bottom: 10px; }
-}
 /* on cream sections the tile would match the page: a touch deeper so the card reads as a card */
-.v-section--cream .pc .card__tile { background: #ECE5D9; }
 
 /* ---------- Round 15: the SNH Elite card (snippets/snh-elite-card). One static design, any size: text scales with the
    card width (container units, never under 12px). No tilt, rotation or 3D. Hover (desktop): a subtle sheen. ---------- */
@@ -2297,7 +2167,6 @@ img.snh-koko { display: inline-block; width: auto; vertical-align: middle; margi
   .app__hero--cards .rwd__p { font-size: 15px; line-height: 1.45; }
   .app__hero--cards .rwd .rwd__btn { margin-top: 6px; }
 }
-}
 
 /* card text always takes the tier ink (the account app and pages colour p / strong / dd / a) */
 .elc .elc__face :is(p, span, strong, em, dt, dd, a, small) { color: inherit !important; }
@@ -2313,7 +2182,7 @@ img.snh-koko { display: inline-block; width: auto; vertical-align: middle; margi
 
 /* Round 16: the Koko logo is an inline mark on the text baseline, never a hero (any img rule elsewhere can't grow it) */
 img.snh-koko { max-height: 20px !important; width: auto !important; max-width: none !important; object-fit: contain; vertical-align: -0.2em; margin-top: 0; }
-.pc__koko img.snh-koko, .sft__koko img.snh-koko, .sqb__koko img.snh-koko, .hpc__koko img.snh-koko { max-height: 16px !important; }
+.sft__koko img.snh-koko, .sqb__koko img.snh-koko, .hpc__koko img.snh-koko { max-height: 16px !important; }
 /* the shadow turns with the card (it sat on the non-rotating box and showed as a pale slab mid-flip) */
 .elc { box-shadow: none; }
 .elc__face { box-shadow: 0 18px 40px -18px rgba(14, 14, 14, .55), 0 2px 6px rgba(14, 14, 14, .12); }
@@ -2436,14 +2305,9 @@ html.qzb-open, html.qzb-open body { overflow: hidden; }
    only darkens 3 %, no colour cast), grey studio shots still tint the tile to their sampled grey (snh-v2.js), and
    hover is a soft shadow + 3 px lift only: no image zoom, swap, filter or background change. */
 :root { --snh-tile: #F7F7F7; }
-.card__tile, .pc .card__tile, .v-section--cream .pc .card__tile { background: var(--snh-tile); }
-.card__img, .pc:hover .card__img, .card:hover .card__img { transform: none; transition: none; filter: none; opacity: 1; }
+.card__tile { background: var(--snh-tile); }
+.card__img, .card:hover .card__img { transform: none; transition: none; filter: none; opacity: 1; }
 .card__img--alt { display: none; }
-.pc { transition: box-shadow 260ms var(--ease), transform 260ms var(--ease), border-color 260ms var(--ease); }
-.pc:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -12px rgba(14, 14, 14, .22); }
-.pc .card__tile::after { background: #E7E7E7; }
-@media (hover: none), (max-width: 767px) { .pc:hover { transform: none; box-shadow: none; } }
-@media (prefers-reduced-motion: reduce) { .pc, .pc:hover { transform: none; transition: none; } }
 
 /* Round 19 #8: SNH standard band background video (snippets/snh-bg-video) */
 .sbx--video { position: relative; isolation: isolate; overflow: hidden; }
@@ -2490,9 +2354,6 @@ html.qzb-open, html.qzb-open body { overflow: hidden; }
 .acp__prog--shk .shk { --shk-h: 64px; }
 .acp__prog--shk .acp__next { margin: 0; }
 /* Round 20: sitewide offer highlight (assets/snh-campaigns.js sets html[data-offer] and --offer-label while it's live) */
-html[data-offer] .pc__frame::after { content: var(--offer-label); position: absolute; left: 16px; bottom: 10px; z-index: 3; display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: var(--pill); background: var(--orange, #BF4512); color: #fff; font: 700 12px/1 var(--sans); letter-spacing: .01em; pointer-events: none; box-shadow: 0 2px 8px rgba(14, 14, 14, .18); }
-@media (max-width: 749px) { html[data-offer] .pc__frame::after { left: 10px; bottom: 8px; height: 22px; padding: 0 8px; font-size: 11px; } }
-html[data-offer] .pc--out .pc__frame::after { display: none; }
 /* audit: the search page's submit icon gets a 44px tap area */
 .main-search-form .search-input button[type="submit"] { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
 /* audit (320–480px): the orange announcement ends in … instead of being cut on both sides */
@@ -2615,20 +2476,11 @@ html[data-offer] .pc--out .pc__frame::after { display: none; }
 .nf__search button { flex: none; }
 
 /* 11 Nov: pills on product photos — squarer corners, a softer see-through red for savings, flavour count in black */
-.pc__badge { border-radius: 6px; background: rgba(192, 42, 27, .86); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 2px 8px rgba(120, 20, 10, .14); }
-.pc__badge--note { background: rgba(14, 14, 14, .82); }
-.pc__chip { border-radius: 6px !important; background: rgba(14, 14, 14, .86) !important; color: #fff !important; border: 0 !important; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.pc__st { border-radius: 6px !important; }
-.pc__save { border-radius: 4px; }
 
 /* 11 Nov (rev): rounded cards again (16px, image tile follows the top corners), and Informed Sport as a small round
    logo in the TOP-RIGHT corner (the save / flavour badges keep the left side). Yellow disc + black mark on the light
    product tiles so it reads at a glance; white disc where the card sits on a dark band. */
-.pc { border-radius: 16px; }
-.pc .card__tile { border-radius: 16px 16px 0 0 !important; }
 /* product name: bigger and bolder */
-.pc__name { height: auto; min-height: 2.6em; font: 700 17px/1.3 var(--sans); letter-spacing: -.01em; }
-@media (max-width: 767px) { .pc__name { font-size: 15.5px; } }
 
 /* 11 Nov: SiS trust badges as full pills at every width, with a clearer edge. */
 .tbadge { border-radius: 999px !important; border: 1.5px solid rgba(255, 255, 255, .5); background: rgba(14, 14, 14, .62); box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .08); }
@@ -2687,9 +2539,6 @@ html[data-offer] .pc--out .pc__frame::after { display: none; }
 
 /* 14 Nov: Sunday ONLINE SiS deal — "−15% online today" on SiS cards, Sundays only (html[data-sun-deal] is set by the
    inline loader in layout/theme.liquid from the Asia/Colombo weekday). Sits bottom-left, above the flavours chip. */
-html[data-sun-deal] .pc--sis:not(.pc--out) .pc__frame::after { content: "−15% online today"; position: absolute; left: 12px; bottom: 12px; z-index: 3; display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 6px; background: #B4410F; color: #fff; font: 700 12px/1 var(--sans); pointer-events: none; }
-html[data-sun-deal] .pc--sis:not(.pc--out) .pc__frame:has(.pc__chip)::after { bottom: 44px; }
-@media (max-width: 749px) { html[data-sun-deal] .pc--sis:not(.pc--out) .pc__frame::after { left: 8px; bottom: 10px; height: 22px; padding: 0 5px; font-size: 12px; letter-spacing: -.02em; } html[data-sun-deal] .pc--sis:not(.pc--out) .pc__frame:has(.pc__chip)::after { bottom: 38px; } }
 
 /* ===================== 14 Nov polish round: shared tokens + phone declutter =====================
    One spacing scale, one card radius, one motion speed; applied through shared classes, not per page. */
@@ -2698,13 +2547,7 @@ html[data-sun-deal] .pc--sis:not(.pc--out) .pc__frame:has(.pc__chip)::after { bo
 
 /* phones: no text under 13px. Every small meta label shares this floor (the cart-count bubble is a number badge, not text). */
 @media (max-width: 749px) {
-  .pc__brand, .pc__sub, .pc__per, .pc__koko, .pc__chip, .pc__count, .pc__badge, .pc__st, .pc__was, .pc__save, .pc__from,
-  .hpc__brand, .hpc__koko, .hs__n, .eyebrow, .announce__item, .announce__item b, .mqd__link, .sbx__title, .v-badge, .ttv__by, .igr__handle,
-  .elc__tier, .elc__lbl, .elc__link, .elc dt, .elc dd, .snh-opt__n, .colhero__count, .art-tile__eb, .post__cat, .snh-article-category,
-  .sp-count, .sp-pillstate, .sp-info, .pua__how, .sp-head__k, .save, .cmpx__ot, .cmpx__os, .cmpx__tag, .cmpx__brand, .cmpx__lbl,
-  .scd__count, .sfree__th, .sline__brand, .sbo__short, .sbo__go, .how__n, .ep2__calc-fine, .qz__lvl,
-  .sp small, .scp small, .scd small, .ftr h3, footer h3, .sbo b, .sbo span, .sp-head .sp-head__k, .elc .elc__lbl, .scp small, .scd small, .sline small,
-  form.snh-bar-form .snh-opt__n, [class*="cmpx__"], .ttv .ttv__by, .how .how__n, .snh-article-category { font-size: 13px !important; }
+  .hpc__brand, .hpc__koko, .hs__n, .eyebrow, .announce__item, .announce__item b, .mqd__link, .sbx__title, .v-badge, .ttv__by, .igr__handle, .elc__tier, .elc__lbl, .elc__link, .elc dt, .elc dd, .snh-opt__n, .colhero__count, .art-tile__eb, .post__cat, .snh-article-category, .sp-count, .sp-pillstate, .sp-info, .pua__how, .sp-head__k, .save, .cmpx__ot, .cmpx__os, .cmpx__tag, .cmpx__brand, .cmpx__lbl, .scd__count, .sfree__th, .sline__brand, .sbo__short, .sbo__go, .how__n, .ep2__calc-fine, .qz__lvl, .sp small, .scp small, .scd small, .ftr h3, footer h3, .sbo b, .sbo span, .sp-head .sp-head__k, .elc .elc__lbl, .scp small, .scd small, .sline small, form.snh-bar-form .snh-opt__n, [class*="cmpx__"], .ttv .ttv__by, .how .how__n, .snh-article-category { font-size: 13px !important; }
   /* forms: 44px tap targets everywhere */
   .v2 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]), .v2 select,
   .main-search-form input[type="search"], .main-search-form input[name="q"], .snh-drop__find, .snh-bar-form .field input { min-height: 44px; }

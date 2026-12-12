@@ -54,8 +54,6 @@
 .biz-tile__p { padding-inline: 14px; font: 400 14px/1.45 var(--sans); color: var(--grey-1, #4A453E); }
 .biz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (min-width: 1024px) { .biz-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
-.pc__foot--req { padding-top: 12px; }
-.pc__req { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; background: #0E0E0E; color: #fff; font: 600 13px/1.2 var(--sans); }
 .biz-copy { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 1024px) { .biz-copy--img { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; } }
 .biz-copy__txt { display: grid; gap: 16px; justify-items: start; max-width: 760px; }

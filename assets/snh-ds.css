@@ -207,3 +207,55 @@ body, body :is(h1, h2, h3, h4, h5, h6, p, a, li, span, div, button, input, selec
 /* section fade-up (assets/snh-design-system.js) */
 .snh-js .snh-reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--ds-sheet) var(--ds-ease), transform var(--ds-sheet) var(--ds-ease); }
 .snh-js .snh-reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- 12. Product card (snippets/snh-v2-card.liquid): image box → name → price row → optional meta line ---------- */
+.pc { position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%; box-sizing: border-box; border: 1px solid var(--ds-line); border-radius: var(--ds-r); background: var(--ds-card); color: var(--ds-ink); text-align: left; overflow: hidden; transition: box-shadow var(--ds-base) var(--ds-ease), transform var(--ds-base) var(--ds-ease); }
+.product-list > .pc { order: var(--o, 0); }
+.pc__media { position: relative; flex: 0 0 auto; aspect-ratio: 1 / 1; background: var(--ds-card); }
+@supports not (aspect-ratio: 1 / 1) { .pc__media { height: 0; padding-top: 100%; } }
+.pc__shot { position: absolute; inset: 0; display: block; }
+.pc .pc__pic { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; padding: 10%; box-sizing: border-box; object-fit: contain; object-position: 50% 50%; transition: opacity var(--ds-fast) var(--ds-ease); }
+.pc .pc__pic--card { padding: 0; }
+.pc .pc__pic--ph { padding: 20%; fill: var(--ds-line-2); }
+.pc--out .pc__pic { opacity: .5; }
+.pc__status { position: absolute; top: var(--ds-2); left: var(--ds-2); z-index: 1; pointer-events: none; }
+.pc__status.ds-chip--quiet { background: var(--ds-card); color: var(--ds-ink); box-shadow: inset 0 0 0 1px var(--ds-line-2); }
+.pc__inf { position: absolute; top: var(--ds-2); right: var(--ds-2); z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #000; pointer-events: none; }
+.pc__inf img { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.pc__add { position: absolute; right: var(--ds-2); bottom: var(--ds-2); z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--ds-accent-fill); color: #fff; cursor: pointer; box-shadow: var(--ds-shadow-1); transition: background-color var(--ds-fast) var(--ds-ease), transform var(--ds-press) var(--ds-ease); }
+.pc__add::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+.pc__add svg { width: 18px; height: 18px; }
+.pc__add:hover { background: var(--ds-accent-press); }
+.pc__add:active { transform: scale(.94); }
+.pc__add[aria-busy="true"], .pc__add:disabled { opacity: .6; pointer-events: none; }
+.pc__body { display: flex; flex-direction: column; flex: 1 1 auto; gap: var(--ds-1); min-width: 0; padding: var(--ds-3); }
+.pc .pc__name { margin: 0; min-height: calc(2 * 20px); font: var(--ds-regular) var(--ds-14)/20px var(--ds-font); letter-spacing: 0; text-transform: none; color: var(--ds-ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.pc .pc__name a { color: inherit; text-decoration: none; }
+.pc .pc__name a::after { content: ""; position: absolute; inset: 0; z-index: 0; }
+.pc__brand { font-weight: var(--ds-medium); }
+.pc .pc__price { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-1) var(--ds-2); margin: 0; min-height: 24px; font: var(--ds-semibold) var(--ds-16)/24px var(--ds-font); color: var(--ds-ink); font-variant-numeric: tabular-nums; }
+.pc__from { font-weight: var(--ds-regular); font-size: var(--ds-12); color: var(--ds-muted); }
+.pc__was { font-weight: var(--ds-regular); font-size: var(--ds-12); color: var(--ds-muted); text-decoration: line-through; }
+.pc__save { height: 20px; padding: 0 var(--ds-2); }
+.pc__price--note { font-weight: var(--ds-medium); font-size: var(--ds-14); color: var(--ds-muted); }
+.pc .pc__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--ds-2); margin: 0; font: var(--ds-regular) var(--ds-12)/16px var(--ds-font); color: var(--ds-muted); }
+.pc__rating { display: inline-flex; align-items: center; gap: 2px; color: var(--ds-ink); font-weight: var(--ds-medium); }
+.pc__star { color: var(--ds-accent); flex: 0 0 auto; }
+.pc__count { font-weight: var(--ds-regular); color: var(--ds-muted); }
+.pc__rating + .pc__opt::before { content: "·"; margin-right: var(--ds-2); }
+@media (hover: hover) and (min-width: 768px) {
+  .pc:hover { border-color: var(--ds-line-2); box-shadow: 0 6px 16px -6px rgba(16, 18, 23, .12); transform: translateY(-2px); }
+}
+@media (min-width: 768px) {
+  .pc__body { padding: var(--ds-4); }
+  .pc .pc__name { font-size: var(--ds-16); line-height: 24px; min-height: 48px; }
+  .pc__inf { width: 40px; height: 40px; }
+  .pc__status, .pc__inf { top: var(--ds-3); }
+  .pc__status { left: var(--ds-3); }
+  .pc__inf, .pc__add { right: var(--ds-3); }
+  .pc__add { bottom: var(--ds-3); }
+}
+@media (prefers-reduced-motion: reduce) { .pc, .pc:hover, .pc__add:active { transform: none; transition: none; } }
+/* bundle photos carry their own ribbon top-right, so the Informed Sport mark sits bottom-left on those cards */
+.pc--bundle .pc__inf { top: auto; right: auto; left: var(--ds-2); bottom: var(--ds-2); }
+@media (min-width: 768px) { .pc--bundle .pc__inf { left: var(--ds-3); bottom: var(--ds-3); } }
