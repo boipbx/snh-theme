@@ -985,9 +985,33 @@
       });
     }).catch(function () {});
   }
+  /* ---------- 12 Dec: the product page's add-on. The same rules as the basket ("what goes with what"), run for a
+     basket that holds just this product: the first pick that is in stock and not already in the basket.
+     Resolves to { vid, handle, name, price, image, url } or null. ---------- */
+  function addon(handle) {
+    var R = window.SNHReco, c = carts[0];
+    if (!R || !R.rules || !c || !handle) return Promise.resolve(null);
+    return Promise.all([prod(handle), json(root + 'cart.js').catch(function () { return { items: [] }; })]).then(function (r) {
+      var p = r[0], cart = r[1]; if (!p) return null;
+      var v = (p.variants || []).filter(function (x) { return x.available; })[0] || (p.variants || [])[0]; if (!v) return null;
+      var one = { items: [{ product_id: p.id, product_title: p.title, product_type: p.type, handle: p.handle, variant_id: v.id, quantity: 1, price: v.price, final_line_price: v.price }], item_count: 1, total_price: v.price };
+      return c.pool(one).then(function (pool) {
+        if (!pool.bars) return null;
+        /* plain pairing rules only: no free-delivery or order-value push on the product page */
+        var d = R.rules(one, pool, Object.assign({}, c.cfg, { threshold: 0, tolerance: 0, aov: 0 }), c.reco || {}, 'drawer');
+        var inCart = {}; (cart.items || []).forEach(function (i) { inCart[i.product_id] = 1; });
+        var ok = (d.items || []).filter(function (x) { return x && x.vid && !x.soldOut && !inCart[x.id] && x.id !== p.id && (x.cat || R.detect(x)) !== 'bundle' && x.price > 0; });
+        /* an add-on is a small extra: at most half the product's price, and one tap (no options to choose) where possible */
+        var small = ok.filter(function (x) { return x.price <= v.price * 0.5; });
+        var pick = small.filter(function (x) { return !x.multi; })[0] || small[0];
+        if (!pick) return null;
+        return { vid: pick.vid, handle: pick.handle, name: shortTitle(pick.title, pick.vendor) + (pick.multi && pick.vtitle ? ' · ' + pick.vtitle : ''), price: pick.price, image: img(pick.image, 160), url: pick.url, why: pick.why || '' };
+      });
+    }).catch(function () { return null; });
+  }
   function widgets() { $$('[data-snh-reco]').forEach(widget); }
 
-  window.SNHCart = { offersFor: offersFor, bundleMatch: bundleMatch, bundleBase: bBase, loadBundles: loadBundles, refresh: refreshAll, open: openDrawer, carts: carts, decide: decide, widget: widget, norm: norm };
+  window.SNHCart = { addon: addon, offersFor: offersFor, bundleMatch: bundleMatch, bundleBase: bBase, loadBundles: loadBundles, refresh: refreshAll, open: openDrawer, carts: carts, decide: decide, widget: widget, norm: norm };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   // the widgets wait for idle time (they fetch a few collection lists)
   var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); };

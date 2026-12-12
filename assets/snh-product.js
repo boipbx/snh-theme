@@ -1,5 +1,6 @@
 /* SNH product page (sections/snh-product). Round 6, written from scratch.
-   Gallery (thumbs, swipe, progress, follows the variant), variant change (radios → variant id → URL, then the
+   12 Dec rebuild: arrows on the gallery, "Add to basket · Rs X", the sticky bar's thumbnail follows the variant,
+   the add-on toggle. Gallery (thumbs, swipe, arrows, follows the variant), variant change (radios → variant id → URL, then the
    [data-sp-sync] parts are re-rendered from the section through the Section Rendering API), quantity stepper,
    add to cart through the theme's cart flow (window.V2.add, so the drawer and count refresh), sticky add to cart,
    and the info dialogs. Nothing is moved in the DOM; there are no MutationObservers. */
@@ -45,6 +46,7 @@
     var bar = root.querySelector('[data-sp-progress]');
     var rail = root.querySelector('.sp-rail');
     var count = root.querySelector('[data-sp-count]');
+    var prevB = root.querySelector('[data-sp-prev]'), nextB = root.querySelector('[data-sp-next]');
     var current = 0;
     // 14 Nov: a photo whose own background isn't white (studio grey, lifestyle shot) fills the frame edge to edge on a
     // background of its edge colour, instead of sitting inside a white border. Never cropped: still object-fit contain.
@@ -72,6 +74,8 @@
       thumbs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === i)); });
       if (bar) bar.style.setProperty('--i', i);
       if (count) count.textContent = (i + 1) + ' / ' + slides.length;
+      if (prevB) prevB.disabled = i <= 0;
+      if (nextB) nextB.disabled = i >= slides.length - 1;
       // 14 Nov: info images (nutrition panels etc.) get the whole frame: the counter and brand badge step aside
       var stg = root.querySelector('.sp-stage'), sl = slides[i];
       if (stg && sl) stg.classList.toggle('is-info', sl.classList.contains('sp-slide--info'));
@@ -92,6 +96,8 @@
       mark(i);
     }
     thumbs.forEach(function (t) { t.addEventListener('click', function () { go(+t.getAttribute('data-sp-thumb')); }); });
+    if (prevB) prevB.addEventListener('click', function () { go(current - 1); });
+    if (nextB) nextB.addEventListener('click', function () { go(current + 1); });
     if (list) {
       var raf;
       list.addEventListener('scroll', function () {
@@ -141,7 +147,7 @@
       history.replaceState(null, '', url);
       showMedia(variant.media);
       /* immediate state for the buttons; the rest arrives with the re-render */
-      setAvailable(variant.available);
+      setAvailable(variant.available, variant);
       if (pending) pending.abort();
       pending = new AbortController();
       fetch(url + '&section_id=' + sid, { signal: pending.signal })
@@ -162,14 +168,30 @@
             el.innerHTML = fresh.innerHTML;
             if (fresh.hasAttribute('disabled')) el.setAttribute('disabled', ''); else el.removeAttribute('disabled');
           });
+          label();
           document.dispatchEvent(new CustomEvent('variant:change', { detail: { variant: variant } }));
         })
         .catch(function () {});
     }
-    function setAvailable(ok) {
+    function rs(cents) { return 'Rs ' + Math.round(Number(cents || 0) / 100).toLocaleString('en-US'); }
+    /* the main button reads "Add to basket · Rs X": X = the variant's price, plus the add-on when its switch is on */
+    var addon = null, addonOn = false, curPrice = null;
+    function label() {
+      var b = root.querySelector('[data-sp-add]'); if (!b || b.disabled) return;
+      if (curPrice == null) curPrice = +b.getAttribute('data-price') || 0;
+      var total = curPrice + (addon && addonOn ? addon.price : 0);
+      b.textContent = (b.getAttribute('data-label') || 'Add to basket') + (total > 0 ? ' · ' + rs(total) : '');
+    }
+    function setAvailable(ok, variant) {
+      if (variant && variant.price != null) curPrice = variant.price;
       root.querySelectorAll('[data-sp-add], [data-sp-sync="satc"]').forEach(function (b) { b.disabled = !ok; b.textContent = ok ? (b.getAttribute('data-label') || 'Add to basket') : 'Sold out'; });
+      label();
       var bn = root.querySelector('[data-sp-buynow]');
       if (bn) bn.hidden = !ok;
+      var qb = root.querySelector('[data-sp-qtybox]');
+      if (qb) qb.hidden = !ok;
+      var ad = root.querySelector('[data-sp-addon]');
+      if (ad && addon) ad.hidden = !ok;
     }
     /* purchase options (snippets/snh-v2-purchase-options): one-time or a selling plan → the form's selling_plan */
     function syncPlan(box) {
@@ -218,9 +240,40 @@
       var props = {};
       fd.forEach(function (val, key) { var m = key.match(/^properties\[(.+)\]$/); if (m && val) props[m[1]] = val; });
       if (Object.keys(props).length) item.properties = props;
-      if (window.V2 && window.V2.add) window.V2.add([item], btn);
+      var items = [item];
+      if (addon && addonOn) items.push({ id: addon.vid, quantity: 1 });
+      if (window.V2 && window.V2.add) window.V2.add(items, btn);
       else form.submit();
     });
+
+    /* ---------- add-on: ONE product that goes with this one, from the basket suggestion rules (SNHCart.addon).
+       Image, name, price and a switch; switched on, it is added together with the main product. Hidden when nothing
+       relevant is in stock, when it is already in the basket, or when this variant is sold out. ---------- */
+    var adBox = root.querySelector('[data-sp-addon]');
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function drawAddon(p) {
+      if (!adBox || !p || !p.vid) return;
+      addon = p; addonOn = false;
+      var id = 'sp-addon-' + sid;
+      adBox.innerHTML = '<span class="sp-addon__img">' + (p.image ? '<img src="' + esc(p.image) + '" alt="" width="56" height="56" loading="lazy" data-no-lift>' : '') + '</span>' +
+        '<label class="sp-addon__text" for="' + id + '"><span class="sp-addon__k">Add to your order</span><span class="sp-addon__name">' + esc(p.name) + '</span><span class="sp-addon__price">' + rs(p.price) + '</span></label>' +
+        '<input type="checkbox" role="switch" class="ds-switch" id="' + id + '" aria-label="Add ' + esc(p.name) + ' for ' + rs(p.price) + '">';
+      var sw = adBox.querySelector('input');
+      sw.addEventListener('change', function () { addonOn = sw.checked; adBox.classList.toggle('is-on', addonOn); label(); });
+      var mainBtn = root.querySelector('[data-sp-add]');
+      adBox.hidden = !!(mainBtn && mainBtn.disabled);
+    }
+    function loadAddon() {
+      if (!adBox || adBox.__asked || !window.SNHCart || !window.SNHCart.addon) return;
+      adBox.__asked = true;
+      window.SNHCart.addon(adBox.getAttribute('data-handle')).then(drawAddon).catch(function () {});
+    }
+    if (adBox) {
+      var idleA = window.requestIdleCallback || function (f) { return setTimeout(f, 900); };
+      var kick = function () { idleA(loadAddon); };
+      if (document.readyState === 'complete') kick(); else window.addEventListener('load', kick);
+    }
+    label();
 
     /* ---------- sticky add to cart: after the main button leaves the viewport (above), never over the footer ---------- */
     var sticky = root.querySelector('[data-sp-sticky]');
@@ -234,7 +287,11 @@
         ticking = false;
         // Round 11: also while the main button is still below the first screen, so a buy button is always in view
         var r = main.getBoundingClientRect();
-        var on = (r.bottom < 0 || r.top > window.innerHeight) && !(foot && foot.getBoundingClientRect().top < window.innerHeight);
+        // 12 Dec: phones (bar at the bottom) also show it while the button is still below the first screen; on desktop
+        // the bar sits at the top, right under the header, and only appears once the button has scrolled away
+        var desk = window.matchMedia('(min-width: 1024px)').matches;
+        if (desk) { var hd = document.querySelector('.hdr'); root.style.setProperty('--sp-sticky-top', (hd ? Math.max(0, Math.round(hd.getBoundingClientRect().bottom)) : 0) + 'px'); }
+        var on = (r.bottom < 0 || (!desk && r.top > window.innerHeight)) && !(foot && foot.getBoundingClientRect().top < window.innerHeight);
         if (on === last) return;
         last = on;
         sticky.classList.toggle('is-on', on);

@@ -21,7 +21,7 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 |---|------|--------|-----------------|
 | 1.1 | `assets/snh-ds.css` created (tokens, button, link, chip, input) | PASS | commit 8996030 |
 | 1.2 | Old override layers removed, listed | DOING | card layers gone (210 rules + fitCard JS); more below |
-| 1.3 | Eyebrows removed site-wide, listed | TODO | |
+| 1.3 | Eyebrows removed site-wide, listed | PASS | 110 removed, docs/golive/rebuild/EYEBROWS-REMOVED.md; cart/PDP script-drawn ones go with parts 3 and 4 |
 | 1.4 | Every CSS/JS file under 256 KB, no nested at-rules | TODO | |
 
 ## 2. Product card

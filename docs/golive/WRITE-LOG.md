@@ -1245,3 +1245,4 @@ All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is
 | 8996030 | snh-ds.css added; snh-design-system.css and snh-bg.css removed; layout loads the new file | `git revert 8996030` |
 | 05c80c4 | snh-brand-name snippet | `git revert 05c80c4` |
 | e475937 | Product card rebuilt; 210 old card rules and fitCard JS removed | `git revert e475937` |
+| 00945da | Eyebrows removed (110), heading words ink, sections on page colour | `git revert 00945da` |
