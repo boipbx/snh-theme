@@ -273,6 +273,12 @@ body, body :is(h1, h2, h3, h4, h5, h6, p, a, li, span, div, button, input, selec
 .eyebrow, .subheading, .sp-head__k, .sp-eyebrow, .ig-eyebrow, .sp-modal__k, .colhero__count, .snh-kicker, .snh-form-kicker, .snh-modal-kicker, .snh-mega-eyebrow,
 [class$="__eyebrow"], [class*="__eyebrow "], [class$="__eb"], [class*="__eb "], [class$="__kicker"] { display: none !important; }
 
+/* Product count beside the collection heading (it was cut with the eyebrows; back as plain text, 12 Dec).
+   Desktop and tablet only: on phones the filter bar and the "Shop N products" button already say it. */
+.colhero__n { display: none; margin: 0; font: var(--ds-regular) var(--ds-14)/var(--ds-lh-text) var(--ds-font); color: var(--ds-muted); }
+@media (min-width: 768px) { .colhero__n { display: block; } }
+.colhero--photo .colhero__n, .colhero--bleed .colhero__over .colhero__n { color: rgba(255, 255, 255, .88); }
+
 /* ---------- 14. Headings are ink. The highlighted word in a heading (.serif, <em>) takes the heading's own colour,
    weight and upright style: orange is kept for buttons, sale and progress ---------- */
 html body :is(.serif, h1 em, h2 em, h3 em, [class*="__h"] em, [class*="__title"] em) { color: inherit !important; font-family: inherit !important; font-style: normal !important; font-weight: inherit !important; }
