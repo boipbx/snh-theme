@@ -1249,3 +1249,4 @@ All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is
 | 2eaca8b | Product page top: Liquid order, gallery, buy box, sticky bar, add-on | `git revert 2eaca8b` |
 | 07b4d7d | Product page: accordions (native details, all closed), Judge.me on DS, filler sections disabled in 16 templates, compare table not rendered, dead photo probe + old tab/clamp/sticky CSS removed, evidence | `git revert 07b4d7d` |
 | efd93d4 | Design system: 25 Nov + 27 Nov button layers removed, .v-btn aliased to DS, 349 sizes / 7 weights / 22 italics snapped in 12 SNH stylesheets, 2 nested at-rules flattened, OLD-CSS-REMOVED.md | `git revert efd93d4` |
+| 2c60583 | Basket drawer + page: snh-cart.css rewritten (398 old rules out), snh-cart.js line/upsell/totals markup, cart-drawer.liquid + snh-cart-page.liquid headers, evidence | `git revert 2c60583` |
