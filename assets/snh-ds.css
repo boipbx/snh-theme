@@ -200,6 +200,14 @@ body, body :is(h1, h2, h3, h4, h5, h6, p, a, li, span, div, button, input, selec
 .snh-btn--link { min-height: 0; padding: 0; background: none; color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; }
 .button--sm { min-height: 40px; padding: 0 var(--ds-4); font-size: var(--ds-14); }
 .button:active, .btn:active, .snh-btn:active { transform: scale(.98); }
+/* the v2 buttons (.v-btn, used across the SNH sections) are the same two buttons */
+:root { --cta-bg: var(--ds-accent-fill); --cta-bg-hover: var(--ds-accent-press); --cta-glow: 212, 69, 12; }
+.v-btn { min-height: var(--ds-control); border-radius: var(--ds-pill); font-family: var(--ds-font); font-weight: var(--ds-semibold); letter-spacing: var(--ds-track-text); transition: background-color var(--ds-fast) var(--ds-ease), color var(--ds-fast) var(--ds-ease), transform var(--ds-fast) var(--ds-ease); }
+.v-btn--sm { min-height: 40px; font-size: var(--ds-14); }
+.v-btn--accent, .scheck, .qzb__cta, .snh-np__go, .cmp-pop__go, .cmp-ban__go { background: var(--ds-accent-fill); color: var(--ds-on-accent); box-shadow: none; }
+.v-btn--accent:hover, .scheck:hover, .qzb__cta:hover, .snh-np__go:hover, .cmp-pop__go:hover, .cmp-ban__go:hover { background: var(--ds-accent-press); color: var(--ds-on-accent); }
+.v-btn--line { background: transparent; color: var(--ds-ink); box-shadow: inset 0 0 0 1.5px currentColor; }
+.v-btn--accent:focus-visible, .v-btn--line:focus-visible, .scheck:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
 .input, .textarea, .select, input[type="email"], input[type="text"], input[type="search"], input[type="tel"], input[type="password"], input[type="number"], textarea, select { border-radius: var(--ds-r); font-family: var(--ds-font); }
 .snh-section { padding-block: var(--ds-section); }
 .snh-h2 { margin: 0; font: var(--ds-semibold) var(--ds-h2)/var(--ds-lh-tight) var(--ds-font); letter-spacing: var(--ds-track-head); }

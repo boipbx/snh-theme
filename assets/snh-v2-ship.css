@@ -7,7 +7,7 @@
 .announce__cta { position: relative; overflow: hidden; min-height: 22px; height: 22px; padding: 0 9px 0 10px; gap: 3px; border-radius: 999px;
   background: rgba(255, 255, 255, .16); color: #fff; font: 600 12px/1 var(--sans); letter-spacing: .005em;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 0 12px rgba(255, 255, 255, .18); animation: none !important; }
-.announce__cta i { font-size: 11px; }
+.announce__cta i { font-size: 12px; }
 .announce__cta::after { content: ""; position: absolute; inset: 0; transform: translateX(-110%); pointer-events: none;
   background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .55) 50%, transparent 80%); }
 .announce__item.is-on .announce__cta::after { animation: snhPillShine 1.1s ease 1.4s 1 both; }
@@ -16,11 +16,11 @@
 .announce__item:hover .announce__cta { background: rgba(255, 255, 255, .26); }
 .announce[data-tone="cream"] .announce__cta { background: var(--cta-bg); box-shadow: none; }
 .announce[data-tone="ink"] .announce__cta, .announce[data-tone="green"] .announce__cta { color: #fff; }
-@media (max-width: 767px) { .announce__cta { min-height: 20px; height: 20px; padding: 0 8px; font-size: 11.5px; } }
+@media (max-width: 767px) { .announce__cta { min-height: 20px; height: 20px; padding: 0 8px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .announce__cta::after { display: none; } }
 
 /* ── 26 Nov: "Save with a bundle" in the buy box: one plain heading (no kicker, no "N bundles include this" line) ── */
-.bx__h { display: block; font: 800 17px/1.25 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.bx__h { display: block; font: 700 16px/1.25 var(--sans); letter-spacing: -.01em; color: var(--ink); }
 .bx__hero strong { font-weight: 700; }
 
 /* ── 26 Nov: PRODUCT CARDS, simplified (collections, search, rows, cart suggestions). image → name (2 lines) → price +
@@ -39,19 +39,19 @@
 .sqb__img { width: 80px; height: 80px; }
 .sqb__t { margin: 0; font: 700 16px/1.3 var(--sans); letter-spacing: -.01em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .sqb__price { margin-top: 6px; }
-.sqb__price b { font: 800 20px/1.2 var(--sans); letter-spacing: -.015em; }
+.sqb__price b { font: 700 20px/1.2 var(--sans); letter-spacing: -.015em; }
 .sqb__price s { font-size: 14px; color: #8A857D; }
 .sqb__opts { min-height: 0; }
 .sqb__opt { margin-top: 18px; }
-.sqb__opt legend { margin-bottom: 10px; font-size: 13.5px; }
+.sqb__opt legend { margin-bottom: 10px; font-size: 14px; }
 .sqb__pills { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
-.sqb__pill { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 10px; border-radius: 12px; font: 500 13.5px/1.25 var(--sans); text-align: center; overflow-wrap: anywhere; }
+.sqb__pill { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 10px; border-radius: 12px; font: 500 14px/1.25 var(--sans); text-align: center; overflow-wrap: anywhere; }
 .sqb__pill.is-on { box-shadow: 0 0 0 1px var(--ink); }
 .sqb__foot { position: sticky; bottom: 0; z-index: 1; grid-template-columns: 128px minmax(0, 1fr); align-items: stretch; gap: 10px; margin-top: 20px; padding-top: 12px; background: var(--white); }
 .sqb__qty { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; height: 48px; border-radius: 999px; }
 .sqb__qty button { display: grid; place-items: center; width: 44px; height: 46px; padding: 0; color: var(--ink); }
 .sqb__qty output { display: block; min-width: 0; font: 700 16px/1 var(--sans); text-align: center; font-variant-numeric: tabular-nums; }
-.sqb__add { height: 48px; min-height: 48px; padding: 0 14px; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sqb__add { height: 48px; min-height: 48px; padding: 0 14px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sqb__more { align-self: center; margin-top: 4px; min-height: 44px; font-size: 14px; }
 @media (max-width: 767px) {
   .sqb__in { max-height: 88vh; padding: 16px 16px calc(12px + env(safe-area-inset-bottom)); overflow: hidden; }
@@ -70,7 +70,7 @@
 .sqb__x:hover { background: rgba(23, 19, 15, .06); }
 .sqb__x svg { width: 18px; height: 18px; display: block; }
 .sqb__head { padding-right: 52px; }
-.sqb__fixed { margin: 4px 0 0; font: 500 13px/1.4 var(--sans); color: rgba(23, 19, 15, .58); }
+.sqb__fixed { margin: 4px 0 0; font: 500 14px/1.4 var(--sans); color: rgba(23, 19, 15, .58); }
 .sqb__pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .sqb__pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(23, 19, 15, .15); border-radius: 999px; background: #fff; font: 500 14px/1.2 var(--sans); color: var(--ink); text-align: center; box-shadow: none; }
 .sqb__pill:hover { border-color: var(--ink); }
@@ -134,7 +134,7 @@
 .v-offer { display: grid; gap: 8px; }
 .v-offer > img, .v-offer .v-offer__cover { display: block; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; object-fit: cover !important; border-radius: 14px; background: #17130F; }
 .v-offer__t { font-weight: 700; line-height: 1.25; }
-.v-offer__n { color: rgba(23, 19, 15, .6); font-size: 13px; }
+.v-offer__n { color: rgba(23, 19, 15, .6); font-size: 14px; }
 
 /* 1 Dec (MEGA item 7): phones + in-app browsers.
    - Collection hero: at most 40 % of the screen; the banner's own text sits in its lower part, so the photo is trimmed
