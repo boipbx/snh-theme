@@ -13,7 +13,7 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 | 0.4 | `reference-safecourt.md` written from the two PDFs | PASS | docs/golive/reference-safecourt.md |
 | 0.5 | `reference-snh-core.md` written, tokens pulled from CSS | PASS | docs/golive/reference-snh-core.md |
 | 0.6 | BEFORE screenshots of the live site, 390 / 768 / 1440 | PASS | docs/golive/rebuild/before/ (51 shots) |
-| 0.7 | Lighthouse mobile baseline on live (home, collection, product; 3 runs each) | TODO | |
+| 0.7 | Lighthouse mobile baseline on live (home, collection, product; 3 runs each) | PASS | Live medians (mobile, 3 runs): home 54 (LCP 3.8s, TBT 988ms, CLS 0), collection 56 (LCP 4.2s, TBT 1063ms, CLS 0.03), product 53 (LCP 4.5s, TBT 824ms, CLS 0). Note: other test runs shared the machine during this baseline |
 | 0.8 | Local test harness (live HTML + branch assets + branch Liquid) on 5 browsers | PASS | scratch harness, method in D1 |
 
 ## 1. Design system

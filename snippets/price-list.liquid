@@ -80,7 +80,7 @@ Supported variables
         style="flex-basis: 100%; width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 8px; font-size: 14px; line-height: 1.4; color: #6f6f6f;"
       >
         <span>or pay in 3 x</span>
-        <strong style="color: #171717; font-weight: 800;">{{ variant.price | divided_by: 300.0 | round | times: 100 | money_without_trailing_zeros }}</strong>
+        <strong style="color: #171717; font-weight: 700;">{{ variant.price | divided_by: 300.0 | round | times: 100 | money_without_trailing_zeros }}</strong>
         <span>with</span>
 
         <a
@@ -253,7 +253,7 @@ Supported variables
         style="flex-basis: 100%; width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 5px; font-size: 12px; line-height: 1.35; color: #747474;"
       >
         <span>or 3 x</span>
-        <strong style="color: #171717; font-weight: 800;">{{ koko_card_price | divided_by: 300.0 | round | times: 100 | money_without_trailing_zeros }}</strong>
+        <strong style="color: #171717; font-weight: 700;">{{ koko_card_price | divided_by: 300.0 | round | times: 100 | money_without_trailing_zeros }}</strong>
         <span>with</span>
 
         <a
