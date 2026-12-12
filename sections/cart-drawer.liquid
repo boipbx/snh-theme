@@ -20,6 +20,7 @@
     {%- render 'snh-cart-cfg', threshold: section.settings.free_shipping_threshold, tolerance: section.settings.free_delivery_tolerance, addons: section.settings.addons.handle, bestsellers: section.settings.bestsellers.handle, rating: section.settings.rating, picks_products: section.settings.picks_products, show_sugg: section.settings.show_gap_picks -%}
     <header class="scd__head">
       <h2 class="scd__title">Your basket <span class="scd__count">(<span data-cart-count>{{ cart.item_count }}</span>)</span></h2>
+      <a class="scd__view ds-link" href="{{ routes.cart_url }}">View basket</a>
       <button type="button" is="close-button" class="scd__x" aria-label="Close basket">{% render 'snh-v2-icon', name: 'close' %}</button>
     </header>
     <div class="scd__bar" data-cart-bar></div>
@@ -32,6 +33,9 @@
       {%- endif -%}
     </div>
     <footer class="scd__foot" data-cart-foot{% if cart.item_count == 0 %} hidden{% endif %}></footer>
+    {%- comment -%} click & collect note (restored 12 Dec): assets/snh-cart.js moves it under the delivery tracker {%- endcomment -%}
+    {%- capture cc_outlets -%}{% render 'snh-pickup-outlets' %}{%- endcapture -%}
+    <a class="scd__cc" href="/pages/click-and-collect">{% render 'snh-v2-icon', name: 'pin' %}<span>Free click &amp; collect at {{ cc_outlets | strip }}, held for 48 hours</span></a>
   </div>
 </x-drawer>
 

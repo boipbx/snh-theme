@@ -184,6 +184,9 @@
       pb.innerHTML = '<div class="sfree" role="status" aria-live="polite"><p class="sfree__t"></p><div class="sfree__bar"><i class="sfree__fill" style="width:0%"></i><span class="sfree__tip" style="left:0%"></span></div></div>';
       box = $('.sfree', pb);
     }
+    // click & collect note sits under the tracker (drawer: .scd__cc; basket page keeps its own line in the header)
+    var cc = $('.scd__cc', this.el);
+    if (cc && cc.parentNode !== pb) pb.appendChild(cc);
     var was = box.classList.contains('is-on');
     box.classList.toggle('is-on', unlocked);
     $('.sfree__t', box).innerHTML = unlocked ? '<span class="sfree__ok">' + CHECK + '</span><b>Free delivery unlocked</b>' : '<span><b>' + rsUp(gap) + '</b> away from free delivery</span>';
