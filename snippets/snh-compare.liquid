@@ -98,8 +98,8 @@
   .cmpx { --cols: 3; padding: clamp(28px, 4vw, 48px) 0; }
   .cmpx__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px; }
   .cmpx__h { margin: 0; font: 600 clamp(22px, 2.4vw, 28px)/1.15 var(--sans); letter-spacing: -.015em; }
-  .cmpx__lead { margin: 4px 0 0; color: #6B6B6B; font-size: 13.5px; }
-  .cmpx__diff { flex: none; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; cursor: pointer; user-select: none; white-space: nowrap; }
+  .cmpx__lead { margin: 4px 0 0; color: #6B6B6B; font-size: 14px; }
+  .cmpx__diff { flex: none; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; cursor: pointer; user-select: none; white-space: nowrap; }
   .cmpx__diff input { width: 17px; height: 17px; margin: 0; accent-color: var(--ink, #0E0E0E); }
   .cmpx__rail { scroll-padding-inline: var(--gutter, 20px); display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--gutter, 20px) * -1) 14px; padding: 2px var(--gutter, 20px) 6px; scroll-snap-type: x proximity; scrollbar-width: none; }
   .cmpx__rail::-webkit-scrollbar { display: none; }
@@ -107,8 +107,8 @@
   .cmpx__opt:hover { border-color: #BDBDBD; }
   .cmpx__opt.is-on { border-color: var(--ink, #0E0E0E); box-shadow: inset 0 0 0 1px var(--ink, #0E0E0E); }
   .cmpx__opt img { width: 44px; height: 44px; object-fit: contain; border-radius: 6px; background: #fff; }
-  .cmpx__ot { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; font-weight: 600; line-height: 1.25; }
-  .cmpx__os { display: block; margin-top: 2px; font-size: 11.5px; color: #6B6B6B; }
+  .cmpx__ot { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; font-weight: 600; line-height: 1.25; }
+  .cmpx__os { display: block; margin-top: 2px; font-size: 12px; color: #6B6B6B; }
   .cmpx__os em { display: block; font-style: normal; font-weight: 600; color: #1D7A3E; }
   .cmpx__grid { border-radius: 14px; background: #fff; padding: 4px clamp(12px, 2vw, 24px) 8px; }
   .cmpx__heads, .cmpx__vals, .cmpx__mini-in { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 clamp(12px, 2vw, 28px); }
@@ -116,23 +116,23 @@
   .cmpx__col { position: relative; min-width: 0; }
   .cmpx__pic { display: flex; align-items: center; justify-content: flex-start; height: 140px; margin-bottom: 10px; }
   .cmpx__pic img { width: auto; max-width: 100%; height: 100%; aspect-ratio: 1; object-fit: contain; }
-  .cmpx__tag { display: block; min-height: 15px; margin-bottom: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--v-accent, #BF4512); }
-  .cmpx__name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: var(--ink, #0E0E0E); }
-  .cmpx__brand { display: block; margin-top: 2px; font-size: 11.5px; color: #8A8A8A; text-transform: uppercase; letter-spacing: .03em; }
+  .cmpx__tag { display: block; min-height: 15px; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--v-accent, #BF4512); }
+  .cmpx__name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink, #0E0E0E); }
+  .cmpx__brand { display: block; margin-top: 2px; font-size: 12px; color: #8A8A8A; text-transform: uppercase; letter-spacing: .03em; }
   .cmpx__x { position: absolute; top: 0; right: 0; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #F1F1F1; color: #555; font-size: 16px; line-height: 1; cursor: pointer; }
   .cmpx__x:hover { background: #E4E4E4; color: #111; }
-  .cmpx__add { display: grid; place-items: center; min-height: 150px; border: 1.5px dashed #D6D6D6; border-radius: 12px; color: #8A8A8A; font-size: 13px; text-align: center; padding: 10px; }
+  .cmpx__add { display: grid; place-items: center; min-height: 150px; border: 1.5px dashed #D6D6D6; border-radius: 12px; color: #8A8A8A; font-size: 14px; text-align: center; padding: 10px; }
   .cmpx__row { padding: 10px 0; border-top: 1px solid #F0F0F0; }
   .cmpx__row[hidden] { display: none; }
-  .cmpx__lbl { margin: 0 0 4px; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #9A9A9A; }
-  .cmpx__v { min-width: 0; font-size: 13.5px; line-height: 1.4; color: var(--ink, #0E0E0E); overflow-wrap: anywhere; }
-  .cmpx__v b { font-size: 15px; }
+  .cmpx__lbl { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #9A9A9A; }
+  .cmpx__v { min-width: 0; font-size: 14px; line-height: 1.4; color: var(--ink, #0E0E0E); overflow-wrap: anywhere; }
+  .cmpx__v b { font-size: 16px; }
   .cmpx__v s { margin-left: 4px; color: #8A8A8A; font-size: 12px; }
   .cmpx__v small { display: block; color: #6B6B6B; font-size: 12px; line-height: 1.35; margin-top: 2px; }
-  .cmpx__save { display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 4px; background: #E8F5EC; color: #1D7A3E; font-size: 11.5px; font-weight: 600; }
+  .cmpx__save { display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 4px; background: #E8F5EC; color: #1D7A3E; font-size: 12px; font-weight: 600; }
   .cmpx__na { color: #B5B5B5; }
   .cmpx__stars { color: #F2A100; }
-  .cmpx__go { display: inline-block; font-size: 13px; font-weight: 600; color: var(--ink, #0E0E0E); text-decoration: underline; text-underline-offset: 3px; }
+  .cmpx__go { display: inline-block; font-size: 14px; font-weight: 600; color: var(--ink, #0E0E0E); text-decoration: underline; text-underline-offset: 3px; }
   .cmpx__mini { position: fixed; left: 0; right: 0; top: var(--hdr-h, 0px); z-index: 40; padding: 8px var(--gutter, 20px); background: rgba(255,255,255,.95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid #ECECEC; transform: translateY(-110%); opacity: 0; pointer-events: none; transition: transform .2s ease, opacity .2s ease; }
   .cmpx.is-stuck .cmpx__mini { transform: none; opacity: 1; }
   .cmpx__mini-in { max-width: var(--page-w, 1280px); margin: 0 auto; }
@@ -150,7 +150,7 @@
   @media (max-width: 749px) {
     .cmpx { --cols: 2; }
     .cmpx__top { align-items: flex-start; }
-    .cmpx__lead { font-size: 13px; }
+    .cmpx__lead { font-size: 14px; }
     .cmpx__pic { height: 96px; justify-content: center; }
     .cmpx__heads .cmpx__col { padding: 10px; }
     .cmpx__opt { width: 190px; }
@@ -172,12 +172,12 @@
   .cmpx__os em { color: #1E7A43; font-weight: 700; }
   .cmpx__row { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: start; gap: 0 16px; padding: 14px 0; border-top: 1px solid #EEEBE6; }
   .cmpx__row[hidden] { display: none; }
-  .cmpx__lbl { margin: 0; padding-top: 2px; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #6B665E; }
+  .cmpx__lbl { margin: 0; padding-top: 2px; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #6B665E; }
   .cmpx__heads { margin-left: 156px; }
   .cmpx__v { position: relative; font-variant-numeric: tabular-nums; }
   .cmpx__v.is-best b, .cmpx__v.is-best { color: #1E7A43; }
-  .cmpx__best { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 700; color: #1E7A43; }
-  .cmpx__save { padding: 0; background: none; color: #1E7A43; font-weight: 700; font-size: 12.5px; }
+  .cmpx__best { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #1E7A43; }
+  .cmpx__save { padding: 0; background: none; color: #1E7A43; font-weight: 700; font-size: 12px; }
   .cmpx__v small + small { margin-top: 4px; }
   .cmpx__row--go { border-top: 0; padding-top: 8px; }
   @media (max-width: 749px) {
@@ -185,10 +185,10 @@
     /* phones: two columns are already narrow, so the label sits above its values (left aligned) */
     .cmpx__row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; }
     .cmpx__heads { margin-left: 0; }
-    .cmpx__lbl { font-size: 12.5px; }
+    .cmpx__lbl { font-size: 12px; }
     .cmpx__row--go .cmpx__lbl { display: none; }
     /* the phone-wide 13px floor ([class*="cmpx__"] … !important in snh-v2.css) must not shrink the section heading */
-    .cmpx .cmpx__top .cmpx__h { font-size: 24px !important; line-height: 1.15 !important; }
+    .cmpx .cmpx__top .cmpx__h { font-size: 28px !important; line-height: 1.15 !important; }
     .cmpx .cmpx__top .cmpx__lead, .cmpx .cmpx__diff { font-size: 14px !important; }
   }
 </style>

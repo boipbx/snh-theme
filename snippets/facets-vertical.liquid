@@ -373,13 +373,13 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
   /* quick find */
   .snh-find { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-block: 12px; border-block-end: 1px solid var(--snh-line); }
   .snh-find__icon { width: 20px; height: 20px; color: var(--grey-2); }
-  .snh-find__input { flex: 1 1 240px; min-width: 0; height: 28px; border: 0; background: none; font: 500 15px/1.5 var(--sans); color: var(--snh-ink); }
+  .snh-find__input { flex: 1 1 240px; min-width: 0; height: 28px; border: 0; background: none; font: 500 16px/1.5 var(--sans); color: var(--snh-ink); }
   .snh-find__input::placeholder { color: var(--grey-2); font-weight: 400; }
   .snh-find__input:focus { outline: none; }
   .snh-find__clear { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--cream); color: var(--snh-ink); cursor: pointer; }
   .snh-find__clear svg { width: 12px; height: 12px; }
   .snh-find__count { font: 600 12px/1.5 var(--sans); color: var(--grey-2); white-space: nowrap; }
-  .snh-find__all { order: 9; flex: 1 0 100%; display: inline-flex; align-items: center; gap: 8px; font: 600 13px/1.5 var(--sans); color: var(--snh-o); white-space: nowrap; }
+  .snh-find__all { order: 9; flex: 1 0 100%; display: inline-flex; align-items: center; gap: 8px; font: 600 14px/1.5 var(--sans); color: var(--snh-o); white-space: nowrap; }
   .snh-find__all svg { width: 14px; height: 14px; }
   .snh-find__count[hidden], .snh-find__clear[hidden], .snh-find__all[hidden] { display: none; }
 
@@ -428,7 +428,7 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
   .snh-rec { flex: 0 0 auto; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 12px; width: 240px; padding: 8px; border: 1px solid var(--snh-line); border-radius: 12px; color: var(--snh-ink); }
   .snh-rec img, .snh-rec__ph { width: 48px; height: 48px; border-radius: 8px; object-fit: contain; background: var(--cream); }
   .snh-rec__copy { display: grid; gap: 2px; min-width: 0; }
-  .snh-rec__title { font: 600 13px/1.5 var(--sans); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .snh-rec__title { font: 600 14px/1.5 var(--sans); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .snh-rec__price { font: 600 12px/1.5 var(--sans); color: var(--grey-2); }
 
   /* controls */
@@ -469,10 +469,10 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
   /* active filters */
   .snh-active { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-block-end: 12px; }
   .snh-active__chips { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
-  .snh-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--pill, 999px); background: var(--cream); font: 500 13px/1.1 var(--sans); color: var(--snh-ink); transition: background-color var(--t, .2s) var(--snh-ease); }
+  .snh-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--pill, 999px); background: var(--cream); font: 500 14px/1.1 var(--sans); color: var(--snh-ink); transition: background-color var(--t, .2s) var(--snh-ease); }
   .snh-chip:hover { background: rgba(224, 82, 28, .14); }
   .snh-chip svg { width: 14px; height: 14px; opacity: .6; }
-  .snh-active__clear { margin-inline-start: auto; font: 600 13px/1.5 var(--sans); color: var(--snh-o); text-decoration: underline; text-underline-offset: 4px; }
+  .snh-active__clear { margin-inline-start: auto; font: 600 14px/1.5 var(--sans); color: var(--snh-o); text-decoration: underline; text-underline-offset: 4px; }
   .snh-bar.is-busy { opacity: .55; pointer-events: none; }
 
   @media screen and (max-width: 999px) {
@@ -486,7 +486,7 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
     .snh-mtrig { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
     .snh-mtrig__btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 1px solid var(--snh-ink); border-radius: var(--pill, 999px); background: var(--snh-ink); color: var(--white); font: 600 14px/1.1 var(--sans); cursor: pointer; }
     .snh-mtrig__btn svg { width: 18px; height: 18px; }
-    .snh-mtrig__n { font: 500 13px/1.5 var(--sans); color: var(--grey-2); }
+    .snh-mtrig__n { font: 500 14px/1.5 var(--sans); color: var(--grey-2); }
     .snh-bar__row { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 0; padding: 0 var(--gutter, 20px); overflow-y: auto; overscroll-behavior: contain; background: var(--white); transform: translateY(100%); visibility: hidden; transition: transform 320ms var(--snh-ease), visibility 0s linear 320ms; }
     .snh-bar__row.is-open { transform: none; visibility: visible; transition: transform 320ms var(--snh-ease); }
     .snh-sheet__head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; min-height: 64px; margin: 0 calc(var(--gutter, 20px) * -1); padding: 0 var(--gutter, 20px); background: var(--white); border-bottom: 1px solid var(--snh-line); }
@@ -530,16 +530,16 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
     .snh-bar > .snh-mtrig { grid-column: 1; grid-row: 1; padding: 0; }
     .snh-bar > .snh-goals { grid-column: 2; grid-row: 1; min-width: 0; padding: 0; }
     .snh-bar > .snh-bar__row, .snh-bar > :not(.snh-mtrig):not(.snh-goals):not(.snh-find):not(.snh-brands) { grid-column: 1 / -1; }
-    .snh-mtrig__btn { height: 40px; padding: 0 14px; font-size: 13.5px; }
+    .snh-mtrig__btn { height: 40px; padding: 0 14px; font-size: 14px; }
     .snh-mtrig__n { display: none; }
     .snh-goals__rail { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
     .snh-goals__rail::-webkit-scrollbar { display: none; }
-    .snh-goals__rail .snh-goal { flex: none; height: 40px; display: inline-flex; align-items: center; padding: 0 14px; font-size: 13.5px; white-space: nowrap; }
+    .snh-goals__rail .snh-goal { flex: none; height: 40px; display: inline-flex; align-items: center; padding: 0 14px; font-size: 14px; white-space: nowrap; }
     .snh-bar-form .snh-bar__row { top: auto; bottom: 0; left: 0; right: 0; height: auto; padding-inline: var(--gutter, 20px); max-height: min(78vh, 680px); border-radius: 20px 20px 0 0; box-shadow: 0 -12px 40px rgba(10, 10, 10, .18); transform: translateY(102%); }
     .snh-bar-form .snh-bar__row.is-open { transform: none; }
     .snh-bar__row::before { content: ""; position: sticky; top: 0; z-index: 3; display: block; width: 40px; height: 4px; margin: 8px auto -12px; border-radius: 4px; background: rgba(12, 12, 13, .18); }
     .snh-sheet__head { min-height: 56px; }
-    .snh-sheet__t { font-size: 18px; }
+    .snh-sheet__t { font-size: 20px; }
     body.snh-sheet-open::after { content: ""; position: fixed; inset: 0; z-index: 110; background: rgba(10, 10, 10, .32); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
     .colhero__jump { display: none; }
     .snh-bar-form { margin-block-end: 8px; }

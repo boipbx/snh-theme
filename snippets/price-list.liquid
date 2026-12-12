@@ -77,7 +77,7 @@ Supported variables
     {%- if request.page_type == 'product' and variant.price > 0 -%}
       <div
         class="koko-pdp-message"
-        style="flex-basis: 100%; width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 8px; font-size: 13px; line-height: 1.4; color: #6f6f6f;"
+        style="flex-basis: 100%; width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 8px; font-size: 14px; line-height: 1.4; color: #6f6f6f;"
       >
         <span>or pay in 3 x</span>
         <strong style="color: #171717; font-weight: 800;">{{ variant.price | divided_by: 300.0 | round | times: 100 | money_without_trailing_zeros }}</strong>
@@ -250,7 +250,7 @@ Supported variables
     {%- if product.available and koko_card_price > 0 -%}
       <div
         class="koko-pdp-message koko-pdp-message--card"
-        style="flex-basis: 100%; width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 5px; font-size: 11px; line-height: 1.35; color: #747474;"
+        style="flex-basis: 100%; width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 5px; font-size: 12px; line-height: 1.35; color: #747474;"
       >
         <span>or 3 x</span>
         <strong style="color: #171717; font-weight: 800;">{{ koko_card_price | divided_by: 300.0 | round | times: 100 | money_without_trailing_zeros }}</strong>
