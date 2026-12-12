@@ -1,0 +1,209 @@
+/* ==========================================================================
+   SNH design system (12 Dec 2026): the single source of truth for the storefront.
+   Tokens come from SNH CORE (docs/golive/reference-snh-core.md); structure from docs/golive/reference-safecourt.md.
+   Loaded LAST in layout/theme.liquid so its tokens win. Every other SNH stylesheet reads these tokens.
+
+   1 tokens · 2 old token names pointed at the new ones · 3 base · 4 type · 5 button · 6 link · 7 chip · 8 input
+   9 small shared parts (stepper, switch, dot, icon button) · 10 motion
+   ========================================================================== */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* colour: warm off-white page, pure white cards, orange the only accent, ink text, one muted grey,
+     green only for savings and "in stock" */
+  --ds-page: #F6F4F1;
+  --ds-card: #FFFFFF;
+  --ds-fill: #EFEBE5;                 /* quiet fill: tracks, skeletons, disabled */
+  --ds-ink: #101217;
+  --ds-muted: #5F6573;
+  --ds-line: rgba(16, 18, 23, .10);
+  --ds-line-2: rgba(16, 18, 23, .18);
+  --ds-accent: #FF5A1F;               /* SNH orange: progress, dots, focus (never under small white text) */
+  --ds-accent-fill: #D4450C;          /* the same orange deepened until white text on it passes 4.5:1 (buttons) */
+  --ds-accent-press: #B8400F;         /* pressed / hover on buttons; orange text on white */
+  --ds-accent-soft: #FFF4EE;
+  --ds-accent-ring: #FFE6D9;
+  --ds-green: #0F7A50;
+  --ds-green-soft: #E4F4EC;
+  --ds-on-accent: #FFFFFF;
+  --ds-scrim: rgba(16, 18, 23, .45);
+
+  /* type: ONE family, six sizes, four weights */
+  --ds-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-12: 12px; --ds-14: 14px; --ds-16: 16px; --ds-20: 20px; --ds-28: 28px; --ds-36: 36px;
+  --ds-regular: 400; --ds-medium: 500; --ds-semibold: 600; --ds-bold: 700;
+  --ds-lh-tight: 1.15; --ds-lh-snug: 1.3; --ds-lh-text: 1.5;
+  --ds-track-head: -.022em; --ds-track-text: -.006em;
+  --ds-h1: var(--ds-28); --ds-h2: var(--ds-20);      /* 28 / 20 on phones, 36 / 28 from 900px */
+
+  /* space */
+  --ds-1: 4px; --ds-2: 8px; --ds-3: 12px; --ds-4: 16px; --ds-5: 24px; --ds-6: 32px; --ds-7: 48px; --ds-8: 64px;
+  --ds-gutter: 16px; --ds-max: 1240px; --ds-section: var(--ds-7);
+
+  /* shape */
+  --ds-r: 12px; --ds-pill: 999px;
+  --ds-control: 48px; --ds-control-lg: 52px; --ds-touch: 44px;
+
+  /* depth */
+  --ds-shadow-1: 0 1px 2px rgba(16, 18, 23, .05), 0 0 0 1px var(--ds-line);
+  --ds-shadow-2: 0 1px 2px rgba(16, 18, 23, .04), 0 6px 16px -6px rgba(16, 18, 23, .12), 0 0 0 1px var(--ds-line);
+  --ds-shadow-sheet: 0 30px 80px -24px rgba(40, 22, 10, .28), 0 8px 24px -12px rgba(16, 18, 23, .12);
+
+  /* motion (SNH CORE): hover / press 160–240 ms, drawers and sheets 380 ms */
+  --ds-ease: cubic-bezier(.16, 1, .3, 1);
+  --ds-ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ds-fast: 160ms; --ds-base: 240ms; --ds-sheet: 380ms; --ds-press: 90ms;
+}
+@media (min-width: 900px) {
+  :root { --ds-h1: var(--ds-36); --ds-h2: var(--ds-28); --ds-gutter: 40px; --ds-section: var(--ds-8); }
+}
+
+/* ---------- 2. Old token names → the new tokens (so every older rule follows the system) ---------- */
+:root {
+  /* snh-v2.css */
+  --ink: var(--ds-ink); --white: var(--ds-card); --cream: var(--ds-page);
+  --grey-1: var(--ds-muted); --grey-2: var(--ds-muted); --grey-3: var(--ds-muted);
+  --line: var(--ds-line);
+  --v-accent: var(--ds-accent-fill); --v-accent-hover: var(--ds-accent-press);
+  --sans: var(--ds-font); --serif: var(--ds-font);
+  --t-display: var(--ds-h1); --t-h1: var(--ds-h1); --t-h2: var(--ds-h2); --t-h3: var(--ds-h2); --t-h4: var(--ds-20); --t-h5: var(--ds-20);
+  --fs-display: var(--ds-h1); --fs-h1: var(--ds-h1); --fs-h2: var(--ds-h2); --fs-body: var(--ds-16); --fs-meta: var(--ds-14); --fs-eyebrow: var(--ds-12);
+  --v-radius: var(--ds-r); --pill: var(--ds-pill); --btn-h: var(--ds-control);
+  --ease: var(--ds-ease); --t: var(--ds-fast); --t-reveal: var(--ds-sheet);
+  /* the retired snh-design-system.css */
+  --snh-ink: var(--ds-ink); --snh-canvas: var(--ds-page); --snh-surface: var(--ds-card); --snh-soft: var(--ds-fill);
+  --snh-line: var(--ds-line); --snh-muted: var(--ds-muted); --snh-accent: var(--ds-accent-fill); --snh-accent-hover: var(--ds-accent-press);
+  --snh-success: var(--ds-green); --snh-font-display: var(--ds-font); --snh-font-body: var(--ds-font);
+  --snh-ease: var(--ds-ease); --snh-dur: var(--ds-fast); --snh-shadow: var(--ds-shadow-2);
+  --snh-radius-button: var(--ds-pill); --snh-radius-input: var(--ds-r); --snh-radius-card: var(--ds-r); --snh-radius-tile: var(--ds-r); --snh-radius-pill: var(--ds-pill);
+  --snh-gutter: var(--ds-gutter); --snh-max: var(--ds-max); --snh-btn-h: var(--ds-control); --snh-section-pad: var(--ds-section);
+  /* Impact (theme.css) */
+  --text-h0: var(--ds-h1); --text-h1: var(--ds-h1); --text-h2: var(--ds-h2); --text-h3: var(--ds-20); --text-h4: var(--ds-20); --text-h5: var(--ds-16); --text-h6: var(--ds-16);
+  --heading-font-family: var(--ds-font); --text-font-family: var(--ds-font); --heading-font-style: normal; --text-font-style: normal;
+  --container-gutter: var(--ds-gutter); --section-outer-spacing-block: var(--ds-section);
+  --rounded-button: var(--ds-pill); --rounded-input: var(--ds-r); --rounded: var(--ds-r); --rounded-sm: var(--ds-r); --rounded-xs: 8px;
+  --background: 246 244 241; --text-color: 16 18 23; --heading-color: 16 18 23;
+  --button-background: 212 69 12; --button-text-color: 255 255 255; --button-background-primary: 212 69 12; --button-text-primary: 255 255 255;
+  --success-text: 15 122 80; --success-background: 228 244 236; --on-sale-text: 15 122 80; --on-sale-badge-background: 228 244 236;
+}
+
+/* ---------- 3. Base ---------- */
+html, body { background: var(--ds-page); }
+body { color: var(--ds-ink); font-family: var(--ds-font); font-size: var(--ds-16); line-height: var(--ds-lh-text); letter-spacing: var(--ds-track-text); -webkit-font-smoothing: antialiased; }
+/* one family, no italic, no serif: anywhere */
+body, body :is(h1, h2, h3, h4, h5, h6, p, a, li, span, div, button, input, select, textarea, label, legend, small, strong, b, em, i, s, td, th, summary, blockquote, figcaption, dt, dd, cite, address) { font-family: var(--ds-font); font-style: normal; }
+::selection { background: var(--ds-accent-ring); color: var(--ds-ink); }
+:focus-visible { outline: 2px solid var(--ds-accent); outline-offset: 2px; }
+
+/* ---------- 4. Type ---------- */
+:is(h1, h2, h3, h4, h5, h6, .h0, .h1, .h2, .h3, .h4, .h5, .h6) { font-family: var(--ds-font); letter-spacing: var(--ds-track-head); line-height: var(--ds-lh-tight); text-transform: none; }
+.ds-h1 { margin: 0; font: var(--ds-semibold) var(--ds-h1)/var(--ds-lh-tight) var(--ds-font); letter-spacing: var(--ds-track-head); color: var(--ds-ink); text-wrap: balance; }
+.ds-h2 { margin: 0; font: var(--ds-semibold) var(--ds-h2)/var(--ds-lh-tight) var(--ds-font); letter-spacing: var(--ds-track-head); color: var(--ds-ink); text-wrap: balance; }
+.ds-h3 { margin: 0; font: var(--ds-semibold) var(--ds-20)/var(--ds-lh-snug) var(--ds-font); letter-spacing: var(--ds-track-head); color: var(--ds-ink); }
+.ds-text { font: var(--ds-regular) var(--ds-16)/var(--ds-lh-text) var(--ds-font); color: var(--ds-ink); }
+.ds-small { font: var(--ds-regular) var(--ds-14)/var(--ds-lh-text) var(--ds-font); color: var(--ds-muted); }
+.ds-tiny { font: var(--ds-regular) var(--ds-12)/var(--ds-lh-snug) var(--ds-font); color: var(--ds-muted); }
+.ds-muted { color: var(--ds-muted); }
+.ds-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- 5. Button: one primary, one secondary (outlined) ---------- */
+.ds-btn {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-2);
+  min-height: var(--ds-control); padding: 0 var(--ds-5); border: 0; border-radius: var(--ds-pill);
+  background: var(--ds-accent-fill); color: var(--ds-on-accent);
+  font: var(--ds-semibold) var(--ds-16)/1 var(--ds-font); letter-spacing: var(--ds-track-text); text-decoration: none; white-space: nowrap;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--ds-fast) var(--ds-ease), color var(--ds-fast) var(--ds-ease), box-shadow var(--ds-base) var(--ds-ease), transform var(--ds-fast) var(--ds-ease), opacity var(--ds-fast);
+}
+.ds-btn:hover { background: var(--ds-accent-press); color: var(--ds-on-accent); }
+.ds-btn:active { transform: scale(.98); transition-duration: var(--ds-press); }
+.ds-btn:disabled, .ds-btn[aria-disabled="true"] { background: var(--ds-fill); color: var(--ds-muted); cursor: not-allowed; transform: none; }
+.ds-btn--line { background: transparent; color: var(--ds-ink); box-shadow: inset 0 0 0 1.5px var(--ds-ink); }
+.ds-btn--line:hover { background: var(--ds-ink); color: var(--ds-card); }
+.ds-btn--line:disabled { background: transparent; color: var(--ds-muted); box-shadow: inset 0 0 0 1.5px var(--ds-line-2); }
+.ds-btn--lg { min-height: var(--ds-control-lg); }
+.ds-btn--sm { min-height: 40px; padding: 0 var(--ds-4); font-size: var(--ds-14); }
+.ds-btn--block { display: flex; width: 100%; }
+.ds-btn svg { width: 18px; height: 18px; flex: none; }
+.ds-btn[aria-busy="true"] { opacity: .7; pointer-events: none; }
+
+/* ---------- 6. Text link ---------- */
+.ds-link { color: var(--ds-ink); font-weight: var(--ds-medium); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; background: none; border: 0; padding: 0; cursor: pointer; transition: color var(--ds-fast) var(--ds-ease); }
+.ds-link:hover { color: var(--ds-accent-press); }
+
+/* ---------- 7. Chip (status, saving, count): one shape ---------- */
+.ds-chip { display: inline-flex; align-items: center; gap: var(--ds-1); height: 24px; padding: 0 10px; border-radius: var(--ds-pill); background: var(--ds-card); color: var(--ds-ink); box-shadow: inset 0 0 0 1px var(--ds-line-2); font: var(--ds-semibold) var(--ds-12)/1 var(--ds-font); letter-spacing: 0; white-space: nowrap; }
+.ds-chip--ink { background: var(--ds-ink); color: var(--ds-card); box-shadow: none; }
+.ds-chip--save { background: var(--ds-green-soft); color: var(--ds-green); box-shadow: none; }
+.ds-chip--accent { background: var(--ds-accent-soft); color: var(--ds-accent-press); box-shadow: none; }
+.ds-chip--quiet { background: var(--ds-fill); color: var(--ds-muted); box-shadow: none; }
+
+/* ---------- 8. Input ---------- */
+.ds-input, .ds-select, .ds-textarea {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 100%; min-height: var(--ds-control); padding: 0 var(--ds-4);
+  border: 0; border-radius: var(--ds-r); background: var(--ds-card); color: var(--ds-ink); box-shadow: inset 0 0 0 1px var(--ds-line-2);
+  font: var(--ds-regular) var(--ds-16)/1.3 var(--ds-font); transition: box-shadow var(--ds-fast) var(--ds-ease);
+}
+.ds-textarea { min-height: 96px; padding: var(--ds-3) var(--ds-4); line-height: var(--ds-lh-text); resize: vertical; }
+.ds-input:hover, .ds-select:hover, .ds-textarea:hover { box-shadow: inset 0 0 0 1px rgba(16, 18, 23, .32); }
+.ds-input:focus, .ds-select:focus, .ds-textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--ds-accent), 0 0 0 4px var(--ds-accent-ring); }
+.ds-input::placeholder, .ds-textarea::placeholder { color: var(--ds-muted); opacity: 1; }
+.ds-label { display: block; margin: 0 0 var(--ds-1); font: var(--ds-medium) var(--ds-14)/1.3 var(--ds-font); color: var(--ds-ink); }
+
+/* ---------- 9. Small shared parts ---------- */
+/* card surface */
+.ds-card { background: var(--ds-card); border-radius: var(--ds-r); }
+/* status dot */
+.ds-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ds-green); flex: none; }
+.ds-dot--low { background: var(--ds-accent); }
+.ds-dot--out { background: var(--ds-muted); }
+/* round icon button (quick add, close, carousel arrows) */
+.ds-icon-btn { -webkit-appearance: none; appearance: none; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--ds-card); color: var(--ds-ink); box-shadow: var(--ds-shadow-1); cursor: pointer; transition: background-color var(--ds-fast) var(--ds-ease), color var(--ds-fast) var(--ds-ease), transform var(--ds-fast) var(--ds-ease), box-shadow var(--ds-base) var(--ds-ease); -webkit-tap-highlight-color: transparent; }
+.ds-icon-btn:hover { box-shadow: var(--ds-shadow-2); }
+.ds-icon-btn:active { transform: scale(.94); transition-duration: var(--ds-press); }
+.ds-icon-btn--ink { background: var(--ds-ink); color: var(--ds-card); box-shadow: none; }
+.ds-icon-btn--ink:hover { background: var(--ds-accent-fill); box-shadow: none; }
+.ds-icon-btn svg { width: 18px; height: 18px; }
+/* quantity stepper */
+.ds-stepper { display: inline-flex; align-items: center; height: 40px; border-radius: var(--ds-pill); background: var(--ds-card); box-shadow: inset 0 0 0 1px var(--ds-line-2); }
+.ds-stepper button { -webkit-appearance: none; appearance: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--ds-ink); font: var(--ds-medium) var(--ds-16)/1 var(--ds-font); cursor: pointer; border-radius: 50%; transition: background-color var(--ds-fast) var(--ds-ease); -webkit-tap-highlight-color: transparent; }
+.ds-stepper button:hover { background: var(--ds-fill); }
+.ds-stepper :is(span, input) { min-width: 24px; padding: 0; border: 0; background: none; text-align: center; font: var(--ds-semibold) var(--ds-14)/1 var(--ds-font); color: var(--ds-ink); font-variant-numeric: tabular-nums; }
+/* switch */
+.ds-switch { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 44px; height: 26px; margin: 0; padding: 0; border: 0; border-radius: var(--ds-pill); background: var(--ds-line-2); cursor: pointer; transition: background-color var(--ds-base) var(--ds-ease); -webkit-tap-highlight-color: transparent; }
+.ds-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--ds-card); box-shadow: 0 1px 3px rgba(16, 18, 23, .25); transition: transform var(--ds-base) var(--ds-ease-spring); }
+.ds-switch[aria-checked="true"], .ds-switch:checked { background: var(--ds-green); }
+.ds-switch[aria-checked="true"]::after, .ds-switch:checked::after { transform: translateX(18px); }
+/* hairline */
+.ds-hr { height: 1px; margin: 0; border: 0; background: var(--ds-line); }
+.ds-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- 10. Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root { --ds-fast: 0ms; --ds-base: 0ms; --ds-sheet: 0ms; --ds-press: 0ms; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .ds-btn:active, .ds-icon-btn:active { transform: none; }
+}
+
+/* ---------- 11. Older class names kept alive on the same system (Impact's .button, the first SNH buttons) ---------- */
+.button, .btn, .snh-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-2); min-height: var(--ds-control); padding: 0 var(--ds-5);
+  border-radius: var(--ds-pill); font: var(--ds-semibold) var(--ds-16)/1.1 var(--ds-font); letter-spacing: var(--ds-track-text); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--ds-fast) var(--ds-ease), color var(--ds-fast) var(--ds-ease), transform var(--ds-fast) var(--ds-ease), box-shadow var(--ds-base) var(--ds-ease);
+}
+.snh-btn { border: 0; }
+.snh-btn--primary { background: var(--ds-accent-fill); color: var(--ds-on-accent); }
+.snh-btn--primary:hover { background: var(--ds-accent-press); }
+.snh-btn--secondary, .snh-btn--outline, .button--outline { background: transparent; color: var(--ds-ink); box-shadow: inset 0 0 0 1.5px var(--ds-ink); }
+.snh-btn--secondary:hover, .snh-btn--outline:hover, .button--outline:hover { background: var(--ds-ink); color: var(--ds-card); }
+.snh-btn--link { min-height: 0; padding: 0; background: none; color: var(--ds-ink); text-decoration: underline; text-underline-offset: 3px; }
+.button--sm { min-height: 40px; padding: 0 var(--ds-4); font-size: var(--ds-14); }
+.button:active, .btn:active, .snh-btn:active { transform: scale(.98); }
+.input, .textarea, .select, input[type="email"], input[type="text"], input[type="search"], input[type="tel"], input[type="password"], input[type="number"], textarea, select { border-radius: var(--ds-r); font-family: var(--ds-font); }
+.snh-section { padding-block: var(--ds-section); }
+.snh-h2 { margin: 0; font: var(--ds-semibold) var(--ds-h2)/var(--ds-lh-tight) var(--ds-font); letter-spacing: var(--ds-track-head); }
+.snh-small { font: var(--ds-regular) var(--ds-14)/var(--ds-lh-text) var(--ds-font); color: var(--ds-muted); }
+/* section fade-up (assets/snh-design-system.js) */
+.snh-js .snh-reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--ds-sheet) var(--ds-ease), transform var(--ds-sheet) var(--ds-ease); }
+.snh-js .snh-reveal.is-in { opacity: 1; transform: none; }
