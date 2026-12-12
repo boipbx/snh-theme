@@ -1,0 +1,33 @@
+{%- comment -%}
+  SNH newsletter (prototype "First to know"). Shopify customer form with marketing consent + tags; Klaviyo picks the
+  subscriber up through its Shopify integration (same route as the live newsletter popup).
+  Round 11: the form is snippets/snh-email-form (shared with the footer, the modal and the slide-in).
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 'snh-capture.css' | asset_url }}" media="print" onload="this.media='all'"><noscript>{{ 'snh-capture.css' | asset_url | stylesheet_tag }}</noscript>
+{%- assign hid = 'news-' | append: section.id -%}
+{%- assign fid = 'news-form-' | append: section.id -%}
+<section class="v2 v-section v-section--cream" aria-labelledby="{{ hid }}">
+  <div class="v-wrap news">
+    <div class="head__text">
+      <h2 class="v-h1" id="{{ hid }}">{% render 'snh-v2-heading', text: section.settings.heading %}</h2>
+      {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
+    </div>
+    <div class="news__form">{%- render 'snh-email-form', id: fid, tags: section.settings.tags, placeholder: section.settings.placeholder, button: section.settings.button, success: section.settings.success -%}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SNH newsletter",
+  "class": "snh-sec",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "First to *know*" },
+    { "type": "textarea", "id": "lead", "label": "Lead", "default": "New drops, restocks and member offers. No spam, only discount codes and product news." },
+    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Email address" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Subscribe" },
+    { "type": "text", "id": "success", "label": "Thank-you message", "default": "Thanks, you're on the list." },
+    { "type": "text", "id": "tags", "label": "Customer tags", "default": "newsletter,homepage", "info": "Klaviyo receives these through its Shopify sync; use them to start a welcome flow." }
+  ],
+  "presets": [{ "name": "SNH newsletter" }]
+}
+{% endschema %}

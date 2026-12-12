@@ -1,0 +1,486 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "snh-biz-hero",
+      "settings": {
+        "image": "shopify://shop_images/snhnuge.webp",
+        "image_mobile": "shopify://shop_images/snh_dehiwala.webp",
+        "crumb": "Franchise partner",
+        "eyebrow": "SNH franchise opportunity · Sri Lanka",
+        "heading": "Open an SNH store in *your city*",
+        "sub": "Since 2020, SNH has grown from a bedroom stockroom into three outlets, 12 brands, 1,600+ five-star Google reviews and one of Sri Lanka's busiest health supplement and vitamin websites, with 60,000+ visits a month. It's all built on one promise: 100% authentic. Now we're looking for partners to take that promise island-wide, with our stock, systems, training and marketing behind you from day one.",
+        "cta_label": "Enquire about a franchise",
+        "cta_link": "#biz-form",
+        "show_wa": true,
+        "whatsapp": "",
+        "wa_text": "Hi SNH, I'm interested in opening an SNH franchise.",
+        "contact_type": "sales"
+      }
+    },
+    "trust": {
+      "type": "snh-biz-trust",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "badge",
+            "text": "Lucrative ROI"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "star",
+            "text": "12+ brands"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "gift",
+            "text": "50,000+ customers island-wide"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "home",
+            "text": "3 proven stores"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Supply, training + marketing"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5"
+      ],
+      "settings": {
+        "label": "Why partner with SNH"
+      }
+    },
+    "intro": {
+      "type": "snh-biz-copy",
+      "settings": {
+        "eyebrow": "Franchise opportunity",
+        "heading": "A health supplement & vitamin store franchise built on *trust*",
+        "body": "<p>Sports Nutrition Hub gives customers authentic supplements, vitamins, a wide range of products and unmatched service.</p><p>&nbsp;Today SNH runs three stores in Dehiwala, Wattala and Nugegoda, supplies gyms and retailers island-wide, and rewards thousands of customers through SNH Elite. SNH also has a very strong online store catering to customers island-wide.&nbsp;<br/>SNH also has established exclusively and mutual authorization for all the brands It works with, giving customers a source of trust but more importantly giving potential franchisees assurance in longevity and success of the business. &nbsp;</p><p>The <strong>SNH franchise</strong> lets you bring that model to your city. You run the store and know the local community; we bring the brand, the supply chain, the systems and the playbook that already works in our own shops. It is a <strong>franchise opportunity in Sri Lanka</strong> for people who care about fitness & health and want a retail business with a clear plan behind it.</p>",
+        "image": "shopify://shop_images/instore.webp",
+        "image_alt": "An SNH store counter with protein and supplements on display",
+        "cta_label": "",
+        "cta_link": "#biz-form",
+        "style": "white"
+      }
+    },
+    "why": {
+      "type": "snh-biz-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Sri Lanka’s No.1 Health Supplement & Vitamin Brand!",
+            "text": "<p>A recognized name in the fitness and wellness community with proven frameworks and systems. Social media channels with over 20,000 followers, a busy online store, main suppliers to schools and clubs & with an existing wide base of athletes across all sports to represent the brand. &nbsp;</p>"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "badge",
+            "title": "SNH ELITE Loyalty Program",
+            "text": "<p>Proven and growing base of customers.&nbsp;<br/>An existing base of 5000+ regular and loyal customer base.&nbsp;</p>"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "check",
+            "title": "12+ world leading brands",
+            "text": "<p>A 6 year established relationship with suppliers. Many brands exclusively and some brands with joint authorization. Allowing consistent supply, extended range and most importantly secured longevity of business.&nbsp;</p>"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "icon": "star",
+            "title": "Sri Lanka’s Highest Google rated store",
+            "text": "<p>With over 1600 5 Star Google reviews, this created an unmatched confidence among stakeholders and customers about the brand. This is strong statement showcasing success of the business.&nbsp;</p>"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "icon": "home",
+            "title": "Proven Success",
+            "text": "<p>6 years of experience in the space with founders invested and solely focused on this industry!&nbsp;<br/>ROI proven to be in less than 12 months.&nbsp;<br/>Capitulation requirement under LKR 8,000,000.&nbsp;<br/>Healthy cash flow.&nbsp;<br/>Involvement in a booming industry worldwide with a rapid increment in pace of customers. &nbsp;</p>"
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "icon": "truck",
+            "title": "Supply chain, training, marketing",
+            "text": "<p>Procedures and systems already in place for successful launch of physical outlets.&nbsp;</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6"
+      ],
+      "settings": {
+        "anchor": "",
+        "eyebrow": "Why SNH",
+        "heading": "Why partner *with us*",
+        "intro": "",
+        "outro": "",
+        "columns": "3",
+        "style": "cream"
+      }
+    },
+    "stores": {
+      "type": "snh-biz-gallery",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/snh_dehiwala.webp",
+            "caption": "SNH Dehiwala",
+            "alt": "The SNH store front in Dehiwala"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/snhwttla.webp",
+            "caption": "SNH Wattala",
+            "alt": "The SNH store in Wattala with supplements on the shelves"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/snhnuge.webp",
+            "caption": "SNH Nugegoda",
+            "alt": "Inside the SNH store in Nugegoda"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3"
+      ],
+      "settings": {
+        "eyebrow": "Our stores",
+        "heading": "Proven stores in *Colombo*",
+        "intro": "<p>Every franchise follows the layout, range and service standard of our own stores. Visit one before you apply, or see all <a href=\"/#stores\">SNH store locations</a>.</p>",
+        "style": "white"
+      }
+    },
+    "look": {
+      "type": "snh-biz-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "heart",
+            "title": "A passion for fitness",
+            "text": "<p>You train, coach or care about health, and you want customers to get the right advice.</p>"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "pin",
+            "title": "A strong local location",
+            "text": "<p>A busy street or mall unit near gyms, schools or offices, or the drive to find one with us.</p>"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "wallet",
+            "title": "Investment readiness",
+            "text": "<p>The capital to fit out and stock a store, with a realistic plan for the first year.</p>"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "icon": "user",
+            "title": "Hands-on management",
+            "text": "<p>You or a trusted manager run the store day to day and follow the SNH standard.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ],
+      "settings": {
+        "anchor": "",
+        "eyebrow": "Ideal partner",
+        "heading": "What we *look for*",
+        "intro": "",
+        "outro": "",
+        "columns": "4",
+        "style": "cream"
+      }
+    },
+    "get": {
+      "type": "snh-biz-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "home",
+            "title": "Store design",
+            "text": "<p>The SNH layout, signage and fixtures, adapted to your unit.</p>"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "bag",
+            "title": "Opening stock",
+            "text": "<p>A curated opening range based on what sells in our own stores.</p>"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "card",
+            "title": "POS and systems",
+            "text": "<p>Point of sale, stock control and SNH Elite points working from day one.</p>"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "icon": "trophy",
+            "title": "Training",
+            "text": "<p>Product knowledge, customer advice and store operations for you and your team.</p>"
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "icon": "bolt",
+            "title": "Launch marketing",
+            "text": "<p>Opening campaigns across SNH social channels, the website and the Elite club.</p>"
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "icon": "chat",
+            "title": "Ongoing support",
+            "text": "<p>A franchise manager, regular reviews and help whenever you need it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6"
+      ],
+      "settings": {
+        "anchor": "",
+        "eyebrow": "What you get",
+        "heading": "Everything you need to *open and grow*",
+        "intro": "",
+        "outro": "",
+        "columns": "3",
+        "style": "white"
+      }
+    },
+    "how": {
+      "type": "snh-biz-steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Enquire",
+            "text": "Send the form below. We reply within 3 working days."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Meet",
+            "text": "A call or a store visit to get to know each other and your plans."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Site and plan",
+            "text": "We review your location together and build the opening plan."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Agreement",
+            "text": "The franchise agreement, fit-out schedule and opening stock are confirmed."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Launch",
+            "text": "Training, launch marketing and an opening day with the SNH team beside you."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ],
+      "settings": {
+        "eyebrow": "The process",
+        "heading": "From enquiry to *opening day*",
+        "intro": "",
+        "style": "ink"
+      }
+    },
+    "form": {
+      "type": "snh-biz-form",
+      "settings": {
+        "kind": "franchise",
+        "eyebrow": "Franchise enquiry",
+        "heading": "Start your *SNH franchise* enquiry",
+        "intro": "<p>Tell us where you would like to open and a little about yourself. Every enquiry is read by the SNH founders.</p>",
+        "point_1": "Confidential, no obligation",
+        "point_2": "A reply within a few working days",
+        "point_3": "Investment details on the first call",
+        "msg_placeholder": "Your plans, the area you have in mind, any questions",
+        "submit": "Send franchise enquiry",
+        "fine": "We reply within one working day. Your details are only used to answer this enquiry.",
+        "ok_heading": "Thank you, your franchise enquiry is in",
+        "ok_text": "<p>Here is what happens next:</p><ul><li>We read every enquiry and reply within a few working days.</li><li>If your plans fit, we book a first call to talk through the location and the investment.</li><li>In the meantime, visit one of our stores to see the SNH standard in person.</li></ul>",
+        "ok_label": "Find a store",
+        "ok_link": "/#stores"
+      }
+    },
+    "invest": {
+      "type": "snh-biz-copy",
+      "settings": {
+        "eyebrow": "Investment",
+        "heading": "Investment *overview*",
+        "body": "<p>Investment details shared after the first call. The total depends on the size of the unit, its location and the opening range, so we walk you through a full breakdown once we understand your plans.</p><p>Until then, explore what customers buy most: <a href=\"/collections/whey-protein\">whey protein</a>, <a href=\"/collections/creatine\">creatine</a>, <a href=\"/collections/sis\">Science in Sport</a> and <a href=\"/pages/snh-elite\">SNH Elite</a> rewards. If you run a gym or store and want to stock SNH products rather than open a franchise, see <a href=\"/pages/wholesale-1\">wholesale</a>.</p>",
+        "image_alt": "",
+        "cta_label": "Book a first call",
+        "cta_link": "#biz-form",
+        "style": "cream"
+      }
+    },
+    "faq": {
+      "type": "snh-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How much does an SNH franchise cost?",
+            "answer": "<p>Investment details are shared after the first call, because the total depends on the unit size, location and opening range. However, a minimum investment of LKR 5,000,000 is required.&nbsp;</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need experience in supplements or retail?",
+            "answer": "<p>No. Retail or management experience helps, but a passion for fitness matters most. We train you and your team on products, customer advice and store operations.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Which cities are you looking at?",
+            "answer": "<p>We are open to strong locations across Sri Lanka outside the areas our own stores already serve. Tell us the city or district you have in mind in the form.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to find the location myself?",
+            "answer": "<p>If you already own or lease a suitable unit, great. If not, we help you assess options so the store opens in the right place.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Will my store be part of SNH Elite?",
+            "answer": "<p>Yes. Your customers earn and redeem SNH Elite points just like in our own stores, which brings you returning customers from day one.</p>"
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take to open?",
+            "answer": "<p>It depends on the location and fit-out, but a timeline of 3-4 months from construction to a finish store is a good estimate.&nbsp;</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "eyebrow": "Franchise FAQ",
+        "heading": "Franchise *questions*",
+        "lead": "Call or WhatsApp [whatsapp] for anything not covered here.",
+        "show_cta": true,
+        "cta": "Talk to us about a franchise",
+        "style": "dark"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "intro",
+    "why",
+    "stores",
+    "look",
+    "get",
+    "how",
+    "form",
+    "invest",
+    "faq"
+  ]
+}
+

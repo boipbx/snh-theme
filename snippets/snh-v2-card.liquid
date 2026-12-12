@@ -1,0 +1,258 @@
+{%- comment -%}
+  SNH product card (12 Dec rebuild). The one card used everywhere: collections, search, home rows, the bundles row,
+  related and recently viewed (the theme's product-card snippet renders this too).
+  Four parts, always in this order, nothing else:
+    1. image box, 1:1. The pre-built card image (custom.card_image / clean images) when there is one, else the featured
+       image contained at about 80%. No transforms. Overlays sit inside the box only: one status chip top-left
+       (Sold out > Bundle > New; bundle photos that already carry the printed BUNDLE ribbon get no second chip), the Informed Sport mark top-right (certified products only), quick add bottom-right.
+    2. name: brand (medium) + product name (regular), 2 lines at most. The brand is never repeated
+       (snippets/snh-brand-name.liquid). No eyebrow.
+    3. price row: price, small struck compare-at, green "Save X%" pill only when on sale.
+    4. meta line, optional: stars + review count when the product has reviews, then "6 flavours".
+  Sold out: image at 50%, "Sold out" chip, no quick add, the card still opens the product.
+  Quick add: single variant adds in one tap (data-v2-add); several open the SNH quick-buy sheet (data-v2-pick).
+  Styles: assets/snh-ds.css, "product card".
+  product, sizes (optional), eager (optional), price_note (optional: wholesale grids show a note instead of a price)
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign img_sizes = sizes | default: '(max-width: 767px) 60vw, (max-width: 1199px) 33vw, 25vw'
+  assign title_full = product.title | escape
+  # Choose (quick buy) only when there is a real choice; a single named variant adds in one tap
+  assign multi = false
+  if product.variants.size > 1
+    assign multi = true
+  endif
+  assign third = product.price | divided_by: 300.0 | round | times: 100
+  capture retail
+    render 'snh-v2-retail', product: product
+  endcapture
+  assign retail = retail | strip | plus: 0
+
+  assign tags = product.tags | join: '|' | downcase
+  assign inf_tags = product.tags | join: '|' | downcase | prepend: '|' | append: '|'
+  assign badges = ''
+  if product.available == false
+    assign badges = ',Sold out'
+  else
+    if retail > product.price
+      assign badges = ',Sale'
+    endif
+    assign custom_badges = product.metafields.custom.badges.value
+    for cb in custom_badges
+      assign badges = badges | append: ',' | append: cb
+    endfor
+    if tags contains 'bestseller' or tags contains 'best seller' or tags contains 'best-seller'
+      unless badges contains 'Bestseller'
+        assign badges = badges | append: ',Bestseller'
+      endunless
+    endif
+    # 30 Nov: the badge follows the certified source only: the exact tag "Informed Sports" (it builds the
+    # informed-sports collection), or the legacy exact tag "informed-sport". No substring matches.
+    if inf_tags contains '|informed sports|' or inf_tags contains '|informed-sport|'
+      assign badges = badges | append: ',Informed Sport'
+    endif
+    assign now_s = 'now' | date: '%s' | plus: 0
+    assign made_s = product.created_at | date: '%s' | plus: 0
+    assign age = now_s | minus: made_s
+    if age < 3888000
+      assign badges = badges | append: ',New'
+    endif
+  endif
+  assign badge_list = badges | remove_first: ',' | split: ','
+
+  assign img1 = product.featured_media.preview_image | default: product.featured_image
+  assign f1 = img1.src | split: '?' | first | downcase
+  assign framed1 = false
+  if f1 contains 'sportsnutritionhub' or f1 contains 'snh-frame'
+    assign framed1 = true
+  endif
+  assign chip = ''
+  if multi
+    for option in product.options_with_values
+      assign oname = option.name | downcase
+      if option.values.size < 2
+        continue
+      endif
+      if oname contains 'flavo'
+        assign chip = option.values.size | append: ' flavours'
+        break
+      elsif oname contains 'size' and chip == ''
+        assign chip = option.values.size | append: ' sizes'
+      endif
+    endfor
+  endif
+
+  assign facts = product.metafields.custom.key_benefits.value
+  unless product.metafields.custom.key_benefits.type contains 'list'
+    assign facts = facts | newline_to_br | split: '<br />'
+  endunless
+  assign fact = ''
+  for f in facts
+    assign t = f | strip_html | split: ':' | first | remove: '•' | remove: '✔' | remove: '✓' | strip
+    for i in (1..3)
+      assign c1 = t | slice: 0
+      if c1 == "'" or c1 == '-' or c1 == '–' or c1 == '—' or c1 == '*' or c1 == '"'
+        assign t = t | slice: 1, 400 | strip
+      endif
+    endfor
+    if t != blank
+      assign fact = t
+      break
+    endif
+  endfor
+
+  assign r_count = product.metafields.reviews.rating_count.value | plus: 0
+  assign r_value = product.metafields.reviews.rating.value.rating | default: 0 | round: 1
+
+  # saving pill (old card: "Save Rs X", else a note), status badges top-right
+  assign saving = 0
+  if retail > product.price
+    assign saving = retail | minus: product.price
+  endif
+  assign note = ''
+  assign status = ''
+  assign is_inf = false
+  for b in badge_list
+    case b
+      when 'Sale'
+      when 'Sold out'
+        assign status = status | append: ',Sold out'
+      when 'Informed Sport'
+        assign is_inf = true
+      when 'New', 'Bestseller'
+        if note == ''
+          assign note = b
+        endif
+      else
+        assign status = status | append: ',' | append: b
+    endcase
+  endfor
+  assign status_list = status | remove_first: ',' | split: ','
+  # certification does not depend on stock: sold-out certified products keep the mark
+  if inf_tags contains '|informed sports|' or inf_tags contains '|informed-sport|'
+    assign is_inf = true
+  endif
+
+  # options line: flavours / sizes / options, else the product type; then price per serving when we know servings
+  assign sub = chip
+  if sub == blank and multi
+    assign sub = product.variants.size | append: ' options'
+  endif
+  if sub == blank
+    assign sub = product.type
+    assign up_t = sub | upcase
+    if up_t == sub
+      assign sub = sub | downcase | capitalize
+    endif
+  endif
+  capture txt
+    echo product.title | append: ' ' | append: v.title
+  endcapture
+  capture sv
+    render 'snh-servings', product: product, text: txt
+  endcapture
+  assign sv = sv | strip | plus: 0
+  assign per = 0
+  if sv > 1
+    assign per = v.price | divided_by: sv | divided_by: 100.0 | round | times: 100
+  endif
+
+  # SNH Elite earn line: the member's tier rate, guests the entry rate
+  assign rate = settings.snh_rate_bronze | default: 3
+  assign t = customer.metafields.custom.loyalty_tier.value | downcase
+  if t == 'silver'
+    assign rate = settings.snh_rate_silver | default: 7
+  elsif t == 'gold' or t == 'maxed out'
+    assign rate = settings.snh_rate_gold | default: 10
+  endif
+  assign pv = settings.snh_point_value | default: 1
+  assign earn = product.price | times: rate | divided_by: 100 | times: pv | divided_by: 100.0 | round | times: 100
+-%}
+
+{%- liquid
+  # 14 Nov: bundle cards carry the green "BUNDLE" ribbon inside their own photo (top right), so the Informed Sport badge moves
+  assign pc_bundle = false
+  assign pc_pt = product.type | downcase
+  assign pc_tg = product.tags | join: ',' | downcase
+  if pc_pt contains 'bundle' or pc_tg contains 'bundle' or product.variants.first.requires_components
+    assign pc_bundle = true
+  endif
+-%}
+{%- liquid
+  capture bn
+    render 'snh-brand-name', product: product
+  endcapture
+  assign bn = bn | strip | split: '¦¦'
+  assign pc_brand = bn[0] | strip
+  assign pc_name = bn[1] | default: product.title | strip
+  assign pc_chip_st = ''
+  if product.available == false
+    assign pc_chip_st = 'Sold out'
+  elsif pc_bundle
+    # SNH bundle photos already carry a printed green "BUNDLE" ribbon (top right), so a second "Bundle" chip is only
+    # drawn when the card shows a pre-built card image without it (custom.card_image)
+    if product.metafields.custom.card_image.value != blank
+      assign pc_chip_st = 'Bundle'
+    endif
+  elsif note == 'New'
+    capture pc_baked
+      render 'snh-baked-new'
+    endcapture
+    assign pc_baked_key = ',' | append: product.handle | append: ','
+    unless pc_baked contains pc_baked_key
+      assign pc_chip_st = 'New'
+    endunless
+  endif
+  assign pc_pct = 0
+  if saving > 0 and retail > 0
+    assign pc_pct = saving | times: 100.0 | divided_by: retail | round
+  endif
+-%}
+<product-card class="pc{% if pc_bundle %} pc--bundle{% endif %}{% unless product.available %} pc--out{% endunless %}" handle="{{ product.handle }}"{% if position %} style="--o: {{ position | times: 10 }}"{% endif %}>
+  <div class="pc__media">
+    <a class="pc__shot" href="{{ product.url }}" aria-label="{{ title_full }}" tabindex="-1">
+      {%- capture clean1 -%}{% render 'snh-clean-img', product: product, width: 'base' %}{%- endcapture -%}{%- assign clean1 = clean1 | strip -%}
+      {%- if clean1 != blank -%}
+        {%- assign cj = '?' -%}{%- if clean1 contains '?' -%}{%- assign cj = '&' -%}{%- endif -%}
+        <img class="pc__pic{% if clean1 contains 'clean-c-' or product.metafields.custom.card_image.value != blank %} pc__pic--card{% endif %}" src="{{ clean1 }}{{ cj }}width=600" srcset="{{ clean1 }}{{ cj }}width=300 300w, {{ clean1 }}{{ cj }}width=400 400w, {{ clean1 }}{{ cj }}width=600 600w, {{ clean1 }}{{ cj }}width=800 800w" sizes="{{ img_sizes }}" alt="" width="600" height="600" {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} data-no-lift>
+      {%- elsif img1 -%}
+        {%- if eager -%}
+          {{- img1 | image_url: width: 800 | image_tag: class: 'pc__pic', width: 600, height: 600, loading: 'eager', fetchpriority: 'high', sizes: img_sizes, widths: '300,400,600,800', alt: '', data-no-lift: '' -}}
+        {%- else -%}
+          {{- img1 | image_url: width: 800 | image_tag: class: 'pc__pic', width: 600, height: 600, loading: 'lazy', decoding: 'async', sizes: img_sizes, widths: '300,400,600,800', alt: '', data-no-lift: '' -}}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'pc__pic pc__pic--ph' }}
+      {%- endif -%}
+    </a>
+    {%- if pc_chip_st != '' -%}<span class="pc__status ds-chip {% if pc_chip_st == 'Sold out' %}ds-chip--ink{% else %}ds-chip--quiet{% endif %}">{{ pc_chip_st }}</span>{%- endif -%}
+    {%- comment -%} the official Informed Sport circle mark (assets/snh-informed-sport-white.png, unaltered) on a black disc {%- endcomment -%}
+    {%- if is_inf -%}<span class="pc__inf" title="Informed Sport certified"><img src="{{ 'snh-informed-sport-white.png' | asset_url }}" alt="Informed Sport certified" width="80" height="80" loading="lazy" data-no-lift></span>{%- endif -%}
+    {%- if product.available and price_note == blank -%}
+      {%- if multi -%}
+        <button class="pc__add" type="button" data-v2-pick="{{ product.handle }}" aria-haspopup="dialog" aria-label="Choose options for {{ title_full }}">{% render 'snh-v2-icon', name: 'plus' %}</button>
+      {%- else -%}
+        <button class="pc__add" type="button" data-v2-add="{{ v.id }}" aria-label="Add {{ title_full }} to basket">{% render 'snh-v2-icon', name: 'plus' %}</button>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="pc__body">
+    <h3 class="pc__name"><a href="{{ product.url }}" title="{{ title_full }}">{% if pc_brand != blank %}<span class="pc__brand">{{ pc_brand | escape }}</span> {% endif %}{{ pc_name | escape }}</a></h3>
+    {%- if price_note != blank -%}
+    <p class="pc__price pc__price--note">{{ price_note | escape }}</p>
+    {%- else -%}
+    <p class="pc__price">
+      <span class="pc__now">{% if product.price_varies %}<span class="pc__from">From </span>{% endif %}{{ product.price | money_without_trailing_zeros }}</span>
+      {%- if saving > 0 -%}<s class="pc__was"><span class="ds-sr">Was </span>{{ retail | money_without_trailing_zeros }}</s>{%- endif -%}
+      {%- if pc_pct > 0 -%}<span class="pc__save ds-chip ds-chip--save">Save {{ pc_pct }}%</span>{%- endif -%}
+    </p>
+    {%- endif -%}
+    {%- if r_count > 0 or chip != blank -%}
+    <p class="pc__meta">
+      {%- if r_count > 0 -%}<span class="pc__rating" role="img" aria-label="Rated {{ r_value }} out of 5, {{ r_count }} review{% if r_count != 1 %}s{% endif %}"><svg class="pc__star" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.5l-5.1 2.8L6 11.6l-4.3-4 5.8-.7z"/></svg>{{ r_value }} <span class="pc__count">({{ r_count }})</span></span>{%- endif -%}
+      {%- if chip != blank -%}<span class="pc__opt">{{ chip }}</span>{%- endif -%}
+    </p>
+    {%- endif -%}
+  </div>
+</product-card>

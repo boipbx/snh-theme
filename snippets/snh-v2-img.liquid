@@ -1,0 +1,28 @@
+{%- comment -%}
+  <img> from an image_picker value, or from an external URL fallback when no file is picked (media hosted elsewhere
+  until it is uploaded to Content → Files). A url without a slash is a theme asset file name (assets/).
+  image, url, width (requested), w, h (intrinsic), alt, class, eager
+{%- endcomment -%}
+{%- liquid
+  assign src = url
+  if url != blank
+    unless url contains '/'
+      assign src = url | asset_url
+      # Round 12: jpg/png/webp theme assets come resized (they were served full size)
+      assign ext = url | split: '.' | last | downcase
+      if ext == 'jpg' or ext == 'jpeg' or ext == 'png' or ext == 'webp'
+        assign aw = width | default: 800 | append: 'x'
+        assign src = url | asset_img_url: aw
+      endif
+    endunless
+  endif
+-%}
+{%- if image != blank -%}
+  {%- if eager -%}
+    {{ image | image_url: width: width | image_tag: width: w, height: h, alt: alt, class: class, loading: 'eager' }}
+  {%- else -%}
+    {{ image | image_url: width: width | image_tag: width: w, height: h, alt: alt, class: class, loading: 'lazy' }}
+  {%- endif -%}
+{%- elsif url != blank -%}
+  <img{% if class %} class="{{ class }}"{% endif %} src="{{ src | escape }}" alt="{{ alt | escape }}" width="{{ w }}" height="{{ h }}" loading="{% if eager %}eager{% else %}lazy{% endif %}">
+{%- endif -%}

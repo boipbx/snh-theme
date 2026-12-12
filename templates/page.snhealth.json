@@ -1,0 +1,129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_link_blocks_Xbny3x": {
+      "type": "snh-collection-tiles",
+      "blocks": {
+        "tile_0": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/re_1.png",
+            "link": "shopify://collections/vitabiotics"
+          }
+        },
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/3_08a313af-3b09-4100-8226-f91f6e6cc7ba.png",
+            "link": "shopify://collections/perfectil"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/1_e0ae58de-b539-40e7-9eb1-c80d2fd87abf.png",
+            "link": ""
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/2_23914be4-be7d-4b98-b0d3-e401ac2479db.png",
+            "link": "shopify://collections/wellwoman"
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/4_5fbd08be-51d7-46a6-b58b-33db44f5b696.png",
+            "link": ""
+          }
+        },
+        "tile_5": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/5_23903a1d-7645-4d91-9eb0-9509226edd72.png",
+            "link": ""
+          }
+        },
+        "tile_6": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/7_a5407831-4829-4a81-8198-10ba0445bfee.png",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "tile_0",
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4",
+        "tile_5",
+        "tile_6"
+      ],
+      "settings": {
+        "heading": "Our brands",
+        "style": "logos",
+        "cols": 6
+      }
+    },
+    "media_with_text_4NxQ9g_0": {
+      "type": "snh-feature",
+      "settings": {
+        "layout": "left",
+        "image": "",
+        "eyebrow": "",
+        "heading": "Snhealth",
+        "text": "<p>SPEAK ABOUT SNHEALTH</p>",
+        "cta": "",
+        "link": ""
+      }
+    },
+    "image_with_text_overlay_afH7Er": {
+      "type": "snh-feature",
+      "settings": {
+        "layout": "statement",
+        "tone": "dark",
+        "image": "",
+        "eyebrow": "Book an appointment with our expert nutritionist",
+        "heading": "Image with text overlay",
+        "text": "<p>SOURCING THE BEST FROM AROUND THE GLOBE</p>"
+      }
+    },
+    "impact_text_pgibTV": {
+      "type": "snh-feature",
+      "settings": {
+        "layout": "statement",
+        "tone": "cream",
+        "heading": "Wellness solution you can trust",
+        "text": "<p>Premium imports for a healthier you</p><p>Global wellness delivered to you</p>"
+      }
+    },
+    "video_rLpdeE": {
+      "type": "snh-feature",
+      "settings": {
+        "layout": "overlay",
+        "tone": "dark",
+        "video": "shopify://files/videos/STAY TUNED LEGENDS.mp4",
+        "heading": ""
+      }
+    }
+  },
+  "order": [
+    "image_link_blocks_Xbny3x",
+    "media_with_text_4NxQ9g_0",
+    "image_with_text_overlay_afH7Er",
+    "impact_text_pgibTV",
+    "video_rLpdeE"
+  ]
+}

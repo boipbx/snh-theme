@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "custom.campaigns",
+  "name": "Campaigns",
+  "sections": {
+    "campaigns": {
+      "type": "snh-campaigns",
+      "settings": {
+        "metaobject_type": "site_campaign",
+        "popup_delay": 6
+      },
+      "blocks": {
+        "default_delivery": {
+          "type": "campaign",
+          "settings": {
+            "name": "Default: free delivery (announcement bar)",
+            "type": "announcement",
+            "tag": "Free delivery",
+            "message": "On orders over Rs 17,000 · same-day in Colombo",
+            "link": "shopify://collections/all",
+            "pages": "all",
+            "audience": "all",
+            "priority": 0,
+            "tone": "ink",
+            "freq": "day"
+          }
+        }
+      },
+      "block_order": [
+        "default_delivery"
+      ]
+    }
+  },
+  "order": [
+    "campaigns"
+  ]
+}

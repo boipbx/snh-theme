@@ -1,0 +1,240 @@
+{%- comment -%}
+  SNH "Seen on TikTok" (Round 9; replaces the old tiktok-profile section, which stays in the repo, switched off).
+  Creator profile embed for the handle (TikTok's own embed, no token) + an optional row of up to 6 video embeds
+  (Video blocks: paste the TikTok video URL). Nothing loads from TikTok until the section is within ~600px of the
+  viewport (assets/snh-social.js); every embed sits in a box with a fixed height, so nothing moves when it arrives.
+  If embed.js is blocked or the embed doesn't render within 10s, the box shows the fallback card instead
+  ("Watch us on TikTok" + Follow). Styles: assets/snh-social.css.
+  Round 11: a hard 6s limit (a skeleton never stays longer), and video blocks come first: each TikTok video URL is a
+  vertical card with its thumbnail + caption from TikTok's oEmbed endpoint (fetched lazily in the browser), opening
+  TikTok's player in a lightbox. The profile embed shows only when there are no video blocks (setting); no videos and
+  a failed profile = the follow card.
+  Round 13: an @app block slot. Add a TikTok feed app's block here and it is shown instead of the manual videos
+  (manual video blocks stay as the fallback when the app block is removed).
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 'snh-social.css' | asset_url }}" media="print" onload="this.media='all'"><noscript>{{ 'snh-social.css' | asset_url | stylesheet_tag }}</noscript>
+<script src="{{ 'snh-social.js' | asset_url }}" defer></script>
+{%- liquid
+  assign handle = section.settings.handle | default: 'sportsnutritionhub.lk' | remove: '@' | strip
+  assign profile = 'https://www.tiktok.com/@' | append: handle
+  assign hid = 'ttk-' | append: section.id
+  assign videos = section.blocks | where: 'type', 'video'
+  # Round 13: an installed TikTok feed app's block (Customize → this section → Add block → Apps) replaces the manual row
+  assign apps = section.blocks | where: 'type', '@app'
+  if apps.size > 0
+    assign videos = apps | where: 'type', 'none'
+  endif
+  assign show_profile = true
+  if section.settings.profile == 'never' or section.settings.profile == 'auto' and videos.size > 0
+    assign show_profile = false
+  endif
+-%}
+<section class="v2 v-section{% if section.settings.tone == 'cream' %} v-section--cream{% elsif section.settings.tone == 'dark' %} v-section--dark{% endif %} ttk" data-ttk style="--ttk-h: {{ section.settings.height }}px" aria-labelledby="{{ hid }}">
+  <script>document.currentScript.parentNode.classList.add('is-js');</script>
+  <div class="v-wrap">
+    <div class="head">
+      <div class="head__text">
+        <h2 class="v-h1" id="{{ hid }}">{% render 'snh-v2-heading', text: section.settings.heading %}</h2>
+        {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
+      </div>
+      <a class="v-btn v-btn--ink ttk__follow" href="{{ profile }}" target="_blank" rel="noopener">{% render 'snh-v2-icon', name: 'tiktok' %}<span>{{ section.settings.follow_label | escape }}</span></a>
+    </div>
+
+    {%- if apps.size > 0 -%}
+      <div class="ttk__app">{%- for b in apps -%}{% render b %}{%- endfor -%}</div>
+    {%- elsif show_profile -%}
+    <div class="ttk__row">
+      <div class="ttk__box ttk__box--profile" data-ttk-box>
+        <div class="ttk__embed" data-ttk-embed>
+          <blockquote class="tiktok-embed" cite="{{ profile }}" data-unique-id="{{ handle }}" data-embed-type="creator" style="max-width: 780px; min-width: 288px;">
+            <section><a target="_blank" rel="noopener" href="{{ profile }}?refer=creator_embed">@{{ handle }}</a></section>
+          </blockquote>
+        </div>
+        <span class="ttk__skel" aria-hidden="true"><i></i><i></i><i></i></span>
+        {%- render 'snh-tiktok-fallback', handle: handle, profile: profile, label: section.settings.follow_label -%}
+      </div>
+      <aside class="ttk__side" aria-label="TikTok">
+        <span class="ttk__logo" aria-hidden="true">{% render 'snh-v2-icon', name: 'tiktok' %}</span>
+        <p class="ttk__side-h">{{ section.settings.side_heading | escape }}</p>
+        <p class="ttk__side-p">{{ section.settings.side_text | escape }}</p>
+        <a class="v-btn v-btn--accent" href="{{ profile }}" target="_blank" rel="noopener"><span>Follow @{{ handle }}</span></a>
+      </aside>
+    </div>
+    {%- elsif videos.size == 0 -%}
+      <div class="ttk__box ttk__box--solo is-failed">{%- render 'snh-tiktok-fallback', handle: handle, profile: profile, label: section.settings.follow_label -%}</div>
+    {%- endif -%}
+
+    {%- if videos.size > 0 -%}
+      {%- if show_profile -%}<div class="ttk__vids-head"><h3 class="v-h2">{% render 'snh-v2-heading', text: section.settings.videos_heading %}</h3></div>{%- endif -%}
+      <ul class="ttk__vids ttv-list" role="list">
+        {%- for b in videos limit: 6 -%}
+          {%- liquid
+            assign url = b.settings.url | strip | split: '?' | first
+            assign vid = url | split: '/video/' | last | split: '/' | first
+          -%}
+          {%- if url contains '/video/' -%}
+            <li class="ttv{% if b.settings.cover != blank %} is-loaded is-cover{% endif %}" data-ttv="{{ url }}" data-id="{{ vid }}"{% if b.settings.cover != blank %} data-ttv-cover{% endif %} {{ b.shopify_attributes }}>
+              {%- if b.settings.cover != blank -%}
+                <span class="ttv__thumb">{{ b.settings.cover | image_url: width: 540 | image_tag: loading: 'lazy', widths: '270,540', sizes: '(min-width: 1024px) 200px, 45vw', alt: '' }}</span>
+              {%- else -%}
+                <span class="ttv__thumb" data-ttv-thumb><img alt="" hidden data-ttv-img width="270" height="480" decoding="async"></span>
+              {%- endif -%}
+              <button class="ttv__card" type="button" aria-haspopup="dialog" aria-label="Play on this page: {{ b.settings.caption | default: 'TikTok video ' | append: forloop.index | escape }}">
+                <span class="ttv__shade" aria-hidden="true"></span>
+                <span class="ttv__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span>
+                <span class="ttv__cap"><span class="ttv__by">@{{ handle }}</span><span data-ttv-cap>{{ b.settings.caption | escape }}</span></span>
+              </button>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      <dialog class="ttl" data-ttl aria-label="TikTok video">
+        <button class="ttl__x" type="button" data-ttl-close aria-label="Close video">{% render 'snh-v2-icon', name: 'close' %}</button>
+        <div class="ttl__frame" data-ttl-frame></div>
+        <a class="ttl__out" href="{{ profile }}" target="_blank" rel="noopener" data-ttl-out>Open in TikTok</a>
+      </dialog>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SNH Seen on TikTok",
+  "class": "snh-sec snh-sec--ttk",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "TikTok's own embeds, no token. They load only when a shopper scrolls near this section."
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "TikTok handle",
+      "default": "sportsnutritionhub.lk"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Seen on *TikTok*",
+      "info": "Wrap a word in *asterisks* for the serif."
+    },
+    {
+      "type": "text",
+      "id": "lead",
+      "label": "Text",
+      "default": "Unboxings, training tips and what's new in store, straight from our feed."
+    },
+    {
+      "type": "text",
+      "id": "follow_label",
+      "label": "Follow button",
+      "default": "Follow on TikTok"
+    },
+    {
+      "type": "text",
+      "id": "side_heading",
+      "label": "Side card heading",
+      "default": "New videos every week"
+    },
+    {
+      "type": "text",
+      "id": "side_text",
+      "label": "Side card text",
+      "default": "Product breakdowns, stacks that work and match-day fuel. Follow so you don't miss a drop."
+    },
+    {
+      "type": "text",
+      "id": "videos_heading",
+      "label": "Video row heading",
+      "default": "Featured *videos*"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Profile embed height",
+      "min": 480,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 640,
+      "info": "Reserved before the embed loads, so the page never jumps."
+    },
+    {
+      "type": "select",
+      "id": "profile",
+      "label": "Profile embed",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Only when there are no video blocks"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "never",
+          "label": "Never (follow card)"
+        }
+      ],
+      "default": "auto",
+      "info": "TikTok's profile embed is often overloaded; video blocks are more reliable."
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "light",
+          "label": "White"
+        },
+        {
+          "value": "cream",
+          "label": "Cream"
+        },
+        {
+          "value": "dark",
+          "label": "Ink"
+        }
+      ],
+      "default": "cream"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "video",
+      "name": "TikTok video",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "url",
+          "label": "TikTok video URL",
+          "info": "e.g. https://www.tiktok.com/@sportsnutritionhub.lk/video/7312345678901234567"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption (fallback link text)"
+        },
+        {
+          "type": "image_picker",
+          "id": "cover",
+          "label": "Cover image (optional)",
+          "info": "TikTok's oEmbed no longer sends thumbnails, so without a cover the card shows TikTok's own player frame. A 9:16 cover loads faster."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SNH Seen on TikTok"
+    }
+  ]
+}
+{% endschema %}

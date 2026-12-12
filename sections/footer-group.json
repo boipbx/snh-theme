@@ -1,0 +1,100 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "snh_footer": {
+      "type": "snh-footer",
+      "blocks": {
+        "store_dehiwala": {
+          "type": "store",
+          "settings": {
+            "name": "Dehiwala",
+            "address": "133A Kawdana Road",
+            "phone": "+94 77 977 3359"
+          }
+        },
+        "store_wattala": {
+          "type": "store",
+          "settings": {
+            "name": "Wattala",
+            "address": "880 Negombo Road",
+            "phone": "+94 76 846 3359"
+          }
+        },
+        "store_nugegoda": {
+          "type": "store",
+          "settings": {
+            "name": "Nugegoda",
+            "address": "555 High Level Road",
+            "phone": "+94 76 486 3359"
+          }
+        },
+        "menu_1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Supplements",
+            "links": "Shop all supplements | /collections/everything\nTrain & perform | /collections/train-perform\nWhey proteins | /collections/whey-protein\nPre-workout | /collections/pre-workout-1\nCreatine | /collections/creatine\nWeight management | /collections/weight-management"
+          }
+        },
+        "menu_2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Vitamins & wellness",
+            "links": "Health & wellness | /collections/health-wellness\nFish oil & omega | /collections/fish-oil-omega\nMultivitamins | /collections/multivitamins\nMinerals | /collections/minerals\nLetter vitamins | /collections/letter-vitamins\nHerbs & natural | /collections/herbs-natural-solution"
+          }
+        },
+        "menu_3": {
+          "type": "menu",
+          "settings": {
+            "heading": "Info",
+            "links": "About us | /pages/about-us\nRead our blog | /blogs/news\nLocations | /pages/location"
+          }
+        },
+        "menu_4": {
+          "type": "menu",
+          "settings": {
+            "heading": "Support & policies",
+            "links": "Contact us | /pages/delivery-and-shipping\nShipping policy | /pages/shipping-policy\nReturn policy | /pages/return-policy\nPrivacy policy | /pages/privacy-policy\nTerms of service | /pages/terms-of-service"
+          }
+        },
+        "menu_5": {
+          "type": "menu",
+          "settings": {
+            "heading": "Business",
+            "links": "Wholesale | /pages/wholesale-1\nFranchise partner | /pages/franchise-partner\nWork with us | /pages/careers"
+          }
+        }
+      },
+      "block_order": [
+        "store_dehiwala",
+        "store_wattala",
+        "store_nugegoda",
+        "menu_1",
+        "menu_2",
+        "menu_3",
+        "menu_5",
+        "menu_4"
+      ],
+      "settings": {
+        "stores_heading": "Visit or call",
+        "hours": "Open every day · Support 10am–7pm",
+        "payments": "Pay by card, bank transfer, cash on delivery or Koko · pay in 3",
+        "legal": "Sports Nutrition Hub (Pvt) Ltd.",
+        "policy_links": false,
+        "mark": "shopify://shop_images/sn_o.png",
+        "dot": false
+      }
+    }
+  },
+  "order": [
+    "snh_footer"
+  ]
+}

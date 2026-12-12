@@ -1,0 +1,40 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 50,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "filter_layout": "horizontal",
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": false,
+        "hero_desktop": "shopify://shop_images/ChatGPT_Image_Jul_20_2026_11_28_33_PM_2.png",
+        "hero_mobile": "shopify://shop_images/ChatGPT_Image_Jul_21_2026_10_02_58_AM_3.png",
+        "hero_artwork": true
+      }
+    },
+    "faq_bygKrK": {
+      "type": "snh-faq",
+      "settings": {
+        "style": "light"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq_bygKrK"
+  ]
+}

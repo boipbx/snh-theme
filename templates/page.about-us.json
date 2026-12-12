@@ -1,0 +1,113 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "timeline_63yMmW": {
+      "type": "snh-steps",
+      "blocks": {
+        "step_0": {
+          "type": "step",
+          "settings": {
+            "label": "2020",
+            "title": "Inception of snh",
+            "text": "<p>In October 2020, Sports Nutrition Hub launched its website, starting humbly with stock held in the co-founder’s bedroom. Driven by a clear vision, we set out to offer the highest quality products and an extensive range for the fitness community. Above all, our goal has always been to provide a trusted and reliable source for health supplements and vitamins, ensuring our customers have the best place to shop for their health needs.</p>",
+            "image": "shopify://shop_images/IMG_2486.png"
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "label": "2022",
+            "title": "Moves to a bigger space",
+            "text": "<p>By early 2022, Sports Nutrition Hub was growing steadily. Recognizing the need for more space, we expanded from a bedroom setup to a larger room in the founder’s house to accommodate our growing stock and operations.</p>",
+            "image": "shopify://shop_images/IMG_2485.png"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "label": "2023",
+            "title": "First store opens!",
+            "text": "<p>In March 2023, after careful planning and saving, we proudly opened our very first physical outlet in Dehiwala! This milestone allowed us to reach more customers, giving them the opportunity to see and feel our products in person while experiencing our exceptional customer service firsthand.</p>",
+            "image": "shopify://shop_images/IMG_2488.png"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "label": "2024",
+            "title": "Second store opens!",
+            "text": "<p>In January 2024, following the success of our first outlet, we opened our second location in Wattala. This move marked an exciting step for us as we expanded beyond Colombo and pushed ourselves out of our comfort zones. Our goal was to delegate more responsibilities, grow our team, and ultimately reach even more customers.</p>",
+            "image": "shopify://shop_images/IMG_2487.png"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "label": "2025",
+            "title": "Third store opens!",
+            "text": "<p>In September 2025, we proudly opened our third location in Nugegoda.<strong> </strong>This milestone represents more than just another outlet—it’s proof of the momentum we’ve built since our humble beginnings. Following the success of Dehiwala and Wattala, expanding into Nugegoda allows us to bring Sports Nutrition Hub even closer to our growing community.</p><p>With this move, we’ve challenged ourselves once again: to scale operations, strengthen our systems, and create a seamless experience across all three stores. Our goal remains the same—to fuel more athletes, fitness enthusiasts, and everyday individuals with the very best in supplements, vitamins, and wellness.</p>",
+            "image": "shopify://shop_images/IMG_3570.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "step_0",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "How *SNH* grew",
+        "layout": "timeline"
+      }
+    },
+    "snh_grow": {
+      "type": "snh-grow",
+      "settings": {
+        "eyebrow": "For business",
+        "heading": "Grow *with SNH*"
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/khizerinsid.webp",
+            "eyebrow": "Wholesale",
+            "title": "Stock SNH in your gym or store",
+            "text": "Trade prices on authentic whey, creatine and SiS for gyms, retailers and coaches.",
+            "cta": "Apply for wholesale",
+            "link": "/pages/wholesale-1"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/snhnuge.webp",
+            "eyebrow": "Franchise",
+            "title": "Open an SNH store in your city",
+            "text": "A proven supplement store, with supply, training and marketing behind you.",
+            "cta": "Explore the franchise",
+            "link": "/pages/franchise-partner"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ]
+    }
+  },
+  "order": [
+    "timeline_63yMmW",
+    "snh_grow"
+  ]
+}

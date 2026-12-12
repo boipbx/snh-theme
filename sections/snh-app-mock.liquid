@@ -1,0 +1,288 @@
+{%- comment -%}
+  DEV ONLY (Round 8 QA): the SNH Elite member app with a mock persona, because a real customer can't be signed in for
+  screenshots. One persona per template: page.elite-mock-new / -bronze / -silver / -gold (open any page with
+  ?view=elite-mock-silver …), plus page.elite-mock-quiz (the onboarding quiz on its own). Not linked anywhere.
+  Orders are lines "name|days ago|financial|fulfilment|refunded Rs|handle:qty,…|tracking url" and use real products
+  (all_products), so packs, prices and servings are real. Nothing is submitted: forms are inert, re-order is disabled.
+{%- endcomment -%}
+{%- liquid
+  assign p = section.settings
+  if p.view == 'quiz'
+    assign quiz_only = true
+  endif
+  capture m
+    render 'snh-elite-calc', mock: true, tier: p.tier, points: p.points, spend: p.spend
+  endcapture
+  assign m = m | strip | split: '|'
+  assign lines = p.orders | newline_to_br | split: '<br />'
+  assign n = 0
+  capture recent
+    for l in lines
+      assign l = l | strip
+      if l == blank
+        continue
+      endif
+      if n > 0
+        echo '@@'
+      endif
+      assign n = n | plus: 1
+      render 'snh-app-order-data', mock: true, line: l
+    endfor
+  endcapture
+  assign recent = recent | strip | split: '@@'
+  assign ini = p.first_name | slice: 0 | append: '' | upcase
+  assign ini = p.last_name | slice: 0 | upcase | prepend: ini
+  assign full = p.first_name | append: ' ' | append: p.last_name | strip
+  assign mkt = 0
+  if p.marketing
+    assign mkt = 1
+  endif
+  assign joined_s = p.joined | date: '%s'
+  capture me
+    echo p.first_name | append: '|' | append: full | append: '|' | append: p.email | append: '|' | append: p.phone | append: '|427|'
+    echo ini | append: '|' | append: mkt | append: '|' | append: p.bday | append: '|' | append: joined_s
+    echo '|' | append: n | append: '|' | append: p.addresses | append: '|' | append: p.tags
+  endcapture
+  assign me = me | strip_newlines | split: '|'
+-%}
+<div class="mock-app">
+  <p class="mock-app__flag" role="note">Dev only · mock persona: {{ p.label }} · nothing is saved or submitted</p>
+  {%- if quiz_only -%}
+    {{ 'snh-account.css' | asset_url | stylesheet_tag }}
+    {{ 'snh-app.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'snh-app.js' | asset_url }}" defer></script>
+    <div class="v2 app">
+      <div class="v-wrap mock-app__quiz">
+        <header class="app__head">
+          <h1 class="app__h">Build your SNH <em>plan</em></h1>
+          <p class="app__lead">13 quick questions with branching, the shaker game, then your stack and plan card.</p>
+        </header>
+        <div class="app__card gview__quiz" data-first="{{ p.first_name | default: 'Kasun' | escape }}">{%- render 'snh-onboarding-quiz', id: 'mock-quiz', mode: 'app', contact: true, email: p.email, a: p.tags, mock: true -%}</div>
+      </div>
+    </div>
+  {%- else -%}
+    {%- render 'snh-app', m: m, me: me, recent: recent, page_orders: recent, pagination_html: '', page_no: 1, sid: section.id, mock: true, mock_address: p.address, blocks: section.blocks, s: section.settings -%}
+  {%- endif -%}
+</div>
+<style>
+  .mock-app__flag { position: relative; z-index: 30; padding: 8px var(--gutter); background: #FFE08A; color: var(--ink); font: 600 14px/1.5 var(--sans); text-align: center; }
+  .mock-app__quiz { display: grid; gap: 32px; max-width: 760px; }
+</style>
+
+{% schema %}
+{
+  "name": "DEV · SNH Elite app mock",
+  "settings": [
+    { "type": "header", "content": "Elite hero video (optional)" },
+    { "type": "paragraph", "content": "A muted, looped video behind the Elite card and points panel on the Overview, under a dark overlay. Loads lazily, pauses off-screen; reduced motion = the poster. Empty = the current look." },
+    { "type": "video", "id": "hero_video", "label": "Video (Shopify)" },
+    { "type": "text", "id": "hero_video_url", "label": "…or a video URL", "info": "An .mp4 or .webm link." },
+    { "type": "image_picker", "id": "hero_poster", "label": "Poster image" },
+    { "type": "range", "id": "hero_overlay", "label": "Darkness", "min": 40, "max": 95, "step": 5, "unit": "%", "default": 70 },
+    {
+      "type": "paragraph",
+      "content": "Dev only. A mock persona for QA screenshots. Do not add to a live page."
+    },
+    {
+      "type": "select",
+      "id": "view",
+      "label": "Show",
+      "options": [
+        {
+          "value": "app",
+          "label": "Member app"
+        },
+        {
+          "value": "quiz",
+          "label": "Onboarding quiz only"
+        }
+      ],
+      "default": "app"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Persona label"
+    },
+    {
+      "type": "text",
+      "id": "first_name",
+      "label": "First name"
+    },
+    {
+      "type": "text",
+      "id": "last_name",
+      "label": "Last name"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Mobile (empty = none)"
+    },
+    {
+      "type": "text",
+      "id": "bday",
+      "label": "Birthday YYYY-MM-DD (empty = none)"
+    },
+    {
+      "type": "text",
+      "id": "joined",
+      "label": "Joined YYYY-MM-DD"
+    },
+    {
+      "type": "text",
+      "id": "tier",
+      "label": "loyalty_tier (empty = none)"
+    },
+    {
+      "type": "text",
+      "id": "points",
+      "label": "loyalty_points (empty = none)"
+    },
+    {
+      "type": "text",
+      "id": "spend",
+      "label": "annual_spend (empty = none)"
+    },
+    {
+      "type": "text",
+      "id": "tags",
+      "label": "Customer tags",
+      "info": "Comma separated, e.g. goal:build-muscle, freq:4x, sport:gym"
+    },
+    {
+      "type": "checkbox",
+      "id": "marketing",
+      "label": "Accepts email marketing",
+      "default": false
+    },
+    {
+      "type": "html",
+      "id": "address",
+      "label": "Default address (HTML)"
+    },
+    {
+      "type": "number",
+      "id": "addresses",
+      "label": "Address count",
+      "default": 0
+    },
+    {
+      "type": "textarea",
+      "id": "orders",
+      "label": "Orders (newest first)",
+      "info": "name|days ago|financial|fulfilment|refunded Rs|handle:qty,handle:qty|tracking url"
+    }
+  ],
+  "blocks": [
+    { "type": "exercise", "name": "Exercise demo", "settings": [
+      { "type": "paragraph", "content": "A demo for a workout-plan exercise. It applies to every exercise whose name contains the name below. Without one, the plan shows a drawn pictogram and a YouTube search link." },
+      { "type": "text", "id": "name", "label": "Exercise name", "default": "Bench press", "info": "As in the plan, e.g. Back squat, Romanian deadlift, Lat pulldown." },
+      { "type": "image_picker", "id": "image", "label": "Image or GIF", "info": "Square works best." },
+      { "type": "video", "id": "video", "label": "Video (optional)", "info": "Short, muted loop; plays instead of the image." },
+      { "type": "text", "id": "video_url", "label": "…or a video URL" },
+      { "type": "url", "id": "url", "label": "\"Watch how\" link (optional)", "info": "Default: a YouTube search for the exercise." }
+    ] },
+    {
+      "type": "promo",
+      "name": "Member promotion",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Used until a \"Member promotion\" metaobject has entries (ELITE-ROADMAP.md §6). Empty targeting = every member."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Wrap a word in *asterisks* for the serif."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Button label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Empty = the collection below."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Link and image fallback."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "start",
+          "label": "Starts (YYYY-MM-DD)",
+          "info": "Empty = now."
+        },
+        {
+          "type": "text",
+          "id": "end",
+          "label": "Ends (YYYY-MM-DD)",
+          "info": "Empty = no end. Seasonal promos swap themselves by date."
+        },
+        {
+          "type": "text",
+          "id": "tiers",
+          "label": "Tiers",
+          "info": "bronze, silver, gold. Empty = all."
+        },
+        {
+          "type": "text",
+          "id": "goals",
+          "label": "Goals",
+          "info": "build-muscle, lose-fat, endurance, hydration-recovery, daily-health, sport-specific (goal or second goal)."
+        },
+        {
+          "type": "text",
+          "id": "sports",
+          "label": "Sports",
+          "info": "cricket, padel, running, gym, cycling, swimming, football, rugby, other"
+        },
+        {
+          "type": "text",
+          "id": "diets",
+          "label": "Diets",
+          "info": "none, vegetarian, vegan, lactose-free"
+        },
+        {
+          "type": "text",
+          "id": "bought",
+          "label": "Bought triggers",
+          "info": "Words found in the brand, type, title or handle of anything they've ordered, e.g. creatine, Applied Nutrition, RYSE."
+        },
+        {
+          "type": "range",
+          "id": "priority",
+          "label": "Priority",
+          "min": 0,
+          "max": 9,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

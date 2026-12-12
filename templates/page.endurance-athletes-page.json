@@ -1,0 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_Qa4rBr": {
+      "type": "snh-hero-slider",
+      "blocks": {
+        "slide_0": {
+          "type": "slide",
+          "settings": {
+            "kind": "banner",
+            "image_desktop": "shopify://shop_images/3020822f-af0f-469f-928b-eb220c28cda5.jpg",
+            "image_mobile": "shopify://shop_images/Social_-_BF_Month_-_The_Benefits___2.jpg",
+            "eyebrow": "",
+            "heading": "",
+            "cta": "",
+            "link": ""
+          }
+        },
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "kind": "banner",
+            "image_desktop": "shopify://shop_images/May_-_SiS_Banner.webp",
+            "image_mobile": "shopify://shop_images/Social_-_Caffeine_-_Instagram_-_Grid.jpg",
+            "eyebrow": "",
+            "heading": "",
+            "cta": "",
+            "link": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "kind": "banner",
+            "image_desktop": "shopify://shop_images/ce1e57ec-0a81-4190-9f98-3e0756910eec.jpg",
+            "image_mobile": "shopify://shop_images/Social_-_BF_Month_-_The_Benefits___3.jpg",
+            "eyebrow": "",
+            "heading": "",
+            "cta": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_0",
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {}
+    },
+    "media_with_text_8Mjbji_0": {
+      "type": "snh-feature",
+      "settings": {
+        "layout": "left",
+        "image": "shopify://shop_images/Untitled_240_x_240_px_1.png",
+        "eyebrow": "SCIENCE IN SPORTS",
+        "heading": "Leaders in endurance sports nutrition",
+        "text": "<p>AT SNH WE BRING YOU THE BEST</p>",
+        "cta": "SHOP NOW",
+        "link": ""
+      }
+    }
+  },
+  "order": [
+    "slideshow_Qa4rBr",
+    "media_with_text_8Mjbji_0"
+  ]
+}

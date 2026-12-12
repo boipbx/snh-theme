@@ -1,0 +1,71 @@
+{%- comment -%}
+  Brand + product name, split (12 Dec rebuild). Outputs "<brand>¦¦<name>" (plain text; the caller escapes each part).
+  Shoppers must see the brand, because several brands sell the same product ("Revive Magnesium Glycinate" and
+  "Trace Magnesium Glycinate"), but it is never written twice:
+  1. the title starts with the vendor ("REVIVE …", "APPLIED NUTRITION …", "RAW NUTRITION …") → that part is the brand;
+  2. the title's first word is the vendor's first word, its initials or its short name in brackets
+     ("TRACE …" for Trace Minerals, "SiS …" for SCIENCE IN SPORT, "SNH …" for Sports Nutrition Hub (SNH)) → that word is the brand;
+  3. neither: the vendor goes in front, except SNH's own bundles and packs, which keep just their name.
+  Casing: the vendor's own casing; a vendor stored in capitals longer than 4 letters is shown capitalised (REVIVE → Revive).
+  product
+{%- endcomment -%}
+{%- liquid
+  assign bn_t = product.title | strip
+  assign bn_v = product.vendor | strip
+  assign bn_vu = bn_v | upcase
+  assign bn_tu = bn_t | upcase
+  assign bn_brand = ''
+  assign bn_name = bn_t
+  assign bn_c1 = bn_vu | append: ' NUTRITION '
+  assign bn_c2 = bn_vu | append: ' '
+  assign bn_h1 = bn_tu | slice: 0, bn_c1.size
+  assign bn_h2 = bn_tu | slice: 0, bn_c2.size
+  if bn_h1 == bn_c1
+    assign bn_brand = bn_v
+    assign bn_name = bn_t | slice: bn_c1.size, 400
+  elsif bn_h2 == bn_c2
+    assign bn_brand = bn_v
+    assign bn_name = bn_t | slice: bn_c2.size, 400
+  else
+    assign bn_w1 = bn_t | split: ' ' | first
+    assign bn_w1u = bn_w1 | upcase
+    assign bn_words = bn_vu | remove: '(' | remove: ')' | split: ' '
+    assign bn_init = ''
+    for bn_w in bn_words
+      assign bn_ch = bn_w | slice: 0
+      assign bn_init = bn_init | append: bn_ch
+    endfor
+    assign bn_hit = false
+    if bn_w1u == bn_words.first or bn_w1u == bn_init
+      assign bn_hit = true
+    elsif bn_v contains '(' and bn_w1u == bn_words.last
+      assign bn_hit = true
+    endif
+    if bn_hit and bn_t.size > bn_w1.size
+      assign bn_brand = bn_w1
+      assign bn_cut = bn_w1.size | plus: 1
+      assign bn_name = bn_t | slice: bn_cut, 400
+    else
+      unless bn_vu contains 'SPORTS NUTRITION HUB'
+        assign bn_brand = bn_v
+      endunless
+    endif
+  endif
+  # casing: capitals longer than 4 letters read as shouting on a card
+  assign bn_bu = bn_brand | upcase
+  if bn_brand == bn_bu and bn_brand.size > 4
+    assign bn_parts = bn_brand | downcase | split: ' '
+    assign bn_brand = ''
+    for bn_p in bn_parts
+      assign bn_cap = bn_p | capitalize
+      assign bn_brand = bn_brand | append: bn_cap | append: ' '
+    endfor
+  endif
+  assign bn_brand = bn_brand | strip
+  assign bn_name = bn_name | strip
+  if bn_name == blank
+    assign bn_name = bn_t
+    assign bn_brand = ''
+  endif
+-%}
+{{- bn_brand }}¦¦{{ bn_name -}}

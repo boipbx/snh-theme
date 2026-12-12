@@ -1,0 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "snh-cart-page",
+      "settings": {
+        "free_shipping_threshold": 17000,
+        "free_delivery_tolerance": 100,
+        "try_collection": "protein-bars",
+        "picks_products": [
+          "applied-nutrition-creatine-monohydrate",
+          "sis-go-hydro-tablets",
+          "applied-nutrition-critical-whey-2kg",
+          "sis-go-isotonic-energy-gel",
+          "raw-cbum-itholate-protein",
+          "raw-thavage-pre-workout",
+          "ryse-loaded-protein-2lb",
+          "ryse-loaded-pre-workout"
+        ]
+      },
+      "blocks": {
+        "promo_ryse": {
+          "type": "promo",
+          "settings": {
+            "title": "The new *RYSE* range has landed",
+            "text": "Loaded protein, pre-workout and more.",
+            "cta": "Shop RYSE",
+            "link": "/collections/ryse",
+            "collection": "ryse",
+            "priority": 4
+          }
+        }
+      },
+      "block_order": [
+        "promo_ryse"
+      ]
+    },
+    "recent": {
+      "type": "snh-recently-viewed",
+      "settings": {}
+    },
+    "faq": {
+      "type": "snh-faq",
+      "settings": {
+        "style": "light"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recent",
+    "faq"
+  ]
+}

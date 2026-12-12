@@ -1,0 +1,63 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_BUqMHG": {
+      "type": "snh-hero-slider",
+      "blocks": {
+        "slide_0": {
+          "type": "slide",
+          "settings": {
+            "kind": "banner",
+            "image_desktop": "shopify://shop_images/1_74813812-2efc-418b-bdf5-578627a55395.png",
+            "image_mobile": "shopify://shop_images/1_f7bf606b-b0c2-44ec-a07c-09a45c897efe.png",
+            "eyebrow": "",
+            "heading": "",
+            "cta": "",
+            "link": ""
+          }
+        },
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "kind": "banner",
+            "image_desktop": "shopify://shop_images/3_188d2052-8bba-4f42-b660-7b638de92c0e.png",
+            "image_mobile": "shopify://shop_images/2_d378f2a1-a384-4ca0-a0a3-ace934d59616.png",
+            "eyebrow": "",
+            "heading": "",
+            "cta": "",
+            "link": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "kind": "banner",
+            "image_desktop": "shopify://shop_images/2_5369ccf0-2c9b-4fe3-9b61-20347b050081.png",
+            "image_mobile": "shopify://shop_images/3_a9efd648-a193-4b08-8002-a2215c9edb76.png",
+            "eyebrow": "",
+            "heading": "",
+            "cta": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_0",
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "slideshow_BUqMHG"
+  ]
+}

@@ -1,0 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_Qa4rBr": {
+      "type": "snh-hero-slider",
+      "blocks": {
+        "slide_0": {
+          "type": "slide",
+          "settings": {
+            "kind": "banner",
+            "image_desktop": "shopify://shop_images/ehp_labs_landing_page_2.jpg",
+            "image_mobile": "shopify://shop_images/padel_mobile_landing_page_1.jpg",
+            "eyebrow": "",
+            "heading": "",
+            "cta": "SHOP PADEL",
+            "link": "shopify://collections/padel"
+          }
+        },
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "kind": "banner",
+            "image_desktop": "shopify://shop_images/IMG_3154.jpg",
+            "image_mobile": "shopify://shop_images/Untitled_design_ceb63023-1851-42ba-80e2-bcfb417ea06d.png",
+            "eyebrow": "",
+            "heading": "",
+            "cta": "",
+            "link": ""
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "kind": "banner",
+            "image_desktop": "shopify://shop_images/3020822f-af0f-469f-928b-eb220c28cda5.jpg",
+            "image_mobile": "shopify://shop_images/Social_-_BF_Month_-_The_Benefits___2.jpg",
+            "eyebrow": "",
+            "heading": "",
+            "cta": "",
+            "link": ""
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "kind": "banner",
+            "image_desktop": "shopify://shop_images/May_-_SiS_Banner.webp",
+            "image_mobile": "shopify://shop_images/Social_-_Caffeine_-_Instagram_-_Grid.jpg",
+            "eyebrow": "",
+            "heading": "",
+            "cta": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_0",
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "slideshow_Qa4rBr"
+  ]
+}

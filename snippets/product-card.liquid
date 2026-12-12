@@ -1,0 +1,6 @@
+{%- comment -%}
+  The theme's product card (collections, search, related, recently viewed, quick links) renders the SNH v2 card, so
+  every grid in the store shows the same card. Accepts (and ignores) the theme's params: stacked, position,
+  show_badges, with_css, background, text_color…
+{%- endcomment -%}
+{%- render 'snh-v2-card', product: product, sizes: sizes, position: position -%}

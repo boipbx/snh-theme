@@ -1,0 +1,114 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "images_with_text_scrolling_LxkVjb": {
+      "type": "snh-stores",
+      "settings": {
+        "anchor": "stores",
+        "eyebrow": "Visit us",
+        "heading": "Three stores, open every *day*",
+        "link_label": "All locations",
+        "link_url": "/pages/location",
+        "link_style": "link"
+      },
+      "blocks": {
+        "store_1": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2488.png",
+            "image_alt": "SNH Dehiwala store",
+            "name": "Dehiwala",
+            "address": "133A Kawdana Road, Dehiwala",
+            "phone": "+94 77 977 3359",
+            "hours": "Open every day",
+            "map": "https://maps.app.goo.gl/yv7NfU8qodJD58uV9"
+          }
+        },
+        "store_2": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/IMG_2487.png",
+            "image_alt": "SNH Wattala store",
+            "name": "Wattala",
+            "address": "880 Negombo Road, Wattala",
+            "phone": "+94 76 846 3359",
+            "hours": "Open every day",
+            "map": "https://maps.app.goo.gl/HE2zcgj85Dxr9cux7"
+          }
+        },
+        "store_3": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_8e096a2a-793c-4c65-aeb5-672d6da38e8e.png",
+            "image_alt": "SNH Nugegoda store",
+            "name": "Nugegoda",
+            "address": "555 High Level Road, Nugegoda",
+            "phone": "+94 76 486 3359",
+            "hours": "Open every day",
+            "map": "https://maps.app.goo.gl/EpBtzAunKUbUkb3q9?g_st=ic"
+          }
+        }
+      },
+      "block_order": [
+        "store_1",
+        "store_2",
+        "store_3"
+      ]
+    },
+    "contact_XJaKKg": {
+      "type": "snh-contact",
+      "settings": {
+        "heading": "Do you have any questions?",
+        "eyebrow": "Contact",
+        "lead": "<p>CALL US ON +94 76 486 3359 FOR URGENT ENQUIRIES</p>"
+      }
+    },
+    "snh_grow": {
+      "type": "snh-grow",
+      "settings": {
+        "eyebrow": "For business",
+        "heading": "Grow *with SNH*"
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/khizerinsid.webp",
+            "eyebrow": "Wholesale",
+            "title": "Stock SNH in your gym or store",
+            "text": "Trade prices on authentic whey, creatine and SiS for gyms, retailers and coaches.",
+            "cta": "Apply for wholesale",
+            "link": "/pages/wholesale-1"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/snhnuge.webp",
+            "eyebrow": "Franchise",
+            "title": "Open an SNH store in your city",
+            "text": "A proven supplement store, with supply, training and marketing behind you.",
+            "cta": "Explore the franchise",
+            "link": "/pages/franchise-partner"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ]
+    }
+  },
+  "order": [
+    "images_with_text_scrolling_LxkVjb",
+    "contact_XJaKKg",
+    "snh_grow"
+  ]
+}

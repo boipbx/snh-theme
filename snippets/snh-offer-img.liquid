@@ -1,0 +1,3 @@
+{%- comment -%} 1 Dec (MEGA item 6): Hammad's Offers covers (assets/snh-offer-<handle>.jpg, 800x800) for the 4 bundle
+  collections. Outputs the asset URL for a known handle, else nothing. {%- endcomment -%}
+{%- case handle -%}{%- when 'bundle-offers', 'daily-health-wellness-bundles', 'training-strength-bundles', 'endurance-bundles' -%}{{ 'snh-offer-' | append: handle | append: '.jpg' | asset_url }}{%- endcase -%}
