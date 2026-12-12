@@ -1254,3 +1254,7 @@ All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is
 | ba2fe77 | Product page: bundle row falls back to description match (same rule as the old buy-box block) when custom.in_bundles is empty | `git revert ba2fe77` |
 | 40649ea | Type scale pass 3: 97 rem + 138 clamp() font sizes and 239 font weights in Liquid style blocks / SNH stylesheets snapped | `git revert 40649ea` |
 | bacce89 | Docs only: pairs, CRITIQUE.md, sold-out evidence, D12-D15 | `git revert bacce89` |
+| 48c3e13 | Docs only: backup-import-fix-2026-12-12 (copies of the files before the import fix and restore) | `git revert 48c3e13` |
+| 9c5c76f | Import fix: main-product.liquid 258,904 to 227,162 bytes (rules moved to snh-main-product.css / -2.css), trailing commas out of 3 schemas, quiz top comment reworded, retired stylesheet names out of 2 comments, 1 preconnect line removed | `git revert 9c5c76f` |
+| 09fc2b5 | Product page restore: compare render, sections re-enabled + reordered in 16 templates, cut buy-box and gallery parts back, DS styles for them | `git revert 09fc2b5` |
+| 63f68ff | Basket restore: View basket link, click & collect note, delivery estimate line, DS styles | `git revert 63f68ff` |

@@ -77,3 +77,18 @@ The "Rs 0 away" / NaN points bug is live now (cause: a trailing comma in the bas
 
 ## D15 — Ship steps not run (12 Dec)
 - 6.2 (Lighthouse on the preview theme) and 6.3 (merge into `feat/theme-v2`) are BLOCKED by D1: without a preview theme the branch has never been rendered by Shopify itself, so merging it into the live theme would be a guess. The live theme is untouched.
+
+## D16 — Import fix (12 Dec, job 1)
+- `sections/main-product.liquid` 258,904 → 227,162 bytes. Its big inline style holds 611 Liquid tags, so only the two largest Liquid-free runs of rules (17 KB and 13.5 KB) were moved, to `assets/snh-main-product.css` and `assets/snh-main-product-2.css`. Each file is loaded at the exact spot the rules were cut from (style block closed, stylesheet tag, style block reopened), so the cascade order is unchanged. Two files, not one, because the two runs are not next to each other.
+- Trailing commas removed from the schema of `media-with-text`, `footer`, `ss-header-13` (one each, nothing else touched).
+- `snh-performance-quiz`: the schema itself was valid; the file's top comment contained the literal text of a schema tag, which Shopify read as the start of the schema. The comment now says "schema block" in words. Settings and presets unchanged.
+- Comments that named the two retired stylesheets were reworded so no file mentions them.
+- Validator (`every schema parses, every template/config/locale JSON parses, no file over 256 KB, no retired asset named, every rendered snippet and template section exists`): 0 problems of those kinds. Left: 8 references to assets that do not exist on live either (`ss-header-13` → 5 component-*.css, `booster-seo` → logo.png); those two files are not used by any template.
+- Shopify CLI `theme check` (installed in the session): 98 errors at the start, all in files that are byte-identical to live and are style rules, not import blockers (80 img tags without width/height in 14 old sections, 12 missing-asset references, 5 missing translation keys, 1 blocking script). One was mine (brand logo img) and is fixed; one preconnect line was removed. The other 97 are NOT fixed: adding sizes to 79 images in old sections, or creating the missing files, changes what those pages render and cannot be checked without the preview theme. List: `rebuild/theme-check-errors-left.txt`. For Pabasara.
+
+## D17 — Features restored (12 Dec, job 2)
+- Rule from now on: restyle and reorder, never delete. D9/D10/D11 lines that removed features are overruled by this entry.
+- Product page: compare table render back after the accordions (snippet untouched, restyled through `.v2.cmpx` rules in snh-product.css); all sections re-enabled in the 16 product templates (there are 16, not 18) in the order given; brand logo on the photo, photo counter + progress bar, points line, divider, quiz link, buy-box bundle block, Elite strip, "Goes well with" row and the details heading are back. The 12 Dec description fallback in the card row was taken out again because the restored bundle block already has that rule (live behaviour: row only when the block is empty).
+- Basket: "View basket" link, click & collect note (drawer + page) and the delivery estimate line are back.
+- Kept from the rebuild where live and branch both have the feature but drawn differently: trust row texts, flavour count position on cards, accordions instead of desktop tabs, card name limit in CSS. Listed in FEATURE-RESTORE.md.
+- Test rig limits: it cannot run `snh-v2-bundles` or `snh-compare` itself (they need collection data), so for those two it shows the block Shopify rendered on live from the same unchanged snippet, under the branch CSS.
