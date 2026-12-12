@@ -67,15 +67,21 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 ## 5. Re-check of every page in scope
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
-| 5.1 | Home, collections, search, product pages, drawer, basket page, sign-in: 5 browsers, no sideways scroll at 390, no console errors | TODO | |
+| 5.1 | Home, collections, search, product pages, drawer, basket page, sign-in: 5 browsers, no sideways scroll at 390, no console errors | PASS | 8 pages x 5 browsers (home, whey, vitamins, bundles, search, product, sign-in, basket page; drawer in 4.7): sideways scroll 0, one font (Inter), no italics, no eyebrows, uneven card rows 0, broken images 0 (4 home hero slides are lazy-loaded, same as live). Console: only third-party messages (TikTok frame, Google sign-in, embed permissions). rebuild/after/recheck-facts.txt + rebuild/after/recheck/ |
 
 ## 6. QA gate and ship
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
-| 6.1 | Critique → fix → re-shoot per part, before/after pairs saved | TODO | |
-| 6.2 | Lighthouse on the preview theme not worse than live | TODO | needs 0.2 |
-| 6.3 | Merge to `feat/theme-v2` in 4 steps with live checks | TODO | needs 0.2 and 6.2 |
-| 6.4 | Report (12 lines) + screenshots sent | TODO | |
+| 6.1 | Critique → fix → re-shoot per part, before/after pairs saved | PASS | rebuild/CRITIQUE.md (rounds per part) + 10 pairs in rebuild/pairs/ |
+| 6.2 | Lighthouse on the preview theme not worse than live | BLOCKED | No preview theme (0.2, D1: API token has no theme scope; themeDuplicate and themeCreate refused; the other connector is a different store). Live baseline is recorded in 0.7; the after-run needs the theme ID |
+| 6.3 | Merge to `feat/theme-v2` in 4 steps with live checks | BLOCKED | Not merged on purpose (D15): the branch has never been rendered by Shopify itself, and 6.2 cannot be shown. feat/theme-v2 is untouched |
+| 6.4 | Report (12 lines) + screenshots sent | PASS | Report and screenshots sent in the session |
 
 ## For Pabasara
-1. Connect branch `rebuild/storefront-v3` as an unpublished theme: Shopify admin → Online Store → Themes → Add theme → Connect from GitHub → boipbx/snh-theme → `rebuild/storefront-v3`. Then send the theme ID (the number in the preview link). Do not publish it.
+1. Connect branch `rebuild/storefront-v3` as an unpublished theme: Shopify admin → Online Store → Themes → Add theme → Connect from GitHub → boipbx/snh-theme → `rebuild/storefront-v3`. Send the theme ID (the number in the preview link). Do not publish it. This unblocks 0.2, 6.2 (Lighthouse after) and 6.3 (the 4-step merge).
+2. The live basket bug ("Rs 0 away", "NaN points", Rs 0 line) is still on the live site. The fix is one small commit (53806d4) and can go live on its own if you say so.
+3. On the preview theme, one look is needed at things the test rig cannot show: "Only X left" stock line, the add-on toggle on SiS Hydro Tablets, and text sizes on pages whose styles live in Liquid (wholesale, quiz, register, Elite).
+4. Product data gaps (not changed, your call): FAQ and ingredients metafields are mostly empty, so those accordions are hidden on most products; `custom.in_bundles` is empty on Essential Pre-Workout (the page now finds its bundles by description).
+5. A few packshots (for example SiS Rego Whey) have a wide white margin in the source photo and look smaller on cards. Needs new photos.
+6. The "ALSO IN THIS BUNDLE:" box on bundle pages is your own Custom Liquid block with its own styles; left as is.
+7. Switched off on product pages (still in the templates, one click to bring back): stats band, compare table, second recommendations row, TikTok, guides, recently viewed, why-us, store FAQ.

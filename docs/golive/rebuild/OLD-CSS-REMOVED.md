@@ -668,3 +668,7 @@ snh-cart.css | .sft__line, .sft__rate, .sft__elite | (whole rule)
 snh-cart.css | .sup__save | (whole rule)
 snh-v2.css | 25 Nov CTA system layer (glow, arrow, hover lift: 13 rules) + 27 Nov primary-button leftovers (3 rules) + .v-btn--accent base (2 rules) | (whole rules)
 ```
+
+## 12 Dec, pass 3
+- 97 `rem` and 138 `clamp()` font sizes snapped to 12/14/16/20/28/36 in 22 files (Liquid style blocks + snh-campaigns.css).
+- 239 font weights below 400 or above 700 snapped to 400 / 700 in 30 Liquid files.
