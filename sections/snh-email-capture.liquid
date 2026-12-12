@@ -44,7 +44,7 @@
       <div class="ecm__in">
         <button class="ecm__x" type="button" data-ecm-close aria-label="Close">{% render 'snh-v2-icon', name: 'close' %}</button>
         <div class="ecm__copy">
-          {%- if s.kicker != blank -%}<p class="eyebrow">{{ s.kicker | escape }}</p>{%- endif -%}
+          {%- if s.kicker != blank -%}{%- endif -%}
           <h2 class="ecm__h" id="ecm-h-{{ section.id }}" data-ecm-h data-h-a="{{ s.heading_a | escape }}" data-h-b="{{ s.heading_b | escape }}" data-h-claim="{{ s.heading_claim | escape }}" data-h-win="{{ s.heading_win | escape }}">{% render 'snh-v2-heading', text: s.heading %}</h2>
           <p class="ecm__p" data-ecm-p data-p-a="{{ s.text_a | escape }}" data-p-b="{{ s.text_b | escape }}" data-p-claim="{{ s.text_claim | escape }}">{{ s.text | escape }}</p>
           <div class="ecm__step" data-step="email">

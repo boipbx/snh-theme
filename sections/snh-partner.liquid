@@ -25,7 +25,7 @@
   <section class="ptn__hero" aria-labelledby="ptn-h-{{ section.id }}">
     <div class="v-wrap ptn__hero-in">
       <div class="ptn__copy">
-        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- if s.eyebrow != blank -%}{%- endif -%}
         <h1 class="ptn__h" id="ptn-h-{{ section.id }}">{{ heading }}</h1>
         <p class="ptn__lead">{{ s.lead | escape }}</p>
         <div class="ptn__ctas">

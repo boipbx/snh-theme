@@ -9,7 +9,7 @@
 <section class="v2 v-section stp{% if s.cream %} v-section--cream{% endif %}" aria-labelledby="{{ hid }}">
   <div class="v-wrap">
     <div class="head"><div class="head__text">
-      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.eyebrow != blank -%}{%- endif -%}
       {%- comment -%} Round 13: the page's h1 when this is the first section (e.g. Our story) {%- endcomment -%}
       {%- if section.index == 1 -%}{%- assign htag = 'h1' -%}{%- else -%}{%- assign htag = 'h2' -%}{%- endif -%}
       <{{ htag }} class="v-h1" id="{{ hid }}">{% render 'snh-v2-heading', text: s.heading %}</{{ htag }}>

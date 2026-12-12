@@ -1,7 +1,7 @@
 {%- comment -%}SNH goal strip: the pill row directly under the hero (prototype nav.goalbar). One block per goal link.{%- endcomment -%}
 <nav class="v2 goalbar" aria-label="{{ section.settings.label | escape }}">
   <div class="v-wrap goalbar__in">
-    {%- if section.settings.label != blank -%}<span class="eyebrow">{{ section.settings.label | escape }}</span>{%- endif -%}
+    {%- if section.settings.label != blank -%}{%- endif -%}
     <div class="goals">
       {%- for b in section.blocks -%}<a class="goal" href="{{ b.settings.link | default: '#' }}" {{ b.shopify_attributes }}>{{ b.settings.title | escape }}</a>{%- endfor -%}
     </div>

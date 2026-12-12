@@ -259,3 +259,17 @@ body, body :is(h1, h2, h3, h4, h5, h6, p, a, li, span, div, button, input, selec
 /* bundle photos carry their own ribbon top-right, so the Informed Sport mark sits bottom-left on those cards */
 .pc--bundle .pc__inf { top: auto; right: auto; left: var(--ds-2); bottom: var(--ds-2); }
 @media (min-width: 768px) { .pc--bundle .pc__inf { left: var(--ds-3); bottom: var(--ds-3); } }
+
+/* ---------- 13. No eyebrows. Kickers above headings are removed from the markup (docs/golive/rebuild/EYEBROWS-REMOVED.md);
+   this catches the few that scripts still need in the page, and any a section setting brings back ---------- */
+.eyebrow, .subheading, .sp-head__k, .sp-eyebrow, .ig-eyebrow, .sp-modal__k, .colhero__count, .snh-kicker, .snh-form-kicker, .snh-modal-kicker, .snh-mega-eyebrow,
+[class$="__eyebrow"], [class*="__eyebrow "], [class$="__eb"], [class*="__eb "], [class$="__kicker"] { display: none !important; }
+
+/* ---------- 14. Headings are ink. The highlighted word in a heading (.serif, <em>) takes the heading's own colour,
+   weight and upright style: orange is kept for buttons, sale and progress ---------- */
+html body :is(.serif, h1 em, h2 em, h3 em, [class*="__h"] em, [class*="__title"] em) { color: inherit !important; font-family: inherit !important; font-style: normal !important; font-weight: inherit !important; }
+
+/* ---------- 15. One page colour. Sections sit on the warm page; only cards are white ---------- */
+.v-section--cream, .shopify-section--main-collection, .shopify-section--main-search { background: transparent; }
+/* brand lockups ("SNH Elite") keep their bold second word */
+:is(.eltm__e, .elc__brand em, .acp__brand em, .qzb__brand em, .ecard__brand em, .auth__brand em, .metal__brand em) { font-weight: var(--ds-bold); }

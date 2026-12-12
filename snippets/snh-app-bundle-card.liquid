@@ -14,7 +14,6 @@
 <aside class="bcard{% if compact %} bcard--sm{% endif %}" aria-label="Now in a bundle">
   <span class="bcard__img">{% if b[7] != blank %}<img src="{{ b[7] }}" alt="" width="96" height="96" loading="lazy">{% endif %}</span>
   <div class="bcard__b">
-    <p class="bcard__eb">Now in a bundle</p>
     <p class="bcard__t">You bought {{ b[1] | escape }}. Get it in the <b>{{ b[2] | escape }}</b>{% if save != '' %}{% if b[3] != '0' and b[3] != blank %} and save {{ save }}{% else %} · {{ save | escape }}{% endif %}{% endif %}.</p>
     {%- if b[8] != '0' and b[8] != blank and compact != true -%}<p class="app__muted">Bundle price {{ b[8] | plus: 0 | money_without_trailing_zeros }}</p>{%- endif -%}
   </div>

@@ -8,7 +8,7 @@
   <div class="v-wrap">
     <header class="biz-head biz-head--row">
       <div>
-        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- if s.eyebrow != blank -%}{%- endif -%}
         <h2 class="biz-h" id="gw-{{ section.id }}">{%- for p in parts -%}{%- if forloop.index0 == 1 -%}<em>{{ p | escape }}</em>{%- else -%}{{ p | escape }}{%- endif -%}{%- endfor -%}</h2>
       </div>
     </header>
@@ -17,7 +17,6 @@
         <a class="grow__card" href="{{ b.settings.link | default: '#' }}" {{ b.shopify_attributes }}>
           <span class="grow__media" aria-hidden="true">{%- if b.settings.image != blank -%}{{ b.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600,900,1200', sizes: '(min-width: 768px) 50vw, 100vw', alt: '' }}{%- endif -%}</span>
           <span class="grow__body">
-            <span class="eyebrow grow__eb">{{ b.settings.eyebrow | escape }}</span>
             <span class="grow__t">{{ b.settings.title | escape }}</span>
             <span class="grow__p">{{ b.settings.text | escape }}</span>
             <span class="grow__go">{{ b.settings.cta | escape }}<span class="grow__arr" aria-hidden="true">{% render 'snh-v2-icon', name: 'arrow' %}</span></span>

@@ -10,7 +10,7 @@
         {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
         {%- if a.image == blank -%}{%- continue -%}{%- endif -%}
         <a class="post" href="{{ a.url }}"><div class="post__img">{{ a.image | image_url: width: 800 | image_tag: width: 800, height: 600, loading: 'lazy', alt: '', sizes: '(max-width: 899px) 78vw, 33vw', widths: '400,600,800' }}</div>
-          {%- if section.settings.label != blank -%}<p class="eyebrow">{{ section.settings.label | escape }}</p>{%- endif -%}<h3 class="v-h2 post__title">{{ a.title | escape }}</h3></a>
+          {%- if section.settings.label != blank -%}{%- endif -%}<h3 class="v-h2 post__title">{{ a.title | escape }}</h3></a>
         {%- assign shown = shown | plus: 1 -%}
       {%- endfor -%}
     </div>

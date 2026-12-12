@@ -13,7 +13,7 @@
 <section class="v2 v-section cf{% if s.cream %} v-section--cream{% endif %}" id="{{ s.anchor | default: 'contact' }}" aria-labelledby="{{ hid }}">
   <div class="v-wrap cf__in">
     <div class="cf__side">
-      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.eyebrow != blank -%}{%- endif -%}
       <h2 class="v-h1" id="{{ hid }}">{% render 'snh-v2-heading', text: s.heading %}</h2>
       {%- if s.lead != blank -%}<div class="v-prose">{{ s.lead }}</div>{%- endif -%}
       <ul class="cf__facts" role="list">

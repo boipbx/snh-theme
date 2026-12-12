@@ -15,7 +15,6 @@
   <div class="section-stack {% if text_position != 'center' %}section-stack--horizontal{% else %}section-stack--center{% endif %} {% if text_position == 'end' %}section-stack--reverse{% endif %}">
     {%- capture content -%}
       {%- if section.settings.subheading != blank -%}
-        <p class="subheading">{{ section.settings.subheading | escape }}</p>
       {%- endif -%}
 
       {%- if section.settings.title != blank -%}

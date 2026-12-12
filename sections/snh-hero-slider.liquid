@@ -32,7 +32,7 @@
       {%- else -%}
         <div {{ attrs }}>{{ pic }}<div class="hero__shade"></div>
           <div class="hero__copy v-wrap">
-            {%- if b.settings.eyebrow != blank -%}<p class="eyebrow">{{ b.settings.eyebrow | escape }}</p>{%- endif -%}
+            {%- if b.settings.eyebrow != blank -%}{%- endif -%}
             {%- if on -%}<h1 class="display">{% render 'snh-v2-heading', text: b.settings.heading %}</h1>{%- else -%}<h2 class="display">{% render 'snh-v2-heading', text: b.settings.heading %}</h2>{%- endif -%}
             {%- if b.settings.sub != blank -%}<p class="hero__sub">{{ b.settings.sub | escape }}</p>{%- endif -%}
             <div class="hero__cta">

@@ -3081,7 +3081,7 @@ html body .jdgm-rev-widg .jdgm-rev-widg__summary-average, html body .jdgm-rev-wi
 <section class="v2 v-section v2pdp-details" id="details-{{ section.id }}" aria-labelledby="det-{{ section.id }}">
   <div class="v-wrap">
     <div class="det__head">
-      {%- if section.settings.v2_details_eyebrow != blank -%}<p class="eyebrow">{{ section.settings.v2_details_eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.v2_details_eyebrow != blank -%}{%- endif -%}
       <h2 class="v-h1" id="det-{{ section.id }}">{% render 'snh-v2-heading', text: section.settings.v2_details_heading %}</h2>
       {%- if section.settings.v2_details_lead != blank -%}<p class="lead">{{ section.settings.v2_details_lead | escape }}</p>{%- endif -%}
     </div>
@@ -3624,7 +3624,7 @@ html body .jdgm-rev-widg .jdgm-rev-widg__summary-average, html body .jdgm-rev-wi
       overlay.innerHTML =
         '<div class="snh-modal" role="dialog" aria-modal="true">' +
         '<button type="button" class="snh-modal-close" aria-label="Close">\u00d7</button>' +
-        '<div class="snh-modal-kicker"></div>' +
+        '' +
         '<div class="snh-modal-head"><span class="snh-tile"></span><h3></h3></div>' +
         '<div class="snh-modal-body"></div>' +
         '<div class="snh-modal-actions"></div>' +

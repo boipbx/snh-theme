@@ -15,7 +15,6 @@
 -%}
 <div class="v-wrap acc">
   <header class="acc__head">
-    <p class="eyebrow">My account</p>
     <h1 class="acc__h">Welcome back, <em>{{ first_name | default: 'there' | escape }}</em></h1>
   </header>
   {%- render 'snh-account-nav', active: 'dashboard' -%}

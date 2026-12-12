@@ -14,7 +14,6 @@
     {%- render 'snh-auth-aside', heading: section.settings.heading, lead: section.settings.lead, proof: section.settings.proof -%}
     <div class="auth__main auth__card" data-auth>
       <div class="auth__pane" id="login" {% if recover_open %}hidden{% endif %} data-auth-pane="login">
-        <p class="eyebrow">Welcome back</p>
         <h1 class="auth__title">Sign in</h1>
         <p class="auth__sub">Your points, tier and orders in one place.</p>
         {%- form 'customer_login', class: 'aform' -%}
@@ -37,7 +36,6 @@
       </div>
 
       <div class="auth__pane" id="recover" {% unless recover_open %}hidden{% endunless %} data-auth-pane="recover">
-        <p class="eyebrow">Account recovery</p>
         <h1 class="auth__title">Reset your password</h1>
         {%- form 'recover_customer_password', class: 'aform' -%}
           {%- if form.posted_successfully? -%}

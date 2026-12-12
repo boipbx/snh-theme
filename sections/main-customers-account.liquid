@@ -1331,7 +1331,6 @@
     </div>
 
     <section class="snh-benefits-section">
-      <span class="snh-kicker">Tier benefits</span>
       <h2 class="snh-section-title">Three tiers, <em>one</em> climb</h2>
       <p class="snh-section-sub">Points are earned as a percentage of your order subtotal. The higher your tier, the faster they stack.</p>
 
@@ -1402,7 +1401,6 @@
     </section>
 
     <div class="snh-faq-wrap">
-      <span class="snh-kicker">Good to know</span>
       <h2 class="snh-section-title">Questions, answered</h2>
       <div class="snh-faq-grid">
         <details class="snh-faq-item"><summary class="snh-faq-summary">How do I earn points?</summary><div class="snh-faq-content">Create an account and shop while logged in. Bronze earns {{ settings.snh_rate_bronze | default: 3 }}%, Silver {{ settings.snh_rate_silver | default: 7 }}%, and Gold {{ settings.snh_rate_gold | default: 10 }}% back in points, based on your order subtotal.</div></details>
@@ -1421,7 +1419,7 @@
       </div>
     {% else %}
       <div class="snh-orders-head">
-        <div><span class="snh-kicker">Purchase history</span><h1 class="snh-section-title">Your orders</h1></div>
+        <div><h1 class="snh-section-title">Your orders</h1></div>
         <span class="snh-order-count">{{ customer.orders.size }} orders</span>
       </div>
 

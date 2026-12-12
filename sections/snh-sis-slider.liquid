@@ -70,7 +70,7 @@
               <div class="hero__shade"></div>
               <div class="hero__copy v-wrap">
                 {{ trust }}
-                {%- if b.settings.eyebrow != blank -%}<p class="eyebrow">{{ b.settings.eyebrow | escape }}</p>{%- endif -%}
+                {%- if b.settings.eyebrow != blank -%}{%- endif -%}
                 <h2 class="display">{% render 'snh-v2-heading', text: b.settings.heading %}</h2>
                 {%- if b.settings.sub != blank -%}<p class="hero__sub">{{ b.settings.sub | escape }}</p>{%- endif -%}
                 {%- if b.settings.cta != blank -%}<div class="hero__cta"><a class="v-btn v-btn--accent" href="{{ b.settings.link | default: '#' }}"><span>{{ b.settings.cta | escape }}</span></a></div>{%- endif -%}
@@ -79,7 +79,7 @@
           {%- when 'tiles' -%}
             <div class="hero__slide hero__slide--tiles{{ on }}" {{ attrs }}>
               <div class="stiles__wrap v-wrap">
-                <div class="stiles__head">{%- if b.settings.eyebrow != blank -%}<p class="eyebrow">{{ b.settings.eyebrow | escape }}</p>{%- endif -%}<h2 class="v-h1">{% render 'snh-v2-heading', text: b.settings.heading %}</h2></div>
+                <div class="stiles__head">{%- if b.settings.eyebrow != blank -%}{%- endif -%}<h2 class="v-h1">{% render 'snh-v2-heading', text: b.settings.heading %}</h2></div>
                 <div class="stiles">
                   {%- for i in (1..5) -%}
                     {%- assign ki = 'tile_' | append: i | append: '_image' -%}{%- assign ku = 'tile_' | append: i | append: '_image_url' -%}
@@ -99,7 +99,7 @@
               <div class="trust__wrap v-wrap">
                 <figure class="trust__img">{%- render 'snh-v2-img', image: b.settings.image, url: b.settings.image_url, width: 706, w: 353, h: 460, alt: b.settings.image_alt -%}</figure>
                 <div class="trust__copy">
-                  {%- if b.settings.eyebrow != blank -%}<p class="eyebrow">{{ b.settings.eyebrow | escape }}</p>{%- endif -%}
+                  {%- if b.settings.eyebrow != blank -%}{%- endif -%}
                   <h2 class="v-h1">{% render 'snh-v2-heading', text: b.settings.heading %}</h2>
                   {%- if b.settings.sub != blank -%}<p class="hero__sub">{{ b.settings.sub | escape }}</p>{%- endif -%}
                   {%- if b.settings.cta != blank -%}<div class="hero__cta"><a class="v-btn v-btn--accent" href="{{ b.settings.link | default: '#' }}"><span>{{ b.settings.cta | escape }}</span></a></div>{%- endif -%}
@@ -127,7 +127,7 @@
   </div>
   {%- if section.settings.products != blank or section.settings.collection != blank -%}
     <div class="sisx__strip"><div class="v-wrap">
-      <div class="sisx__head"><p class="eyebrow">{{ section.settings.strip_title | escape }}</p>{%- if section.settings.strip_link_label != blank -%}<a class="v-link" href="{{ section.settings.strip_link | default: '#' }}">{{ section.settings.strip_link_label | escape }}</a>{%- endif -%}</div>
+      <div class="sisx__head">{%- if section.settings.strip_link_label != blank -%}<a class="v-link" href="{{ section.settings.strip_link | default: '#' }}">{{ section.settings.strip_link_label | escape }}</a>{%- endif -%}</div>
       <div class="grid sis__cards">
         {%- if section.settings.products != blank -%}
           {%- for p in section.settings.products limit: 4 -%}{% render 'snh-v2-card', product: p %}{%- endfor -%}

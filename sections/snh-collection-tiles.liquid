@@ -14,7 +14,7 @@
     {%- if s.heading != blank -%}
       <div class="head">
         <div class="head__text">
-          {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+          {%- if s.eyebrow != blank -%}{%- endif -%}
           <h2 class="v-h1" id="{{ hid }}">{% render 'snh-v2-heading', text: s.heading %}</h2>
         </div>
         {%- if s.link_label != blank -%}<a class="v-link" href="{{ s.link_url | default: routes.collections_url }}">{{ s.link_label | escape }}</a>{%- endif -%}

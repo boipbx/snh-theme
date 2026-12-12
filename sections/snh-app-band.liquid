@@ -8,7 +8,7 @@
   <div class="sp-wrap">
     {%- if section.settings.heading != blank -%}
       <div class="sp-head">
-        {%- if section.settings.eyebrow != blank -%}<p class="sp-head__k">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.eyebrow != blank -%}{%- endif -%}
         <h2 class="sp-head__t" id="{{ hid }}">{% render 'snh-v2-heading', text: section.settings.heading %}</h2>
       </div>
     {%- endif -%}

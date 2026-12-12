@@ -37,7 +37,7 @@
       </div>
     {%- endif -%}
     <div class="eband__copy">
-    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    {%- if section.settings.eyebrow != blank -%}{%- endif -%}
     <h2 class="v-h1 eband__h" id="{{ hid }}">{% render 'snh-v2-heading', text: section.settings.heading %}</h2>
     {%- if lead != blank -%}<p class="eband__lead">{{ lead }}</p>{%- endif -%}
     <ul class="eband__tiers" role="list" aria-label="Tiers">

@@ -4102,7 +4102,6 @@
               <div class="snh-mega-card">
                 <div class="snh-mega-side">
                   {%- if block.settings.badge != blank -%}
-                    <span class="snh-mega-eyebrow">{{ block.settings.badge }}</span>
                   {%- endif -%}
                   <h2 class="snh-mega-title">{{ block.settings.text | default: 'Shop' }}</h2>
                   {%- if block.settings.subtitle != blank -%}
@@ -4249,7 +4248,6 @@
             {%- endif -%}
 
             <div class="snh-live-trends" data-live-trends aria-live="polite">
-              <span class="snh-live-trends__eyebrow">Popular now</span>
               <span class="snh-live-trends__loading">Loading live store picks…</span>
             </div>
 
@@ -5305,7 +5303,6 @@
       `).join('');
 
       liveTrendsEl.innerHTML = `
-        <span class="snh-live-trends__eyebrow">Popular now at SNH</span>
         <span class="snh-live-trends__list">${liveItems || fallbackItems}</span>
       `;
       liveTrendsEl.setAttribute('aria-busy', 'false');

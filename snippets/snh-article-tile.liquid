@@ -14,7 +14,6 @@
       {%- if article.image -%}{{ article.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '360,500,700', sizes: '(max-width: 999px) 50vw, 25vw', alt: article.image.alt | default: '' }}{%- else -%}{{ 'image' | placeholder_svg_tag: 'art-tile__ph' }}{%- endif -%}
     </span>
     <span class="art-tile__b">
-      <span class="art-tile__eb">Guide · {{ mins }} min read</span>
       <span class="art-tile__t">{{ article.title | escape }}</span>
       <span class="art-tile__go">Read guide {% render 'snh-v2-icon', name: 'arrow' %}</span>
     </span>

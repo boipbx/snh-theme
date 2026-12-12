@@ -25,7 +25,7 @@
   </div>
   <div class="v-wrap biz-hero__in">
     <nav class="biz-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ s.crumb | default: page.title | escape }}</span></nav>
-    {%- if s.eyebrow != blank -%}<p class="eyebrow biz-hero__eye">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    {%- if s.eyebrow != blank -%}{%- endif -%}
     <h1 class="biz-hero__h" id="bh-{{ section.id }}">{%- for p in parts -%}{%- if forloop.index0 == 1 -%}<em>{{ p | escape }}</em>{%- else -%}{{ p | escape }}{%- endif -%}{%- endfor -%}</h1>
     {%- if s.sub != blank -%}<p class="biz-hero__sub">{{ s.sub | escape }}</p>{%- endif -%}
     <div class="biz-hero__cta">

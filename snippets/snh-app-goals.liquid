@@ -7,7 +7,6 @@
   assign keys = 'build-muscle,lose-fat,endurance,hydration-recovery,daily-health,sport-specific' | split: ','
 -%}
 <header class="app__head">
-  <p class="eyebrow">Goals</p>
   <h1 class="app__h" id="{{ sid }}-goals-h">Train with a <em>plan</em></h1>
   <p class="app__lead">Tell us what you're working towards. Your picks, tips and guides follow your answers.</p>
 </header>
@@ -26,7 +25,6 @@
 {%- comment -%} R18: the free workout plan (tag plan:<id>, snippets/snh-workout-plans) and the plan a member built on the homepage before signing in (localStorage snh_quiz_pending, assets/snh-app.js wkAccount) {%- endcomment -%}
 <i hidden data-kl data-kl-company="{{ settings.snh_klaviyo_company | default: 'Usyrp8' }}" data-kl-list="{{ settings.snh_klaviyo_workout_list }}"></i>
 <div class="app__card wk-pending" data-wk-pending hidden>
-  <p class="eyebrow">From the homepage quiz</p>
   <h2 class="app__h2">Save your <em>plan</em></h2>
   <p class="app__muted">You built <b data-wk-pending-t>a workout plan</b> and a stack before signing in. Save them to your account to unlock the full plan.</p>
   <button class="v-btn v-btn--accent" type="button" data-wk-save><span>Save to my account</span></button>
@@ -41,7 +39,6 @@
   <div class="gview__set" data-goal-set{% if goal == blank %} hidden{% endif %}>
     <div class="gview__sum app__card">
       <div>
-        <p class="eyebrow">Your goal</p>
         <p class="gview__name" data-goal-name></p>
         <p class="gview__meta" data-goal-meta></p>
       </div>
@@ -51,7 +48,6 @@
 
   <div class="app__card gview__quiz" data-goal-quiz{% if goal != blank %} hidden{% endif %}>
     <div class="qz__intro">
-      <p class="eyebrow">13 quick taps · about 2 minutes</p>
       <h2 class="app__h2">Build your SNH <em>plan</em></h2>
     </div>
     {%- assign qid = sid | append: '-quiz' -%}

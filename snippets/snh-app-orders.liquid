@@ -8,7 +8,6 @@
 {%- assign rate = m[7] | plus: 0 -%}
 <header class="app__head app__head--row">
   <div>
-    <p class="eyebrow">Purchase history</p>
     <h1 class="app__h" id="{{ sid }}-orders-h">Your <em>orders</em></h1>
   </div>
   {%- if me[9] != '0' -%}<span class="app__count">{{ me[9] }} order{% if me[9] != '1' %}s{% endif %}</span>{%- endif -%}

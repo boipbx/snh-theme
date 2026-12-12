@@ -27,7 +27,7 @@
   <div class="v-wrap">
     {%- if section.settings.brand_logo != blank -%}
       <div class="head"><div class="head__text">
-        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.eyebrow != blank -%}{%- endif -%}
         <h2 class="v-h1 hs__brandh" id="{{ hid }}"><span>Shop the look:</span>{{ section.settings.brand_logo | image_url: height: 112 | image_tag: height: 56, alt: section.settings.brand_logo.alt | default: 'Brand of the month', class: 'hs__logo' }}</h2>
         {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
       </div>
@@ -56,7 +56,7 @@
           <div class="hs__pop" data-pop="{{ forloop.index0 }}" hidden role="dialog" aria-modal="false" aria-label="{{ p.title | escape }}">
             <button class="hs__close" type="button" aria-label="Close">×</button>
             {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 320 | image_tag: width: 160, height: 160, loading: 'lazy', alt: '' }}{%- endif -%}
-            <div class="hs__popbody"><span class="eyebrow">{{ p.vendor | escape }}</span><a class="hs__name" href="{{ p.url }}">{% render 'snh-v2-title', product: p, short: true %}</a><span class="hs__price">{{ p.price | money_without_trailing_zeros }}</span>
+            <div class="hs__popbody"><a class="hs__name" href="{{ p.url }}">{% render 'snh-v2-title', product: p, short: true %}</a><span class="hs__price">{{ p.price | money_without_trailing_zeros }}</span>
               <div class="hs__popcta">{% render 'snh-v2-stl-add', product: p, cls: 'v-btn v-btn--accent v-btn--sm', label: 'Add to basket' %}<a class="v-link" href="{{ p.url }}">View</a></div></div>
           </div>
         {%- endfor -%}

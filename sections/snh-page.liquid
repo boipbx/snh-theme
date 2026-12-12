@@ -16,7 +16,7 @@
   <section class="v2 v-section spage{% if section.settings.cream %} v-section--cream{% endif %}" aria-labelledby="{{ hid }}">
     <div class="v-wrap spage__in">
       <header class="spage__head">
-        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.eyebrow != blank -%}{%- endif -%}
         <h1 class="v-h1" id="{{ hid }}">{% render 'snh-v2-heading', text: title %}</h1>
         {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
       </header>

@@ -3,7 +3,7 @@
 <section class="v2 v-section" aria-labelledby="{{ hid }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
   <div class="v-wrap">
     <div class="head"><div class="head__text">
-        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.eyebrow != blank -%}{%- endif -%}
         <h2 class="v-h1" id="{{ hid }}">{% render 'snh-v2-heading', text: section.settings.heading %}</h2></div>
       <div class="v-tabs" role="tablist" data-v2="tabs">
         <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="{{ hid }}-train" id="{{ hid }}-t1">{{ section.settings.tab_1 | escape }}</button>

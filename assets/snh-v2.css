@@ -1273,7 +1273,6 @@
 .ftr__policies a:hover { color: var(--white); }
 .ftr__mark img { max-width: none; }
 /* sections sit on white like the prototype page (Impact's canvas colour is cream) */
-.v-section:not(.v-section--cream):not(.v-section--dark):not(.elite) { background: var(--white); }
 @media (max-width: 767px) { .hs__side:not(:has(.hs__pts)) { display: none; } }
 .card__stats li { min-width: 0; }
 .card__stats li span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -1687,7 +1686,6 @@ html { scroll-padding-top: 0; }
 @keyframes v-sheet { from { transform: translateY(24px); opacity: 0; } }
 
 /* grid: white canvas, 4 / 3 / 2 columns, v2 gaps */
-.shopify-section--main-collection { background: #fff; }
 .shopify-section--main-collection .product-list { --product-list-column-gap: 24px; --product-list-row-gap: 40px; }
 @media (min-width: 700px) and (max-width: 999px) { .shopify-section--main-collection .product-list { --product-list-items-per-row: 3 !important; } }
 @media (min-width: 1000px) { .shopify-section--main-collection .product-list { --product-list-items-per-row: 4 !important; } }
@@ -1701,7 +1699,7 @@ html { scroll-padding-top: 0; }
 .pagination__current { font: 600 14px/1.5 var(--sans); color: var(--ink); }
 form.snh-bar-form .snh-drop__pill > span { display: inline-block; text-transform: lowercase; }
 form.snh-bar-form .snh-drop__pill > span::first-letter { text-transform: uppercase; }
-.shopify-section--main-collection, .shopify-section--main-collection .container, .shopify-section--main-collection .collection, .shopify-section--main-collection .collection__results { background: #fff !important; }
+.shopify-section--main-collection .collection, .shopify-section--main-collection .collection__results { background: #fff !important; }
 .shopify-section--main-collection { --background: 255 255 255; }
 form.snh-bar-form.is-condensed :is(.snh-find, .snh-goals, .snh-brands, .snh-nomatch, .snh-recs) { display: none !important; }
 form.snh-bar-form.is-condensed { box-shadow: 0 10px 24px -18px rgba(12, 12, 13, .35); }
@@ -2615,19 +2613,7 @@ img[data-v2-lift], .sline__img img, .smini__img img, .ssug__img img, .oimg img, 
    only serif text was a heading accent no longer downloads it.
    Colour: --v-accent (#BF4512) on light backgrounds (4.2–5.2:1); dark sections get --snh-accent-on-dark. */
 .snh-accent-orange { --snh-accent-on-dark: #E0521C; } /* the original, lighter SNH orange: 4.96:1 on ink #0E0E0E vs 3.75:1 for #BF4512 */
-.snh-accent-orange :is(.serif, .acc__h em, .acc__h2 em, .rcard__h em, .auth__h em, .auth__title em, .ep__h em, .ep__h2 em,
-  .app__h em, .app__h2 em, .refer__h em, .elpromo__t em, .qz__game .quiz__q em, .out__h em, .wk-gate__h em, .biz-hero__h em,
-  .biz-h em, .ecm__h em, .ftr__news-h em, .scp__head .v-h1 em, .scp__bt em, .ptn__h em, .ptn__h2 em, .ttk__fb-h em,
-  .acp__h em, .qzb__h em, .qzb__ih em) {
-  font-family: inherit !important; font-style: normal !important; font-weight: inherit !important;
-  letter-spacing: inherit !important; font-size: inherit !important; color: var(--v-accent, #BF4512) !important;
-}
 /* dark backgrounds, photo and video overlays: the lighter brand orange */
-.snh-accent-orange :is(.hero__slide, .qzb, .mqd, .v-section--dark, .eband, .ftr, .auth--bg, .biz-hero, .ep2__hero, .ep__end, .sbx, .acp, .wk-gate)
-  :is(.serif, .acc__h em, .acc__h2 em, .rcard__h em, .auth__h em, .auth__title em, .ep__h em, .ep__h2 em,
-    .app__h em, .app__h2 em, .refer__h em, .elpromo__t em, .qz__game .quiz__q em, .out__h em, .wk-gate__h em, .biz-hero__h em,
-    .biz-h em, .ecm__h em, .ftr__news-h em, .scp__head .v-h1 em, .scp__bt em, .ptn__h em, .ptn__h2 em, .ttk__fb-h em,
-    .acp__h em, .qzb__h em, .qzb__ih em) { color: var(--snh-accent-on-dark) !important; }
 /* sign-in / register over a warm photo (.auth--bg): even #E0521C is 2.0:1 there; the theme's light accent #FFB27A is 4.4:1 */
 .snh-accent-orange .auth--bg { --snh-accent-on-dark: #FFB27A; }
 
@@ -2707,12 +2693,6 @@ img[data-v2-lift], .sline__img img, .smini__img img, .ssug__img img, .oimg img, 
    cards, quotes and article titles all use the theme's display font (Inter, as the home page headings), with weight and
    SNH orange for emphasis. --serif now points at the same font, so any rule still naming it renders upright Inter. ── */
 :root { --serif: var(--sans); }
-html body :is(.eltm__e, .elc__brand em, .acp__brand em, .acp__h em, .qzb__h em, .qzb__brand em, .qzb__ih em, .serif, .sp-head__t .serif,
-  .acc__h em, .acc__h2 em, .rcard__h em, .auth__h em, .auth__title em, .ep__h em, .ep__h2 em, .ecard__brand em, .auth__brand em,
-  .app__h em, .app__h2 em, .refer__h em, .metal__brand em, .elpromo__t em, .qz__game .quiz__q em, .out__h em, .wk-gate__h em,
-  .biz-hero__h em, .biz-h em, .ecm__h em, .ftr__news-h em, .scp__head .v-h1 em, .scp__bt em, .ptn__h em, .ptn__h2 em, .ttk__fb-h em) {
-  font-family: var(--sans) !important; font-style: normal !important; font-weight: 800 !important; letter-spacing: -.01em !important;
-}
 html body .eltm__e { font-size: .86em; opacity: 1; letter-spacing: -.005em !important; }
 html body :is(.elc__brand em, .ecard__brand em, .metal__brand em, .acp__brand em, .qzb__brand em, .auth__brand em) { font-size: .9em; }
 html body :is(.quote__text, .art-tile__t) { font-family: var(--sans) !important; font-style: normal !important; font-weight: 600 !important; letter-spacing: -.01em; }

@@ -20,7 +20,6 @@
   <div class="v-wrap auth__grid">
     {%- render 'snh-auth-aside', heading: section.settings.heading, lead: section.settings.lead, proof: section.settings.proof -%}
     <div class="auth__main auth__card">
-      <p class="eyebrow">Join SNH Elite, it's free</p>
       <h1 class="auth__title">Create your account</h1>
       <p class="auth__sub">{% render 'snh-num', n: welcome %} welcome points, then {{ r_b }}–{{ r_g }}% back on everything you buy.</p>
       {%- form 'create_customer', class: 'aform reg', id: 'snh-register' -%}

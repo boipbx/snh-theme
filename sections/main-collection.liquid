@@ -107,7 +107,6 @@
 -%}
 {%- capture hero_copy -%}
   <h1 class="colhero__title" id="colhero-{{ section.id }}">{{ hero_title | escape }}</h1>
-  <p class="colhero__count">{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
   {%- if hero_desc != blank -%}
     <div class="colhero__desc" data-v2="clamp"><div class="colhero__text v-prose">{{ collection.description }}</div>{%- if hero_desc.size > 220 -%}<button type="button" class="colhero__more" aria-expanded="false">Read more</button>{%- endif -%}</div>
   {%- endif -%}
@@ -128,7 +127,6 @@
       {{ hero_pic }}
       {%- capture hero_head -%}
         <h1 class="colhero__title" id="colhero-{{ section.id }}">{{ hero_title | escape }}</h1>
-        <p class="colhero__count">{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
       {%- endcapture -%}
       {%- unless art -%}
         <div class="colhero__shade" aria-hidden="true"></div>

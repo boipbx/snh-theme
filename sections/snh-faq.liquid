@@ -72,7 +72,7 @@
 <section class="v2 v-section{% unless light %} v-section--dark{% endunless %}" aria-labelledby="{{ hid }}" data-faq-src="{{ src }}">
   <div class="v-wrap split">
     <div class="head__text">
-      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.eyebrow != blank -%}{%- endif -%}
       <h2 class="v-h1" id="{{ hid }}">{% render 'snh-v2-heading', text: section.settings.heading %}</h2>
       {%- if lead != blank -%}<p class="lead">{{ lead }}</p>{%- endif -%}
       {%- if wa != blank and section.settings.show_cta -%}

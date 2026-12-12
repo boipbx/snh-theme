@@ -433,7 +433,6 @@
           -%}
 
           <div id="snh-login-{{ section.id }}" {% if show_recover_form %}hidden{% endif %}>
-            <div class="snh-form-kicker"></div>
             <h2>Login</h2>
             <p class="snh-form-intro">Sign in to continue to your SNH Elite dashboard.</p>
 
@@ -468,7 +467,6 @@
           </div>
 
           <div id="snh-recover-{{ section.id }}" style="{% if show_recover_form %}display:block;{% else %}display:none;{% endif %}">
-            <div class="snh-form-kicker">Account Recovery</div>
             <h2 style="font-size:clamp(34px,3.5vw,46px);">Reset Password</h2>
 
             {%- form 'recover_customer_password', class: 'form' -%}

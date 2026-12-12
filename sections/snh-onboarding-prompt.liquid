@@ -40,7 +40,7 @@
   data-snh-onb data-days="{{ s.days }}" data-delay="{{ s.delay }}" data-test="{% if request.design_mode and s.preview %}1{% endif %}">
   <span class="snh-onb__grab" aria-hidden="true"></span>
   <button class="snh-onb__x" type="button" data-onb-close aria-label="Close">{% render 'snh-v2-icon', name: 'close' %}</button>
-  {%- if s.eyebrow != blank -%}<p class="snh-onb__eb">{{ s.eyebrow | escape }}</p>{%- endif -%}
+  {%- if s.eyebrow != blank -%}{%- endif -%}
   <p class="snh-onb__h" id="snh-onb-{{ section.id }}-h">{{ s.heading | escape | replace: '*', '' }}</p>
   {%- if s.text != blank -%}<p class="snh-onb__p">{{ s.text | escape }}</p>{%- endif -%}
   <div class="snh-onb__chips" role="group" aria-label="{{ s.heading | escape | replace: '*', '' }}">

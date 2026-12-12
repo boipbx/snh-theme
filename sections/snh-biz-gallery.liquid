@@ -7,7 +7,7 @@
 <section class="v2 biz-sec biz-sec--{{ s.style }}" aria-labelledby="bg-{{ section.id }}">
   <div class="v-wrap">
     <header class="biz-head">
-      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.eyebrow != blank -%}{%- endif -%}
       <h2 class="biz-h" id="bg-{{ section.id }}">{%- for p in parts -%}{%- if forloop.index0 == 1 -%}<em>{{ p | escape }}</em>{%- else -%}{{ p | escape }}{%- endif -%}{%- endfor -%}</h2>
       {%- if s.intro != blank -%}<div class="biz-rte">{{ s.intro }}</div>{%- endif -%}
     </header>

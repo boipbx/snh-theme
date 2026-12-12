@@ -7,7 +7,7 @@
 <section class="v2 biz-sec biz-sec--{{ s.style }}" aria-labelledby="bx-{{ section.id }}">
   <div class="v-wrap biz-copy{% if s.image != blank %} biz-copy--img{% endif %}">
     <div class="biz-copy__txt">
-      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.eyebrow != blank -%}{%- endif -%}
       <h2 class="biz-h" id="bx-{{ section.id }}">{%- for p in parts -%}{%- if forloop.index0 == 1 -%}<em>{{ p | escape }}</em>{%- else -%}{{ p | escape }}{%- endif -%}{%- endfor -%}</h2>
       <div class="biz-rte">{{ s.body }}</div>
       {%- if s.cta_label != blank -%}<a class="v-btn v-btn--ink" href="{{ s.cta_link | default: '#biz-form' }}"><span>{{ s.cta_label | escape }}</span></a>{%- endif -%}
