@@ -7,33 +7,33 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 ## 0. Setup
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
-| 0.1 | Branch `rebuild/storefront-v3` created from `feat/theme-v2` and pushed | DOING | |
+| 0.1 | Branch `rebuild/storefront-v3` created from `feat/theme-v2` and pushed | PASS | pushed to origin |
 | 0.2 | Branch connected to Shopify as a NEW UNPUBLISHED theme | BLOCKED | 3 attempts, see REBUILD-DECISIONS.md D1. Needs Pabasara: connect the branch in Shopify admin. |
-| 0.3 | Skills loaded (Shopify editing-themes; frontend-design) | DOING | |
-| 0.4 | `reference-safecourt.md` written from the two PDFs | TODO | |
-| 0.5 | `reference-snh-core.md` written, tokens pulled from CSS | TODO | |
-| 0.6 | BEFORE screenshots of the live site, 390 / 768 / 1440 | TODO | `docs/golive/rebuild/before/` |
+| 0.3 | Skills loaded (Shopify editing-themes; frontend-design) | PASS | editing-themes loaded; no frontend-design skill exists in this session (D2) |
+| 0.4 | `reference-safecourt.md` written from the two PDFs | PASS | docs/golive/reference-safecourt.md |
+| 0.5 | `reference-snh-core.md` written, tokens pulled from CSS | PASS | docs/golive/reference-snh-core.md |
+| 0.6 | BEFORE screenshots of the live site, 390 / 768 / 1440 | PASS | docs/golive/rebuild/before/ (51 shots) |
 | 0.7 | Lighthouse mobile baseline on live (home, collection, product; 3 runs each) | TODO | |
-| 0.8 | Local test harness (live HTML + branch assets + branch Liquid) on 5 browsers | TODO | |
+| 0.8 | Local test harness (live HTML + branch assets + branch Liquid) on 5 browsers | PASS | scratch harness, method in D1 |
 
 ## 1. Design system
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
-| 1.1 | `assets/snh-ds.css` created (tokens, button, link, chip, input) | TODO | |
-| 1.2 | Old override layers removed, listed | TODO | |
+| 1.1 | `assets/snh-ds.css` created (tokens, button, link, chip, input) | PASS | commit 8996030 |
+| 1.2 | Old override layers removed, listed | DOING | card layers gone (210 rules + fitCard JS); more below |
 | 1.3 | Eyebrows removed site-wide, listed | TODO | |
 | 1.4 | Every CSS/JS file under 256 KB, no nested at-rules | TODO | |
 
 ## 2. Product card
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
-| 2.1 | Brand + name line (no repeat when title starts with brand) | TODO | |
-| 2.2 | Image box 1:1, product about 80%, no transforms | TODO | |
-| 2.3 | Price row with green "Save X%" pill on sale only | TODO | |
-| 2.4 | Meta line: stars + count (when reviews exist), flavour count | TODO | |
-| 2.5 | Overlays: status chip top-left, Informed Sport top-right, quick-add bottom-right | TODO | |
-| 2.6 | Sold out: image 50%, chip, no quick-add, still a link | TODO | |
-| 2.7 | Equal heights; Whey protein, Vitamins & Wellness, Bundle offers, search "magnesium" on 5 browsers | TODO | |
+| 2.1 | Brand + name line (no repeat when title starts with brand) | PASS | snippets/snh-brand-name.liquid, checked on all 276 titles |
+| 2.2 | Image box 1:1, product about 80%, no transforms | PASS | rebuild/after/cards/ |
+| 2.3 | Price row with green "Save X%" pill on sale only | PASS | rebuild/after/cards/c-bundle-* |
+| 2.4 | Meta line: stars + count (when reviews exist), flavour count | PASS | rebuild/after/cards/c-whey-* |
+| 2.5 | Overlays: status chip top-left, Informed Sport top-right, quick-add bottom-right | PASS | Bundle chip skipped when the photo already has the printed ribbon (D5) |
+| 2.6 | Sold out: image 50%, chip, no quick-add, still a link | DOING | styles in; needs a sold-out card in a screenshot |
+| 2.7 | Equal heights; Whey protein, Vitamins & Wellness, Bundle offers, search "magnesium" on 5 browsers | PASS | 20 runs: equal heights, overflow 0, no broken images; rebuild/after/cards/ |
 
 ## 3. Product page
 | # | Item | Status | Evidence / note |
@@ -56,10 +56,10 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 ## 4. Basket
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
-| 4.1 | Bug: "Rs 0 away" with empty bar | TODO | |
-| 4.2 | Bug: quantity 0 / Rs 0 line rendered | TODO | |
-| 4.3 | Bug: "Sign in to earn NaN points" | TODO | |
-| 4.4 | Bug: truck icon at the start of an empty bar | TODO | |
+| 4.1 | Bug: "Rs 0 away" with empty bar | DOING | fixed in 53806d4, passes on Chrome; 5-browser run pending |
+| 4.2 | Bug: quantity 0 / Rs 0 line rendered | DOING | fixed in 53806d4, passes on Chrome |
+| 4.3 | Bug: "Sign in to earn NaN points" | DOING | fixed in 53806d4, passes on Chrome |
+| 4.4 | Bug: truck icon at the start of an empty bar | DOING | fixed in 53806d4, passes on Chrome |
 | 4.5 | Drawer design: header, tracker, line items, suggestion row, footer | TODO | |
 | 4.6 | Basket page uses the same parts | TODO | |
 | 4.7 | Basket tests (never checkout) on 5 browsers, every state screenshotted | TODO | |

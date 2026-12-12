@@ -1239,3 +1239,9 @@ All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is
 | Commit | What | Revert |
 |---|---|---|
 | fd32e37 | Checklist and decisions log | `git revert fd32e37` |
+| aa41813 | Reference notes (Safecourt, SNH CORE) | `git revert aa41813` |
+| 8f928d2 | BEFORE screenshots | `git revert 8f928d2` |
+| 53806d4 | Basket: config JSON fix, number guards, no 0-quantity line, no NaN points | `git revert 53806d4` |
+| 8996030 | snh-ds.css added; snh-design-system.css and snh-bg.css removed; layout loads the new file | `git revert 8996030` |
+| 05c80c4 | snh-brand-name snippet | `git revert 05c80c4` |
+| e475937 | Product card rebuilt; 210 old card rules and fitCard JS removed | `git revert e475937` |

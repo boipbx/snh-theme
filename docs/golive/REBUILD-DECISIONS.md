@@ -13,3 +13,21 @@ Decision: keep going on the branch. Test with a local harness instead: Playwrigh
 
 ## D2 — Skills (12 Dec)
 The Shopify `editing-themes` skill was loaded and followed. One part of it does not apply: it says to pitch three directions and wait for a pick, and to avoid Inter. The brief already fixes the direction (Safecourt structure, SNH CORE feel) and the font (SNH CORE's font, or Inter), and says not to stop and ask, so the brief wins. No skill called `frontend-design` exists in this session; its place is taken by the editing-themes design, motion, typography and accessibility references.
+
+## D3 — Orange on buttons (12 Dec)
+SNH orange `#FF5A1F` is the accent for progress, stars and focus. White text on it only reaches 3.1:1, so buttons and the quick-add use the same orange deepened to `#D4450C` (4.51:1, passes AA). Pressed state `#B8400F`.
+
+## D4 — Brand on cards and titles (12 Dec)
+One rule (`snippets/snh-brand-name.liquid`): if the title starts with the vendor ("REVIVE …", "APPLIED NUTRITION …", "RAW NUTRITION …") that part is the brand; if it starts with the vendor's first word, initials or bracket name ("TRACE …", "SiS …", "SNH …") that word is the brand; otherwise the vendor goes in front, except SNH's own bundles, which keep only their name. Brands stored in capitals longer than 4 letters are shown capitalised (Revive, Myprotein). Checked against all 276 active products.
+
+## D5 — "Bundle" chip (12 Dec)
+SNH bundle photos already have a printed green BUNDLE ribbon. A second "Bundle" chip next to it read as a mistake, so the chip is only drawn when the card uses a pre-built card image without the ribbon. On bundle cards the Informed Sport mark sits bottom-left so it does not cover the ribbon. Product media is not edited.
+
+## D6 — Informed Sport mark in search (12 Dec)
+The old card hid the mark on search results. The brief says the mark shows on certified products, so search now shows it too.
+
+## D7 — Old glow background (12 Dec)
+`snh-bg.css` (orange glow layers behind pages, added 1 Dec) is removed: the brief asks for a plain warm off-white page and the removal of glow layers.
+
+## D8 — Live basket bug not hot-fixed (12 Dec)
+The "Rs 0 away" / NaN points bug is live now (cause: a trailing comma in the basket config when the last hand-picked product is sold out). The fix is one commit on this branch (53806d4). It is not pushed to the live theme because the brief keeps `feat/theme-v2` untouched until the ship step. It can be merged alone on request.
