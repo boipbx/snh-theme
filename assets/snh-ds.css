@@ -70,7 +70,7 @@
   --fs-display: var(--ds-h1); --fs-h1: var(--ds-h1); --fs-h2: var(--ds-h2); --fs-body: var(--ds-16); --fs-meta: var(--ds-14); --fs-eyebrow: var(--ds-12);
   --v-radius: var(--ds-r); --pill: var(--ds-pill); --btn-h: var(--ds-control);
   --ease: var(--ds-ease); --t: var(--ds-fast); --t-reveal: var(--ds-sheet);
-  /* the retired snh-design-system.css */
+  /* the retired tokens stylesheet */
   --snh-ink: var(--ds-ink); --snh-canvas: var(--ds-page); --snh-surface: var(--ds-card); --snh-soft: var(--ds-fill);
   --snh-line: var(--ds-line); --snh-muted: var(--ds-muted); --snh-accent: var(--ds-accent-fill); --snh-accent-hover: var(--ds-accent-press);
   --snh-success: var(--ds-green); --snh-font-display: var(--ds-font); --snh-font-body: var(--ds-font);

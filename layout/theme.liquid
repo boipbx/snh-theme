@@ -59,7 +59,6 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {%- endif -%}
 
     {%- comment -%}Few prefetch to increase performance on commonly used third-parties{%- endcomment -%}
-    <link rel="preconnect" href="https://cdn.shopify.com">
     <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://productreviews.shopifycdn.com">
 
@@ -132,7 +131,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {{- 'snh-v2.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'snh-v2-ship.css' | asset_url | stylesheet_tag: preload: true -}}
     {%- comment -%} 12 Dec (rebuild): ONE design system, loaded last so its tokens win (assets/snh-ds.css). It replaces
-      snh-design-system.css (old tokens) and snh-bg.css (the orange glow layers): every page is the same warm off-white. {%- endcomment -%}
+      the old tokens stylesheet and the orange glow layers stylesheet: every page is the same warm off-white. {%- endcomment -%}
     {{- 'snh-ds.css' | asset_url | stylesheet_tag: preload: true -}}
     <script src="{{ 'snh-design-system.js' | asset_url }}" defer></script>
     <style>:root { --snh-logo: url("{{ 'snh-logo-mark.png' | asset_url }}"); }</style>
