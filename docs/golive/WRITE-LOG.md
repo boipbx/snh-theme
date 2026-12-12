@@ -1259,3 +1259,4 @@ All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is
 | 09fc2b5 | Product page restore: compare render, sections re-enabled + reordered in 16 templates, cut buy-box and gallery parts back, DS styles for them | `git revert 09fc2b5` |
 | 63f68ff | Basket restore: View basket link, click & collect note, delivery estimate line, DS styles | `git revert 63f68ff` |
 | e1f5595 | Compare table (found on the real preview): key specs keep decimals (3.2g), stray NUTRITION word dropped from the RAW product name | `git revert e1f5595` |
+| 05e01a0 | Product page add-on toggle (found on the real preview): the lookup asks again up to 3 times when its lists were not loaded yet, instead of staying hidden | `git revert 05e01a0` |
