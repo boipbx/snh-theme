@@ -1251,3 +1251,4 @@ All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is
 | efd93d4 | Design system: 25 Nov + 27 Nov button layers removed, .v-btn aliased to DS, 349 sizes / 7 weights / 22 italics snapped in 12 SNH stylesheets, 2 nested at-rules flattened, OLD-CSS-REMOVED.md | `git revert efd93d4` |
 | 2c60583 | Basket drawer + page: snh-cart.css rewritten (398 old rules out), snh-cart.js line/upsell/totals markup, cart-drawer.liquid + snh-cart-page.liquid headers, evidence | `git revert 2c60583` |
 | a6e83bc | Type scale pass 2: 16 clamp() sizes in SNH stylesheets + 373 font sizes in 46 Liquid files snapped to 12/14/16/20/28/36 | `git revert a6e83bc` |
+| ba2fe77 | Product page: bundle row falls back to description match (same rule as the old buy-box block) when custom.in_bundles is empty | `git revert ba2fe77` |

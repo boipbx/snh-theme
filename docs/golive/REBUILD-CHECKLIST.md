@@ -32,7 +32,7 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 | 2.3 | Price row with green "Save X%" pill on sale only | PASS | rebuild/after/cards/c-bundle-* |
 | 2.4 | Meta line: stars + count (when reviews exist), flavour count | PASS | rebuild/after/cards/c-whey-* |
 | 2.5 | Overlays: status chip top-left, Informed Sport top-right, quick-add bottom-right | PASS | Bundle chip skipped when the photo already has the printed ribbon (D5) |
-| 2.6 | Sold out: image 50%, chip, no quick-add, still a link | DOING | styles in; needs a sold-out card in a screenshot |
+| 2.6 | Sold out: image 50%, chip, no quick-add, still a link | PASS | Sold-out card: chip, photo at 50%, no quick-add, still a link. rebuild/after/cards/soldout-iphone.jpg, soldout-chrome.jpg (search "critical greens") |
 | 2.7 | Equal heights; Whey protein, Vitamins & Wellness, Bundle offers, search "magnesium" on 5 browsers | PASS | 20 runs: equal heights, overflow 0, no broken images; rebuild/after/cards/ |
 
 ## 3. Product page

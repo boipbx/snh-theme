@@ -60,3 +60,20 @@ The "Rs 0 away" / NaN points bug is live now (cause: a trailing comma in the bas
 - Buttons: the 25 Nov and 27 Nov button layers (glow ring, arrow, hover lift) are removed everywhere; `.v-btn` buttons across the site now use the design system button.
 - Console: Firefox reports two errors from Shopify's own scripts (customer privacy, web pixel) on live as well; not from the theme.
 - Chromium browsers were rate-limited by the store (HTTP 429) during the basket runs. No retries, no workaround; those two runs were repeated later.
+
+## D12 — Bundle row fallback (12 Dec)
+- Essential Pre-Workout has an empty `custom.in_bundles`, so the one "Save with a bundle" row was missing where live shows two bundles. The row now falls back to the old rule (bundles whose description names the product) and uses the collections from the "Bundle & save" block. Commit ba2fe77. No product data changed.
+
+## D13 — What stays as it is (12 Dec)
+- `assets/snh-v2-ship.css` is kept: after the card and button rules were taken out it still holds non-card fixes (announcement pill, quick view).
+- The merchant's Custom Liquid block on bundle pages ("ALSO IN THIS BUNDLE:") is merchant content and is left alone.
+- Elite membership card keeps text that scales with the card (off the type scale on purpose). Third-party widgets (Judge.me inner text, Koko, Shopify payment icons, TikTok) keep their own sizes.
+- Font sizes snapped inside 46 Liquid files cannot be seen in the test rig (those style blocks arrive with the live HTML). They need one look on the preview theme.
+
+## D14 — Evidence method limits (12 Dec)
+- Chromium (desktop and Pixel) basket tests ran on a simulated cart built from real product data, because the store answered HTTP 429 to cart writes from headless Chromium on 2 separate attempts. No retry, no workaround. iPhone, in-app and Firefox ran on the real cart.
+- Full-page captures resize the window, which leaves the gallery between two photos and the sticky bar mid-page. Pairs use tall-window captures instead.
+- Add-on toggle on SiS Hydro appeared in 3 of 5 runs: it waits for the suggestions request, which sometimes finished after the capture. To confirm on the preview theme.
+
+## D15 — Ship steps not run (12 Dec)
+- 6.2 (Lighthouse on the preview theme) and 6.3 (merge into `feat/theme-v2`) are BLOCKED by D1: without a preview theme the branch has never been rendered by Shopify itself, so merging it into the live theme would be a guess. The live theme is untouched.
