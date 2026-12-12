@@ -1258,3 +1258,6 @@ All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is
 | 9c5c76f | Import fix: main-product.liquid 258,904 to 227,162 bytes (rules moved to snh-main-product.css / -2.css), trailing commas out of 3 schemas, quiz top comment reworded, retired stylesheet names out of 2 comments, 1 preconnect line removed | `git revert 9c5c76f` |
 | 09fc2b5 | Product page restore: compare render, sections re-enabled + reordered in 16 templates, cut buy-box and gallery parts back, DS styles for them | `git revert 09fc2b5` |
 | 63f68ff | Basket restore: View basket link, click & collect note, delivery estimate line, DS styles | `git revert 63f68ff` |
+| e1f5595 | Compare table (found on the real preview): key specs keep decimals (3.2g), stray NUTRITION word dropped from the RAW product name | `git revert e1f5595` |
+| 05e01a0 | Product page add-on toggle (found on the real preview): the lookup asks again up to 3 times when its lists were not loaded yet, instead of staying hidden | `git revert 05e01a0` |
+| ed27dc0 | Collection page: product count back beside the heading on desktop and tablet, as plain text (was cut with the eyebrows) | `git revert ed27dc0` |

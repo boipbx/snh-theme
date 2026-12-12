@@ -1,0 +1,11 @@
+Basket drawer on the real preview theme (191605997822), iPhone WebKit, real basket, 12 Dec.
+Run 1, before the store began answering HTTP 429 to basket calls:
+PASS empty: title "Your basket (0)"; message shown, no tracker, no totals; no NaN / undefined / Rs 0
+PASS one item: title counts 1; tracker "Rs 8,001 away from free delivery"; bar 53% vs 53%; truck at the end of the fill
+PASS one item: line = brand + name, 72px image, 44px remove, 40px stepper; total Rs 8,999; "Delivery calculated at checkout"
+PASS one item: one primary button "Secure checkout"; Koko line; 5 payment icons; "Sign in to earn 269 points"; 1 suggestion, not in basket
+PASS qty 2: line shows 2, total Rs 17,998; "Free delivery unlocked", bar 100% green; "Free delivery on this order"
+After this point one quantity change got HTTP 503/429 from the store, the basket no longer matched the script,
+and the later lines of that run are not valid (they compare against a basket the store refused to update).
+Run 2 (after a 13-minute pause): the first add call got HTTP 429. Stopped. No retries.
+Shots: bk-0-empty-iphone.jpg, bk-1-one-item-iphone.jpg, bk-2-free-delivery-iphone.jpg (run 1).
