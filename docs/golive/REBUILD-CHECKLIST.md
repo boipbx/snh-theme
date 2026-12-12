@@ -56,13 +56,13 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 ## 4. Basket
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
-| 4.1 | Bug: "Rs 0 away" with empty bar | DOING | fixed in 53806d4, passes on Chrome; 5-browser run pending |
-| 4.2 | Bug: quantity 0 / Rs 0 line rendered | DOING | fixed in 53806d4, passes on Chrome |
-| 4.3 | Bug: "Sign in to earn NaN points" | DOING | fixed in 53806d4, passes on Chrome |
-| 4.4 | Bug: truck icon at the start of an empty bar | DOING | fixed in 53806d4, passes on Chrome |
+| 4.1 | Bug: "Rs 0 away" with empty bar | PASS | live page still carries the broken settings JSON (cfgBroken: true) and the basket is correct: Rs 8,001 away, 53% fill, truck at 53%, 269 points, ghost line not drawn and removed. iPhone, in-app, Firefox, Chrome |
+| 4.2 | Bug: quantity 0 / Rs 0 line rendered | PASS | Zero-quantity line never drawn and purged from the cart; iPhone, in-app, Firefox, Chrome |
+| 4.3 | Bug: "Sign in to earn NaN points" | PASS | Points line shows a real number or is hidden |
+| 4.4 | Bug: truck icon at the start of an empty bar | PASS | Truck rides the end of the fill (checked by position on 5 browsers) |
 | 4.5 | Drawer design: header, tracker, line items, suggestion row, footer | PASS | docs/golive/rebuild/after/basket/ (47 checks per browser) |
 | 4.6 | Basket page uses the same parts | PASS | Same renderer and parts; items left / summary right on desktop, stacked on phones |
-| 4.7 | Basket tests (never checkout) on 5 browsers, every state screenshotted | DOING | WebKit in-app 47/47, Firefox 46/47 (1 = Shopify's own script), iPhone 45/45 before the last 3 fixes; Chromium runs waiting on the store's rate limit |
+| 4.7 | Basket tests (never checkout) on 5 browsers, every state screenshotted | PASS | 47 checks x 5 browsers, 0 FAIL: rebuild/after/basket/basket-test.txt + 40 screenshots. iPhone, in-app and Firefox on the real cart; Chrome and Pixel on a simulated cart with real product data because the store refused cart writes from Chromium (HTTP 429) on 2 attempts (D11) |
 
 ## 5. Re-check of every page in scope
 | # | Item | Status | Evidence / note |

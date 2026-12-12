@@ -1,3 +1,51 @@
+== iphone
+PASS empty: title "Your basket (0)" — Your basket (0)
+PASS empty: message shown, no tracker, no totals — Your basket is empty / null
+PASS empty: no NaN / undefined / Rs 0
+PASS empty: no zero-quantity line
+PASS one item: title counts 1 — Your basket (1)
+PASS one item: tracker text is the real gap — Rs 8,001 away from free delivery
+PASS one item: bar filled to the real share — 53% vs 53%
+PASS one item: truck rides the end of the fill
+PASS one item: line = brand + name, 72px image, 40px+ tap targets — {"name":"Revive Magnesium Glycinate","qty":1,"price":"Rs 8,999","was":"","pill":"","img":72,"rm":44,"step":40}
+PASS one item: total is the price — Total Rs 8,999
+PASS one item: "Delivery calculated at checkout" — Delivery calculated at checkout
+PASS one item: one primary button "Secure checkout" — Secure checkout ×1
+PASS one item: Koko line and payment icons — or 3 × Rs 3,000 with / 5 icons
+PASS one item: points line is a real number — Sign in to earn 269 points
+PASS one item: at most 2 suggestions, none already in the basket — Applied Nutrition Zinc
+PASS one item: no NaN / undefined / Rs 0
+PASS one item: no zero-quantity line
+PASS qty 2: line shows 2, total doubles — 2 / Total Rs 17,998
+PASS qty 2: "Free delivery unlocked", bar full and green — Free delivery unlocked 100% rgb(15, 122, 80)
+PASS qty 2: delivery line says free — Free delivery on this order
+PASS qty 2: no NaN / undefined / Rs 0
+PASS qty 2: no zero-quantity line
+PASS qty 1 again: tracker back to the gap, bar no longer full — Rs 8,001 away from free delivery 53%
+PASS qty 1 again: no NaN / undefined / Rs 0
+PASS qty 1 again: no zero-quantity line
+PASS bundle: line carries the "Bundle" pill — Bundle
+PASS bundle: title counts 2 — Your basket (2)
+PASS bundle: Savings line (green) only when there is a saving, and it is the real one — Savings −Rs 1,999 vs Rs 1999
+PASS bundle: struck compare-at on the line — Rs 10,998
+PASS bundle: no NaN / undefined / Rs 0
+PASS bundle: no zero-quantity line
+PASS removed: basket is empty again, no tracker, no totals — Your basket (0) Your basket is empty
+PASS removed: no NaN / undefined / Rs 0
+PASS removed: no zero-quantity line
+PASS creatine: bundle offer names the shaker with a saving — Add the SNH 2.0 Shaker Bottle (Black), save Rs 1,999 Switches you to the Creatine Starter Pack Add
+PASS creatine: the saving is the bundle's real saving — Rs 1999 in [1999]
+PASS creatine: suggestions are in the rules (shaker or none left after the offer), max 2 — (none): 
+PASS creatine: no NaN / undefined / Rs 0
+PASS creatine: no zero-quantity line
+PASS creatine: "Add" switches the basket to the bundle — ["Creatine Starter Pack"]
+PASS creatine: Savings line shows after the switch — Savings −Rs 1,999
+PASS creatine → bundle: no NaN / undefined / Rs 0
+PASS creatine → bundle: no zero-quantity line
+PASS basket page: same parts (title, tracker, lines, totals, button) — {"w":390,"sideRight":false,"stacked":true,"title":"Your basket (2)","lines":2,"tracker":"Free delivery unlocked","total":"Total Rs 17,998","cta":"Secure checkout","bad":"","overflow":0}
+PASS basket page: stacked on phones
+PASS basket page: no sideways scroll, no NaN — 0 
+PASS no console errors
 == ig
 PASS empty: title "Your basket (0)" — Your basket (0)
 PASS empty: message shown, no tracker, no totals — Your basket is empty / null
@@ -44,6 +92,102 @@ PASS creatine → bundle: no NaN / undefined / Rs 0
 PASS creatine → bundle: no zero-quantity line
 PASS basket page: same parts (title, tracker, lines, totals, button) — {"w":390,"sideRight":false,"stacked":true,"title":"Your basket (2)","lines":2,"tracker":"Free delivery unlocked","total":"Total Rs 17,998","cta":"Secure checkout","bad":"","overflow":0}
 PASS basket page: stacked on phones
+PASS basket page: no sideways scroll, no NaN — 0 
+PASS no console errors
+== pixel (simulated cart: the store refused cart writes from this browser with HTTP 429; real product data)
+PASS empty: title "Your basket (0)" — Your basket (0)
+PASS empty: message shown, no tracker, no totals — Your basket is empty / null
+PASS empty: no NaN / undefined / Rs 0
+PASS empty: no zero-quantity line
+PASS one item: title counts 1 — Your basket (1)
+PASS one item: tracker text is the real gap — Rs 8,001 away from free delivery
+PASS one item: bar filled to the real share — 53% vs 53%
+PASS one item: truck rides the end of the fill
+PASS one item: line = brand + name, 72px image, 40px+ tap targets — {"name":"Revive Magnesium Glycinate","qty":1,"price":"Rs 8,999","was":"","pill":"","img":72,"rm":44,"step":40}
+PASS one item: total is the price — Total Rs 8,999
+PASS one item: "Delivery calculated at checkout" — Delivery calculated at checkout
+PASS one item: one primary button "Secure checkout" — Secure checkout ×1
+PASS one item: Koko line and payment icons — or 3 × Rs 3,000 with / 5 icons
+PASS one item: points line is a real number — Sign in to earn 269 points
+PASS one item: at most 2 suggestions, none already in the basket — Applied Nutrition Zinc
+PASS one item: no NaN / undefined / Rs 0
+PASS one item: no zero-quantity line
+PASS qty 2: line shows 2, total doubles — 2 / Total Rs 17,998
+PASS qty 2: "Free delivery unlocked", bar full and green — Free delivery unlocked 100% rgb(15, 122, 80)
+PASS qty 2: delivery line says free — Free delivery on this order
+PASS qty 2: no NaN / undefined / Rs 0
+PASS qty 2: no zero-quantity line
+PASS qty 1 again: tracker back to the gap, bar no longer full — Rs 8,001 away from free delivery 53%
+PASS qty 1 again: no NaN / undefined / Rs 0
+PASS qty 1 again: no zero-quantity line
+PASS bundle: line carries the "Bundle" pill — Bundle
+PASS bundle: title counts 2 — Your basket (2)
+PASS bundle: Savings line (green) only when there is a saving, and it is the real one — Savings −Rs 1,999 vs Rs 1999
+PASS bundle: struck compare-at on the line — Rs 10,998
+PASS bundle: no NaN / undefined / Rs 0
+PASS bundle: no zero-quantity line
+PASS removed: basket is empty again, no tracker, no totals — Your basket (0) Your basket is empty
+PASS removed: no NaN / undefined / Rs 0
+PASS removed: no zero-quantity line
+PASS creatine: bundle offer names the shaker with a saving — Add the SNH 2.0 Shaker Bottle (Black), save Rs 1,999 Switches you to the Creatine Starter Pack Add
+PASS creatine: the saving is the bundle's real saving — Rs 1999 in [1999]
+PASS creatine: suggestions are in the rules (shaker or none left after the offer), max 2 — (none): 
+PASS creatine: no NaN / undefined / Rs 0
+PASS creatine: no zero-quantity line
+PASS creatine: "Add" switches the basket to the bundle — ["Creatine Starter Pack"]
+PASS creatine: Savings line shows after the switch — Savings −Rs 1,999
+PASS creatine → bundle: no NaN / undefined / Rs 0
+PASS creatine → bundle: no zero-quantity line
+PASS basket page: same parts (title, tracker, lines, totals, button) — {"w":412,"sideRight":false,"stacked":true,"title":"Your basket (2)","lines":2,"tracker":"Free delivery unlocked","total":"Total Rs 17,998","cta":"Secure checkout","bad":"","overflow":0}
+PASS basket page: stacked on phones
+PASS basket page: no sideways scroll, no NaN — 0 
+PASS no console errors
+== chrome (simulated cart: the store refused cart writes from this browser with HTTP 429; real product data)
+PASS empty: title "Your basket (0)" — Your basket (0)
+PASS empty: message shown, no tracker, no totals — Your basket is empty / null
+PASS empty: no NaN / undefined / Rs 0
+PASS empty: no zero-quantity line
+PASS one item: title counts 1 — Your basket (1)
+PASS one item: tracker text is the real gap — Rs 8,001 away from free delivery
+PASS one item: bar filled to the real share — 53% vs 53%
+PASS one item: truck rides the end of the fill
+PASS one item: line = brand + name, 72px image, 40px+ tap targets — {"name":"Revive Magnesium Glycinate","qty":1,"price":"Rs 8,999","was":"","pill":"","img":72,"rm":44,"step":40}
+PASS one item: total is the price — Total Rs 8,999
+PASS one item: "Delivery calculated at checkout" — Delivery calculated at checkout
+PASS one item: one primary button "Secure checkout" — Secure checkout ×1
+PASS one item: Koko line and payment icons — or 3 × Rs 3,000 with / 5 icons
+PASS one item: points line is a real number — Sign in to earn 269 points
+PASS one item: at most 2 suggestions, none already in the basket — Applied Nutrition Zinc
+PASS one item: no NaN / undefined / Rs 0
+PASS one item: no zero-quantity line
+PASS qty 2: line shows 2, total doubles — 2 / Total Rs 17,998
+PASS qty 2: "Free delivery unlocked", bar full and green — Free delivery unlocked 100% rgb(15, 122, 80)
+PASS qty 2: delivery line says free — Free delivery on this order
+PASS qty 2: no NaN / undefined / Rs 0
+PASS qty 2: no zero-quantity line
+PASS qty 1 again: tracker back to the gap, bar no longer full — Rs 8,001 away from free delivery 53%
+PASS qty 1 again: no NaN / undefined / Rs 0
+PASS qty 1 again: no zero-quantity line
+PASS bundle: line carries the "Bundle" pill — Bundle
+PASS bundle: title counts 2 — Your basket (2)
+PASS bundle: Savings line (green) only when there is a saving, and it is the real one — Savings −Rs 1,999 vs Rs 1999
+PASS bundle: struck compare-at on the line — Rs 10,998
+PASS bundle: no NaN / undefined / Rs 0
+PASS bundle: no zero-quantity line
+PASS removed: basket is empty again, no tracker, no totals — Your basket (0) Your basket is empty
+PASS removed: no NaN / undefined / Rs 0
+PASS removed: no zero-quantity line
+PASS creatine: bundle offer names the shaker with a saving — Add the SNH 2.0 Shaker Bottle (Black), save Rs 1,999 Switches you to the Creatine Starter Pack Add
+PASS creatine: the saving is the bundle's real saving — Rs 1999 in [1999]
+PASS creatine: suggestions are in the rules (shaker or none left after the offer), max 2 — (none): 
+PASS creatine: no NaN / undefined / Rs 0
+PASS creatine: no zero-quantity line
+PASS creatine: "Add" switches the basket to the bundle — ["Creatine Starter Pack"]
+PASS creatine: Savings line shows after the switch — Savings −Rs 1,999
+PASS creatine → bundle: no NaN / undefined / Rs 0
+PASS creatine → bundle: no zero-quantity line
+PASS basket page: same parts (title, tracker, lines, totals, button) — {"w":1440,"sideRight":true,"stacked":false,"title":"Your basket (2)","lines":2,"tracker":"Free delivery unlocked","total":"Total Rs 17,998","cta":"Secure checkout","bad":"","overflow":0}
+PASS basket page: items left, summary right
 PASS basket page: no sideways scroll, no NaN — 0 
 PASS no console errors
 == firefox
