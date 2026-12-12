@@ -1246,3 +1246,4 @@ All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is
 | 05c80c4 | snh-brand-name snippet | `git revert 05c80c4` |
 | e475937 | Product card rebuilt; 210 old card rules and fitCard JS removed | `git revert e475937` |
 | 00945da | Eyebrows removed (110), heading words ink, sections on page colour | `git revert 00945da` |
+| 2eaca8b | Product page top: Liquid order, gallery, buy box, sticky bar, add-on | `git revert 2eaca8b` |

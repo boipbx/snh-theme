@@ -38,20 +38,20 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 ## 3. Product page
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
-| 3.1 | Gallery (swipe, arrows, thumbnails, zoom, selected flavour first, no labels) | TODO | |
-| 3.2 | Rating line, title (brand + name), price block, Koko line, per-serving line | TODO | |
-| 3.3 | Benefit lines with icons | TODO | |
-| 3.4 | Options: size segmented, flavour pills with label, sold-out styling | TODO | |
-| 3.5 | Flavour change updates image, price, stock line AND sticky thumbnail | TODO | |
-| 3.6 | Stock line; CTA "Add to basket · Rs X" 52px; outlined "Buy it now" | TODO | |
-| 3.7 | Trust row with real thresholds | TODO | |
-| 3.8 | Add-on toggle | TODO | |
-| 3.9 | "Save with a bundle" row | TODO | |
-| 3.10 | Accordions closed by default | TODO | |
-| 3.11 | Reviews styled; "Complete your routine" 4 cards | TODO | |
-| 3.12 | Sticky bar: selected variant thumb, hides near main button, never covers page end | TODO | |
-| 3.13 | Removed: brand eyebrow, photo labels, duplicate meta lines, filler sub-headings | TODO | |
-| 3.14 | Checked on the 6 product types on 5 browsers | TODO | |
+| 3.1 | Gallery (swipe, arrows, thumbnails, zoom, selected flavour first, no labels) | PASS | Swipe = native scroll-snap; arrows on desktop; thumbnails under; tap opens full-screen viewer (chrome + iPhone); only Informed Sport mark on the photo. docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.2 | Rating line, title (brand + name), price block, Koko line, per-serving line | PASS | Rating hidden when no reviews (whey, bundle, greens). docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.3 | Benefit lines with icons | PASS | From custom.key_benefits or first description bullets; skipped on the bundle (none). six-products-facts.txt |
+| 3.4 | Options: size segmented, flavour pills with label, sold-out styling | PASS | Single-value option shows as a label only (D9). docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.5 | Flavour change updates image, price, stock line AND sticky thumbnail | PASS | docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.6 | Stock line; CTA "Add to basket · Rs X" 52px; outlined "Buy it now" | PASS | docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.7 | Trust row with real thresholds | PASS | Threshold from theme setting (Rs 17,000) |
+| 3.8 | Add-on toggle | PASS | Shown on SiS Hydro (GO gel Rs 999) and creatine (shaker); hidden when nothing relevant or sold out (D9) |
+| 3.9 | "Save with a bundle" row | PASS | Shows on SiS Hydro and Revive Magnesium (custom.in_bundles); hidden elsewhere |
+| 3.10 | Accordions closed by default | PASS | Native details, all closed, same on every size; order Description, How to use, Ingredients & nutrition, Delivery & returns, FAQ, then merchant tabs |
+| 3.11 | Reviews styled; "Complete your routine" 4 cards | PASS | Judge.me on DS tokens; one row, 4 cards (D10) |
+| 3.12 | Sticky bar: selected variant thumb, hides near main button, never covers page end | PASS | docs/golive/rebuild/after/pdp/ (behaviour-test.txt: 24-25 checks x 5 browsers, 0 FAIL) |
+| 3.13 | Removed: brand eyebrow, photo labels, duplicate meta lines, filler sub-headings | PASS | Also switched off: stats band, compare table, second recs row, TikTok, guides, recently viewed, why-us, store FAQ (D10) |
+| 3.14 | Checked on the 6 product types on 5 browsers | PASS | 6 products x 5 browsers: overflow 0, console errors 0, broken images 0, one font (Inter). six-products-facts.txt + screenshots |
 
 ## 4. Basket
 | # | Item | Status | Evidence / note |

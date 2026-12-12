@@ -16,28 +16,13 @@
     var data = {};
     try { data = JSON.parse(root.querySelector('[data-sp-json]').textContent); } catch (e) { data.variants = []; }
 
-    /* ---------- 14 Nov: long open detail sections (the description) are clamped on phones with "Read more" ---------- */
-    (function () {
-      if (!matchMedia('(max-width: 1023px)').matches) return;
-      Array.prototype.forEach.call(document.querySelectorAll('.sp-det .det__body'), function (b) {
-        if (b.__clamp) return; b.__clamp = true;
-        var fit = function () {
-          if (b.__open || b.classList.contains('is-clamped') || b.scrollHeight < 460) return;
-          b.classList.add('is-clamped');
-          var m = document.createElement('button'); m.type = 'button'; m.className = 'det__more'; m.textContent = 'Read more'; m.setAttribute('aria-expanded', 'false');
-          m.addEventListener('click', function () { var open = b.classList.toggle('is-clamped') === false; b.__open = open; m.textContent = open ? 'Show less' : 'Read more'; m.setAttribute('aria-expanded', String(open)); if (!open) b.parentNode.scrollIntoView({ block: 'start' }); });
-          b.parentNode.insertBefore(m, b.nextSibling);
-        };
-        fit(); var acc = b.previousElementSibling; if (acc) acc.addEventListener('click', function () { setTimeout(fit, 30); });
-      });
-      // images inside the details (nutrition tables etc.) open in the full-screen viewer too
-      document.addEventListener('click', function (e) {
-        var im = e.target.closest && e.target.closest('.sp-rte img, .sp-panelimg img'); if (!im || im.closest('a')) return;
-        var g = document.querySelector('[data-sp-gal]'); if (!g) return;
-        var ghost = document.createElement('li'); ghost.className = 'sp-slide'; ghost.hidden = true; var c = im.cloneNode(); c.setAttribute('data-full', im.currentSrc || im.src); ghost.appendChild(c);
-        var list = g.querySelector('[data-sp-slides]'); list.appendChild(ghost); c.click(); setTimeout(function () { ghost.remove(); }, 0);
-      });
-    })();
+    /* ---------- images inside the details (nutrition tables etc.) open in the full-screen viewer ---------- */
+    document.addEventListener('click', function (e) {
+      var im = e.target.closest && e.target.closest('.sp-rte img, .sp-panelimg img'); if (!im || im.closest('a')) return;
+      var g = document.querySelector('[data-sp-gal]'); if (!g) return;
+      var ghost = document.createElement('li'); ghost.className = 'sp-slide'; ghost.hidden = true; var c = im.cloneNode(); c.setAttribute('data-full', im.currentSrc || im.src); ghost.appendChild(c);
+      var list = g.querySelector('[data-sp-slides]'); list.appendChild(ghost); c.click(); setTimeout(function () { list.removeChild(ghost); }, 0);
+    });
 
     /* ---------- gallery ---------- */
     var list = root.querySelector('[data-sp-slides]');
@@ -48,26 +33,6 @@
     var count = root.querySelector('[data-sp-count]');
     var prevB = root.querySelector('[data-sp-prev]'), nextB = root.querySelector('[data-sp-next]');
     var current = 0;
-    // 14 Nov: a photo whose own background isn't white (studio grey, lifestyle shot) fills the frame edge to edge on a
-    // background of its edge colour, instead of sitting inside a white border. Never cropped: still object-fit contain.
-    var probe = document.createElement('canvas'); probe.width = probe.height = 48;
-    function bleed(img) {
-      var sl = img.closest('.sp-slide'); if (!sl || sl.__bled) return; sl.__bled = true;
-      try {
-        var c = probe.getContext('2d', { willReadFrequently: true }); c.clearRect(0, 0, 48, 48); c.drawImage(img, 0, 0, 48, 48);
-        var d = c.getImageData(0, 0, 48, 48).data, n = 0, r = 0, g = 0, b = 0;
-        for (var k = 0; k < 48; k++) [[k, 0], [k, 47], [0, k], [47, k]].forEach(function (q) { var o = (q[1] * 48 + q[0]) * 4; if (d[o + 3] > 200) { n++; r += d[o]; g += d[o + 1]; b += d[o + 2]; } });
-        if (n < 150) return;                                   // transparent cut-out: keep the white frame
-        r /= n; g /= n; b /= n;
-        if ((r + g + b) / 3 > 238) return;                     // white / near-white background: nothing to do
-        // 24 Nov: no full-bleed slides any more: every slide keeps the same white frame (one look per gallery)
-        // a dark photo: the floating brand logo (no plate behind it any more) steps aside while this slide shows
-        if ((r * .299 + g * .587 + b * .114) < 170) { sl.__dark = true; var stg2 = root.querySelector('.sp-stage'); if (stg2 && sl.hasAttribute('data-active')) stg2.classList.add('is-dark'); }
-      } catch (e) {}
-    }
-    Array.prototype.forEach.call(root.querySelectorAll('.sp-slide img'), function (im) {
-      if (im.complete && im.naturalWidth) bleed(im); else im.addEventListener('load', function () { bleed(im); }, { once: true });
-    });
 
     function mark(i) {
       current = i;
@@ -79,7 +44,6 @@
       // 14 Nov: info images (nutrition panels etc.) get the whole frame: the counter and brand badge step aside
       var stg = root.querySelector('.sp-stage'), sl = slides[i];
       if (stg && sl) stg.classList.toggle('is-info', sl.classList.contains('sp-slide--info'));
-      if (stg && sl) stg.classList.toggle('is-dark', !!sl.__dark);
       slides.forEach(function (x, k) { if (k === i) x.setAttribute('data-active', ''); else x.removeAttribute('data-active'); });
       var t = thumbs[i];
       if (t && rail && rail.scrollHeight > rail.clientHeight + 2) {

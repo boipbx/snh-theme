@@ -31,3 +31,21 @@ The old card hid the mark on search results. The brief says the mark shows on ce
 
 ## D8 — Live basket bug not hot-fixed (12 Dec)
 The "Rs 0 away" / NaN points bug is live now (cause: a trailing comma in the basket config when the last hand-picked product is sold out). The fix is one commit on this branch (53806d4). It is not pushed to the live theme because the brief keeps `feat/theme-v2` untouched until the ship step. It can be merged alone on request.
+
+## D9 — Product page buy box (12 Dec)
+- The order of the parts is fixed in `sections/snh-product.liquid` (rating, title, price, Koko, benefits, options, stock, buttons, trust, add-on), whatever order the blocks have in the theme editor. The templates' block lists are untouched.
+- Blocks that no longer draw anything: vendor (brand eyebrow), subtitle, points line, divider, elite banner, quiz link, brand logo on the photo, photo counter.
+- "Order on WhatsApp" stays, as a small text link under the trust row.
+- An option with one value (for example Size: 30 Servings) shows as a label, not a one-button control.
+- Add-on toggle: the top pick from the basket suggestion rules for this product alone, in stock, not a bundle, priced at no more than half of the product. If nothing fits, the toggle is hidden (for example on Essential Pre-Workout).
+- Sticky bar: on phones at the bottom once the main button is off screen; on desktop at the top under the header once the main button has scrolled away; hidden at the page end.
+- "Only X left" follows the brief (tracked stock of 5 or fewer). The test rig reads total stock, so the screenshots show "In stock" where live may show "Only 3 left".
+
+## D10 — Product page below the buy box (12 Dec)
+- Page order is now: buy box, "Save with a bundle" (when the product is in one), accordions, reviews, "Complete your routine". Switched off in all 16 product templates (`"disabled": true`, nothing deleted, one click to turn back on in the theme editor): stats band, "Frequently bought together", TikTok, guides, recently viewed, "The SNH standard", store FAQ.
+- The "Compare and save" table under the details is no longer rendered (not in the brief's structure). The snippet `snh-compare.liquid` is kept.
+- "Complete your routine" uses Shopify's related-products list (always has results). The complementary list only has results for products set up in Search & Discovery, so it would be empty on most pages.
+- The filler heading "Everything inside" is gone; the accordions carry their own titles.
+- The merchant "Key Benefits" and "About the brand" tabs stay as accordions after the five built-in ones.
+- FAQ and Ingredients accordions show only when the product has that content (metafields); most products have no FAQ yet. For Pabasara.
+- The "ALSO IN THIS BUNDLE:" box on bundle pages is merchant code stored in the template (custom liquid block) with its own styles and an uppercase label. Left as is. For Pabasara.

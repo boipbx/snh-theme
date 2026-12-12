@@ -115,6 +115,7 @@
     },
     "product_stats": {
       "type": "snh-product-stats",
+      "disabled": true,
       "settings": {}
     },
     "product_details": {
@@ -165,13 +166,14 @@
       ],
       "settings": {
         "eyebrow": "Reviews",
-        "heading": "What customers *say*",
+        "heading": "Reviews",
         "anchor": "reviews",
-        "cream": true
+        "cream": false
       }
     },
     "bought_together": {
       "type": "snh-product-recs",
+      "disabled": true,
       "settings": {
         "intent": "complementary",
         "limit": 4,
@@ -186,12 +188,13 @@
         "intent": "related",
         "limit": 4,
         "eyebrow": "",
-        "heading": "You may also *like*",
+        "heading": "Complete your routine",
         "cream": false
       }
     },
     "snh_tiktok": {
       "type": "snh-tiktok",
+      "disabled": true,
       "settings": {
         "handle": "sportsnutritionhub.lk",
         "heading": "Seen on *TikTok*",
@@ -258,6 +261,7 @@
     },
     "snh_articles": {
       "type": "snh-related-articles",
+      "disabled": true,
       "settings": {
         "blog": "news",
         "fallback_blog": "news",
@@ -270,6 +274,7 @@
     },
     "recent": {
       "type": "snh-recently-viewed",
+      "disabled": true,
       "settings": {
         "limit": 4,
         "heading": "Recently *viewed*",
@@ -278,6 +283,7 @@
     },
     "snh_why": {
       "type": "snh-why-us",
+      "disabled": true,
       "settings": {
         "eyebrow": "Why choose us",
         "heading": "The SNH *standard*",
@@ -361,6 +367,7 @@
     },
     "snh_faq": {
       "type": "snh-faq",
+      "disabled": true,
       "settings": {
         "eyebrow": "Support · every day, 10am–7pm",
         "heading": "Questions, *answered*",

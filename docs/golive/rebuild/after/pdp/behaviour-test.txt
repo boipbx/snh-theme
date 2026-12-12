@@ -1,0 +1,136 @@
+== chrome
+PASS button shows the price — Add to basket · Rs 12,999
+PASS stock line present — In stock
+PASS flavour label updates — Size: 30 Servings | Flavour: Grape
+PASS main image follows the flavour — clean-c-39993864913150.webp → clean-cb-39096741232894.webp
+PASS sticky thumbnail follows the flavour — eseential.png → EssentialPre-WorkoutbyRAWfromSportsNutritionHub_1.png
+PASS sticky text names the flavour — RAW Essential Pre-Workout 30 Servings · GrapeRs 12,999
+PASS price and button stay in step — Rs 12,999 / Add to basket · Rs 12,999
+PASS URL carries the variant — ?variant=46336759824638
+PASS sold-out flavour: stock line — Sold out
+PASS sold-out flavour: button disabled, reads Sold out — Sold out
+PASS sold-out flavour: restock link, no quantity, no Buy it now — [true,true,true]
+PASS sold-out flavour: sticky button — Sold out
+PASS sticky hidden while the main button is in view
+PASS sticky shown after the main button scrolls away
+PASS sticky sits at the top under the header (desktop) — top 67 headerBottom 67 bottomGap 769
+PASS sticky hidden at the page end
+PASS next arrow moves the gallery — 39096741232894 → 39096740905214
+PASS accordions all closed on load — Description · How to use · Delivery & returns · Key Benefits · About the brand
+PASS an accordion opens on tap
+PASS accordion order follows the brief
+PASS only the planned sections show — main > product_details > reviews > related
+PASS "Complete your routine" has up to 4 cards — Complete your routine × 4
+PASS no eyebrows, no italic headings — 0/0
+PASS no sideways scroll
+PASS no console errors — console: Clarity pixel failed to start... SyntaxError: Unexpected end of JSON input
+== iphone
+PASS button shows the price — Add to basket · Rs 12,999
+PASS stock line present — In stock
+PASS flavour label updates — Size: 30 Servings | Flavour: Grape
+PASS main image follows the flavour — clean-c-39993864913150.webp → clean-cb-39096741232894.webp
+PASS sticky thumbnail follows the flavour — eseential.png → EssentialPre-WorkoutbyRAWfromSportsNutritionHub_1.png
+PASS sticky text names the flavour — RAW Essential Pre-Workout 30 Servings · GrapeRs 12,999
+PASS price and button stay in step — Rs 12,999 / Add to basket · Rs 12,999
+PASS URL carries the variant — ?variant=46336759824638
+PASS sold-out flavour: stock line — Sold out
+PASS sold-out flavour: button disabled, reads Sold out — Sold out
+PASS sold-out flavour: restock link, no quantity, no Buy it now — [true,true,true]
+PASS sold-out flavour: sticky button — Sold out
+PASS sticky hidden while the main button is in view
+PASS sticky shown after the main button scrolls away
+PASS sticky sits at the bottom (phone) — top 780 headerBottom 57 bottomGap 0
+PASS sticky hidden at the page end
+PASS accordions all closed on load — Description · How to use · Delivery & returns · Key Benefits · About the brand
+PASS an accordion opens on tap
+PASS accordion order follows the brief
+PASS only the planned sections show — main > product_details > reviews > related
+PASS "Complete your routine" has up to 4 cards — Complete your routine × 4
+PASS no eyebrows, no italic headings — 0/0
+PASS no sideways scroll
+PASS no console errors — console: Clarity pixel failed to start... SyntaxError: The string did not match the expected pattern.
+== ig
+PASS button shows the price — Add to basket · Rs 12,999
+PASS stock line present — In stock
+PASS flavour label updates — Size: 30 Servings | Flavour: Grape
+PASS main image follows the flavour — clean-c-39993864913150.webp → clean-cb-39096741232894.webp
+PASS sticky thumbnail follows the flavour — eseential.png → EssentialPre-WorkoutbyRAWfromSportsNutritionHub_1.png
+PASS sticky text names the flavour — RAW Essential Pre-Workout 30 Servings · GrapeRs 12,999
+PASS price and button stay in step — Rs 12,999 / Add to basket · Rs 12,999
+PASS URL carries the variant — ?variant=46336759824638
+PASS sold-out flavour: stock line — Sold out
+PASS sold-out flavour: button disabled, reads Sold out — Sold out
+PASS sold-out flavour: restock link, no quantity, no Buy it now — [true,true,true]
+PASS sold-out flavour: sticky button — Sold out
+PASS sticky hidden while the main button is in view
+PASS sticky shown after the main button scrolls away
+PASS sticky sits at the bottom (phone) — top 686 headerBottom 57 bottomGap 0
+PASS sticky hidden at the page end
+PASS accordions all closed on load — Description · How to use · Delivery & returns · Key Benefits · About the brand
+PASS an accordion opens on tap
+PASS accordion order follows the brief
+PASS only the planned sections show — main > product_details > reviews > related
+PASS "Complete your routine" has up to 4 cards — Complete your routine × 4
+PASS no eyebrows, no italic headings — 0/0
+PASS no sideways scroll
+PASS no console errors — console: Clarity pixel failed to start... SyntaxError: The string did not match the expected pattern.
+== pixel
+PASS button shows the price — Add to basket · Rs 12,999
+PASS stock line present — In stock
+PASS flavour label updates — Size: 30 Servings | Flavour: Grape
+PASS main image follows the flavour — clean-c-39993864913150.webp → clean-cb-39096741232894.webp
+PASS sticky thumbnail follows the flavour — eseential.png → EssentialPre-WorkoutbyRAWfromSportsNutritionHub_1.png
+PASS sticky text names the flavour — RAW Essential Pre-Workout 30 Servings · GrapeRs 12,999
+PASS price and button stay in step — Rs 12,999 / Add to basket · Rs 12,999
+PASS URL carries the variant — ?variant=46336759824638
+PASS sold-out flavour: stock line — Sold out
+PASS sold-out flavour: button disabled, reads Sold out — Sold out
+PASS sold-out flavour: restock link, no quantity, no Buy it now — [true,true,true]
+PASS sold-out flavour: sticky button — Sold out
+PASS sticky hidden while the main button is in view
+PASS sticky shown after the main button scrolls away
+PASS sticky sits at the bottom (phone) — top 775 headerBottom 57 bottomGap 0
+PASS sticky hidden at the page end
+PASS accordions all closed on load — Description · How to use · Delivery & returns · Key Benefits · About the brand
+PASS an accordion opens on tap
+PASS accordion order follows the brief
+PASS only the planned sections show — main > product_details > reviews > related
+PASS "Complete your routine" has up to 4 cards — Complete your routine × 4
+PASS no eyebrows, no italic headings — 0/0
+PASS no sideways scroll
+PASS no console errors — console: Clarity pixel failed to start... SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input
+    at https://www.sportsnutritionhub.lk/web-
+CARD RENDER ERROR applied-nutrition-trt-supplement Error: apiResponse.json: Response has been disposed
+CARD RENDER ERROR applied-nutrition-turk-x-turkesterone-plus-capsules Error: apiRequestContext.get: Target page, context or browser has been closed
+CARD RENDER ERROR trace-shilajit-honey-sticks Error: apiRequestContext.get: Target page, context or browser has been closed
+CARD RENDER ERROR applied-nutrition-test-x-capsules-testosterone-support Error: apiRequestContext.get: Target page, context or browser has been closed
+CARD RENDER ERROR revive-glucose-supporting-metabolic-health Error: apiRequestContext.get: Target page, context or browser has been closed
+CARD RENDER ERROR revive-ashwagandha-ksm-66 Error: apiRequestContext.get: Target page, context or browser has been closed
+CARD RENDER ERROR applied-nutrition-citrus-bergamot Error: apiRequestContext.get: Target page, context or browser has been closed
+CARD RENDER ERROR applied-nutrition-sleep-support-capsules Error: apiRequestContext.get: Target page, context or browser has been closed
+== firefox
+PASS button shows the price — Add to basket · Rs 12,999
+PASS stock line present — In stock
+PASS flavour label updates — Size: 30 Servings | Flavour: Grape
+PASS main image follows the flavour — clean-c-39993864913150.webp → clean-cb-39096741232894.webp
+PASS sticky thumbnail follows the flavour — eseential.png → EssentialPre-WorkoutbyRAWfromSportsNutritionHub_1.png
+PASS sticky text names the flavour — RAW Essential Pre-Workout 30 Servings · GrapeRs 12,999
+PASS price and button stay in step — Rs 12,999 / Add to basket · Rs 12,999
+PASS URL carries the variant — ?variant=46336759824638
+PASS sold-out flavour: stock line — Sold out
+PASS sold-out flavour: button disabled, reads Sold out — Sold out
+PASS sold-out flavour: restock link, no quantity, no Buy it now — [true,true,true]
+PASS sold-out flavour: sticky button — Sold out
+PASS sticky hidden while the main button is in view
+PASS sticky shown after the main button scrolls away
+PASS sticky sits at the top under the header (desktop) — top 67 headerBottom 67 bottomGap 769
+PASS sticky hidden at the page end
+PASS next arrow moves the gallery — 39096741232894 → 39096740905214
+PASS accordions all closed on load — Description · How to use · Delivery & returns · Key Benefits · About the brand
+PASS an accordion opens on tap
+PASS accordion order follows the brief
+PASS only the planned sections show — main > product_details > reviews > related
+PASS "Complete your routine" has up to 4 cards — Complete your routine × 4
+PASS no eyebrows, no italic headings — 0/0
+PASS no sideways scroll
+PASS no console errors

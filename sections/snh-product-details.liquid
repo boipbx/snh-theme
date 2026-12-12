@@ -1,14 +1,12 @@
 {%- comment -%}
-  Product details (Round 6): tabs on desktop, accordions on phones (assets/snh-v2.js data-v2="dtabs"), content 760px wide
-  and centred. Built-in panels, each shown only when it has content: Description · How to use (custom.how_to_use) ·
-  Ingredients & nutrition (custom.ingredients + up to 2 nutrition-panel images from the product media) · FAQs
-  (custom.faqs) · Delivery & returns (setting, with a built-in text). Then one panel per "Tab" block.
-  Merchant rich text is normalised by .sp-rte (assets/snh-product.css).
+  Product details (rebuild v3): one stack of accordions, all closed, the same on every screen size. Native
+  <details>/<summary>, no script. Order: Description · How to use (custom.how_to_use) · Ingredients & nutrition
+  (custom.ingredients + up to 2 nutrition-panel photos, which open full screen) · Delivery & returns · FAQ
+  (custom.faqs). Then one per "Tab" block. Each shows only when it has content.
 {%- endcomment -%}
 {{ 'snh-product.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign hid = 'det-' | append: section.id
-  assign det_tabs = ''
   assign det_panels = ''
   assign det_n = 0
 -%}
@@ -40,7 +38,7 @@
     {%- if shop.refund_policy -%}<p>Returns and refunds: see our <a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title | escape }}</a>.</p>{%- endif -%}
   {%- endif -%}
 {%- endcapture -%}
-{%- capture det_list -%}description|Description,how|How to use,ing|Ingredients & nutrition,faq|FAQs,ship|Delivery & returns{%- endcapture -%}
+{%- capture det_list -%}description|Description,how|How to use,ing|Ingredients & nutrition,ship|Delivery & returns,faq|FAQ{%- endcapture -%}
 {%- assign det_items = det_list | split: ',' -%}
 {%- for it in det_items -%}
   {%- assign kv = it | split: '|' -%}
@@ -55,8 +53,7 @@
   {%- unless txt != blank or body contains '<img' -%}{%- continue -%}{%- endunless -%}
   {%- assign det_n = det_n | plus: 1 -%}
   {%- capture pid -%}det-{{ section.id }}-{{ kv[0] }}{%- endcapture -%}
-  {%- capture det_tabs -%}{{ det_tabs }}<button type="button" role="tab" id="{{ pid }}-t" aria-controls="{{ pid }}" aria-selected="{% if det_n == 1 %}true{% else %}false{% endif %}">{{ kv[1] | escape }}</button>{%- endcapture -%}
-  {%- capture det_panels -%}{{ det_panels }}<div class="det__panel{% if det_n == 1 %} is-on{% endif %}" id="{{ pid }}" role="tabpanel" aria-labelledby="{{ pid }}-t"><button type="button" class="det__acc" aria-expanded="{% if det_n == 1 %}true{% else %}false{% endif %}">{{ kv[1] | escape }}<i aria-hidden="true"></i></button><div class="det__body sp-rte">{{ body }}</div></div>{%- endcapture -%}
+  {%- capture det_panels -%}{{ det_panels }}<details class="det__item" id="{{ pid }}"><summary class="det__sum">{{ kv[1] | escape }}<i aria-hidden="true"></i></summary><div class="det__body sp-rte">{{ body }}</div></details>{%- endcapture -%}
 {%- endfor -%}
 {%- for b in section.blocks -%}
   {%- capture body -%}{{ b.settings.page.content | default: b.settings.content }}{%- endcapture -%}
@@ -64,25 +61,16 @@
   {%- if txt == blank or b.settings.title == blank -%}{%- continue -%}{%- endif -%}
   {%- assign det_n = det_n | plus: 1 -%}
   {%- capture pid -%}det-{{ section.id }}-{{ b.id }}{%- endcapture -%}
-  {%- capture det_tabs -%}{{ det_tabs }}<button type="button" role="tab" id="{{ pid }}-t" aria-controls="{{ pid }}" aria-selected="{% if det_n == 1 %}true{% else %}false{% endif %}" {{ b.shopify_attributes }}>{{ b.settings.title | escape }}</button>{%- endcapture -%}
-  {%- capture det_panels -%}{{ det_panels }}<div class="det__panel{% if det_n == 1 %} is-on{% endif %}" id="{{ pid }}" role="tabpanel" aria-labelledby="{{ pid }}-t"><button type="button" class="det__acc" aria-expanded="{% if det_n == 1 %}true{% else %}false{% endif %}">{{ b.settings.title | escape }}<i aria-hidden="true"></i></button><div class="det__body sp-rte">{{ body }}</div></div>{%- endcapture -%}
+  {%- capture det_panels -%}{{ det_panels }}<details class="det__item" id="{{ pid }}" {{ b.shopify_attributes }}><summary class="det__sum">{{ b.settings.title | escape }}<i aria-hidden="true"></i></summary><div class="det__body sp-rte">{{ body }}</div></details>{%- endcapture -%}
 {%- endfor -%}
 {%- if det_n > 0 -%}
-<section class="v2 sp-sec{% if section.settings.cream %} sp-sec--cream{% endif %}" id="details" aria-labelledby="{{ hid }}">
+<section class="v2 sp-sec sp-sec--det" id="details" aria-labelledby="{{ hid }}">
   <div class="sp-wrap">
-    <div class="sp-head">
-      {%- if section.settings.eyebrow != blank -%}{%- endif -%}
-      <h2 class="sp-head__t" id="{{ hid }}">{% render 'snh-v2-heading', text: section.settings.heading %}</h2>
-    </div>
-    <div class="det sp-det" data-v2="dtabs">
-      <div class="det__tabs" role="tablist" aria-label="Product details">{{ det_tabs }}</div>
-      {{ det_panels }}
-    </div>
+    <h2 class="ds-sr" id="{{ hid }}">Product details</h2>
+    <div class="det sp-det">{{ det_panels }}</div>
   </div>
 </section>
 {%- endif -%}
-{%- comment -%} 11 Nov: compare table under the details {%- endcomment -%}
-{%- if product -%}{% render 'snh-compare', product: product %}{%- endif -%}
 
 {% schema %}
 {
