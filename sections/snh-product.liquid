@@ -498,6 +498,46 @@
       {%- assign swb_n = swb_n | plus: 1 -%}
       <div class="swb__item">{%- render 'product-card', product: b, position: swb_n -%}</div>
     {%- endfor -%}
+    {%- comment -%} 12 Dec: products whose bundle links are not written yet: the bundles whose description names this
+      product's base name (same rule the old buy-box block used), from the "Bundle & save" block's collections. {%- endcomment -%}
+    {%- if swb_n == 0 -%}
+      {%- liquid
+        assign swb_words = short_title | strip | split: ' '
+        assign swb_base = ''
+        for w in swb_words
+          assign digits = w | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
+          if digits != w
+            break
+          endif
+          assign swb_base = swb_base | append: ' ' | append: w
+        endfor
+        assign swb_base = swb_base | strip | downcase | replace: '&amp;', '&'
+        assign swb_handles = 'training-strength-bundles, daily-health-wellness-bundles, endurance-bundles, bundle-offers'
+        for blk in section.blocks
+          if blk.type == 'bundles' and blk.settings.handles != blank
+            assign swb_handles = blk.settings.handles
+          endif
+        endfor
+        assign swb_handles = swb_handles | split: ','
+        assign swb_seen = ','
+      -%}
+      {%- if swb_base.size > 5 -%}
+        {%- for h in swb_handles -%}
+          {%- assign hh = h | strip -%}
+          {%- for b in collections[hh].products limit: 60 -%}
+            {%- if swb_n >= 4 -%}{%- break -%}{%- endif -%}
+            {%- assign swb_key = ',' | append: b.id | append: ',' -%}
+            {%- if b.id == product.id or b.available != true or swb_seen contains swb_key -%}{%- continue -%}{%- endif -%}
+            {%- assign swb_d = b.description | strip_html | downcase | replace: '&amp;', '&' -%}
+            {%- if swb_d contains swb_base -%}
+              {%- assign swb_seen = swb_seen | append: b.id | append: ',' -%}
+              {%- assign swb_n = swb_n | plus: 1 -%}
+              <div class="swb__item">{%- render 'product-card', product: b, position: swb_n -%}</div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endif -%}
   {%- endcapture -%}
   {%- if swb_n > 0 -%}
     <section class="sp-wrap swb" aria-labelledby="swb-h-{{ section.id }}">
