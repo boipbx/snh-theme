@@ -167,6 +167,18 @@
             {%- endfor -%}
             {%- if gal_count == 0 -%}<li class="sp-slide">{{ 'product-1' | placeholder_svg_tag }}</li>{%- endif -%}
           </ul>
+          {%- comment -%} 11 Nov: the brand logo floats on the photo and opens the brand's collection (restored 12 Dec) {%- endcomment -%}
+          {%- capture fl_url -%}{% render 'snh-brand-logo-url', vendor: product.vendor, width: 300 %}{%- endcapture -%}
+          {%- assign fl_url = fl_url | strip -%}
+          {%- if fl_url != blank -%}
+            {%- assign fl_h = product.vendor | handleize -%}{%- assign fl_col = collections[fl_h] -%}
+            {%- assign fl_href = product.vendor | url_for_vendor -%}{%- if fl_col.url != blank -%}{%- assign fl_href = fl_col.url -%}{%- endif -%}
+            <a class="sp-floatbrand" href="{{ fl_href }}" aria-label="Shop all {{ product.vendor | escape }}"><img src="{{ fl_url }}" alt="" width="120" height="26" loading="lazy" data-no-lift></a>
+          {%- endif -%}
+          {%- if gal_count > 1 -%}
+            <div class="sp-progress" aria-hidden="true"><span data-sp-progress style="--n: {{ gal_count }}"></span></div>
+            <span class="sp-count" data-sp-count aria-hidden="true">1 / {{ gal_count }}</span>
+          {%- endif -%}
           {%- if sp_inf -%}<span class="sp-inf" title="Informed Sport certified"><img src="{{ 'snh-informed-sport-white.png' | asset_url }}" alt="Informed Sport certified" width="112" height="112" loading="eager" data-no-lift></span>{%- endif -%}
           {%- if gal_count > 1 -%}
             <button type="button" class="sp-arrow sp-arrow--prev" data-sp-prev aria-label="Previous image" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -196,7 +208,7 @@
         {%- endform -%}
 
         {%- comment -%} one fixed order; each block type is drawn where the page design puts it {%- endcomment -%}
-        {%- assign sp_order = 'rating,title,price,koko,benefits,options,liquid,purchase_options,gift_note,buy_buttons,trust,whatsapp,text,@app' | split: ',' -%}
+        {%- assign sp_order = 'rating,title,price,koko,benefits,divider,options,liquid,purchase_options,gift_note,buy_buttons,trust,bundles,elite,whatsapp,text,@app' | split: ',' -%}
         {%- assign sp_low = 5 -%}
         {%- for sp_t in sp_order -%}
         {%- for block in section.blocks -%}
@@ -358,6 +370,21 @@
                   <button type="button" class="sp-info" data-sp-modal="payment" aria-label="How Koko and other payment options work">i</button>
                 </p>
               {%- endif -%}
+              {%- liquid
+                assign m_rate = rate_lo
+                assign m_tier = customer.metafields.custom.loyalty_tier.value | downcase
+                if m_tier == 'silver'
+                  assign m_rate = settings.snh_rate_silver | default: 7
+                elsif m_tier == 'gold' or m_tier == 'maxed out'
+                  assign m_rate = rate_hi
+                endif
+                if customer
+                  assign m_pts = v.price | times: m_rate | divided_by: 100 | divided_by: 100 | times: 100 | money_without_currency | split: '.' | first
+                else
+                  assign m_pts = v.price | times: rate_hi | divided_by: 100 | divided_by: 100 | times: 100 | money_without_currency | split: '.' | first
+                endif
+              -%}
+              <p class="sp-b sp-earnline" data-sp-sync="meta">{%- if v.price > 0 -%}<button type="button" class="sp-earn" data-sp-modal="elite">Earn {% unless customer %}up to {% endunless %}<b>{{ m_pts }}</b> points</button>{%- endif -%}</p>
 
             {%- when 'benefits' -%}
               {%- comment -%} two or three benefit lines: custom.key_benefits, else the first short bullets of the description; else nothing {%- endcomment -%}
@@ -457,6 +484,8 @@
                 {%- endif -%}
               </div>
               {%- render 'snh-pickup-availability', product: product, variant: v -%}
+              {%- comment -%} 30 Nov: the quiz stays one tap away (restored 12 Dec) {%- endcomment -%}
+              <a class="sp-quizlink ds-link" href="/?snh-quiz=open">Not sure it's the right one? Take the 60-second quiz</a>
 
             {%- when 'trust' -%}
               {%- comment -%} three facts, each opens its info sheet. The free-delivery amount is the theme setting. {%- endcomment -%}
@@ -468,6 +497,20 @@
               {%- comment -%} add-on: ONE product that goes with this one, from the basket suggestion rules (assets/snh-cart.js).
                 The switch adds it together with the main product. Stays hidden when nothing relevant is in stock. {%- endcomment -%}
               <div class="sp-b sp-addon" data-sp-addon data-handle="{{ product.handle }}" hidden></div>
+
+            {%- when 'divider' -%}
+              <hr class="sp-b sp-hr" {{ block.shopify_attributes }}>
+
+            {%- when 'bundles' -%}
+              {%- capture bx -%}{%- render 'snh-v2-bundles', product: product, handles: block.settings.handles, limit: 3 -%}{%- endcapture -%}
+              {%- if bx != blank -%}<div class="sp-b sp-bundles" {{ block.shopify_attributes }}>{{ bx }}</div>{%- assign bx_shown = true -%}{%- endif -%}
+
+            {%- when 'elite' -%}
+              <button type="button" class="sp-b sp-elite" data-sp-modal="elite" {{ block.shopify_attributes }}>
+                {%- render 'snh-product-icon', name: 'zap' -%}
+                <span>{% render 'snh-elite-mark' %} · earn up to {{ rate_hi }}% back in points</span>
+                <span class="sp-elite__cta">{% if customer %}Your points{% else %}Join free{% endif %}</span>
+              </button>
 
             {%- when 'whatsapp' -%}
               {%- if wa != blank -%}
@@ -498,53 +541,16 @@
       {%- assign swb_n = swb_n | plus: 1 -%}
       <div class="swb__item">{%- render 'product-card', product: b, position: swb_n -%}</div>
     {%- endfor -%}
-    {%- comment -%} 12 Dec: products whose bundle links are not written yet: the bundles whose description names this
-      product's base name (same rule the old buy-box block used), from the "Bundle & save" block's collections. {%- endcomment -%}
-    {%- if swb_n == 0 -%}
-      {%- liquid
-        assign swb_words = short_title | strip | split: ' '
-        assign swb_base = ''
-        for w in swb_words
-          assign digits = w | remove: '0' | remove: '1' | remove: '2' | remove: '3' | remove: '4' | remove: '5' | remove: '6' | remove: '7' | remove: '8' | remove: '9'
-          if digits != w
-            break
-          endif
-          assign swb_base = swb_base | append: ' ' | append: w
-        endfor
-        assign swb_base = swb_base | strip | downcase | replace: '&amp;', '&'
-        assign swb_handles = 'training-strength-bundles, daily-health-wellness-bundles, endurance-bundles, bundle-offers'
-        for blk in section.blocks
-          if blk.type == 'bundles' and blk.settings.handles != blank
-            assign swb_handles = blk.settings.handles
-          endif
-        endfor
-        assign swb_handles = swb_handles | split: ','
-        assign swb_seen = ','
-      -%}
-      {%- if swb_base.size > 5 -%}
-        {%- for h in swb_handles -%}
-          {%- assign hh = h | strip -%}
-          {%- for b in collections[hh].products limit: 60 -%}
-            {%- if swb_n >= 4 -%}{%- break -%}{%- endif -%}
-            {%- assign swb_key = ',' | append: b.id | append: ',' -%}
-            {%- if b.id == product.id or b.available != true or swb_seen contains swb_key -%}{%- continue -%}{%- endif -%}
-            {%- assign swb_d = b.description | strip_html | downcase | replace: '&amp;', '&' -%}
-            {%- if swb_d contains swb_base -%}
-              {%- assign swb_seen = swb_seen | append: b.id | append: ',' -%}
-              {%- assign swb_n = swb_n | plus: 1 -%}
-              <div class="swb__item">{%- render 'product-card', product: b, position: swb_n -%}</div>
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endfor -%}
-      {%- endif -%}
-    {%- endif -%}
   {%- endcapture -%}
-  {%- if swb_n > 0 -%}
+  {%- comment -%} 26 Nov: one "Save with a bundle" per page: this row only shows when the buy box has no bundle block {%- endcomment -%}
+  {%- if swb_n > 0 and bx_shown != true -%}
     <section class="sp-wrap swb" aria-labelledby="swb-h-{{ section.id }}">
       <div class="swb__head"><h2 class="swb__h" id="swb-h-{{ section.id }}">Save with a bundle</h2><a class="swb__all" href="/collections/bundle-offers">All bundles</a></div>
       <div class="swb__row" role="list">{{ swb_cards }}</div>
     </section>
   {%- endif -%}
+  {%- comment -%} Round 14: "Goes well with" from the shared recommendation engine (assets/snh-cart.js widget), restored 12 Dec {%- endcomment -%}
+  <div class="sp-wrap snh-reco snh-reco--pdp" data-snh-reco="pdp" data-handle="{{ product.handle }}" data-limit="4" hidden></div>
   {%- comment -%} sticky bar (phones: bottom, desktop: top): thumbnail of the SELECTED variant, name, options, price, button.
     Shown by assets/snh-product.js only while the main button is out of view, never over the footer. {%- endcomment -%}
   {%- if section.settings.sticky_atc -%}

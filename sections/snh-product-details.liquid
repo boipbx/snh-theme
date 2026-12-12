@@ -66,11 +66,15 @@
 {%- if det_n > 0 -%}
 <section class="v2 sp-sec sp-sec--det" id="details" aria-labelledby="{{ hid }}">
   <div class="sp-wrap">
-    <h2 class="ds-sr" id="{{ hid }}">Product details</h2>
+    {%- comment -%} the section heading from the theme editor (no eyebrow), restored 12 Dec {%- endcomment -%}
+    {%- assign det_h = section.settings.heading | remove: '*' | strip -%}
+    {%- if det_h != blank -%}<div class="sp-head"><h2 class="sp-head__t" id="{{ hid }}">{{ det_h | escape }}</h2></div>{%- else -%}<h2 class="ds-sr" id="{{ hid }}">Product details</h2>{%- endif -%}
     <div class="det sp-det">{{ det_panels }}</div>
   </div>
 </section>
 {%- endif -%}
+{%- comment -%} 11 Nov: compare table under the details {%- endcomment -%}
+{%- if product -%}{% render 'snh-compare', product: product %}{%- endif -%}
 
 {% schema %}
 {

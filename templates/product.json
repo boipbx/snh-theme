@@ -122,7 +122,6 @@
     },
     "product_stats": {
       "type": "snh-product-stats",
-      "disabled": true,
       "settings": {}
     },
     "product_details": {
@@ -180,7 +179,6 @@
     },
     "bought_together": {
       "type": "snh-product-recs",
-      "disabled": true,
       "settings": {
         "intent": "complementary",
         "limit": 4,
@@ -201,7 +199,6 @@
     },
     "snh_tiktok": {
       "type": "snh-tiktok",
-      "disabled": true,
       "settings": {
         "handle": "sportsnutritionhub.lk",
         "heading": "Seen on *TikTok*",
@@ -268,7 +265,6 @@
     },
     "snh_articles": {
       "type": "snh-related-articles",
-      "disabled": true,
       "settings": {
         "blog": "news",
         "fallback_blog": "news",
@@ -281,7 +277,6 @@
     },
     "recent": {
       "type": "snh-recently-viewed",
-      "disabled": true,
       "settings": {
         "limit": 4,
         "heading": "Recently *viewed*",
@@ -378,7 +373,6 @@
     },
     "snh_why": {
       "type": "snh-why-us",
-      "disabled": true,
       "settings": {
         "eyebrow": "Why choose us",
         "heading": "The SNH *standard*",
@@ -462,7 +456,6 @@
     },
     "snh_faq": {
       "type": "snh-faq",
-      "disabled": true,
       "settings": {
         "eyebrow": "Support · every day, 10am–7pm",
         "heading": "Questions, *answered*",
@@ -477,15 +470,15 @@
     "main",
     "product_stats",
     "product_details",
-    "reviews",
     "bought_together",
+    "reviews",
     "related",
-    "snh_tiktok",
-    "snh_articles",
     "recent",
     "blocks_AciBAG",
     "snh_faq_support_gtc7dT",
+    "snh_faq",
     "snh_why",
-    "snh_faq"
+    "snh_tiktok",
+    "snh_articles"
   ]
 }

@@ -488,3 +488,44 @@
 .sp-slide--clean > img { filter: drop-shadow(0 22px 28px rgba(23, 19, 15, .14)); mix-blend-mode: normal !important; }
 
 /* 30 Nov: quiz link under the buy box (replaces the removed slide-up card as the product-page entry) */
+
+/* 12 Dec: compare table (snippets/snh-compare.liquid) on the design system: same parts and rules, DS type, colours, radius.
+   The snippet carries its own inline styles, so these use one more class to win. */
+.v2.cmpx { padding-block: var(--ds-7); background: transparent; font-family: var(--ds-font); color: var(--ds-ink); }
+@media (min-width: 1024px) { .v2.cmpx { padding-block: var(--ds-8); } }
+.v2.cmpx .cmpx__top .cmpx__h { font-family: var(--ds-font); font-size: var(--ds-h2) !important; font-weight: var(--ds-semibold); line-height: var(--ds-lh-tight) !important; letter-spacing: var(--ds-track-head); color: var(--ds-ink); }
+.v2.cmpx .cmpx__h em, .v2.cmpx .cmpx__h i { font-style: normal; color: inherit; }
+.v2.cmpx .cmpx__lead, .v2.cmpx .cmpx__os, .v2.cmpx .cmpx__brand, .v2.cmpx .cmpx__lbl, .v2.cmpx .cmpx__add { color: var(--ds-muted); }
+.v2.cmpx .cmpx__grid { border: 1px solid var(--ds-line); border-radius: var(--ds-r); background: var(--ds-card); }
+.v2.cmpx .cmpx__opt, .v2.cmpx .cmpx__heads .cmpx__col { border-color: var(--ds-line); border-radius: var(--ds-r); background: var(--ds-card); }
+.v2.cmpx .cmpx__opt.is-on, .v2.cmpx .cmpx__heads .cmpx__col.is-me { border-color: var(--ds-ink); box-shadow: inset 0 0 0 1px var(--ds-ink); }
+.v2.cmpx .cmpx__tag { letter-spacing: 0; text-transform: none; font-weight: var(--ds-semibold); color: var(--ds-accent); }
+.v2.cmpx .cmpx__brand { letter-spacing: 0; text-transform: none; }
+.v2.cmpx .cmpx__name, .v2.cmpx .cmpx__v, .v2.cmpx .cmpx__go { color: var(--ds-ink); }
+.v2.cmpx .cmpx__save, .v2.cmpx .cmpx__best { color: var(--ds-green); }
+.v2.cmpx .cmpx__x { background: var(--ds-fill); color: var(--ds-ink); }
+.v2.cmpx .cmpx__sw { background: var(--ds-line-2); }
+.v2.cmpx .cmpx__diff input:checked + .cmpx__sw { background: var(--ds-green); }
+.v2.cmpx .cmpx__diff input:focus-visible + .cmpx__sw { outline-color: var(--ds-accent); }
+
+/* 12 Dec: buy-box and gallery parts restored from the live theme, drawn on the design system (one layer). */
+.sp-floatbrand { position: absolute; z-index: 2; left: var(--ds-3); bottom: var(--ds-3); display: inline-flex; align-items: center; min-height: 28px; }
+.sp-floatbrand img { width: auto; height: 22px; max-width: 96px; object-fit: contain; }
+@media (min-width: 1024px) { .sp-floatbrand { left: var(--ds-4); bottom: var(--ds-4); } .sp-floatbrand img { height: 26px; max-width: 120px; } }
+.sp-count { position: absolute; z-index: 2; top: var(--ds-3); left: var(--ds-3); display: inline-flex; align-items: center; height: 24px; padding: 0 var(--ds-2); border-radius: var(--ds-pill); background: var(--ds-ink); color: var(--ds-card); font-size: var(--ds-12); font-weight: var(--ds-semibold); line-height: 1; font-variant-numeric: tabular-nums; }
+.sp-progress { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ds-line); overflow: hidden; }
+.sp-progress span { display: block; width: calc(100% / var(--n)); height: 100%; background: var(--ds-accent); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform var(--ds-base) var(--ds-ease); }
+@media (min-width: 1024px) { .sp-progress { display: none; } }
+.sp-earnline { margin: 0; font-size: var(--ds-14); line-height: var(--ds-lh-text); color: var(--ds-muted); }
+.sp-earnline:empty { display: none; }
+.sp-earn { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.sp-earn b { font-weight: var(--ds-semibold); color: var(--ds-ink); }
+@media (hover: hover) { .sp-earn:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.sp-hr { width: 100%; height: 1px; margin: 0; border: 0; background: var(--ds-line); }
+.sp-quizlink { display: inline-block; margin-top: var(--ds-3); font-size: var(--ds-14); }
+.sp-bundles .bx { margin: 0; padding: var(--ds-4); border: 1px solid var(--ds-line); border-radius: var(--ds-r); background: var(--ds-card); }
+.sp-elite { display: flex; align-items: center; gap: var(--ds-3); width: 100%; min-height: var(--ds-control-lg); padding: var(--ds-3) var(--ds-4); border-radius: var(--ds-r); background: var(--ds-ink); font-size: var(--ds-14); line-height: var(--ds-lh-text); color: rgba(255, 255, 255, .8); text-align: left; cursor: pointer; }
+.sp-elite b { font-weight: var(--ds-semibold); color: #fff; }
+.sp-elite .sp-ico { flex: none; color: var(--ds-accent); }
+.snh-reco--pdp { margin-top: var(--ds-7); }
+.sp-sec--det .sp-head { max-width: 760px; margin-inline: auto; }

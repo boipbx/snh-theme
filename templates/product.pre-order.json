@@ -115,7 +115,6 @@
     },
     "snh_articles": {
       "type": "snh-related-articles",
-      "disabled": true,
       "settings": {
         "blog": "news",
         "fallback_blog": "news",
@@ -128,7 +127,6 @@
     },
     "product_stats": {
       "type": "snh-product-stats",
-      "disabled": true,
       "settings": {}
     },
     "product_details": {
@@ -143,7 +141,6 @@
     },
     "bought_together": {
       "type": "snh-product-recs",
-      "disabled": true,
       "settings": {
         "intent": "complementary",
         "limit": 4,
@@ -164,7 +161,6 @@
     },
     "recent": {
       "type": "snh-recently-viewed",
-      "disabled": true,
       "settings": {
         "limit": 4,
         "heading": "Recently *viewed*",
@@ -173,7 +169,6 @@
     },
     "snh_tiktok": {
       "type": "snh-tiktok",
-      "disabled": true,
       "settings": {
         "handle": "sportsnutritionhub.lk",
         "heading": "Seen on *TikTok*",
@@ -245,8 +240,8 @@
     "product_details",
     "bought_together",
     "related",
+    "recent",
     "snh_tiktok",
-    "snh_articles",
-    "recent"
+    "snh_articles"
   ]
 }
