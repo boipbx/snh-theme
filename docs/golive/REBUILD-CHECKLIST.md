@@ -77,6 +77,18 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 | 6.3 | Merge to `feat/theme-v2` in 4 steps with live checks | BLOCKED | Not merged on purpose (D15): the branch has never been rendered by Shopify itself, and 6.2 cannot be shown. feat/theme-v2 is untouched |
 | 6.4 | Report (12 lines) + screenshots sent | PASS | Report and screenshots sent in the session |
 
+## 7. Import fix and feature restore (12 Dec, second brief)
+| # | Item | Status | Evidence / note |
+|---|------|--------|-----------------|
+| 7.1 | main-product.liquid under 240 KB, same output | PASS | 227,162 bytes; rules moved to assets/snh-main-product.css and -2.css, loaded in place (D16) |
+| 7.2 | Schema JSON fixed: media-with-text, footer, ss-header-13, snh-performance-quiz | PASS | all section schemas parse |
+| 7.3 | Every file validated (schemas, templates, config, sizes, retired assets) | PASS | 0 problems; 8 pre-existing dead asset references in 2 unused files listed (D16) |
+| 7.4 | shopify theme check | PASS with list | Errors in changed files: 0. 97 pre-existing errors in old files identical to live are listed, not fixed (D16, rebuild/theme-check-errors-left.txt) |
+| 7.5 | Compare table back, restyled | PASS | shows on whey, creatine, pre-workout, greens; not on the bundle. rebuild/after/restore/ |
+| 7.6 | All sections re-enabled and ordered in the 16 product templates | PASS | order in FEATURE-RESTORE.md |
+| 7.7 | Feature inventory, everything missing restored | PASS | docs/golive/FEATURE-RESTORE.md |
+| 7.8 | Rig check at 390 and 1440 on the 5 products; basket re-test | PASS | sideways scroll 0, console errors 0, broken images 0; basket 47/47. rebuild/after/restore/restore-facts.txt |
+
 ## For Pabasara
 1. Connect branch `rebuild/storefront-v3` as an unpublished theme: Shopify admin → Online Store → Themes → Add theme → Connect from GitHub → boipbx/snh-theme → `rebuild/storefront-v3`. Send the theme ID (the number in the preview link). Do not publish it. This unblocks 0.2, 6.2 (Lighthouse after) and 6.3 (the 4-step merge).
 2. The live basket bug ("Rs 0 away", "NaN points", Rs 0 line) is still on the live site. The fix is one small commit (53806d4) and can go live on its own if you say so.
@@ -84,4 +96,6 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 4. Product data gaps (not changed, your call): FAQ and ingredients metafields are mostly empty, so those accordions are hidden on most products; `custom.in_bundles` is empty on Essential Pre-Workout (the page now finds its bundles by description).
 5. A few packshots (for example SiS Rego Whey) have a wide white margin in the source photo and look smaller on cards. Needs new photos.
 6. The "ALSO IN THIS BUNDLE:" box on bundle pages is your own Custom Liquid block with its own styles; left as is.
-7. Switched off on product pages (still in the templates, one click to bring back): stats band, compare table, second recommendations row, TikTok, guides, recently viewed, why-us, store FAQ.
+7. (Done 12 Dec) All product page sections and the compare table are back on.
+8. Theme check lists 97 errors in old files that are the same on live (80 images without width/height, 12 references to files that do not exist, 5 missing translation keys, 1 blocking script). None blocks the import. Say if you want them fixed; it needs the preview theme to check each page.
+9. The brief mentions 18 product templates; the repo has 16 on both branches.
