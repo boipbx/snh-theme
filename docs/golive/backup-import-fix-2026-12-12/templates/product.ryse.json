@@ -1,0 +1,394 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "snh-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {
+            "low_stock": 5
+          }
+        },
+        "subtitle": {
+          "type": "subtitle",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "koko": {
+          "type": "koko",
+          "settings": {}
+        },
+        "points": {
+          "type": "points",
+          "settings": {}
+        },
+        "divider": {
+          "type": "divider",
+          "settings": {}
+        },
+        "options": {
+          "type": "options",
+          "settings": {}
+        },
+        "purchase_options": {
+          "type": "purchase_options",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "atc_label": "Add to basket",
+            "show_buy_now": true
+          }
+        },
+        "whatsapp": {
+          "type": "whatsapp",
+          "settings": {
+            "label": "Order on WhatsApp"
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "item_1": "Official distributor",
+            "item_2": "100% authentic",
+            "item_3": "Same-day Colombo"
+          }
+        },
+        "bundles": {
+          "type": "bundles",
+          "settings": {
+            "handles": "training-strength-bundles, daily-health-wellness-bundles, endurance-bundles, bundle-offers"
+          }
+        },
+        "benefits": {
+          "type": "benefits",
+          "settings": {}
+        },
+        "elite": {
+          "type": "elite",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "rating",
+        "subtitle",
+        "price",
+        "koko",
+        "points",
+        "divider",
+        "options",
+        "purchase_options",
+        "buy_buttons",
+        "whatsapp",
+        "trust",
+        "bundles",
+        "benefits",
+        "elite"
+      ],
+      "settings": {
+        "show_crumbs": true,
+        "sticky_atc": true
+      }
+    },
+    "product_stats": {
+      "type": "snh-product-stats",
+      "disabled": true,
+      "settings": {}
+    },
+    "product_details": {
+      "type": "snh-product-details",
+      "blocks": {
+        "collapsible_text_PWcrNi": {
+          "type": "tab",
+          "settings": {
+            "title": "Key Benefits",
+            "content": "<p>{{ product.metafields.custom.key_benefits | metafield_tag }}.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_text_zEQder": {
+          "type": "tab",
+          "settings": {
+            "title": "About the brand",
+            "content": "<h2><strong>Buy Ryse Supplements in Sri Lanka – Official Distributor for Premium Sports Nutrition</strong></h2><p><strong>Ryse Supplements</strong> is a premium sports nutrition brand known for its innovative formulas, clean ingredients, and scientifically-backed performance supplements. Ryse has gained a strong reputation in the fitness community for providing products that help athletes, bodybuilders, and fitness enthusiasts achieve maximum performance, muscle growth, fat loss, and overall well-being.</p><p><br/></p><p>With a focus on quality, transparency, and flavor innovation, Ryse products are designed to fuel the hardest workouts and support fast recovery, making them a go-to choice for those serious about their fitness goals.</p><h3><strong>Popular Ryse Supplements Available in Sri Lanka</strong></h3><ul><li><strong>Loaded Protein</strong> – A high-quality protein blend featuring whey isolate and concentrate, enhanced with MCT oil and prebiotic fiber for improved digestion and metabolism. Available in flavors like Little Debbie® Strawberry Shortcake Rolls and Mint Chip Ice Cream.</li><li><strong>CEO Pre-Workout</strong> – A powerful pre-workout formula combining 300mg of caffeine with Dynamine® and a blend of nitric oxide boosters for intense energy, focus, and endurance.</li><li><strong>Stim Daddy</strong> – A high-stimulant pre-workout designed for experienced users seeking maximum energy and performance.</li><li><strong>Clear Whey RTD Protein</strong> – A refreshing ready-to-drink protein option delivering 22g of whey isolate in flavors like Country Time™ Lemonade.</li><li><strong>Pump Cap Max</strong> – A pump-enhancing supplement that supports blood flow and vascularity during workouts.</li><li><strong>VitaFocus</strong> – A comprehensive multivitamin supplement designed to support overall health and wellness.</li><li><strong>Test Support</strong> – A natural testosterone booster aimed at enhancing strength and vitality.</li></ul><h3><strong>Exclusive Ryse Distributor in Sri Lanka – Sports Nutrition Hub</strong></h3><p><strong>Sports Nutrition Hub (PVT) Ltd</strong> is the official and exclusive distributor of <strong>Ryse Supplements</strong> in Sri Lanka. We provide 100% authentic, premium-quality products directly imported from Ryse’s global suppliers. Our commitment to quality ensures that you receive fresh stock with batch verification and guaranteed authenticity.</p><h4><strong>Why Buy Ryse from Sports Nutrition Hub?</strong></h4><ul><li><strong>Exclusive distributor</strong> of Ryse in Sri Lanka</li><li>100% genuine products, imported directly from the USA</li><li>Fresh stock with verified batch tracking</li><li>Transparent pricing and excellent customer support</li><li>Fast, nationwide delivery with reliable shipping</li></ul><h3><strong>Shop Ryse Supplements Online in Sri Lanka</strong></h3><p>If you’re searching for ,</p><ul><li><em>“Buy Ryse Loaded Protein in Sri Lanka”</em></li><li><em>“Ryse CEO Pre-Workout price Sri Lanka”</em></li><li><em>“Original Ryse Clear Whey RTD Protein online”</em></li><li><em>“Best Ryse Pump Cap Max supplement”</em></li></ul><p>Look no further. At <strong>Sports Nutrition Hub</strong>, we offer the full range of <strong>Ryse Supplements</strong> with fast delivery, guaranteed authenticity, and professional support.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_text_PWcrNi",
+        "collapsible_text_zEQder"
+      ],
+      "settings": {
+        "eyebrow": "The details",
+        "heading": "Everything *inside*",
+        "cream": false
+      }
+    },
+    "reviews": {
+      "type": "snh-app-band",
+      "blocks": {
+        "judge_me_reviews_review_widget_qYFmbi": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_qYFmbi"
+      ],
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "Reviews",
+        "anchor": "reviews",
+        "cream": false
+      }
+    },
+    "bought_together": {
+      "type": "snh-product-recs",
+      "disabled": true,
+      "settings": {
+        "intent": "complementary",
+        "limit": 4,
+        "eyebrow": "Pairs well with",
+        "heading": "Frequently bought *together*",
+        "cream": false
+      }
+    },
+    "related": {
+      "type": "snh-product-recs",
+      "settings": {
+        "intent": "related",
+        "limit": 4,
+        "eyebrow": "",
+        "heading": "Complete your routine",
+        "cream": false
+      }
+    },
+    "snh_tiktok": {
+      "type": "snh-tiktok",
+      "disabled": true,
+      "settings": {
+        "handle": "sportsnutritionhub.lk",
+        "heading": "Seen on *TikTok*",
+        "lead": "Unboxings, training tips and what's new in store, straight from our feed.",
+        "follow_label": "Follow on TikTok",
+        "side_heading": "New videos every week",
+        "side_text": "Product breakdowns, stacks that work and match-day fuel. Follow so you don't miss a drop.",
+        "videos_heading": "Featured *videos*",
+        "height": 640,
+        "tone": "cream"
+      },
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7702151880029261063",
+            "caption": ""
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7702062300089306386",
+            "caption": ""
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7701932315999554824",
+            "caption": ""
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7701708250663701778",
+            "caption": ""
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7700968579969142034",
+            "caption": ""
+          }
+        },
+        "video_6": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7700514921796160776",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ]
+    },
+    "snh_articles": {
+      "type": "snh-related-articles",
+      "disabled": true,
+      "settings": {
+        "blog": "news",
+        "fallback_blog": "news",
+        "limit": 3,
+        "eyebrow": "Learn more",
+        "heading": "Know what you're *taking*",
+        "link_label": "All guides",
+        "link_url": "/blogs/news"
+      }
+    },
+    "recent": {
+      "type": "snh-recently-viewed",
+      "disabled": true,
+      "settings": {
+        "limit": 4,
+        "heading": "Recently *viewed*",
+        "cream": false
+      }
+    },
+    "snh_why": {
+      "type": "snh-why-us",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Why choose us",
+        "heading": "The SNH *standard*",
+        "lead": "Shop trusted brands backed by our expert guidance, secure checkout, and fast delivery across Sri Lanka."
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "50,000+",
+            "label": "orders delivered"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "",
+            "label": "",
+            "use_rating": true
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "100% authentic",
+            "text": "Direct from brand and authorized distributors."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "card",
+            "title": "Fair pricing",
+            "text": "Transparent prices with frequent bundles and member only deals."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "chat",
+            "title": "Expert support",
+            "text": "Fast guidance from our team via chat, phone, or WhatsApp."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "badge",
+            "title": "Secure payments",
+            "text": "SSL checkout with cards, bank transfer & KOKO"
+          }
+        },
+        "benefit_7": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Same-day Colombo",
+            "text": "Colombo orders same day, island-wide in 2–3 working days."
+          }
+        },
+        "benefit_8": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bolt",
+            "title": "Earn points",
+            "text": "[bronze]–[gold] back on every order as an SNH Elite member."
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5",
+        "benefit_6",
+        "benefit_7",
+        "benefit_8"
+      ]
+    },
+    "snh_faq": {
+      "type": "snh-faq",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Support · every day, 10am–7pm",
+        "heading": "Questions, *answered*",
+        "lead": "Call or WhatsApp [whatsapp] for anything not covered here.",
+        "style": "light"
+      },
+      "blocks": {},
+      "block_order": []
+    }
+  },
+  "order": [
+    "main",
+    "product_stats",
+    "product_details",
+    "reviews",
+    "bought_together",
+    "related",
+    "snh_tiktok",
+    "snh_articles",
+    "recent",
+    "snh_why",
+    "snh_faq"
+  ]
+}

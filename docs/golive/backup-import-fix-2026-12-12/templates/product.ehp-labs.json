@@ -1,0 +1,394 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "snh-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {
+            "low_stock": 5
+          }
+        },
+        "subtitle": {
+          "type": "subtitle",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "koko": {
+          "type": "koko",
+          "settings": {}
+        },
+        "points": {
+          "type": "points",
+          "settings": {}
+        },
+        "divider": {
+          "type": "divider",
+          "settings": {}
+        },
+        "options": {
+          "type": "options",
+          "settings": {}
+        },
+        "purchase_options": {
+          "type": "purchase_options",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "atc_label": "Add to basket",
+            "show_buy_now": true
+          }
+        },
+        "whatsapp": {
+          "type": "whatsapp",
+          "settings": {
+            "label": "Order on WhatsApp"
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "item_1": "Official distributor",
+            "item_2": "100% authentic",
+            "item_3": "Same-day Colombo"
+          }
+        },
+        "bundles": {
+          "type": "bundles",
+          "settings": {
+            "handles": "training-strength-bundles, daily-health-wellness-bundles, endurance-bundles, bundle-offers"
+          }
+        },
+        "benefits": {
+          "type": "benefits",
+          "settings": {}
+        },
+        "elite": {
+          "type": "elite",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "rating",
+        "subtitle",
+        "price",
+        "koko",
+        "points",
+        "divider",
+        "options",
+        "purchase_options",
+        "buy_buttons",
+        "whatsapp",
+        "trust",
+        "bundles",
+        "benefits",
+        "elite"
+      ],
+      "settings": {
+        "show_crumbs": true,
+        "sticky_atc": true
+      }
+    },
+    "product_stats": {
+      "type": "snh-product-stats",
+      "disabled": true,
+      "settings": {}
+    },
+    "product_details": {
+      "type": "snh-product-details",
+      "blocks": {
+        "collapsible_text_PWcrNi": {
+          "type": "tab",
+          "settings": {
+            "title": "Key Benefits",
+            "content": "<p>{{ product.metafields.custom.key_benefits | metafield_tag }}.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_text_zEQder": {
+          "type": "tab",
+          "settings": {
+            "title": "About the brand",
+            "content": "<h2><strong>Buy EHP Labs Supplements in Sri Lanka – Official Distributor of Authentic Australia & USA Imports</strong></h2><p><strong>EHP Labs</strong> is a globally recognized <strong>sports nutrition brand</strong> founded in 2012, best known for its premium <strong>fat burners, pre-workouts, and wellness supplements</strong>. Headquartered in the USA and Australia, EHP Labs has earned a loyal following worldwide for its <strong>science-backed formulations, great flavors, and results-driven products</strong>.</p><p>Their flagship product, <strong>OxyShred</strong>, has become one of the <strong>world’s top-selling fat burners</strong>, with millions of units sold and a strong reputation for supporting <strong>fat loss, energy, and mood enhancement</strong>. Whether your goal is to lose weight, boost performance, or improve recovery, EHP Labs delivers clean, effective supplements designed for real results.</p><h3><strong>Popular EHP Labs Products </strong></h3><ul><li><strong>OxyShred Thermogenic Fat Burner</strong></li><li><strong>OxyGlow Collagen</strong></li><li><strong>Blessed Plant-Based Protein</strong></li><li><strong>RP Max Pre-Workout</strong></li><li><strong>Acetyl L-Carnitine</strong></li></ul><h3><strong>Exclusive Distributor of EHP Labs in Sri Lanka – Sports Nutrition Hub</strong></h3><p><strong>Sports Nutrition Hub (PVT) Ltd</strong> is the <strong>official and exclusive distributor of EHP Labs in Sri Lanka</strong>, bringing you <strong>authentic, directly imported supplements</strong> with verified quality and transparent pricing. We work directly with EHP Labs to offer you genuine products that are fresh, properly stored, and approved for the Sri Lankan market.</p><p>If you’re searching for <strong>“OxyShred price in Sri Lanka”</strong>, <strong>“original EHP Labs products online”</strong>, or <strong>“buy Blessed Protein in Sri Lanka”</strong>, you’ve come to the right place.</p><h4><strong>Why Buy EHP Labs from Sports Nutrition Hub?</strong></h4><ul><li>Exclusive distributor of EHP Labs in Sri Lanka</li><li>100% authentic products with batch verification</li><li>Direct imports from official EHP Labs distributors</li><li>Transparent pricing and fast delivery</li><li>Local customer support and guidance</li></ul><h3><strong>Shop EHP Labs Online in Sri Lanka</strong></h3><p>Discover our full range of <strong>EHP Labs supplements</strong>, including <strong>fat burners, protein powders, pre-workouts, amino acids, and wellness blends</strong> — all available online with <strong>nationwide delivery</strong>.</p><p>For premium results and authentic performance nutrition, trust <strong>Sports Nutrition Hub</strong> – your official partner for <strong>EHP Labs Sri Lanka</strong>.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_text_PWcrNi",
+        "collapsible_text_zEQder"
+      ],
+      "settings": {
+        "eyebrow": "The details",
+        "heading": "Everything *inside*",
+        "cream": false
+      }
+    },
+    "reviews": {
+      "type": "snh-app-band",
+      "blocks": {
+        "judge_me_reviews_review_widget_qYFmbi": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_qYFmbi"
+      ],
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "Reviews",
+        "anchor": "reviews",
+        "cream": false
+      }
+    },
+    "bought_together": {
+      "type": "snh-product-recs",
+      "disabled": true,
+      "settings": {
+        "intent": "complementary",
+        "limit": 4,
+        "eyebrow": "Pairs well with",
+        "heading": "Frequently bought *together*",
+        "cream": false
+      }
+    },
+    "related": {
+      "type": "snh-product-recs",
+      "settings": {
+        "intent": "related",
+        "limit": 4,
+        "eyebrow": "",
+        "heading": "Complete your routine",
+        "cream": false
+      }
+    },
+    "snh_tiktok": {
+      "type": "snh-tiktok",
+      "disabled": true,
+      "settings": {
+        "handle": "sportsnutritionhub.lk",
+        "heading": "Seen on *TikTok*",
+        "lead": "Unboxings, training tips and what's new in store, straight from our feed.",
+        "follow_label": "Follow on TikTok",
+        "side_heading": "New videos every week",
+        "side_text": "Product breakdowns, stacks that work and match-day fuel. Follow so you don't miss a drop.",
+        "videos_heading": "Featured *videos*",
+        "height": 640,
+        "tone": "cream"
+      },
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7702151880029261063",
+            "caption": ""
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7702062300089306386",
+            "caption": ""
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7701932315999554824",
+            "caption": ""
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7701708250663701778",
+            "caption": ""
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7700968579969142034",
+            "caption": ""
+          }
+        },
+        "video_6": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7700514921796160776",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ]
+    },
+    "snh_articles": {
+      "type": "snh-related-articles",
+      "disabled": true,
+      "settings": {
+        "blog": "news",
+        "fallback_blog": "news",
+        "limit": 3,
+        "eyebrow": "Learn more",
+        "heading": "Know what you're *taking*",
+        "link_label": "All guides",
+        "link_url": "/blogs/news"
+      }
+    },
+    "recent": {
+      "type": "snh-recently-viewed",
+      "disabled": true,
+      "settings": {
+        "limit": 4,
+        "heading": "Recently *viewed*",
+        "cream": false
+      }
+    },
+    "snh_why": {
+      "type": "snh-why-us",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Why choose us",
+        "heading": "The SNH *standard*",
+        "lead": "Shop trusted brands backed by our expert guidance, secure checkout, and fast delivery across Sri Lanka."
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "50,000+",
+            "label": "orders delivered"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "",
+            "label": "",
+            "use_rating": true
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "100% authentic",
+            "text": "Direct from brand and authorized distributors."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "card",
+            "title": "Fair pricing",
+            "text": "Transparent prices with frequent bundles and member only deals."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "chat",
+            "title": "Expert support",
+            "text": "Fast guidance from our team via chat, phone, or WhatsApp."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "badge",
+            "title": "Secure payments",
+            "text": "SSL checkout with cards, bank transfer & KOKO"
+          }
+        },
+        "benefit_7": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Same-day Colombo",
+            "text": "Colombo orders same day, island-wide in 2–3 working days."
+          }
+        },
+        "benefit_8": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bolt",
+            "title": "Earn points",
+            "text": "[bronze]–[gold] back on every order as an SNH Elite member."
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5",
+        "benefit_6",
+        "benefit_7",
+        "benefit_8"
+      ]
+    },
+    "snh_faq": {
+      "type": "snh-faq",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Support · every day, 10am–7pm",
+        "heading": "Questions, *answered*",
+        "lead": "Call or WhatsApp [whatsapp] for anything not covered here.",
+        "style": "light"
+      },
+      "blocks": {},
+      "block_order": []
+    }
+  },
+  "order": [
+    "main",
+    "product_stats",
+    "product_details",
+    "reviews",
+    "bought_together",
+    "related",
+    "snh_tiktok",
+    "snh_articles",
+    "recent",
+    "snh_why",
+    "snh_faq"
+  ]
+}

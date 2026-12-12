@@ -1,0 +1,491 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "snh-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {
+            "low_stock": 5
+          }
+        },
+        "subtitle": {
+          "type": "subtitle",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "koko": {
+          "type": "koko",
+          "settings": {}
+        },
+        "points": {
+          "type": "points",
+          "settings": {}
+        },
+        "divider": {
+          "type": "divider",
+          "settings": {}
+        },
+        "options": {
+          "type": "options",
+          "settings": {}
+        },
+        "purchase_options": {
+          "type": "purchase_options",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "atc_label": "Add to basket",
+            "show_buy_now": true
+          }
+        },
+        "whatsapp": {
+          "type": "whatsapp",
+          "settings": {
+            "label": "Order on WhatsApp"
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "item_1": "Official distributor",
+            "item_2": "100% authentic",
+            "item_3": "Same-day Colombo"
+          }
+        },
+        "bundles": {
+          "type": "bundles",
+          "settings": {
+            "handles": "training-strength-bundles, daily-health-wellness-bundles, endurance-bundles, bundle-offers"
+          }
+        },
+        "benefits": {
+          "type": "benefits",
+          "settings": {}
+        },
+        "elite": {
+          "type": "elite",
+          "settings": {}
+        },
+        "also_included": {
+          "type": "liquid",
+          "settings": {
+            "liquid": "{%- comment -%}\n  ============================================================\n  ALSO INCLUDED  —  Sports Nutrition Hub\n  ============================================================\n  Lists the bundle components that have no flavour choice, so\n  customers understand they are included even though no picker\n  appears for them.\n  It adapts its own wording:\n    - Some components have choices, some do not\n        \"Also in this bundle:\"\n    - Every component is fixed (no pickers on the page at all)\n        \"What you get\"\n    - No fixed components (every one has a picker)\n        renders nothing\n  Each item links through to its own product page.\n  STOCK\n  Any component that is out of stock is struck through and\n  labelled. If the whole bundle is unavailable, a separate notice\n  names which component caused it, so customers are not left\n  guessing why a bundle they want cannot be bought.\n  Nothing to configure. It reads custom.bundle_contents and works\n  the rest out by counting variants and checking availability.\n  WHERE TO PUT IT\n  Online Store > Customize > open a bundle product page.\n  Click the main product section > Add block > Custom Liquid.\n  Paste this whole file in, then drag the block below Variant picker.\n  ============================================================\n{%- endcomment -%}\n{%- liquid\n  assign items = product.metafields.custom.bundle_contents.value\n  assign qtys = product.metafields.custom.bundle_quantities.value\n  assign fixed_count = 0\n  assign total_count = 0\n  assign oos_count = 0\n  if items != blank\n    assign total_count = items.size\n    for p in items\n      if p.variants.size == 1\n        assign fixed_count = fixed_count | plus: 1\n      endif\n      unless p.available\n        assign oos_count = oos_count | plus: 1\n      endunless\n    endfor\n  endif\n  assign all_fixed = false\n  if fixed_count > 0 and fixed_count == total_count\n    assign all_fixed = true\n  endif\n  assign show_oos_notice = false\n  if oos_count > 0 and product.available == false\n    assign show_oos_notice = true\n  endif\n-%}\n{%- if fixed_count > 0 or show_oos_notice -%}\n<style>\n  .snh-fixed{\n    margin:16px 0 4px;\n    padding:14px 16px;\n    border:1px solid rgba(0,0,0,.12);\n    border-left:3px solid #E1571F;\n    border-radius:8px;\n  }\n  .snh-fixed__title{\n    margin:0 0 11px;\n    font-size:12px;\n    font-weight:700;\n    letter-spacing:.1em;\n    text-transform:uppercase;\n    opacity:.7;\n  }\n  .snh-fixed__list{\n    margin:0; padding:0; list-style:none;\n    display:flex; flex-direction:column; gap:9px;\n  }\n  .snh-fixed__item{\n    font-size:14px; line-height:1.35;\n  }\n  .snh-fixed__item a{\n    display:flex; align-items:center; gap:10px;\n    color:inherit; text-decoration:none;\n  }\n  .snh-fixed__item a:hover .snh-fixed__name{\n    text-decoration:underline;\n  }\n  .snh-fixed__item img{\n    width:36px; height:36px; object-fit:contain;\n    border-radius:5px; background:rgba(0,0,0,.04);\n    flex:0 0 36px;\n  }\n  .snh-fixed__qty{\n    font-weight:700;\n  }\n  .snh-fixed__note{\n    margin:11px 0 0; font-size:12.5px; line-height:1.45; opacity:.6;\n  }\n\n  \n  .snh-fixed__item--oos img{ opacity:.4; }\n  .snh-fixed__item--oos .snh-fixed__name{\n    text-decoration:line-through;\n    opacity:.5;\n  }\n  .snh-fixed__item--oos a:hover .snh-fixed__name{\n    text-decoration:line-through;\n  }\n  .snh-tag{\n    display:inline-block; margin-left:8px;\n    font-size:10.5px; font-weight:700; letter-spacing:.06em;\n    text-transform:uppercase; white-space:nowrap;\n    padding:2px 7px; border-radius:999px;\n    background:rgba(180,40,20,.1); color:#B42814;\n    text-decoration:none;\n  }\n  .snh-oos{\n    margin:12px 0 4px;\n    padding:13px 16px;\n    border:1px solid rgba(180,40,20,.25);\n    border-left:3px solid #B42814;\n    border-radius:8px;\n    background:rgba(180,40,20,.04);\n  }\n  .snh-oos__title{\n    margin:0 0 6px;\n    font-size:12px; font-weight:700;\n    letter-spacing:.1em; text-transform:uppercase;\n    color:#B42814;\n  }\n  .snh-oos__body{\n    margin:0; font-size:13.5px; line-height:1.5;\n  }\n  .snh-oos__body a{ color:inherit; }\n</style>\n\n{%- if fixed_count > 0 -%}\n<div class=\"snh-fixed\">\n  <p class=\"snh-fixed__title\">\n    {%- if all_fixed -%}\n      <b> What you get: </b>\n    {%- else -%}\n      <b>Also in this bundle:</b>\n    {%- endif -%}\n  </p>\n  <ul class=\"snh-fixed__list\">\n    {%- for p in items -%}\n      {%- if p.variants.size == 1 -%}\n        {%- liquid\n          assign q = 1\n          if qtys != blank and qtys[forloop.index0] != blank\n            assign q = qtys[forloop.index0] | plus: 0\n          endif\n          if q < 1\n            assign q = 1\n          endif\n        -%}\n        <li class=\"snh-fixed__item{% unless p.available %} snh-fixed__item--oos{% endunless %}\">\n          <a href=\"{{ p.url }}\">\n            {%- if p.featured_image -%}\n              {{ p.featured_image | image_url: width: 100 | image_tag:\n                 loading: 'lazy', widths: '36,72,100', alt: p.title | escape }}\n            {%- endif -%}\n            <span class=\"snh-fixed__name\">{% if q > 1 %}<span class=\"snh-fixed__qty\">{{ q }} &times;</span> {% endif %}{{ p.title | escape }}</span>\n            {%- unless p.available -%}<span class=\"snh-tag\">Out of stock</span>{%- endunless -%}\n          </a>\n        </li>\n      {%- endif -%}\n    {%- endfor -%}\n  </ul>\n  <p class=\"snh-fixed__note\">\n    {%- if all_fixed -%}\n      All {{ total_count }} ship together in one box. There is nothing to choose; just add it to your cart.\n    {%- elsif fixed_count == 1 -%}\n      This one comes in a single format, so there is nothing to pick. It ships with every bundle.\n    {%- else -%}\n      These come in a single format, so there is nothing to pick. They ship with every bundle.\n    {%- endif -%}\n  </p>\n</div>\n{%- endif -%}\n\n{%- if show_oos_notice -%}\n<div class=\"snh-oos\">\n  <p class=\"snh-oos__title\">\n    {%- if oos_count == 1 -%}Temporarily unavailable{%- else -%}Temporarily unavailable{%- endif -%}\n  </p>\n  <p class=\"snh-oos__body\">\n    {%- if oos_count == 1 -%}\n      This bundle is on hold because one item in it is out of stock:\n    {%- else -%}\n      This bundle is on hold because {{ oos_count }} items in it are out of stock:\n    {%- endif -%}\n    {% assign printed = 0 %}{% for p in items %}{% unless p.available %}{% if printed > 0 %}, {% endif %}<a href=\"{{ p.url }}\">{{ p.title | escape }}</a>{% assign printed = printed | plus: 1 %}{% endunless %}{% endfor %}.\n    Everything else is ready to go, so it will come back as soon as {% if oos_count == 1 %}that item is{% else %}those items are{% endif %} restocked.\n  </p>\n</div>\n{%- endif -%}\n\n{%- endif -%}"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "rating",
+        "subtitle",
+        "price",
+        "koko",
+        "points",
+        "divider",
+        "options",
+        "also_included",
+        "purchase_options",
+        "buy_buttons",
+        "whatsapp",
+        "trust",
+        "bundles",
+        "benefits",
+        "elite"
+      ],
+      "settings": {
+        "show_crumbs": true,
+        "sticky_atc": true
+      }
+    },
+    "product_stats": {
+      "type": "snh-product-stats",
+      "disabled": true,
+      "settings": {}
+    },
+    "product_details": {
+      "type": "snh-product-details",
+      "blocks": {
+        "collapsible_text_PWcrNi": {
+          "type": "tab",
+          "settings": {
+            "title": "Key Benefits",
+            "content": "<p>{{ product.metafields.custom.key_benefits | metafield_tag }}.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_text_zEQder": {
+          "type": "tab",
+          "settings": {
+            "title": "About the brand",
+            "content": "<p>{{ product.metafields.custom.caution | metafield_tag }}.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_text_PWcrNi",
+        "collapsible_text_zEQder"
+      ],
+      "settings": {
+        "eyebrow": "The details",
+        "heading": "Everything *inside*",
+        "cream": false
+      }
+    },
+    "reviews": {
+      "type": "snh-app-band",
+      "blocks": {
+        "judge_me_reviews_review_widget_qYFmbi": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_qYFmbi"
+      ],
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "Reviews",
+        "anchor": "reviews",
+        "cream": false
+      }
+    },
+    "bought_together": {
+      "type": "snh-product-recs",
+      "disabled": true,
+      "settings": {
+        "intent": "complementary",
+        "limit": 4,
+        "eyebrow": "Pairs well with",
+        "heading": "Frequently bought *together*",
+        "cream": false
+      }
+    },
+    "related": {
+      "type": "snh-product-recs",
+      "settings": {
+        "intent": "related",
+        "limit": 4,
+        "eyebrow": "",
+        "heading": "Complete your routine",
+        "cream": false
+      }
+    },
+    "snh_tiktok": {
+      "type": "snh-tiktok",
+      "disabled": true,
+      "settings": {
+        "handle": "sportsnutritionhub.lk",
+        "heading": "Seen on *TikTok*",
+        "lead": "Unboxings, training tips and what's new in store, straight from our feed.",
+        "follow_label": "Follow on TikTok",
+        "side_heading": "New videos every week",
+        "side_text": "Product breakdowns, stacks that work and match-day fuel. Follow so you don't miss a drop.",
+        "videos_heading": "Featured *videos*",
+        "height": 640,
+        "tone": "cream"
+      },
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7702151880029261063",
+            "caption": ""
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7702062300089306386",
+            "caption": ""
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7701932315999554824",
+            "caption": ""
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7701708250663701778",
+            "caption": ""
+          }
+        },
+        "video_5": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7700968579969142034",
+            "caption": ""
+          }
+        },
+        "video_6": {
+          "type": "video",
+          "settings": {
+            "url": "https://www.tiktok.com/@sportsnutritionhub.lk/video/7700514921796160776",
+            "caption": ""
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "video_5",
+        "video_6"
+      ]
+    },
+    "snh_articles": {
+      "type": "snh-related-articles",
+      "disabled": true,
+      "settings": {
+        "blog": "news",
+        "fallback_blog": "news",
+        "limit": 3,
+        "eyebrow": "Learn more",
+        "heading": "Know what you're *taking*",
+        "link_label": "All guides",
+        "link_url": "/blogs/news"
+      }
+    },
+    "recent": {
+      "type": "snh-recently-viewed",
+      "disabled": true,
+      "settings": {
+        "limit": 4,
+        "heading": "Recently *viewed*",
+        "cream": false
+      }
+    },
+    "blocks_AciBAG": {
+      "type": "_blocks",
+      "name": "Magnesium FAQ",
+      "settings": {},
+      "disabled": true
+    },
+    "snh_faq_support_gtc7dT": {
+      "type": "snh-faq-support",
+      "blocks": {
+        "faq_item_rnjwpK": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long will it take to get my order?",
+            "answer": "<p>Delivery depends on your location and the shipping method selected at checkout.</p><ul><li><strong>Colombo and suburbs:</strong> usually within 24 hours.</li><li><strong>Outside Colombo:</strong> typically 2–4 business days.</li></ul><p>Once your order is dispatched, we’ll share tracking details where available. If you need your order urgently, contact our team and we’ll do our best to help.</p>"
+          }
+        },
+        "faq_item_yPq3HR": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Where can I come visit physically?",
+            "answer": "<p><strong>You’re welcome to visit any of our stores during opening hours. SearchSports Nutrition Hub (SNH)on Google Maps and choose the location closest to you.</strong></p>"
+          }
+        },
+        "faq_item_z3bh7P": {
+          "type": "faq_item",
+          "settings": {
+            "question": "⁠I want to know more",
+            "answer": "<p>Our team is happy to guide you. Call or WhatsApp us on <a href=\"tel:+94764863359\"><strong>+94 76 486 3359</strong> </a>and we’ll help with product advice, availability, delivery, or store directions.</p>"
+          }
+        },
+        "faq_item_r7gQ9d": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Are your supplements genuine?",
+            "answer": "<p><strong>Yes. We only stock genuine products sourced through authorised distributors and trusted international brands. Your health and safety always come first.</strong></p>"
+          }
+        },
+        "faq_item_iY4gHA": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How do I know which supplement is right for me?",
+            "answer": "<p><strong>Tell us your fitness goal, diet, training routine, experience level, and any medical conditions or dietary restrictions. We’ll recommend suitable options without pushing products you do not need.</strong></p>"
+          }
+        },
+        "faq_item_kRe4GP": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What payment methods do you accept?",
+            "answer": "<p><strong>We accept card payments, bank transfers, cash on delivery, and Koko.</strong></p>"
+          }
+        },
+        "faq_item_YPp3da": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Can I return or exchange a product?",
+            "answer": "<p><strong>We accept returns and exchanges only for products that are unopened, unused, and still in their original sealed condition, subject to our return policy. If your order arrives damaged or incorrect, contact us within 24 hours and we’ll sort it out promptly.</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_rnjwpK",
+        "faq_item_yPq3HR",
+        "faq_item_z3bh7P",
+        "faq_item_r7gQ9d",
+        "faq_item_iY4gHA",
+        "faq_item_kRe4GP",
+        "faq_item_YPp3da"
+      ],
+      "name": "SNH FAQ Support",
+      "settings": {
+        "eyebrow": "Support desk",
+        "heading": "FAQ’s",
+        "subheading": "<p>Our customer support is available everyday: 10am–7pm.</p>",
+        "cta_label": "Contact for more",
+        "cta_link": "",
+        "open_first": true,
+        "radius": 18,
+        "padding_top": 88,
+        "padding_bottom": 96,
+        "mobile_padding_top": 56,
+        "mobile_padding_bottom": 64,
+        "background": "#f3f3f2",
+        "panel_background": "#ffffff",
+        "text_color": "#171717",
+        "accent_color": "#e0521c"
+      },
+      "disabled": true
+    },
+    "snh_why": {
+      "type": "snh-why-us",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Why choose us",
+        "heading": "The SNH *standard*",
+        "lead": "Shop trusted brands backed by our expert guidance, secure checkout, and fast delivery across Sri Lanka."
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "50,000+",
+            "label": "orders delivered"
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "",
+            "label": "",
+            "use_rating": true
+          }
+        },
+        "benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "100% authentic",
+            "text": "Direct from brand and authorized distributors."
+          }
+        },
+        "benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "card",
+            "title": "Fair pricing",
+            "text": "Transparent prices with frequent bundles and member only deals."
+          }
+        },
+        "benefit_5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "chat",
+            "title": "Expert support",
+            "text": "Fast guidance from our team via chat, phone, or WhatsApp."
+          }
+        },
+        "benefit_6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "badge",
+            "title": "Secure payments",
+            "text": "SSL checkout with cards, bank transfer & KOKO"
+          }
+        },
+        "benefit_7": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Same-day Colombo",
+            "text": "Colombo orders same day, island-wide in 2–3 working days."
+          }
+        },
+        "benefit_8": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bolt",
+            "title": "Earn points",
+            "text": "[bronze]–[gold] back on every order as an SNH Elite member."
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "benefit_3",
+        "benefit_4",
+        "benefit_5",
+        "benefit_6",
+        "benefit_7",
+        "benefit_8"
+      ]
+    },
+    "snh_faq": {
+      "type": "snh-faq",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Support · every day, 10am–7pm",
+        "heading": "Questions, *answered*",
+        "lead": "Call or WhatsApp [whatsapp] for anything not covered here.",
+        "style": "light"
+      },
+      "blocks": {},
+      "block_order": []
+    }
+  },
+  "order": [
+    "main",
+    "product_stats",
+    "product_details",
+    "reviews",
+    "bought_together",
+    "related",
+    "snh_tiktok",
+    "snh_articles",
+    "recent",
+    "blocks_AciBAG",
+    "snh_faq_support_gtc7dT",
+    "snh_why",
+    "snh_faq"
+  ]
+}
