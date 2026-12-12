@@ -1260,3 +1260,4 @@ All commits below are on `rebuild/storefront-v3` only. `feat/theme-v2` (live) is
 | 63f68ff | Basket restore: View basket link, click & collect note, delivery estimate line, DS styles | `git revert 63f68ff` |
 | e1f5595 | Compare table (found on the real preview): key specs keep decimals (3.2g), stray NUTRITION word dropped from the RAW product name | `git revert e1f5595` |
 | 05e01a0 | Product page add-on toggle (found on the real preview): the lookup asks again up to 3 times when its lists were not loaded yet, instead of staying hidden | `git revert 05e01a0` |
+| ed27dc0 | Collection page: product count back beside the heading on desktop and tablet, as plain text (was cut with the eyebrows) | `git revert ed27dc0` |
