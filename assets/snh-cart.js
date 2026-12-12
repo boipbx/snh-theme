@@ -30,6 +30,21 @@
   // R19: same-origin /cdn/shop/ URL so snh-v2.js can read the pixels (data-v2-lift crops SNH's framed packshots)
   function img(url, w) { if (!url) return ''; url = typeof url === 'string' ? url : (url.src || url.url || ''); url = url.replace(/^(https?:)?\/\/cdn\.shopify\.com\/s\/files\/\d+\/\d+\/\d+\/\d+\//, '/cdn/shop/'); return url + (url.indexOf('?') > -1 ? '&' : '?') + 'width=' + w; }
   function shortTitle(t, v) { if (!v) return t; var re = new RegExp('^' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( NUTRITION)?\\s+', 'i'); return t.replace(re, '') || t; }
+  // brand + name, the same split as snippets/snh-brand-name.liquid (brand shows once, capitals longer than 4 letters are calmed)
+  function brandName(title, vendor) {
+    var t = String(title || '').trim(), v = String(vendor || '').trim(), tu = t.toUpperCase(), vu = v.toUpperCase(), brand = '', name = t;
+    if (v && tu.indexOf(vu + ' NUTRITION ') === 0) { brand = v; name = t.slice(vu.length + 11); }
+    else if (v && tu.indexOf(vu + ' ') === 0) { brand = v; name = t.slice(vu.length + 1); }
+    else if (v) {
+      var w1 = t.split(' ')[0], w1u = w1.toUpperCase(), words = vu.replace(/[()]/g, '').split(' '), init = words.map(function (w) { return w.charAt(0); }).join('');
+      if ((w1u === words[0] || w1u === init || (v.indexOf('(') > -1 && w1u === words[words.length - 1])) && t.length > w1.length) { brand = w1; name = t.slice(w1.length + 1); }
+      else if (vu.indexOf('SPORTS NUTRITION HUB') < 0) brand = v;
+    }
+    if (brand === brand.toUpperCase() && brand.length > 4) brand = brand.toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); });
+    name = name.trim(); if (!name) { name = t; brand = ''; }
+    return { brand: brand.trim(), name: name };
+  }
+  function named(title, vendor) { var b = brandName(title, vendor); return (b.brand ? '<b>' + esc(b.brand) + '</b> ' : '') + esc(b.name); }
   function framed(u) { return /sportsnutritionhub|snh-frame/i.test(u || ''); }
   function cents(p) { return typeof p === 'string' ? Math.round(parseFloat(p) * 100) : Number(p || 0); }
   function json(url) { return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
@@ -117,7 +132,7 @@
     $$('[data-cart-count]', this.el.closest('section, x-drawer') || this.el).forEach(function (n) { n.textContent = cart.item_count; });
     if (!cart.item_count) {
       this.body.innerHTML = '<div class="scd__empty"><p class="scd__empty-h">Your basket is empty</p><p>Add your favourites and they\'ll appear here instantly.</p>' +
-        '<div class="scd__empty-cta"><a class="v-btn v-btn--accent" href="' + esc(c.shop) + '"><span>Start shopping</span></a><a class="v-btn v-btn--line" href="' + esc(c.plan) + '"><span>Build your plan</span></a></div></div>' +
+        '<div class="scd__empty-cta"><a class="ds-btn" href="' + esc(c.shop) + '">Start shopping</a><a class="ds-btn ds-btn--line" href="' + esc(c.plan) + '">Build your plan</a></div></div>' +
         '<section class="scd__block snh-reco" data-snh-reco="empty" data-limit="' + (this.mode === 'page' ? 4 : 3) + '" data-heading="Picked for you" hidden></section>' +
         '<section class="scd__block" data-cart-picks></section>';
       this.foot.hidden = true;
@@ -143,7 +158,7 @@
     var dkeys = Object.keys(disc).filter(function (k) { return disc[k] > 0; });
     /* 26 Nov: no discount banner: each discount shows once, as a green line in the totals (summary) */
     var lines = '<ul class="slines" role="list">' + cart.items.map(function (it, i) { return self.line(it, i + 1); }).join('') + '</ul>';
-    this.body.innerHTML = lines + '<section class="scd__block" data-cart-sugg hidden></section>';
+    this.body.innerHTML = lines + '<div class="scd__block" data-cart-upsell hidden></div><section class="scd__block" data-cart-sugg hidden></section>';
     this.freeBar(hasT ? pct : null, unlocked, gap);
     this.summary(cart, disc);
     this.enrich(cart);
@@ -169,8 +184,6 @@
       pb.innerHTML = '<div class="sfree" role="status" aria-live="polite"><p class="sfree__t"></p><div class="sfree__bar"><i class="sfree__fill" style="width:0%"></i><span class="sfree__tip" style="left:0%"></span></div></div>';
       box = $('.sfree', pb);
     }
-    var cc = $('.scd__cc', this.el) || $('[data-cart-cc]', this.el.closest('section') || document);
-    if (cc && cc.parentNode !== pb) pb.appendChild(cc);
     var was = box.classList.contains('is-on');
     box.classList.toggle('is-on', unlocked);
     $('.sfree__t', box).innerHTML = unlocked ? '<span class="sfree__ok">' + CHECK + '</span><b>Free delivery unlocked</b>' : '<span><b>' + rsUp(gap) + '</b> away from free delivery</span>';
@@ -235,12 +248,14 @@
         // fewest missing items first, then the biggest saving
         cands.sort(function (a, b) { return a.missing.length - b.missing.length || b.save - a.save; });
         var c = cands[0];
-        if (!best || c.save > best.save) best = c;
+        // the clearest offer wins: fewest items to add, then the biggest saving, then the smaller step up in price
+        var rank = function (o) { return o.quick ? 9 : o.missing.length; };
+        if (!best || rank(c) < rank(best) || (rank(c) === rank(best) && (c.save > best.save || (c.save === best.save && c.price < (best.price || Infinity))))) best = c;
       });
       if (best) { best.key = it.key; best.line = it; offers.push(best); }
     });
     // one offer per bundle, at most 2 per basket, biggest saving first
-    var seenB = {}; offers.sort(function (a, b) { return b.save - a.save; });
+    var seenB = {}; offers.sort(function (a, b) { return (a.quick ? 9 : a.missing.length) - (b.quick ? 9 : b.missing.length) || b.save - a.save || (a.price || 0) - (b.price || 0); });
     return offers.filter(function (o) { if (seenB[o.bid]) return false; seenB[o.bid] = 1; return true; }).slice(0, 2);
   }
   Cart.prototype.upsell = function (cart) {
@@ -253,19 +268,21 @@
       return Promise.all(need.map(function (bid) { var h = M.b[bid][0]; return self.product(h).then(function (p) { return [h, p]; }).catch(function () { return [h, null]; }); })).then(function (rows) {
         if (self.__lastCart !== cart) return [];
         var live = {}; rows.forEach(function (r) { if (r[1] && r[1].available !== false) live[r[0]] = r[1]; });
-        var offers = offersFor(cart, M, live);
-        $$('.sup', self.el).forEach(function (n) { n.remove(); });
+        // 12 Dec (rebuild): one offer for the whole basket, and only a clear one: a single missing item (or none), a real saving
+        var offers = offersFor(cart, M, live).filter(function (o) { return o.save > 0 && (o.quick || o.missing.length <= 1); }).slice(0, 1);
+        var box = $('[data-cart-upsell]', self.el); if (box) { box.hidden = true; box.innerHTML = ''; }
         offers.forEach(function (o) {
-          var li = $('.sline[data-key="' + (window.CSS && CSS.escape ? CSS.escape(o.key) : o.key) + '"] .sline__b', self.el); if (!li) return;
-          var m0 = o.missing[0] && M.c[o.missing[0][0]], more = o.missing.length - 1;
-          var what = m0 ? String(m0[1]).replace(/\s*\d+(\.\d+)?\s?(ml|l|g|kg|lb|lbs)\b/ig, '').replace(/\s{2,}/g, ' ').trim() + (m0[4] && o.missing.length === 1 && /colou?r|black|white|grey|blue|red|pink|green/i.test(m0[4]) ? ' (' + m0[4] + ')' : '') + (o.missing[0][1] > 1 ? ' ×' + o.missing[0][1] : '') + (more > 0 ? ' + ' + more + ' more' : '') : '';
-          var row = document.createElement('div'); row.className = 'sup';
-          row.innerHTML = '<span class="sup__img">' + (m0 && m0[3] ? '<img src="' + esc(img(m0[3], 96)) + '" alt="" width="40" height="40" loading="eager" decoding="async">' : '') + '</span>' +
-            '<span class="sup__t"><span class="sup__l">' + (o.quick ? 'Get the <b>' + esc(o.title) + '</b> and <b class="sup__save">save ' + rs(o.save) + '</b>' : o.missing.length ? 'Add ' + esc(what) + ' and <b class="sup__save">save ' + rs(o.save) + '</b>' : 'Switch to the bundle and <b class="sup__save">save ' + rs(o.save) + '</b>') + '</span>' +
-            '<small>' + (o.quick ? 'Pick your options in the bundle' : 'Switches you to ' + esc(o.title)) + '</small></span>' +
-            (o.quick ? '<button type="button" class="sup__go" data-v2-pick="' + esc(o.handle) + '" aria-haspopup="dialog">Add</button>'
-                     : '<button type="button" class="sup__go" data-upsell="' + o.vid + '" data-upsell-cover="' + esc(o.covered.map(function (c) { return c[0] + ':' + c[1]; }).join(',')) + '" aria-label="Switch to the ' + esc(o.title) + ' and save ' + rs(o.save) + '">Add</button>');
-          li.appendChild(row);
+          if (!box) return;
+          var m0 = o.missing[0] && M.c[o.missing[0][0]];
+          var what = m0 ? String(m0[1]).replace(/\s*\d+(\.\d+)?\s?(ml|l|g|kg|lb|lbs)\b/ig, '').split(/,| with | \(| - /i)[0].replace(/\s{2,}/g, ' ').trim() + (m0[4] && /^(black|white|grey|gray|blue|red|pink|green|purple|orange|yellow|teal|clear|magenta)$/i.test(String(m0[4]).trim()) ? ' (' + m0[4] + ')' : '') + (o.missing[0][1] > 1 ? ' ×' + o.missing[0][1] : '') : '';
+          var lead = o.quick ? 'Get the ' + esc(o.title) : o.missing.length ? 'Add the ' + esc(what) : 'Switch to the ' + esc(o.title);
+          var pic = (m0 && m0[3]) || (o.line && o.line.image) || '';
+          box.innerHTML = '<div class="sup' + (pic ? '' : ' sup--plain') + '">' + (pic ? '<span class="sup__img"><img src="' + esc(img(pic, 96)) + '" alt="" width="48" height="48" loading="eager" decoding="async"></span>' : '') +
+            '<span class="sup__t"><span class="sup__l">' + lead + ', <b class="sup__save">save ' + rs(o.save) + '</b></span>' +
+            '<small>' + (o.quick ? 'Pick your options in the bundle' : o.missing.length ? 'Switches you to the ' + esc(o.title) : 'Same items, bundle price') + '</small></span>' +
+            (o.quick ? '<button type="button" class="ds-btn ds-btn--sm sup__go" data-v2-pick="' + esc(o.handle) + '" aria-haspopup="dialog">Add</button>'
+                     : '<button type="button" class="ds-btn ds-btn--sm sup__go" data-upsell="' + o.vid + '" data-upsell-cover="' + esc(o.covered.map(function (c) { return c[0] + ':' + c[1]; }).join(',')) + '" aria-label="Switch to the ' + esc(o.title) + ' and save ' + rs(o.save) + '">Add</button>') + '</div>';
+          box.hidden = false;
         });
         self.__upsell = offers;
         return offers;
@@ -337,7 +354,7 @@
       if (!cards.length) { swap.hidden = true; swap.innerHTML = ''; }
       else {
         swap.innerHTML = '<h2 class="scp__bt">Swap to a <em>bundle</em></h2>' + cards.map(function (c) {
-          return '<div class="sbundle"><img src="' + esc(c.hit.i) + '" alt="" width="64" height="64" loading="lazy" data-v2-lift><div><p class="sbundle__eb">Bundle swap</p><p class="sbundle__t">' + esc(shortTitle(c.it.product_title, c.it.vendor)) + ' comes in the <b>' + esc(c.hit.t) + '</b>' + (c.hit.s ? '. Swap to the bundle and save <b>' + rs(c.hit.s) + '</b>' : '') + '.</p></div>' +
+          return '<div class="sbundle"><img src="' + esc(c.hit.i) + '" alt="" width="64" height="64" loading="lazy" data-v2-lift><div><p class="sbundle__t">' + esc(shortTitle(c.it.product_title, c.it.vendor)) + ' comes in the <b>' + esc(c.hit.t) + '</b>' + (c.hit.s ? '. Swap to the bundle and save <b>' + rs(c.hit.s) + '</b>' : '') + '.</p></div>' +
             (c.hit.v ? '<button type="button" class="v-btn v-btn--accent v-btn--sm" data-add="' + c.hit.v + ':1"><span>' + (c.hit.s ? 'Get the bundle · Save ' + rs(c.hit.s) : 'Get the bundle · ' + rs(c.hit.p)) + '</span></button>' : '<a class="v-btn v-btn--accent v-btn--sm" href="' + esc(c.hit.u) + '"><span>See bundle · ' + rs(c.hit.p) + '</span></a>') + '</div>';
         }).join('');
         swap.hidden = false;
@@ -351,27 +368,25 @@
       else { tr.innerHTML = '<h2 class="scp__bt">Try something <em>new</em></h2><ul class="sminis sminis--grid" role="list">' + list.map(function (p) { return self.mini(p, ''); }).join('') + '</ul>'; tr.hidden = false; }
     }
   };
+  /* 12 Dec (rebuild): a basket line = 72px image · brand + name (2 lines) · variant · one pill at most ("FREE" for a
+     gift, "Bundle" for a bundle) · stepper · price with the struck compare-at · a remove icon with a 44px tap area. */
   Cart.prototype.line = function (it, n) {
     var sub = it.selling_plan_allocation && it.selling_plan_allocation.selling_plan ? it.selling_plan_allocation.selling_plan.name : '';
-    var tags = [];
-    (it.line_level_discount_allocations || []).forEach(function (a) {
-      var t = (a.discount_application && a.discount_application.title) || '';
-      if (/bundle/i.test(t)) tags.push('Bundle saving'); else if (/member|elite/i.test(t)) tags.push('Member price'); else if (t) tags.push(t);
-    });
-    if (/bundle/i.test(it.product_type || '') && tags.indexOf('Bundle saving') < 0) tags.push('Bundle');
-    var variant = it.variant_title && it.variant_title !== 'Default Title' ? it.variant_title : '';
+    var free = !(it.final_line_price > 0);
+    var pill = free ? '<span class="ds-chip ds-chip--save sline__pill">FREE</span>' : /bundle/i.test(it.product_type || '') ? '<span class="ds-chip ds-chip--quiet sline__pill">Bundle</span>' : '';
+    var variant = it.variant_title && it.variant_title !== 'Default Title' ? it.variant_title.replace(/ - Informed-Sport Tested/i, '').replace(/ \/ /g, ' · ') : '';
     var was = it.original_line_price > it.final_line_price ? it.original_line_price : 0;
     return '<li class="sline" data-line="' + n + '" data-key="' + esc(it.key) + '" data-handle="' + esc(it.handle) + '" data-vid="' + it.variant_id + '">' +
-      '<a class="sline__img' + (framed(it.image) ? ' is-framed' : '') + '" href="' + esc(it.url) + '" tabindex="-1">' + (it.image ? '<img src="' + esc(img(it.image, 200)) + '" alt="" width="88" height="88" loading="lazy" data-clean-h="' + esc(it.handle) + '" data-clean-v="' + it.variant_id + '">' : '') + '</a>' +
+      '<a class="sline__img" href="' + esc(it.url) + '" tabindex="-1" aria-hidden="true">' + (it.image ? '<img src="' + esc(img(it.image, 200)) + '" alt="" width="72" height="72" loading="lazy" data-clean-h="' + esc(it.handle) + '" data-clean-v="' + it.variant_id + '">' : '') + '</a>' +
       '<div class="sline__b">' +
-        '<a class="sline__t" href="' + esc(it.url) + '">' + esc(shortTitle(it.product_title, it.vendor)) + '</a>' +
+        '<div class="sline__top"><a class="sline__t" href="' + esc(it.url) + '">' + named(it.product_title, it.vendor) + '</a>' +
+          '<button type="button" class="sline__rm" data-qty="0" aria-label="Remove ' + esc(it.product_title) + '">' + icons.trash + '</button></div>' +
         (variant ? '<p class="sline__v">' + esc(variant) + '</p>' : '') +
-        (sub ? '<p class="sline__sub">' + icons.bolt + esc(sub) + '</p>' : '') +
-
+        (sub ? '<p class="sline__v">' + esc(sub) + '</p>' : '') +
+        (pill ? '<p class="sline__tags">' + pill + '</p>' : '') +
         '<div class="sline__row">' +
-          '<div class="sqty" role="group" aria-label="Quantity of ' + esc(it.product_title) + '"><button type="button" data-qty="' + (it.quantity - 1) + '" aria-label="One fewer">−</button><span aria-live="polite">' + it.quantity + '</span><button type="button" data-qty="' + (it.quantity + 1) + '" aria-label="One more">+</button></div>' +
-          '<button type="button" class="sline__rm" data-qty="0" aria-label="Remove ' + esc(it.product_title) + '">' + icons.trash + '</button>' +
-          '<p class="sline__p"><b>' + rs(it.final_line_price) + '</b><s data-was>' + (was ? rs(was) : '') + '</s></p>' +
+          '<div class="ds-stepper sqty" role="group" aria-label="Quantity of ' + esc(it.product_title) + '"><button type="button" data-qty="' + (it.quantity - 1) + '" aria-label="One fewer">−</button><span aria-live="polite">' + it.quantity + '</span><button type="button" data-qty="' + (it.quantity + 1) + '" aria-label="One more">+</button></div>' +
+          '<p class="sline__p"><s data-was>' + (was ? rs(was) : '') + '</s><b>' + (free ? 'Free' : rs(it.final_line_price)) + '</b></p>' +
         '</div>' +
       '</div></li>';
   };
@@ -441,8 +456,8 @@
     this.foot.innerHTML =
       (allSave > 0 ? '<p class="sft__save"><span>Savings</span><b>−' + rs(allSave) + '</b></p>' : '') +
       '<div class="sft__tot"><span>Total</span><b>' + rs(cart.total_price) + '</b></div>' +
-      '<p class="sft__del">' + (free ? 'Free delivery' : 'Delivery calculated at checkout') + ' · taxes included</p>' +
-      '<form action="' + esc(c.cartUrl) + '" method="post" class="ssum__go"><button type="submit" name="checkout" class="scheck">' + icons.lock + '<span>Secure checkout</span></button></form>' +
+      '<p class="sft__del">' + (free ? 'Free delivery on this order' : 'Delivery calculated at checkout') + '</p>' +
+      '<form action="' + esc(c.cartUrl) + '" method="post" class="ssum__go"><button type="submit" name="checkout" class="ds-btn ds-btn--lg ds-btn--block scheck">' + icons.lock + '<span>Secure checkout</span></button></form>' +
       '<p class="sft__koko"><span>or 3 × <b>' + rs(Math.ceil(cart.total_price / 3)) + '</b> with</span>' + (window.SNH && SNH.kokoImg ? SNH.kokoImg(15) : 'Koko') + '</p>' +
       this.payRow() + ptsLine;
     void tier;
@@ -611,13 +626,13 @@
   // compact carousel card: image, name, price, +
   Cart.prototype.card = function (p, why) {
     return '<li class="ssug"><a class="ssug__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 200)) + '" alt="" width="96" height="96" loading="lazy" data-clean-h="' + esc(p.handle || String(p.url || '').split('/products/')[1] || '') + '" data-clean-v="' + (p.vid || '') + '">' : '') + '</a>' +
-      '<a class="ssug__t" href="' + esc(p.url) + '">' + esc(shortTitle(p.title, p.vendor)) + '</a>' +
+      '<a class="ssug__t" href="' + esc(p.url) + '">' + named(p.title, p.vendor) + '</a>' +
       '<span class="ssug__f"><span class="ssug__p">' + rs(p.price) + (why ? '<i>' + esc(why) + '</i>' : '') + '</span>' +
       (p.multi ? '<button type="button" class="ssug__add" data-v2-pick="' + esc(p.handle || String(p.url).split('/products/')[1]) + '" aria-haspopup="dialog" aria-label="Choose options for ' + esc(p.title) + '">' + icons.plus + '</button>' : '<button type="button" class="ssug__add" data-add="' + p.vid + '" aria-label="Add ' + esc(p.title) + ' to basket, ' + rs(p.price) + '">' + icons.plus + '</button>') + '</span></li>';
   };
   Cart.prototype.mini = function (p, helper) {
     return '<li class="smini"><a class="smini__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 160)) + '" alt="" width="64" height="64" loading="lazy" data-clean-h="' + esc(p.handle || String(p.url || '').split('/products/')[1] || '') + '" data-clean-v="' + (p.vid || '') + '">' : '') + '</a>' +
-      '<span class="smini__b"><a class="smini__t" href="' + esc(p.url) + '">' + esc(shortTitle(p.title, p.vendor)) + '</a><span class="smini__p">' + rs(p.price) + (helper ? ' · <i>' + esc(helper) + '</i>' : '') + '</span></span>' +
+      '<span class="smini__b"><a class="smini__t" href="' + esc(p.url) + '">' + named(p.title, p.vendor) + '</a><span class="smini__p">' + rs(p.price) + (helper ? ' · <i>' + esc(helper) + '</i>' : '') + '</span></span>' +
       (p.multi ? '<button type="button" class="smini__add" data-v2-pick="' + esc(p.handle || String(p.url).split('/products/')[1]) + '" aria-haspopup="dialog" aria-label="Choose options for ' + esc(p.title) + '">' + icons.plus + '</button>' : '<button type="button" class="smini__add" data-add="' + p.vid + '" aria-label="Add ' + esc(p.title) + ' to basket">' + icons.plus + '</button>') + '</li>';
   };
 
@@ -946,7 +961,7 @@
   function wcard(p) {
     var multi = p.multi || (p.nv > 1);
     return '<li class="ssug"><a class="ssug__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 300)) + '" alt="" width="150" height="150" loading="lazy" data-clean-h="' + esc(p.handle || String(p.url || '').split('/products/')[1] || '') + '" data-clean-v="' + (p.vid || '') + '">' : '') + '</a>' +
-      '<a class="ssug__t" href="' + esc(p.url) + '">' + esc(shortTitle(p.title, p.vendor)) + '</a>' +
+      '<a class="ssug__t" href="' + esc(p.url) + '">' + named(p.title, p.vendor) + '</a>' +
       '<span class="ssug__f"><span class="ssug__p">' + rs(p.price) + (p.why ? '<i>' + esc(p.why) + '</i>' : '') + '</span>' +
       (multi ? '<button type="button" class="ssug__add" data-v2-pick="' + esc(p.handle) + '" aria-haspopup="dialog" aria-label="Choose options for ' + esc(p.title) + '">' + icons.plus + '</button>'
              : '<button type="button" class="ssug__add" data-v2-add="' + p.vid + '" aria-label="Add ' + esc(p.title) + ' to basket, ' + rs(p.price) + '">' + icons.plus + '</button>') + '</span></li>';

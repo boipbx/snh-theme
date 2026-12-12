@@ -20,9 +20,9 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 | # | Item | Status | Evidence / note |
 |---|------|--------|-----------------|
 | 1.1 | `assets/snh-ds.css` created (tokens, button, link, chip, input) | PASS | commit 8996030 |
-| 1.2 | Old override layers removed, listed | DOING | card layers gone (210 rules + fitCard JS); more below |
+| 1.2 | Old override layers removed, listed | PASS | 917 rules/blocks removed + type snap (349 sizes, 7 weights, 22 italics); docs/golive/rebuild/OLD-CSS-REMOVED.md |
 | 1.3 | Eyebrows removed site-wide, listed | PASS | 110 removed, docs/golive/rebuild/EYEBROWS-REMOVED.md; cart/PDP script-drawn ones go with parts 3 and 4 |
-| 1.4 | Every CSS/JS file under 256 KB, no nested at-rules | TODO | |
+| 1.4 | Every CSS/JS file under 256 KB, no nested at-rules | PASS | Largest: theme.css 225 KB, snh-v2.css 224 KB, theme.js 224 KB. 2 nested at-rules flattened (efd93d4) |
 
 ## 2. Product card
 | # | Item | Status | Evidence / note |
@@ -60,9 +60,9 @@ Status words: TODO, DOING, PASS (with evidence path), BLOCKED (with the exact re
 | 4.2 | Bug: quantity 0 / Rs 0 line rendered | DOING | fixed in 53806d4, passes on Chrome |
 | 4.3 | Bug: "Sign in to earn NaN points" | DOING | fixed in 53806d4, passes on Chrome |
 | 4.4 | Bug: truck icon at the start of an empty bar | DOING | fixed in 53806d4, passes on Chrome |
-| 4.5 | Drawer design: header, tracker, line items, suggestion row, footer | TODO | |
-| 4.6 | Basket page uses the same parts | TODO | |
-| 4.7 | Basket tests (never checkout) on 5 browsers, every state screenshotted | TODO | |
+| 4.5 | Drawer design: header, tracker, line items, suggestion row, footer | PASS | docs/golive/rebuild/after/basket/ (47 checks per browser) |
+| 4.6 | Basket page uses the same parts | PASS | Same renderer and parts; items left / summary right on desktop, stacked on phones |
+| 4.7 | Basket tests (never checkout) on 5 browsers, every state screenshotted | DOING | WebKit in-app 47/47, Firefox 46/47 (1 = Shopify's own script), iPhone 45/45 before the last 3 fixes; Chromium runs waiting on the store's rate limit |
 
 ## 5. Re-check of every page in scope
 | # | Item | Status | Evidence / note |

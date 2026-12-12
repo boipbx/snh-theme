@@ -19,22 +19,19 @@
   <div class="scd" data-cart-root data-mode="drawer">
     {%- render 'snh-cart-cfg', threshold: section.settings.free_shipping_threshold, tolerance: section.settings.free_delivery_tolerance, addons: section.settings.addons.handle, bestsellers: section.settings.bestsellers.handle, rating: section.settings.rating, picks_products: section.settings.picks_products, show_sugg: section.settings.show_gap_picks -%}
     <header class="scd__head">
-      <h2 class="scd__title">Your basket <span class="scd__count" data-cart-count>{{ cart.item_count }}</span></h2>
-      <a class="scd__view" href="{{ routes.cart_url }}">View basket</a>
+      <h2 class="scd__title">Your basket <span class="scd__count">(<span data-cart-count>{{ cart.item_count }}</span>)</span></h2>
       <button type="button" is="close-button" class="scd__x" aria-label="Close basket">{% render 'snh-v2-icon', name: 'close' %}</button>
     </header>
     <div class="scd__bar" data-cart-bar></div>
     <div data-campaign-slot="cart" hidden></div>
     <div class="scd__body" data-cart-body>
       {%- if cart.item_count == 0 -%}
-        <div class="scd__empty"><p class="scd__empty-h">Your basket is empty</p><p>Add your favourites and they'll appear here instantly.</p><a class="v-btn v-btn--accent" href="{{ section.settings.empty_cart_link | default: routes.all_products_collection_url }}"><span>Start shopping</span></a></div>
+        <div class="scd__empty"><p class="scd__empty-h">Your basket is empty</p><p>Add your favourites and they'll appear here instantly.</p><div class="scd__empty-cta"><a class="ds-btn" href="{{ section.settings.empty_cart_link | default: routes.all_products_collection_url }}">Start shopping</a></div></div>
       {%- else -%}
         <div class="scd__skel" aria-hidden="true"><i></i><i></i><i></i></div>
       {%- endif -%}
     </div>
     <footer class="scd__foot" data-cart-foot{% if cart.item_count == 0 %} hidden{% endif %}></footer>
-    {%- capture cc_outlets -%}{% render 'snh-pickup-outlets' %}{%- endcapture -%}
-    <a class="scd__cc" href="/pages/click-and-collect">{% render 'snh-v2-icon', name: 'pin' %}<span>Free click &amp; collect at {{ cc_outlets | strip }}, held for 48 hours</span></a>
   </div>
 </x-drawer>
 

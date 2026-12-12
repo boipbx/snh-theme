@@ -49,3 +49,14 @@ The "Rs 0 away" / NaN points bug is live now (cause: a trailing comma in the bas
 - The merchant "Key Benefits" and "About the brand" tabs stay as accordions after the five built-in ones.
 - FAQ and Ingredients accordions show only when the product has that content (metafields); most products have no FAQ yet. For Pabasara.
 - The "ALSO IN THIS BUNDLE:" box on bundle pages is merchant code stored in the template (custom liquid block) with its own styles and an uppercase label. Left as is. For Pabasara.
+
+## D11 — Basket (12 Dec)
+- Header is "Your basket (n)" and close only. The "View basket" link in the drawer header and the click & collect note under the tracker are gone (the brief asks for one line of copy on the tracker). The basket page is still at /cart.
+- Bundle offer: ONE row for the whole basket, under the items, and only a clear one: a single missing item (or the same items at the bundle price), with the bundle's real saving (compare-at minus price). Ranked by fewest items to add, then biggest saving, then the smaller step up in price, so a creatine shows "Add the SNH 2.0 Shaker Bottle (Black), save Rs 1,999". Offers that needed two or more extra items ("+ 1 more, save Rs 14,998") are no longer shown.
+- Suggestions in the basket are compact rows (image, brand + name, price, reason, add), at most two, never something in the basket or sold out. Rules unchanged (docs/golive/BASKET-SUGGESTIONS.md). The item named in the bundle offer is not repeated as a suggestion.
+- Line pills: "Bundle" for bundle products, "FREE" for a Rs 0 gift line. Discount-name tags are not shown on lines; discounts show once, as the green Savings line.
+- Delivery line: "Delivery calculated at checkout", or "Free delivery on this order" once unlocked. "Taxes included" dropped.
+- Basket page on phones: the summary is stacked under the items (as the brief says), no longer a fixed bar over the page.
+- Buttons: the 25 Nov and 27 Nov button layers (glow ring, arrow, hover lift) are removed everywhere; `.v-btn` buttons across the site now use the design system button.
+- Console: Firefox reports two errors from Shopify's own scripts (customer privacy, web pixel) on live as well; not from the theme.
+- Chromium browsers were rate-limited by the store (HTTP 429) during the basket runs. No retries, no workaround; those two runs were repeated later.
