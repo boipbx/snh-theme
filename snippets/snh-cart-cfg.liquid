@@ -53,7 +53,7 @@
   assign spend = customer.metafields.custom.annual_spend.value | default: 0 | plus: 0
 -%}
 <script type="application/json" data-cart-cfg>{
-  "threshold": {{ threshold | default: 17000 | times: 100 }},
+  "threshold": {{ settings.cart_free_shipping_threshold | default: threshold | default: 17000 | times: 100 }},
   "tolerance": {{ tolerance | default: 100 | times: 100 }},
   "member": {% if customer %}true{% else %}false{% endif %},
   "first": {{ customer.first_name | default: '' | json }},
@@ -88,8 +88,13 @@
   "page": {% if page %}true{% else %}false{% endif %},
   "picksProducts": [
     {%- if gh == '' or customer == nil -%}
+      {%- comment -%} 12 Dec (rebuild): comma BEFORE each kept item. The old comma-after rule left a trailing comma when the
+        last hand-picked product was sold out; the whole config then failed to parse and the basket ran with no
+        settings (empty tracker, "NaN points"). {%- endcomment -%}
+      {%- assign pk_first = true -%}
       {%- for p in picks_products -%}{%- unless p.available -%}{%- continue -%}{%- endunless -%}{%- assign v = p.selected_or_first_available_variant -%}
-        {"id": {{ p.id }}, "vid": {{ v.id }}, "title": {{ p.title | json }}, "vendor": {{ p.vendor | json }}, "price": {{ v.price }}, "image": {{ p.featured_image | image_url: width: 200 | json }}, "url": {{ p.url | json }}, "multi": {% if p.variants.size > 1 %}true{% else %}false{% endif %}}{%- unless forloop.last -%},{%- endunless -%}
+        {%- unless pk_first -%},{%- endunless -%}{%- assign pk_first = false -%}
+        {"id": {{ p.id }}, "vid": {{ v.id }}, "title": {{ p.title | json }}, "vendor": {{ p.vendor | json }}, "price": {{ v.price }}, "image": {{ p.featured_image | image_url: width: 200 | json }}, "url": {{ p.url | json }}, "multi": {% if p.variants.size > 1 %}true{% else %}false{% endif %}}
       {%- endfor -%}
     {%- endif -%}
   ],

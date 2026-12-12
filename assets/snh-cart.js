@@ -45,10 +45,50 @@
     shield: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   };
 
+  /* 12 Dec (rebuild): the basket settings can never silently vanish again. A config that fails to parse is retried
+     with trailing commas removed; every number the basket does sums with is checked, and anything that is not a real
+     number becomes null, so the part that needs it (tracker, points line) hides instead of printing "NaN". */
+  function num(v) { v = typeof v === 'string' && v.trim() !== '' ? Number(v) : v; return typeof v === 'number' && isFinite(v) ? v : null; }
+  function readCfg(node) {
+    var t = node ? node.textContent : '', c = null;
+    try { c = JSON.parse(t); } catch (e) { try { c = JSON.parse(String(t).replace(/,(\s*[\]}])/g, '$1')); } catch (e2) { c = null; } }
+    if (!c || typeof c !== 'object') c = {};
+    c.threshold = num(c.threshold); if (!(c.threshold > 0)) c.threshold = null;
+    c.tolerance = num(c.tolerance) || 0;
+    c.rate = num(c.rate); c.baseRate = num(c.baseRate);
+    c.sugg = c.sugg || {}; c.bundles = c.bundles || []; c.picksProducts = c.picksProducts || [];
+    c.shop = c.shop || '/collections/all'; c.cartUrl = c.cartUrl || '/cart'; c.login = c.login || '/account/login'; c.plan = c.plan || c.shop;
+    return c;
+  }
+  /* A basket line is real only with a quantity above 0. Shopify can hand back a 0-quantity line (a bundle whose parts
+     went out of stock): it is never drawn, and it is removed from the basket straight away. */
+  function liveCart(cart) {
+    var items = (cart && cart.items || []), dead = items.filter(function (it) { return !(it.quantity > 0); });
+    if (!dead.length) return { cart: cart, dead: [] };
+    var c = {}; for (var k in cart) c[k] = cart[k];
+    c.items = items.filter(function (it) { return it.quantity > 0; });
+    c.item_count = c.items.reduce(function (n, it) { return n + it.quantity; }, 0);
+    return { cart: c, dead: dead };
+  }
+  var purging = {};
+  function purge(dead) {
+    var updates = {}, n = 0;
+    dead.forEach(function (it) { if (it.key && !purging[it.key]) { purging[it.key] = 1; updates[it.key] = 0; n++; } });
+    if (!n) return;
+    fetch(root + 'cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ updates: updates }) })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (c) { if (c) broadcast(c, null); }).catch(function () {});
+  }
+  /* What the basket earns in points at the real rate; null when there is no real number (the line then hides). */
+  function pointsFor(cart, c) {
+    var rate = c.member ? c.rate : c.baseRate, total = num(cart && cart.total_price);
+    if (rate == null || total == null) return null;
+    var p = Math.floor(total / 100 * rate / 100);
+    return isFinite(p) && p > 0 ? p : null;
+  }
   function Cart(el) {
     this.el = el;
     this.mode = el.getAttribute('data-mode') || 'drawer';
-    try { this.cfg = JSON.parse($('[data-cart-cfg]', el).textContent); } catch (e) { this.cfg = {}; }
+    this.cfg = readCfg($('[data-cart-cfg]', el));
     try { this.cart = JSON.parse($('[data-cart-initial]', el).textContent); } catch (e) { this.cart = null; }
     try { this.reco = JSON.parse($('[data-cart-reco]', el).textContent); } catch (e) { this.reco = {}; }
     this.body = $('[data-cart-body]', el);
@@ -72,6 +112,7 @@
   /* ---------- render ---------- */
   Cart.prototype.render = function (cart) {
     var self = this, c = this.cfg;
+    var lc = liveCart(cart); cart = lc.cart; if (lc.dead.length) purge(lc.dead);
     this.cart = cart;
     $$('[data-cart-count]', this.el.closest('section, x-drawer') || this.el).forEach(function (n) { n.textContent = cart.item_count; });
     if (!cart.item_count) {
@@ -91,8 +132,10 @@
       return;
     }
     this.foot.hidden = false;
-    var gap = c.threshold - cart.total_price, waived = gap > 0 && gap <= c.tolerance, unlocked = gap <= 0 || waived;
-    var pct = unlocked ? 100 : Math.max(4, Math.min(100, Math.round(cart.total_price / c.threshold * 100)));
+    // free delivery: the real basket total (after discounts) against the threshold from Theme settings
+    var sub = num(cart.total_price) || 0, hasT = c.threshold != null;
+    var gap = hasT ? c.threshold - sub : 0, gapRs = Math.ceil(gap / 100), waived = gap > 0 && gap <= c.tolerance, unlocked = hasT && (gapRs <= 0 || waived);
+    var pct = !hasT ? 0 : unlocked ? 100 : Math.max(6, Math.min(97, Math.round(sub / c.threshold * 100)));
     // discounts: cart-level applications + line discounts, by title
     var disc = {};
     (cart.cart_level_discount_applications || []).forEach(function (d) { disc[d.title] = (disc[d.title] || 0) + Number(d.total_allocated_amount || 0); });
@@ -101,7 +144,7 @@
     /* 26 Nov: no discount banner: each discount shows once, as a green line in the totals (summary) */
     var lines = '<ul class="slines" role="list">' + cart.items.map(function (it, i) { return self.line(it, i + 1); }).join('') + '</ul>';
     this.body.innerHTML = lines + '<section class="scd__block" data-cart-sugg hidden></section>';
-    this.freeBar(pct, unlocked, gap);
+    this.freeBar(hasT ? pct : null, unlocked, gap);
     this.summary(cart, disc);
     this.enrich(cart);
     this.__lastCart = cart;
@@ -120,6 +163,8 @@
   Cart.prototype.freeBar = function (pct, unlocked, gap) {
     var pb = $('[data-cart-bar]', this.el); if (!pb) return;
     var box = $('.sfree', pb);
+    // no real threshold: no tracker at all (never an empty bar or a made-up amount)
+    if (pct == null || !isFinite(pct) || !isFinite(gap)) { if (box) box.remove(); return; }
     if (!box) {
       pb.innerHTML = '<div class="sfree" role="status" aria-live="polite"><p class="sfree__t"></p><div class="sfree__bar"><i class="sfree__fill" style="width:0%"></i><span class="sfree__tip" style="left:0%"></span></div></div>';
       box = $('.sfree', pb);
@@ -381,19 +426,18 @@
     cart.items.forEach(function (it) { var base = Math.max(it.__cmp || 0, it.original_line_price || 0); lineSave += Math.max(0, base - it.final_line_price); });
     var cartSave = (cart.cart_level_discount_applications || []).reduce(function (s, d) { return s + Number(d.total_allocated_amount || 0); }, 0);
     var save = lineSave + cartSave;
-    var pts = Math.floor(cart.total_price / 100 * (c.member ? c.rate : c.baseRate) / 100);
-    var gap = c.threshold - cart.total_price, free = gap <= 0 || gap <= c.tolerance;
+    var pts = pointsFor(cart, c);
+    var gap = c.threshold != null ? c.threshold - cart.total_price : 1, free = c.threshold != null && (Math.ceil(gap / 100) <= 0 || gap <= c.tolerance);
     var tier = '';
     if (this.mode === 'page' && c.member) {
       var after = c.spend + cart.total_price / 100, next = c.spend < c.silver ? ['Silver', c.silver] : c.spend < c.gold ? ['Gold', c.gold] : null;
       if (next) tier = '<p class="sft__line">' + icons.bolt + '<span>' + (after >= next[1] ? 'This order takes you to <b>' + next[0] + '</b>' : rs((next[1] - after) * 100) + ' more to <b>' + next[0] + '</b> after this order') + '</span></p>';
     }
-    var points = '<p class="sft__line">' + icons.bolt + (c.member ? '<span>Earn <b>' + pts.toLocaleString('en-US') + ' points</b> · ' + esc(c.tier) + ' ' + c.rate + '%</span>' : '<span><a href="' + esc(c.login) + '" data-account-open>Sign in</a> to earn <b>' + pts.toLocaleString('en-US') + ' points</b></span>') + '</p>';
     // 27 Nov: the totals hold only: Savings (green, if > 0), Total, the delivery line, ONE primary CTA, the Koko line,
     // payment icons, and a small points line ("Sign in to earn X points" / "Earn X points"). Nothing else.
     var bsave = 0; cart.items.forEach(function (it) { if (/bundle/i.test(it.product_type || '') && it.__cmp) bsave += Math.max(0, it.__cmp - it.final_line_price); });
     var allSave = Math.max(save, bsave);
-    var ptsLine = '<p class="sft__pts">' + (c.member ? 'Earn <b>' + pts.toLocaleString('en-US') + ' points</b> on this order' : '<a href="' + esc(c.login) + '" data-account-open>Sign in</a> to earn <b>' + pts.toLocaleString('en-US') + ' points</b>') + '</p>';
+    var ptsLine = pts == null ? '' : '<p class="sft__pts">' + (c.member ? 'Earn <b>' + pts.toLocaleString('en-US') + ' points</b> on this order' : '<a href="' + esc(c.login) + '" data-account-open>Sign in</a> to earn <b>' + pts.toLocaleString('en-US') + ' points</b>') + '</p>';
     this.foot.innerHTML =
       (allSave > 0 ? '<p class="sft__save"><span>Savings</span><b>−' + rs(allSave) + '</b></p>' : '') +
       '<div class="sft__tot"><span>Total</span><b>' + rs(cart.total_price) + '</b></div>' +

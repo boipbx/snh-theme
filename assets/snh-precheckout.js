@@ -25,7 +25,7 @@
   function rs(c) { return 'Rs ' + Math.round(Number(c || 0) / 100).toLocaleString('en-US'); }
   function json(u, o) { return fetch(u, o || { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function short(t, v) { if (!v) return t; var re = new RegExp('^' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( NUTRITION)?\\s+', 'i'); return t.replace(re, '') || t; }
-  function cfg() { try { return JSON.parse(document.querySelector('[data-cart-cfg]').textContent); } catch (e) { return { member: false, rate: 3, baseRate: 3, sugg: {} }; } }
+  function cfg() { var t = ''; try { t = document.querySelector('[data-cart-cfg]').textContent; return JSON.parse(t); } catch (e) { try { return JSON.parse(String(t).replace(/,(\s*[\]}])/g, '$1')); } catch (e2) {} return { member: false, rate: 3, baseRate: 3, sugg: {} }; } }
 
   // window capture runs before the router's document-capture listener: remember what opened it
   window.addEventListener('click', function (e) {
