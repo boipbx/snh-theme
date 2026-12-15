@@ -1,9 +1,7 @@
 {%- comment -%}
   SNH "Shop by category" explorer: tabs that follow the main menu (Supplements, Vitamins & Wellness, Sports & Performance).
   Blocks in order: a "Tab" block starts a group (its hero tile); the "Tile" blocks after it belong to that tab.
-  Tiles show the picked pack shot, else the product's clean cut-out (snh-clean-img), else its photo: always whole, on a white stage.
-  Polish 15 Dec: panels are stacked in .ce-panels (fade between tabs, no jump); the tiles after the feature tile sit in
-  .ce-rail (a swipe rail on phones and tablets, part of the mosaic on desktop). Styles: assets/snh-category-explorer.css.
+  Tiles show the picked pack shot, else the chosen product photo (cropped to remove the frame).
 {%- endcomment -%}
 {%- assign hid = 'ce-' | append: section.id -%}
 {{ 'snh-category-explorer.css' | asset_url | stylesheet_tag }}
@@ -21,15 +19,14 @@
       {%- endfor -%}
     </div>
 
-    <div class="ce-panels">
     {%- assign open = false -%}
     {%- assign panel_index = 0 -%}
     {%- for b in section.blocks -%}
       {%- if b.type == 'tab' -%}
-        {%- if open -%}</div></div></div>{%- endif -%}
+        {%- if open -%}</div></div>{%- endif -%}
         {%- assign hc = b.settings.collection -%}
         {%- assign hlink = b.settings.link | default: hc.url | default: '#' -%}
-        <div class="ce-panel" role="tabpanel" id="ce-panel-{{ b.id }}" aria-labelledby="ce-tab-{{ b.id }}" data-ce-panel="{{ b.id }}" {% if panel_index > 0 %}hidden{% else %}data-ce-first{% endif %}>
+        <div class="ce-panel" role="tabpanel" id="ce-panel-{{ b.id }}" aria-labelledby="ce-tab-{{ b.id }}" data-ce-panel="{{ b.id }}" {% if panel_index > 0 %}hidden{% endif %}>
           <div class="ce-grid">
             <a class="ce-tile ce-hero" href="{{ hlink }}" style="--ce-tint: {{ b.settings.tint }};" {{ b.shopify_attributes }}>
               <span class="ce-text">
@@ -39,20 +36,15 @@
               </span>
               <span class="ce-shots" aria-hidden="true">
                 {%- if b.settings.image != blank or b.settings.image_2 != blank or b.settings.image_3 != blank -%}
-                  {%- if b.settings.image_2 != blank -%}<span class="ce-shot">{{ b.settings.image_2 | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 30vw, 16vw', widths: '300,500,700' }}</span>{%- endif -%}
-                  {%- if b.settings.image != blank -%}<span class="ce-shot ce-shot--main">{{ b.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 30vw, 16vw', widths: '300,500,700' }}</span>{%- endif -%}
-                  {%- if b.settings.image_3 != blank -%}<span class="ce-shot">{{ b.settings.image_3 | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 30vw, 16vw', widths: '300,500,700' }}</span>{%- endif -%}
+                  {%- if b.settings.image_2 != blank -%}<span class="ce-shot">{{ b.settings.image_2 | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 36vw, 16vw', widths: '300,500,700' }}</span>{%- endif -%}
+                  {%- if b.settings.image != blank -%}<span class="ce-shot ce-shot--main">{{ b.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 44vw, 20vw', widths: '400,600,900' }}</span>{%- endif -%}
+                  {%- if b.settings.image_3 != blank -%}<span class="ce-shot">{{ b.settings.image_3 | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 36vw, 16vw', widths: '300,500,700' }}</span>{%- endif -%}
                 {%- else -%}
                   {%- if b.settings.products != blank -%}{%- assign hp = b.settings.products -%}{%- else -%}{%- assign hp = hc.products -%}{%- endif -%}
-                  {%- for p in hp limit: 3 -%}
-                    {%- capture ce_clean -%}{% render 'snh-clean-img', product: p, width: 700 %}{%- endcapture -%}{%- assign ce_clean = ce_clean | strip -%}
-                    {%- if ce_clean != blank -%}<span class="ce-shot{% if forloop.index == 2 %} ce-shot--main{% endif %}"><img src="{{ ce_clean }}" alt="" width="700" height="700" loading="lazy" decoding="async"></span>
-                    {%- elsif p.featured_image -%}<span class="ce-shot{% if forloop.index == 2 %} ce-shot--main{% endif %}">{{ p.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 30vw, 16vw', widths: '300,500,700' }}</span>{%- endif -%}
-                  {%- endfor -%}
+                  {%- for p in hp limit: 3 -%}{%- if p.featured_image -%}<span class="ce-shot ce-shot--crop{% if forloop.index == 2 %} ce-shot--main{% endif %}">{{ p.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 44vw, 20vw', widths: '300,500,700' }}</span>{%- endif -%}{%- endfor -%}
                 {%- endif -%}
               </span>
             </a>
-            <div class="ce-rail">
         {%- assign open = true -%}
         {%- assign panel_index = panel_index | plus: 1 -%}
       {%- elsif b.type == 'tile' and open -%}
@@ -70,9 +62,7 @@
           {%- elsif b.settings.image != blank -%}
             <span class="ce-shot" aria-hidden="true">{{ b.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 30vw, 14vw', widths: '250,400,600' }}</span>
           {%- elsif tp.featured_image -%}
-            {%- capture ce_clean -%}{% render 'snh-clean-img', product: tp, width: 600 %}{%- endcapture -%}{%- assign ce_clean = ce_clean | strip -%}
-            {%- if ce_clean != blank -%}<span class="ce-shot" aria-hidden="true"><img src="{{ ce_clean }}" alt="" width="600" height="600" loading="lazy" decoding="async"></span>
-            {%- else -%}<span class="ce-shot" aria-hidden="true">{{ tp.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 30vw, 14vw', widths: '250,400,600' }}</span>{%- endif -%}
+            <span class="ce-shot ce-shot--crop" aria-hidden="true">{{ tp.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 30vw, 14vw', widths: '250,400,600' }}</span>
           {%- else -%}
             <span class="ce-icon" aria-hidden="true">{% render 'snh-ce-icon', name: b.settings.icon %}</span>
           {%- endif -%}
@@ -80,8 +70,7 @@
         </a>
       {%- endif -%}
     {%- endfor -%}
-    {%- if open -%}</div></div></div>{%- endif -%}
-    </div>
+    {%- if open -%}</div></div>{%- endif -%}
   </div>
 </section>
 
@@ -90,29 +79,14 @@
     var root = document.getElementById('ce-{{ section.id }}');
     if (!root) return;
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-ce-tab]'));
-    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-ce-panel]'));
-    /* panels stay in the layout (stacked) and fade; the ones not shown are inert, so they cannot be tabbed into or read */
     function show(id, focus) {
       tabs.forEach(function (t) {
         var on = t.getAttribute('data-ce-tab') === id;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
         if (on && focus) t.focus();
-        if (on && t.scrollIntoView && t.parentNode.scrollWidth > t.parentNode.clientWidth) t.parentNode.scrollTo({ left: t.offsetLeft - 20, behavior: 'smooth' });
       });
-      panels.forEach(function (p) {
-        var on = p.getAttribute('data-ce-panel') === id;
-        p.hidden = false;
-        p.classList.toggle('is-active', on);
-        p.inert = !on;
-        if (on) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true');
-        if (on) { var r = p.querySelector('.ce-rail'); if (r && r.scrollLeft) r.scrollLeft = 0; }
-      });
-    }
-    if (panels.length) {
-      var first = root.querySelector('[data-ce-first]') || panels[0];
-      show(first.getAttribute('data-ce-panel'));
-      root.classList.add('ce--js');
+      root.querySelectorAll('[data-ce-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-ce-panel') !== id; });
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { show(t.getAttribute('data-ce-tab')); });
@@ -128,7 +102,6 @@
     });
   })();
 </script>
-
 
 
 {% schema %}
