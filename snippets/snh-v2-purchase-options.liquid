@@ -1,6 +1,8 @@
 {%- comment -%}
-  Purchase options (prototype .popt): one-time vs subscribe & save, from the product's selling plans (Appstle
-  Subscriptions creates them). Renders nothing for products without plans. The radios post `selling_plan` with the
+  Purchase options (prototype .popt): one-time vs subscribe & save, from the product's selling plans (the
+  Shopify Subscriptions app or Appstle creates them; see docs/golive/SUBSCRIBE-AND-SAVE.md). The subscription
+  card is titled "Subscribe & save X%" from the plan's percentage, shows the subscription price next to the
+  one-time price, and the delivery interval (a select only when the group has more than one plan). Renders nothing for products without plans. The radios post `selling_plan` with the
   product form. If Appstle's own widget is on the page, assets/snh-v2.js hides this one so there is only one.
   product, form_id
 {%- endcomment -%}
@@ -18,14 +20,22 @@
       {%- assign alloc = v.selling_plan_allocations | where: 'selling_plan_group_id', group.id | first -%}
       {%- assign save = '' -%}
       {%- assign adj = first_plan.price_adjustments.first -%}
-      {%- if adj.value_type == 'percentage' and adj.value > 0 -%}{%- capture save -%}Save {{ adj.value }}%{%- endcapture -%}{%- endif -%}
+      {%- if adj.value_type == 'percentage' and adj.value > 0 -%}{%- assign save = adj.value | round -%}{%- endif -%}
       <label class="popt__card{% if selected_plan.group_id == group.id %} is-on{% endif %}"><input type="radio" name="v2-popt-{{ form_id }}" value="{{ group.id }}" data-popt-group{% if selected_plan.group_id == group.id or product.requires_selling_plan and forloop.first %} checked{% endif %}>
-        <span class="popt__dot"></span><span class="popt__t">{{ group.name | escape }}{% if save != blank %} <em class="popt__save">{{ save }}</em>{% endif %}</span>
-        <span class="popt__p">{%- if alloc -%}{{ alloc.price | money_without_trailing_zeros }}{%- endif -%}</span>
-        <span class="popt__more"><span>Deliver every</span>
-          <select data-popt-plan aria-label="{{ group.name | escape }}: delivery frequency">
-            {%- for plan in group.selling_plans -%}<option value="{{ plan.id }}"{% if selected_plan.id == plan.id %} selected{% endif %}>{{ plan.name | escape }}</option>{%- endfor -%}
-          </select></span></label>
+        <span class="popt__dot"></span><span class="popt__t">{%- if save != blank -%}Subscribe &amp; save <em class="popt__save">{{ save }}%</em>{%- else -%}{{ group.name | escape }}{%- endif -%}</span>
+        <span class="popt__p">{%- if alloc -%}{{ alloc.price | money_without_trailing_zeros }}{%- if alloc.compare_at_price > alloc.price %} <s class="popt__was">{{ alloc.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}{%- endif -%}</span>
+        <span class="popt__more">
+          {%- if group.selling_plans.size > 1 -%}
+            <span>Deliver</span>
+            <select data-popt-plan aria-label="{{ group.name | escape }}: delivery frequency">
+              {%- for plan in group.selling_plans -%}<option value="{{ plan.id }}"{% if selected_plan.id == plan.id %} selected{% endif %}>{{ plan.name | escape }}</option>{%- endfor -%}
+            </select>
+          {%- else -%}
+            <select data-popt-plan hidden aria-hidden="true" tabindex="-1"><option value="{{ first_plan.id }}" selected>{{ first_plan.name | escape }}</option></select>
+            <span class="popt__freq">{{ first_plan.name | escape }}</span>
+          {%- endif -%}
+          <span class="popt__note">Skip, pause or cancel any time</span>
+        </span></label>
     {%- endfor -%}
     <input type="hidden" name="selling_plan" value="{% if selected_plan %}{{ selected_plan.id }}{% elsif product.requires_selling_plan %}{{ product.selling_plan_groups.first.selling_plans.first.id }}{% endif %}" form="{{ form_id }}" data-popt-value>
   </fieldset>

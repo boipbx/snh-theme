@@ -1231,3 +1231,11 @@ Checklist: `docs/golive/MEGA-FIX-CHECKLIST.md`. Evidence: `docs/golive/mega-fix/
 | - | Admin product media / variants / clean_images | RAW Essential Pre-Workout | - | **no write**: no real Winter Berry photo exists (see `winterberry-fix/README.md`) | - |
 | 8 Dec | push bac0cf0 | backup only | - | - | - |
 | 8 Dec | push d70be34 | `snh-product.js` + `.sp-nophoto` CSS: "Photo shows another flavour" label removed | label on variants without a photo | main image, no label | `git revert d70be34` |
+
+# 15 Dec 2026: live sync + polish (branch feat/live-sync-15dec, no store writes)
+| time | what | object | before | after | revert |
+|---|---|---|---|---|---|
+| 15 Dec | commit 10d9164 | category + bundle sections as live, index.json | feat/theme-v2 | matches live | `git revert 10d9164` |
+| 15 Dec | commit 8f8d1d4 | Shop by category polish | Khizer's finish | white stage, fade, snap rail | `git revert 8f8d1d4` |
+| 15 Dec | bundle + collection + subscribe commits | Bundle & save, `.pc--bundle` badge row, purchase options | as live | polished | `git revert <sha>` |
+| 15 Dec | Admin | themes, products, selling plans, apps | - | **no write** | - |
