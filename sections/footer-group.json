@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "type": "footer",
   "name": "Footer group",
   "sections": {
@@ -41,6 +42,7 @@
           "type": "menu",
           "settings": {
             "heading": "Supplements",
+            "menu": "",
             "links": "Shop all supplements | /collections/everything\nTrain & perform | /collections/train-perform\nWhey proteins | /collections/whey-protein\nPre-workout | /collections/pre-workout-1\nCreatine | /collections/creatine\nWeight management | /collections/weight-management"
           }
         },
@@ -48,6 +50,7 @@
           "type": "menu",
           "settings": {
             "heading": "Vitamins & wellness",
+            "menu": "",
             "links": "Health & wellness | /collections/health-wellness\nFish oil & omega | /collections/fish-oil-omega\nMultivitamins | /collections/multivitamins\nMinerals | /collections/minerals\nLetter vitamins | /collections/letter-vitamins\nHerbs & natural | /collections/herbs-natural-solution"
           }
         },
@@ -55,21 +58,24 @@
           "type": "menu",
           "settings": {
             "heading": "Info",
+            "menu": "",
             "links": "About us | /pages/about-us\nRead our blog | /blogs/news\nLocations | /pages/location"
-          }
-        },
-        "menu_4": {
-          "type": "menu",
-          "settings": {
-            "heading": "Support & policies",
-            "links": "Contact us | /pages/delivery-and-shipping\nShipping policy | /pages/shipping-policy\nReturn policy | /pages/return-policy\nPrivacy policy | /pages/privacy-policy\nTerms of service | /pages/terms-of-service"
           }
         },
         "menu_5": {
           "type": "menu",
           "settings": {
             "heading": "Business",
+            "menu": "",
             "links": "Wholesale | /pages/wholesale-1\nFranchise partner | /pages/franchise-partner\nWork with us | /pages/careers"
+          }
+        },
+        "menu_4": {
+          "type": "menu",
+          "settings": {
+            "heading": "Support & policies",
+            "menu": "",
+            "links": "Contact us | /pages/delivery-and-shipping\nShipping policy | /pages/shipping-policy\nReturn policy | /pages/return-policy\nPrivacy policy | /pages/privacy-policy\nTerms of service | /pages/terms-of-service\nSubmit a property | /pages/property-inquiry"
           }
         }
       },
@@ -84,6 +90,9 @@
         "menu_4"
       ],
       "settings": {
+        "news_show": true,
+        "news_heading": "First to *know*",
+        "news_text": "New drops, restocks and member offers. No spam.",
         "stores_heading": "Visit or call",
         "hours": "Open every day · Support 10am–7pm",
         "payments": "Pay by card, bank transfer, cash on delivery or Koko · pay in 3",
