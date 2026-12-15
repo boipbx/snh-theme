@@ -1202,6 +1202,7 @@
         "post5",
         "post6"
       ],
+      "disabled": true,
       "settings": {
         "handle": "sportsnutritionhub.lk",
         "heading": "Follow us on *Instagram*",
@@ -1220,43 +1221,6 @@
         "success": "Thanks, you're on the list.",
         "tags": "newsletter,homepage"
       }
-    },
-    "1797327157d795aa9a": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_c57f55c_Tqr4bn": {
-          "type": "ai_gen_block_c57f55c",
-          "settings": {
-            "desktop_width_percent": 100,
-            "heading": "Tell us about your property",
-            "intro": "Property owners and agents are welcome.",
-            "success_message": "Thank you. Your property enquiry has been submitted.",
-            "error_message": "We could not submit your enquiry. Please review the fields below and try again.",
-            "button_label": "Submit your property",
-            "name_label": "Full name",
-            "email_label": "Email address",
-            "whatsapp_label": "WhatsApp number",
-            "role_label": "I am a",
-            "property_type_label": "Property type",
-            "area_label": "Floor area (sq ft)",
-            "location_label": "Location or Google Maps URL",
-            "rent_label": "Expected monthly rent (LKR)",
-            "listing_label": "Optional listing or photos URL",
-            "notes_label": "Optional additional notes",
-            "choose_option": "Choose an option",
-            "owner_option": "Property owner",
-            "agent_option": "Agent",
-            "retail_option": "Retail space",
-            "warehouse_option": "Warehouse",
-            "both_option": "Both"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_c57f55c_Tqr4bn"
-      ],
-      "settings": {}
     }
   },
   "order": [
@@ -1278,7 +1242,6 @@
     "snh_grow",
     "snh_tiktok",
     "snh_instagram",
-    "snh_news",
-    "1797327157d795aa9a"
+    "snh_news"
   ]
 }
