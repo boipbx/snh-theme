@@ -1,0 +1,150 @@
+{%- comment -%}
+  SNH "Shop by category" explorer: tabs that follow the main menu (Supplements, Vitamins & Wellness, Sports & Performance).
+  Blocks in order: a "Tab" block starts a group (its hero tile); the "Tile" blocks after it belong to that tab.
+  Tiles show the picked pack shot, else the chosen product photo (cropped to remove the frame).
+{%- endcomment -%}
+{%- assign hid = 'ce-' | append: section.id -%}
+{{ 'snh-category-explorer.css' | asset_url | stylesheet_tag }}
+<section class="v2 v-section ce" id="ce-{{ section.id }}" aria-labelledby="{{ hid }}">
+  <div class="v-wrap">
+    {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+
+    {%- assign tab_count = 0 -%}
+    <div class="ce-tabs" role="tablist" aria-label="{{ section.settings.tabs_label | escape }}">
+      {%- for b in section.blocks -%}
+        {%- if b.type == 'tab' -%}
+          <button type="button" class="ce-tab" role="tab" id="ce-tab-{{ b.id }}" aria-controls="ce-panel-{{ b.id }}" aria-selected="{% if tab_count == 0 %}true{% else %}false{% endif %}" tabindex="{% if tab_count == 0 %}0{% else %}-1{% endif %}" data-ce-tab="{{ b.id }}">{{ b.settings.label | escape }}</button>
+          {%- assign tab_count = tab_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- assign open = false -%}
+    {%- assign panel_index = 0 -%}
+    {%- for b in section.blocks -%}
+      {%- if b.type == 'tab' -%}
+        {%- if open -%}</div></div>{%- endif -%}
+        {%- assign hc = b.settings.collection -%}
+        {%- assign hlink = b.settings.link | default: hc.url | default: '#' -%}
+        <div class="ce-panel" role="tabpanel" id="ce-panel-{{ b.id }}" aria-labelledby="ce-tab-{{ b.id }}" data-ce-panel="{{ b.id }}" {% if panel_index > 0 %}hidden{% endif %}>
+          <div class="ce-grid">
+            <a class="ce-tile ce-hero" href="{{ hlink }}" style="--ce-tint: {{ b.settings.tint }};" {{ b.shopify_attributes }}>
+              <span class="ce-text">
+                <span class="ce-title">{{ b.settings.heading | default: b.settings.label | escape }}</span>
+                {%- if b.settings.text != blank -%}<span class="ce-sub">{{ b.settings.text | escape }}</span>{%- elsif hc != blank -%}<span class="ce-sub">{{ hc.products_count }} {{ section.settings.products_word | escape }}</span>{%- endif -%}
+                <span class="ce-cta">{{ b.settings.cta | escape }}{% render 'snh-v2-icon', name: 'arrow' %}</span>
+              </span>
+              <span class="ce-shots" aria-hidden="true">
+                {%- if b.settings.image != blank or b.settings.image_2 != blank or b.settings.image_3 != blank -%}
+                  {%- if b.settings.image_2 != blank -%}<span class="ce-shot">{{ b.settings.image_2 | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 36vw, 16vw', widths: '300,500,700' }}</span>{%- endif -%}
+                  {%- if b.settings.image != blank -%}<span class="ce-shot ce-shot--main">{{ b.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 44vw, 20vw', widths: '400,600,900' }}</span>{%- endif -%}
+                  {%- if b.settings.image_3 != blank -%}<span class="ce-shot">{{ b.settings.image_3 | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 36vw, 16vw', widths: '300,500,700' }}</span>{%- endif -%}
+                {%- else -%}
+                  {%- if b.settings.products != blank -%}{%- assign hp = b.settings.products -%}{%- else -%}{%- assign hp = hc.products -%}{%- endif -%}
+                  {%- for p in hp limit: 3 -%}{%- if p.featured_image -%}<span class="ce-shot ce-shot--crop{% if forloop.index == 2 %} ce-shot--main{% endif %}">{{ p.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 44vw, 20vw', widths: '300,500,700' }}</span>{%- endif -%}{%- endfor -%}
+                {%- endif -%}
+              </span>
+            </a>
+        {%- assign open = true -%}
+        {%- assign panel_index = panel_index | plus: 1 -%}
+      {%- elsif b.type == 'tile' and open -%}
+        {%- assign c = b.settings.collection -%}
+        {%- assign tlink = b.settings.link | default: c.url | default: '#' -%}
+        {%- assign ttitle = b.settings.title | default: c.title -%}
+        <a class="ce-tile{% if b.settings.style == 'dark' %} ce-tile--dark{% endif %}" href="{{ tlink }}" style="--ce-tint: {{ b.settings.tint }};" {{ b.shopify_attributes }}>
+          <span class="ce-text">
+            <span class="ce-title">{{ ttitle | escape }}</span>
+            {%- if b.settings.subtitle != blank -%}<span class="ce-sub">{{ b.settings.subtitle | escape }}</span>{%- elsif c != blank -%}<span class="ce-sub">{{ c.products_count }} {{ section.settings.products_word | escape }}</span>{%- endif -%}
+          </span>
+          {%- assign tp = b.settings.product | default: c.products.first -%}
+          {%- if b.settings.style == 'dark' -%}
+            <span class="ce-icon" aria-hidden="true">{% render 'snh-ce-icon', name: b.settings.icon %}</span>
+          {%- elsif b.settings.image != blank -%}
+            <span class="ce-shot" aria-hidden="true">{{ b.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 30vw, 14vw', widths: '250,400,600' }}</span>
+          {%- elsif tp.featured_image -%}
+            <span class="ce-shot ce-shot--crop" aria-hidden="true">{{ tp.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 999px) 30vw, 14vw', widths: '250,400,600' }}</span>
+          {%- else -%}
+            <span class="ce-icon" aria-hidden="true">{% render 'snh-ce-icon', name: b.settings.icon %}</span>
+          {%- endif -%}
+          <span class="ce-go" aria-hidden="true">{% render 'snh-v2-icon', name: 'arrow' %}</span>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if open -%}</div></div>{%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('ce-{{ section.id }}');
+    if (!root) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-ce-tab]'));
+    function show(id, focus) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-ce-tab') === id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      root.querySelectorAll('[data-ce-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-ce-panel') !== id; });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-ce-tab')); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        show(n.getAttribute('data-ce-tab'), true);
+      });
+    });
+    document.addEventListener('shopify:block:select', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-ce-panel]') : null;
+      if (el && root.contains(el)) show(el.getAttribute('data-ce-panel'));
+    });
+  })();
+</script>
+
+
+{% schema %}
+{
+  "name": "SNH category explorer",
+  "class": "snh-sec",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by category" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Everything you need, *sorted*", "info": "Wrap a word in *asterisks* to highlight it." },
+    { "type": "text", "id": "lead", "label": "Lead text" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all products" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "select", "id": "link_style", "label": "Link style", "options": [{ "value": "link", "label": "Underlined link" }, { "value": "button", "label": "Ink button" }], "default": "link" },
+    { "type": "text", "id": "products_word", "label": "Word after product counts", "default": "products" },
+    { "type": "text", "id": "tabs_label", "label": "Tabs label (for screen readers)", "default": "Product groups" }
+  ],
+  "blocks": [
+    { "type": "tab", "name": "Tab (starts a group)", "settings": [
+      { "type": "text", "id": "label", "label": "Tab name", "default": "Supplements" },
+      { "type": "header", "content": "Feature tile" },
+      { "type": "collection", "id": "collection", "label": "Collection", "info": "Sets the link and product count." },
+      { "type": "text", "id": "heading", "label": "Heading", "info": "Leave blank to use the tab name." },
+      { "type": "text", "id": "text", "label": "Line under heading", "info": "Leave blank to show the product count." },
+      { "type": "text", "id": "cta", "label": "Button label", "default": "Shop all" },
+      { "type": "url", "id": "link", "label": "Link", "info": "Leave blank to link to the collection." },
+      { "type": "image_picker", "id": "image", "label": "Main image", "info": "Clean pack shot on a white or clear background, shown in the middle." },
+      { "type": "image_picker", "id": "image_2", "label": "Left image" },
+      { "type": "image_picker", "id": "image_3", "label": "Right image" },
+      { "type": "product_list", "id": "products", "label": "Products to show if no images are picked", "limit": 3 },
+      { "type": "color", "id": "tint", "label": "Background colour", "default": "#FFE1C7" }
+    ] },
+    { "type": "tile", "name": "Tile", "settings": [
+      { "type": "collection", "id": "collection", "label": "Collection", "info": "Sets the link and product count." },
+      { "type": "text", "id": "title", "label": "Title", "info": "Leave blank to use the collection title." },
+      { "type": "text", "id": "subtitle", "label": "Line under title", "info": "Leave blank to show the product count." },
+      { "type": "url", "id": "link", "label": "Link", "info": "Leave blank to link to the collection." },
+      { "type": "image_picker", "id": "image", "label": "Image", "info": "Clean pack shot on a white or clear background." },
+      { "type": "product", "id": "product", "label": "Product photo to show if no image is picked", "info": "Defaults to the collection's first product." },
+      { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "light", "label": "Coloured" }, { "value": "dark", "label": "Dark (link tile)" }], "default": "light" },
+      { "type": "select", "id": "icon", "label": "Icon (when no photos)", "options": [{ "value": "grid", "label": "Grid" }, { "value": "shield", "label": "Shield" }, { "value": "bolt", "label": "Bolt" }, { "value": "drop", "label": "Drop" }, { "value": "gift", "label": "Gift" }], "default": "grid" },
+      { "type": "color", "id": "tint", "label": "Background colour", "default": "#ECE8E2" }
+    ] }
+  ],
+  "presets": [{ "name": "SNH category explorer", "blocks": [{ "type": "tab" }, { "type": "tile" }, { "type": "tile" }] }]
+}
+{% endschema %}

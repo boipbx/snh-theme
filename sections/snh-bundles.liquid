@@ -1,19 +1,249 @@
-{%- comment -%}SNH "Bundle & save" offer tiles (prototype .promos--wide). One block per offer: image, badge, title, link.{%- endcomment -%}
+{%- comment -%}
+  SNH "Bundle & save": one card per bundle collection. Each card leads with the real saving
+  (best % off among in-stock bundles, from compare-at prices), then shows that best-value bundle
+  with its photo and price. Collections without discounts show "From" the lowest price instead.
+{%- endcomment -%}
 {%- assign hid = 'bundle-' | append: section.id -%}
-<section class="v2 v-section" aria-labelledby="{{ hid }}">
+{{ 'snh-bundles.css' | asset_url | stylesheet_tag }}
+{%- assign layout = section.settings.layout | default: "cards" -%}
+{%- if layout == "cards" -%}
+<section class="v2 v-section bx" aria-labelledby="{{ hid }}" style="--bx-bg: {{ section.settings.bg | default: '#F5F5F7' }};">
   <div class="v-wrap">
     {%- render 'snh-v2-head', s: section.settings, id: hid -%}
-    <div class="promos promos--wide">
+    <div class="bx__row">
       {%- for b in section.blocks -%}
-        <a class="promo" href="{{ b.settings.link | default: '#' }}" {{ b.shopify_attributes }}>
-          <div class="promo__media">{%- if b.settings.image != blank -%}{{ b.settings.image | image_url: width: 900 | image_tag: width: 1672, height: 941, loading: 'lazy', alt: '', sizes: '(max-width: 899px) 82vw, 33vw', widths: '450,600,900,1200' }}{%- endif -%}</div>
-          <div class="promo__shade"></div>
-          <div class="promo__body">{%- if b.settings.badge != blank -%}<span class="v-badge v-badge--accent promo__badge">{{ b.settings.badge | escape }}</span>{%- endif -%}<p class="promo__title">{{ b.settings.title | escape }}</p></div>
+        {%- liquid
+          assign c = b.settings.collection
+          assign best = blank
+          assign best_pct = 0
+          assign best_save = 0
+          assign min_price = 0
+          assign first_ok = blank
+          for p in c.products limit: 50
+            unless p.available
+              continue
+            endunless
+            if first_ok == blank
+              assign first_ok = p
+            endif
+            if min_price == 0 or p.price < min_price
+              assign min_price = p.price
+            endif
+            if p.compare_at_price > p.price
+              assign save = p.compare_at_price | minus: p.price
+              assign pct = save | times: 100 | divided_by: p.compare_at_price
+              if pct > best_pct
+                assign best_pct = pct
+                assign best_save = save
+                assign best = p
+              endif
+            endif
+          endfor
+          if b.settings.product != blank
+            assign hero = b.settings.product
+          elsif best != blank
+            assign hero = best
+          else
+            assign hero = first_ok
+          endif
+          assign link = b.settings.link | default: c.url | default: '#'
+          assign title = b.settings.title | default: c.title
+        -%}
+        <a class="bx__card" href="{{ link }}" {{ b.shopify_attributes }}>
+          <div class="bx__top">
+            {%- if best_pct > 0 -%}
+              <span class="bx__kicker">{{ b.settings.save_label | escape }}</span>
+              <span class="bx__big">{{ best_pct }}<span class="bx__pct">%</span></span>
+            {%- elsif min_price > 0 -%}
+              <span class="bx__kicker bx__kicker--muted">{{ b.settings.from_label | escape }}</span>
+              <span class="bx__big bx__big--price">{{ min_price | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+            <span class="bx__title">{{ title | escape }}</span>
+            <span class="bx__meta">{{ c.products_count }} {{ section.settings.count_word | escape }}{% if b.settings.note != blank %}&nbsp;·&nbsp;{{ b.settings.note | escape }}{% endif %}</span>
+          </div>
+          {%- if hero != blank -%}
+            <div class="bx__deal">
+              <div class="bx__img">{%- if hero.featured_image -%}{{ hero.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: hero.title, sizes: '(max-width: 899px) 70vw, 26vw', widths: '320,480,640' }}{%- endif -%}</div>
+              <div class="bx__info">
+                <span class="bx__name">{{ hero.title | escape }}</span>
+                <span class="bx__price">{{ hero.price | money_without_trailing_zeros }}{%- if hero.compare_at_price > hero.price -%}<s>{{ hero.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}</span>
+                {%- if hero.compare_at_price > hero.price -%}
+                  {%- assign hs = hero.compare_at_price | minus: hero.price -%}
+                  <span class="bx__tag">{{ section.settings.you_save | escape }} {{ hs | money_without_trailing_zeros }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+          <span class="bx__cta">{{ b.settings.cta | escape }}{% render 'snh-v2-icon', name: 'arrow' %}</span>
         </a>
       {%- endfor -%}
     </div>
   </div>
 </section>
+
+{%- endif -%}
+{%- if layout == 'spotlight' -%}
+  {%- liquid
+    assign top = blank
+    assign top_pct = 0
+    for b in section.blocks
+      for p in b.settings.collection.products limit: 50
+        if p.available and p.compare_at_price > p.price
+          assign s = p.compare_at_price | minus: p.price
+          assign pc = s | times: 100 | divided_by: p.compare_at_price
+          if pc > top_pct
+            assign top_pct = pc
+            assign top = p
+          endif
+        endif
+      endfor
+    endfor
+    if section.settings.spot_product != blank
+      assign top = section.settings.spot_product
+    endif
+  -%}
+  <section class="v2 v-section bxs" aria-labelledby="{{ hid }}">
+    <div class="v-wrap">
+      {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+      {%- if top != blank -%}
+        {%- assign ts = top.compare_at_price | minus: top.price -%}
+        <a class="bxs__hero" href="{{ top.url }}">
+          <div class="bxs__copy">
+            <span class="bxs__kick">{{ section.settings.spot_label | escape }}</span>
+            {%- if ts > 0 -%}<span class="bxs__save">{{ section.settings.you_save | escape }} {{ ts | money_without_trailing_zeros }}</span>{%- endif -%}
+            <span class="bxs__name">{{ top.title | escape }}</span>
+            <span class="bxs__price">{{ top.price | money_without_trailing_zeros }}{%- if ts > 0 -%}<s>{{ top.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}</span>
+            <span class="bxs__cta">{{ section.settings.spot_cta | escape }}{% render 'snh-v2-icon', name: 'arrow' %}</span>
+          </div>
+          <div class="bxs__img">
+            {%- if top.featured_image -%}{{ top.featured_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: top.title, sizes: '(max-width: 899px) 100vw, 50vw', widths: '600,900,1200' }}{%- endif -%}
+            {%- assign tp = ts | times: 100 | divided_by: top.compare_at_price -%}
+            {%- if ts > 0 -%}<span class="bxs__stamp"><b>{{ tp }}%</b>off</span>{%- endif -%}
+          </div>
+        </a>
+      {%- endif -%}
+      <div class="bxs__links">
+        {%- for b in section.blocks -%}
+          {%- liquid
+            assign c = b.settings.collection
+            assign bp = 0
+            assign mn = 0
+            for p in c.products limit: 50
+              unless p.available
+                continue
+              endunless
+              if mn == 0 or p.price < mn
+                assign mn = p.price
+              endif
+              if p.compare_at_price > p.price
+                assign s = p.compare_at_price | minus: p.price
+                assign pc = s | times: 100 | divided_by: p.compare_at_price
+                if pc > bp
+                  assign bp = pc
+                endif
+              endif
+            endfor
+          -%}
+          <a class="bxs__link" href="{{ b.settings.link | default: c.url }}" {{ b.shopify_attributes }}>
+            <span class="bxs__lt">{{ b.settings.title | default: c.title | escape }}</span>
+            <span class="bxs__lm">{%- if bp > 0 -%}{{ b.settings.save_label | escape }} {{ bp }}%{%- else -%}{{ b.settings.from_label | escape }} {{ mn | money_without_trailing_zeros }}{%- endif -%}</span>
+            {% render 'snh-v2-icon', name: 'arrow' %}
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- elsif layout == 'rail' -%}
+  <section class="v2 v-section bxr" aria-labelledby="{{ hid }}">
+    <div class="v-wrap">
+      {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+      <div class="bxr__tabs">
+        {%- for b in section.blocks -%}
+          <input type="radio" class="bxr__radio" name="bxr-{{ section.id }}" id="bxr-{{ section.id }}-{{ forloop.index }}" {% if forloop.first %}checked{% endif %}>
+          <label class="bxr__tab" for="bxr-{{ section.id }}-{{ forloop.index }}" {{ b.shopify_attributes }}>{{ b.settings.title | default: b.settings.collection.title | escape }}</label>
+        {%- endfor -%}
+        <div class="bxr__panels">
+          {%- for b in section.blocks -%}
+            {%- assign c = b.settings.collection -%}
+            <div class="bxr__panel">
+              {%- for p in c.products limit: 24 -%}
+                {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+                <a class="bxr__item" href="{{ p.url }}">
+                  <div class="bxr__img">
+                    {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: p.title, sizes: '(max-width: 899px) 60vw, 22vw', widths: '300,450,600' }}{%- endif -%}
+                    {%- if p.compare_at_price > p.price -%}
+                      {%- assign s = p.compare_at_price | minus: p.price -%}
+                      {%- assign pc = s | times: 100 | divided_by: p.compare_at_price -%}
+                      <span class="bxr__off">−{{ pc }}%</span>
+                    {%- endif -%}
+                  </div>
+                  <span class="bxr__name">{{ p.title | escape }}</span>
+                  <span class="bxr__price">{{ p.price | money_without_trailing_zeros }}{%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}</span>
+                  {%- if p.compare_at_price > p.price -%}<span class="bxr__save">{{ section.settings.you_save | escape }} {{ s | money_without_trailing_zeros }}</span>{%- endif -%}
+                </a>
+              {%- endfor -%}
+              <a class="bxr__more" href="{{ b.settings.link | default: c.url }}"><span>{{ b.settings.cta | escape }}</span><span class="bxr__count">{{ c.products_count }} {{ section.settings.count_word | escape }}</span>{% render 'snh-v2-icon', name: 'arrow' %}</a>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- elsif layout == 'poster' -%}
+  <section class="v2 v-section bxp" aria-labelledby="{{ hid }}">
+    <div class="v-wrap">
+      {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+      <div class="bxp__row">
+        {%- for b in section.blocks -%}
+          {%- liquid
+            assign c = b.settings.collection
+            assign best = blank
+            assign bp = 0
+            assign mn = 0
+            assign first_ok = blank
+            for p in c.products limit: 50
+              unless p.available
+                continue
+              endunless
+              if first_ok == blank
+                assign first_ok = p
+              endif
+              if mn == 0 or p.price < mn
+                assign mn = p.price
+              endif
+              if p.compare_at_price > p.price
+                assign s = p.compare_at_price | minus: p.price
+                assign pc = s | times: 100 | divided_by: p.compare_at_price
+                if pc > bp
+                  assign bp = pc
+                  assign best = p
+                endif
+              endif
+            endfor
+            if b.settings.product != blank
+              assign hero = b.settings.product
+            elsif best != blank
+              assign hero = best
+            else
+              assign hero = first_ok
+            endif
+          -%}
+          <a class="bxp__card" href="{{ b.settings.link | default: c.url }}" {{ b.shopify_attributes }}>
+            <div class="bxp__img">
+              {%- if hero.featured_image -%}{{ hero.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', alt: hero.title, sizes: '(max-width: 899px) 80vw, 32vw', widths: '450,700,900' }}{%- endif -%}
+              {%- if bp > 0 -%}<span class="bxp__stamp"><small>{{ b.settings.save_label | escape }}</small><b>{{ bp }}%</b></span>{%- endif -%}
+            </div>
+            <div class="bxp__body">
+              <span class="bxp__title">{{ b.settings.title | default: c.title | escape }}</span>
+              <span class="bxp__meta">{{ c.products_count }} {{ section.settings.count_word | escape }} · {{ b.settings.from_label | escape }} {{ mn | money_without_trailing_zeros }}</span>
+              <span class="bxp__arrow">{% render 'snh-v2-icon', name: 'arrow' %}</span>
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
 
 {% schema %}
 {
@@ -21,19 +251,38 @@
   "class": "snh-sec",
   "max_blocks": 6,
   "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "options": [
+      { "value": "cards", "label": "Savings cards" },
+      { "value": "spotlight", "label": "Deal spotlight" },
+      { "value": "rail", "label": "Shoppable rail with tabs" },
+      { "value": "poster", "label": "Product posters" }
+    ], "default": "cards" },
+    { "type": "color", "id": "bg", "label": "Background colour (Savings cards)", "default": "#F5F5F7" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Offers" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Bundle & *save*" },
     { "type": "textarea", "id": "lead", "label": "Lead" },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "All bundles" },
     { "type": "url", "id": "link_url", "label": "Link" },
-    { "type": "select", "id": "link_style", "label": "Link style", "options": [{ "value": "link", "label": "Underlined link" }, { "value": "button", "label": "Ink button" }], "default": "link" }
+    { "type": "select", "id": "link_style", "label": "Link style", "options": [{ "value": "link", "label": "Underlined link" }, { "value": "button", "label": "Ink button" }], "default": "link" },
+    { "type": "text", "id": "count_word", "label": "Word after bundle count", "default": "bundles" },
+    { "type": "text", "id": "you_save", "label": "Saving label", "default": "You save" },
+    { "type": "header", "content": "Deal spotlight layout" },
+    { "type": "text", "id": "spot_label", "label": "Spotlight label", "default": "Best deal right now" },
+    { "type": "text", "id": "spot_cta", "label": "Spotlight button", "default": "Get this bundle" },
+    { "type": "product", "id": "spot_product", "label": "Spotlight bundle", "info": "Leave blank to show the biggest saving automatically." }
   ],
   "blocks": [
-    { "type": "offer", "name": "Offer", "settings": [
-      { "type": "image_picker", "id": "image", "label": "Image", "info": "Landscape 16:10." },
-      { "type": "text", "id": "badge", "label": "Badge", "default": "Save more" },
-      { "type": "text", "id": "title", "label": "Title", "default": "Endurance bundles" },
-      { "type": "url", "id": "link", "label": "Link" }
+    { "type": "offer", "name": "Bundle collection", "settings": [
+      { "type": "collection", "id": "collection", "label": "Bundle collection", "info": "Shows the best % saving among in-stock bundles here." },
+      { "type": "text", "id": "title", "label": "Title", "info": "Leave blank to use the collection title." },
+      { "type": "text", "id": "note", "label": "Short note after the count", "info": "Optional, e.g. Race-ready" },
+      { "type": "text", "id": "save_label", "label": "Label above the %", "default": "Save up to" },
+      { "type": "text", "id": "from_label", "label": "Label before the lowest price", "default": "Packs from" },
+      { "type": "product", "id": "product", "label": "Featured bundle", "info": "Leave blank to show the best-value bundle automatically." },
+      { "type": "text", "id": "cta", "label": "Button label", "default": "Shop bundles" },
+      { "type": "url", "id": "link", "label": "Link", "info": "Leave blank to link to the collection." },
+      { "type": "image_picker", "id": "image", "label": "Image (not used by these layouts)" },
+      { "type": "text", "id": "badge", "label": "Badge (not used by these layouts)" }
     ] }
   ],
   "presets": [{ "name": "SNH bundle & save", "blocks": [{ "type": "offer" }, { "type": "offer" }, { "type": "offer" }] }]

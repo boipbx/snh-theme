@@ -392,6 +392,358 @@
         "link_label": "Shop everything",
         "link_url": "/collections/everything",
         "link_style": "link"
+      },
+      "disabled": true
+    },
+    "snh_explore": {
+      "type": "snh-category-explorer",
+      "blocks": {
+        "tab_supp": {
+          "type": "tab",
+          "settings": {
+            "label": "Supplements",
+            "collection": "supplements",
+            "heading": "Supplements",
+            "text": "Protein, creatine, pre-workout and more",
+            "cta": "Shop all",
+            "tint": "#FFE1C7",
+            "image": "shopify://shop_images/clean-cb-39080537358590.webp",
+            "image_2": "shopify://shop_images/clean-cb-39053633323262.webp",
+            "image_3": "shopify://shop_images/clean-cb-38992849010942.webp"
+          }
+        },
+        "t_whey": {
+          "type": "tile",
+          "settings": {
+            "collection": "whey-protein",
+            "title": "Whey protein",
+            "tint": "#FBE3CF",
+            "style": "light",
+            "icon": "grid",
+            "image": "shopify://shop_images/clean-cb-39051182539006.webp"
+          }
+        },
+        "t_creatine": {
+          "type": "tile",
+          "settings": {
+            "collection": "creatine",
+            "title": "Creatine",
+            "tint": "#DFE9F5",
+            "style": "light",
+            "icon": "grid",
+            "image": "shopify://shop_images/clean-cb-39093635154174.webp"
+          }
+        },
+        "t_pre": {
+          "type": "tile",
+          "settings": {
+            "collection": "pre-workout",
+            "title": "Pre-workout",
+            "tint": "#E9E1FF",
+            "style": "light",
+            "icon": "grid",
+            "image": "shopify://shop_images/clean-cb-39096741232894.webp"
+          }
+        },
+        "t_mass": {
+          "type": "tile",
+          "settings": {
+            "collection": "mass-gainers",
+            "title": "Mass gainers",
+            "tint": "#E8E6E1",
+            "style": "light",
+            "icon": "grid",
+            "image": "shopify://shop_images/clean-cb-39146909991166.webp"
+          }
+        },
+        "t_fat": {
+          "type": "tile",
+          "settings": {
+            "collection": "fat-burners",
+            "title": "Fat burners",
+            "tint": "#D9F2E5",
+            "style": "light",
+            "icon": "grid",
+            "image": "shopify://shop_images/clean-cb-39041558708478.webp"
+          }
+        },
+        "t_snacks": {
+          "type": "tile",
+          "settings": {
+            "collection": "protein-snacks",
+            "title": "Bars & snacks",
+            "tint": "#F6E5D2",
+            "style": "light",
+            "icon": "grid",
+            "image": "shopify://shop_images/clean-cb-39045827100926.webp"
+          }
+        },
+        "t_testo": {
+          "type": "tile",
+          "settings": {
+            "collection": "testosterone-supplements",
+            "title": "Testosterone support",
+            "tint": "#F3E6DA",
+            "style": "light",
+            "icon": "grid",
+            "product": "applied-nutrition-trt-supplement"
+          }
+        },
+        "t_brands": {
+          "type": "tile",
+          "settings": {
+            "title": "Shop by brand",
+            "subtitle": "Our international brands",
+            "link": "/pages/shop-by-brand",
+            "tint": "#0E0E0E",
+            "style": "dark",
+            "icon": "grid"
+          }
+        },
+        "tab_vit": {
+          "type": "tab",
+          "settings": {
+            "label": "Vitamins & Wellness",
+            "collection": "health-wellness",
+            "heading": "Vitamins & Wellness",
+            "cta": "Shop all",
+            "tint": "#FFF0C2",
+            "products": [
+              "revive-omega-3",
+              "sis-advanced-multivitamin",
+              "revive-magnesium-glycinate"
+            ]
+          }
+        },
+        "t_multi": {
+          "type": "tile",
+          "settings": {
+            "collection": "multivitamins",
+            "title": "Multivitamins",
+            "tint": "#FFE8B8",
+            "style": "light",
+            "icon": "grid",
+            "product": "applied-nutrition-multi-vitamin-complex"
+          }
+        },
+        "t_min": {
+          "type": "tile",
+          "settings": {
+            "collection": "minerals",
+            "title": "Minerals",
+            "tint": "#DCE6F7",
+            "style": "light",
+            "icon": "grid",
+            "product": "applied-nutrition-zma"
+          }
+        },
+        "t_omega": {
+          "type": "tile",
+          "settings": {
+            "collection": "fish-oil-omega",
+            "title": "Fish oil & omega",
+            "tint": "#FBE3E1",
+            "style": "light",
+            "icon": "grid",
+            "product": "sis-super-strength-omega-3"
+          }
+        },
+        "t_herbs": {
+          "type": "tile",
+          "settings": {
+            "collection": "herbs-natural-solutions",
+            "title": "Herbs & natural",
+            "tint": "#E1EEDB",
+            "style": "light",
+            "icon": "grid",
+            "product": "applied-nutrition-berberine-1000mg"
+          }
+        },
+        "t_beauty": {
+          "type": "tile",
+          "settings": {
+            "collection": "beauty-hair-and-skin",
+            "title": "Beauty, hair & skin",
+            "tint": "#FBE0E7",
+            "style": "light",
+            "icon": "grid",
+            "product": "applied-nutrition-wellness-collagen-supplement"
+          }
+        },
+        "t_letter": {
+          "type": "tile",
+          "settings": {
+            "collection": "letter-vitamins",
+            "title": "Letter vitamins",
+            "tint": "#FFF4D6",
+            "style": "light",
+            "icon": "grid",
+            "product": "revive-vitamin-d3-k2"
+          }
+        },
+        "t_joint": {
+          "type": "tile",
+          "settings": {
+            "collection": "joint-and-mobility",
+            "title": "Joint & mobility",
+            "tint": "#E3EEF0",
+            "style": "light",
+            "icon": "grid",
+            "product": "applied-nutrition-marine-collagen"
+          }
+        },
+        "t_sleep": {
+          "type": "tile",
+          "settings": {
+            "collection": "sleep-health",
+            "title": "Sleep health",
+            "tint": "#E5E3F5",
+            "style": "light",
+            "icon": "grid",
+            "image": "shopify://shop_images/clean-cb-39115466047742.webp"
+          }
+        },
+        "tab_sport": {
+          "type": "tab",
+          "settings": {
+            "label": "Sports & Performance",
+            "collection": "train-perform",
+            "heading": "Sports & Performance",
+            "text": "Train, compete and recover",
+            "cta": "Shop all",
+            "tint": "#DFE9F5",
+            "image": "shopify://shop_images/clean-cb-39096886755582.webp",
+            "image_2": "shopify://shop_images/clean-cb-38996597309694.webp",
+            "image_3": "shopify://shop_images/clean-cb-39191530799358.webp"
+          }
+        },
+        "t_muscle": {
+          "type": "tile",
+          "settings": {
+            "collection": "muscle-and-strength",
+            "title": "Muscle & strength",
+            "tint": "#FBE3CF",
+            "style": "light",
+            "icon": "grid",
+            "image": "shopify://shop_images/clean-cb-39080879653118.webp"
+          }
+        },
+        "t_fatloss": {
+          "type": "tile",
+          "settings": {
+            "collection": "fat-loss",
+            "title": "Fat loss",
+            "tint": "#D9F2E5",
+            "style": "light",
+            "icon": "grid",
+            "product": "applied-nutrition-l-carnitine-liquid-3000"
+          }
+        },
+        "t_gels": {
+          "type": "tile",
+          "settings": {
+            "collection": "energy-gels-and-endurance",
+            "title": "Energy gels & endurance",
+            "tint": "#FFEFD6",
+            "style": "light",
+            "icon": "bolt",
+            "image": "shopify://shop_images/clean-cb-38996597276926.webp"
+          }
+        },
+        "t_elec": {
+          "type": "tile",
+          "settings": {
+            "collection": "electrolytes",
+            "title": "Electrolytes",
+            "tint": "#DDEFFA",
+            "style": "light",
+            "icon": "drop",
+            "product": "sis-go-hydro-tablets"
+          }
+        },
+        "t_amino": {
+          "type": "tile",
+          "settings": {
+            "collection": "amino-bcaa",
+            "title": "Amino’s & BCAA",
+            "tint": "#EDE4FF",
+            "style": "light",
+            "icon": "grid",
+            "product": "raw-nutrition-eaa-plus"
+          }
+        },
+        "t_informed": {
+          "type": "tile",
+          "settings": {
+            "collection": "informed-sports",
+            "title": "Informed Sport",
+            "subtitle": "Batch-tested for sport",
+            "tint": "#E3E8F2",
+            "style": "light",
+            "icon": "shield",
+            "image": "shopify://shop_images/clean-cb-39004430991614.webp"
+          }
+        },
+        "t_glut": {
+          "type": "tile",
+          "settings": {
+            "collection": "glutamine",
+            "title": "Glutamine",
+            "tint": "#F6E5D2",
+            "style": "light",
+            "icon": "grid",
+            "product": "revive-glutamine"
+          }
+        },
+        "t_bundles": {
+          "type": "tile",
+          "settings": {
+            "collection": "bundle-offers",
+            "title": "Bundle & save",
+            "subtitle": "Stacks that cost less together",
+            "tint": "#0E0E0E",
+            "style": "dark",
+            "icon": "gift"
+          }
+        }
+      },
+      "block_order": [
+        "tab_supp",
+        "t_whey",
+        "t_creatine",
+        "t_pre",
+        "t_mass",
+        "t_fat",
+        "t_snacks",
+        "t_testo",
+        "t_brands",
+        "tab_vit",
+        "t_multi",
+        "t_min",
+        "t_omega",
+        "t_herbs",
+        "t_beauty",
+        "t_letter",
+        "t_joint",
+        "t_sleep",
+        "tab_sport",
+        "t_muscle",
+        "t_fatloss",
+        "t_gels",
+        "t_elec",
+        "t_amino",
+        "t_informed",
+        "t_glut",
+        "t_bundles"
+      ],
+      "settings": {
+        "eyebrow": "Shop by category",
+        "heading": "Everything you need, *sorted*",
+        "link_label": "Shop all products",
+        "link_url": "/collections/everything",
+        "link_style": "link",
+        "products_word": "products",
+        "tabs_label": "Product groups"
       }
     },
     "snh_why": {
@@ -824,8 +1176,12 @@
           "settings": {
             "image": "shopify://shop_images/bundle_off.png",
             "badge": "Save more",
-            "title": "Endurance Bundles",
-            "link": "/collections/endurance-bundles"
+            "title": "Daily Health & Wellness",
+            "link": "",
+            "collection": "daily-health-wellness-bundles",
+            "save_label": "Save up to",
+            "from_label": "Packs from",
+            "cta": "Shop bundles"
           }
         },
         "offer_2": {
@@ -833,8 +1189,12 @@
           "settings": {
             "image": "shopify://shop_images/wellness.png",
             "badge": "Save more",
-            "title": "Daily Health & Wellness Bundles",
-            "link": "/collections/daily-health-wellness-bundles"
+            "title": "Training & Strength",
+            "link": "",
+            "collection": "training-strength-bundles",
+            "save_label": "Save up to",
+            "from_label": "Packs from",
+            "cta": "Shop bundles"
           }
         },
         "offer_3": {
@@ -842,8 +1202,13 @@
           "settings": {
             "image": "shopify://shop_images/protines.png",
             "badge": "Save more",
-            "title": "Training & Strength Bundles",
-            "link": "/collections/training-strength-bundles"
+            "title": "Endurance",
+            "link": "",
+            "collection": "endurance-bundles",
+            "note": "Race-ready",
+            "save_label": "Save up to",
+            "from_label": "Packs from",
+            "cta": "Shop packs"
           }
         }
       },
@@ -855,10 +1220,13 @@
       "settings": {
         "eyebrow": "Offers",
         "heading": "Bundle & *save*",
-        "lead": "Curated stacks built for better value, faster shopping and stronger daily routines.",
+        "lead": "The products you already buy, stacked for less. Real savings on every bundle.",
         "link_label": "All bundles",
         "link_url": "/collections/bundle-offers",
-        "link_style": "link"
+        "link_style": "link",
+        "count_word": "bundles",
+        "you_save": "You save",
+        "bg": "#F5F5F7"
       }
     },
     "snh_elite": {
@@ -1228,6 +1596,7 @@
     "snh_quiz",
     "snh_logos",
     "snh_ways",
+    "snh_explore",
     "snh_why",
     "snh_look",
     "snh_goals",
