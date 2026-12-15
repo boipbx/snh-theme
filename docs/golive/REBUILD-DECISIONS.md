@@ -173,3 +173,67 @@ Setup sheet: `docs/golive/SUBSCRIBE-AND-SAVE.md`. No plans created, no app insta
 - Preview theme "SNH live-sync + polish (15 Dec)": cannot be created without theme access.
 - Six rows of the subscribe list need a product confirmed (see the sheet).
 - "Calm & Focus" bundle has a blank product photo (product data, not theme).
+
+---
+
+# REDO pass (15 Dec, second brief): start again from Khizer's live sections
+
+Sections 3 to 5 above describe the first pass, which was rejected and is reverted (new revert commits,
+no force-push). After the reverts the two sections were byte-identical to Khizer's live files.
+
+## R1. Import fix (why Shopify said "Not all files could be created")
+Causes, all inherited from feat/theme-v2, fixed in commit 85c8f81 on feat/live-sync-15dec:
+- Branch was 119 MB; a GitHub-connected theme must stay under 50 MB. The branch now holds theme folders
+  only (assets, blocks, config, layout, locales, sections, snippets, templates): 16 MB.
+  **Caveat:** docs/, references/, prototype/, apps/, scripts/ and klaviyo-templates/ are deleted on that
+  branch only. If it is ever merged into feat/theme-v2, do not merge those deletions.
+- sections/main-product.liquid was 259 KB (limit about 256 KB): two plain CSS runs moved to
+  assets/snh-main-product.css and snh-main-product-2.css, loaded at the same place (same cascade order).
+- Trailing commas in the schema of footer, media-with-text and ss-header-13.
+- snh-performance-quiz.liquid had a schema tag inside a comment.
+The decisions log and screenshots therefore live on the session branch, not on the theme branch.
+
+## R2. Skills
+Listed every installed skill. Used: Shopify `editing-themes` (with its motion and design-task references)
+and `artifact-design` (design fundamentals). There is no dedicated screenshot / visual-QA skill; Playwright
+(Chromium and WebKit) is used for that.
+
+## R3. Hard rules, how each is met
+- No eyebrows: both eyebrow settings blank in index.json, schema defaults removed; snh-v2-head already
+  prints nothing when blank. "Save up to" / "Packs from" folded into one quiet line under the title.
+- No white box behind products: cut-outs sit straight on the tile colour. A product-photo fallback would
+  need a box or a blend mode, so the fallback order is cut-out, then a picked image shown as it is, then icon.
+- No mix-blend-mode, no mask. Real store photos only.
+- Bundle & save cards are dark (ink) instead of white: most bundle photos are white tubs, and a white tub
+  on a white card reads as a white box. On ink the tubs separate cleanly and the orange % is the loudest
+  thing on the page. One accent only: brand orange on the % and the "You save" pill (dark text on the pill
+  for contrast). Endurance has no discount, so its number is the lowest price in white, not orange.
+
+## R4. Cut-outs
+- Source: the same store CDN photos the live sections use (34 explorer + bundle heroes).
+- Tool: rembg with birefnet-general, one image per process (several at once ran out of memory).
+  isnet-general-use was tried first and rejected (ate white tubs).
+- Framed pack shots (orange frame + logo) are cropped inside the frame first. The green BUNDLE ribbon is
+  painted out before cutting; the badge is a CSS pill.
+- SiS gel boxes: the model dropped the white front panel; refilled from the enclosed-hole mask. The handle
+  hole of the mass-gainer bag is a real hole and stays open.
+- Whey protein: the collection photo is a styled shot (shaker, matcha, stone plate) that reads as clutter at
+  tile size. Replaced by the Critical Whey 2 kg pack shot from the same collection (real store photo).
+- Props that belong to the brand's own pack shot (fruit, scoops, chocolate) are kept: they look deliberate.
+- Tiles: 600 px canvas, product bottom-right, equal optical area, same baseline, soft contact shadow baked
+  into the file (so no CSS filter is needed). Hero and bundle cut-outs trimmed with the same shadow.
+- Wiring: theme assets only (assets/snh-cut-*.webp). Explorer blocks name the file in a "Cut-out" setting;
+  bundles use a handle list setting. No store uploads.
+
+## R5. Motion
+Tokens in snh-design-system.css (--snh-m-*): ease cubic-bezier(.22,.61,.36,1), hover 280 ms, tab 420 ms,
+entrance 800 ms, stagger 60 ms, rise 12 px, blur 4 px. Only transform, opacity and filter animate:
+- Tabs are equal width so the pill only translates. Panels share one grid cell, so no height jump.
+- Deeper hover shadow is a pseudo-element faded by opacity. The orange arrow circle is an overlay fade.
+- Entrance and count-up run once (IntersectionObserver), are skipped in the theme editor and under
+  prefers-reduced-motion, and nothing is hidden without JavaScript.
+- Bundle rail stays a swipe carousel below 1100 px (three columns are too narrow for the big % before that).
+
+## R6. Checks
+- A local liquidjs render is used only as a smoke test for broken markup. It is not judged and not shown.
+  Design judging and every screenshot wait for the real preview (?preview_theme_id=...), per the brief.
