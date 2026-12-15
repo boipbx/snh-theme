@@ -9,10 +9,36 @@
  */
 {
   "sections": {
+    "contact_YbU8FD": {
+      "type": "contact",
+      "name": "Contact form",
+      "settings": {
+        "full_width": false,
+        "subheading": "Property enquiry",
+        "title": "Submit your property",
+        "content": "<p>Tell us about your retail space or warehouse and our team will be in touch.</p>",
+        "text_position": "start",
+        "contact_form_size": "large",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "contact_background": "",
+        "contact_text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
+    },
     "main": {
       "type": "snh-page",
       "settings": {
-        "contact_fallback": true,
+        "eyebrow": "",
+        "heading": "Have a retail space or warehouse for rent?",
+        "lead": "Sports Nutrition Hub is looking for properties for retail and warehousing. If you’re a property owner or an agent with a suitable space, we’d love to hear from you",
+        "content": "",
+        "cream": false,
+        "contact_fallback": false,
         "hide_on_elite": true
       }
     },
@@ -71,19 +97,23 @@
         "faq_6"
       ],
       "settings": {
+        "only_elite": true,
         "eyebrow": "SNH Elite · free to join",
         "heading": "Every order *pays* you back",
         "lead": "Earn [bronze] back in points on every order, online or in store. Spend more in a year and it goes up to [silver], then [gold].",
         "sample_name": "Your name here",
         "how_heading": "Join, earn, redeem",
         "tiers_heading": "Three tiers. Your spend sets the level.",
+        "calc_min": 2500,
+        "calc_max": 60000,
+        "calc_default": 15000,
         "faq_heading": "Questions, answered",
-        "cta_heading": "Start earning on your *next* order",
-        "only_elite": true
+        "cta_heading": "Start earning on your *next* order"
       }
     }
   },
   "order": [
+    "contact_YbU8FD",
     "main",
     "elite"
   ]
