@@ -9,26 +9,83 @@
  */
 {
   "sections": {
-    "contact_YbU8FD": {
-      "type": "contact",
-      "name": "Contact form",
+    "rich_text_zAxVfe": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_w4wVHi": {
+          "type": "subheading",
+          "settings": {
+            "text": "Subheading"
+          }
+        },
+        "heading_VfjD3H": {
+          "type": "heading",
+          "settings": {
+            "text": "What we’re looking for",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_eMyY8p": {
+          "type": "richtext",
+          "settings": {
+            "content": "<h3>Warehouse · 2,000–3,000 sq. ft.</h3><p>In Colombo or its outskirts. A warehouse or a house where commercial activities are permitted.</p><h3>Retail storefront · 500–1,000 sq. ft.</h3><p>Ground-floor premises with at least one parking space. Locations: Colombo and its outskirts, Beruwala, Negombo and Battaramulla.</p><p>Property owners and agents are welcome. If your property matches these requirements, submit the details below.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_w4wVHi",
+        "heading_VfjD3H",
+        "richtext_eMyY8p"
+      ],
+      "name": "Rich text",
       "settings": {
         "full_width": false,
-        "subheading": "Property enquiry",
-        "title": "Submit your property",
-        "content": "<p>Tell us about your retail space or warehouse and our team will be in touch.</p>",
+        "content_width": "small",
         "text_position": "start",
-        "contact_form_size": "large",
         "background": "",
         "background_gradient": "",
-        "text_color": "",
-        "heading_color": "",
-        "heading_gradient": "",
-        "contact_background": "",
-        "contact_text_color": "",
-        "button_background": "",
-        "button_text_color": ""
+        "text_color": ""
       }
+    },
+    "blocks_GLa4fG": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_c57f55c_DkXGFx": {
+          "type": "ai_gen_block_c57f55c",
+          "settings": {
+            "desktop_width_percent": 100,
+            "heading": "Tell us about your property",
+            "intro": "Property owners and agents are welcome.",
+            "success_message": "Thank you. Your property enquiry has been submitted.",
+            "error_message": "We could not submit your enquiry. Please review the fields below and try again.",
+            "button_label": "Submit your property",
+            "name_label": "Full name",
+            "email_label": "Email address",
+            "whatsapp_label": "WhatsApp number",
+            "role_label": "I am a",
+            "property_type_label": "Property type",
+            "area_label": "Floor area (sq ft)",
+            "location_label": "Location or Google Maps URL",
+            "rent_label": "Expected monthly rent (LKR)",
+            "listing_label": "Optional listing or photos URL",
+            "notes_label": "Optional additional notes",
+            "choose_option": "Choose an option",
+            "owner_option": "Property owner",
+            "agent_option": "Agent",
+            "retail_option": "Retail space",
+            "warehouse_option": "Warehouse",
+            "both_option": "Both"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_c57f55c_DkXGFx"
+      ],
+      "name": "Property enquiry form",
+      "settings": {}
     },
     "main": {
       "type": "snh-page",
@@ -113,7 +170,8 @@
     }
   },
   "order": [
-    "contact_YbU8FD",
+    "rich_text_zAxVfe",
+    "blocks_GLa4fG",
     "main",
     "elite"
   ]

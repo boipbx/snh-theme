@@ -9,46 +9,6 @@
  */
 {
   "sections": {
-    "rich_text_3MPMK8": {
-      "type": "rich-text",
-      "blocks": {
-        "subheading_t6nNPE": {
-          "type": "subheading",
-          "settings": {
-            "text": "Subheading"
-          }
-        },
-        "heading_mEWT9J": {
-          "type": "heading",
-          "settings": {
-            "text": "What we’re looking for",
-            "heading_tag": "h2",
-            "text_color": "",
-            "gradient": ""
-          }
-        },
-        "richtext_k4UeA9": {
-          "type": "richtext",
-          "settings": {
-            "content": "<h3>Warehouse · 2,000–3,000 sq. ft.</h3><p>In Colombo or its outskirts. A warehouse or a house where commercial activities are permitted.</p><h3>Retail storefront · 500–1,000 sq. ft.</h3><p>Ground-floor premises with at least one parking space. Locations: Colombo and its outskirts, Beruwala, Negombo and Battaramulla.</p><p>Property owners and agents are welcome. If your property matches these requirements, submit the details below.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "subheading_t6nNPE",
-        "heading_mEWT9J",
-        "richtext_k4UeA9"
-      ],
-      "name": "Rich text",
-      "settings": {
-        "full_width": false,
-        "content_width": "small",
-        "text_position": "start",
-        "background": "",
-        "background_gradient": "",
-        "text_color": ""
-      }
-    },
     "snh_hero": {
       "type": "snh-hero-slider",
       "blocks": {
@@ -1300,7 +1260,6 @@
     }
   },
   "order": [
-    "rich_text_3MPMK8",
     "snh_hero",
     "snh_quiz",
     "snh_logos",
