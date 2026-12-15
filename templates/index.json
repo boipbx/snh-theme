@@ -9,6 +9,46 @@
  */
 {
   "sections": {
+    "rich_text_3MPMK8": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_t6nNPE": {
+          "type": "subheading",
+          "settings": {
+            "text": "Subheading"
+          }
+        },
+        "heading_mEWT9J": {
+          "type": "heading",
+          "settings": {
+            "text": "What we’re looking for",
+            "heading_tag": "h2",
+            "text_color": "",
+            "gradient": ""
+          }
+        },
+        "richtext_k4UeA9": {
+          "type": "richtext",
+          "settings": {
+            "content": "<h3>Warehouse · 2,000–3,000 sq. ft.</h3><p>In Colombo or its outskirts. A warehouse or a house where commercial activities are permitted.</p><h3>Retail storefront · 500–1,000 sq. ft.</h3><p>Ground-floor premises with at least one parking space. Locations: Colombo and its outskirts, Beruwala, Negombo and Battaramulla.</p><p>Property owners and agents are welcome. If your property matches these requirements, submit the details below.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_t6nNPE",
+        "heading_mEWT9J",
+        "richtext_k4UeA9"
+      ],
+      "name": "Rich text",
+      "settings": {
+        "full_width": false,
+        "content_width": "small",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
     "snh_hero": {
       "type": "snh-hero-slider",
       "blocks": {
@@ -924,20 +964,20 @@
         "google_reviews_carousel_widget_block_pMR7nx": {
           "type": "shopify://apps/google-reviews/blocks/carousel-widget-block/8b378e9e-c56d-47ce-a754-feca5e0caf59",
           "settings": {
+            "variant": "carousel",
+            "themeId": "light",
+            "cardColor": "#ffffff",
+            "starsColor": "#fbb000",
+            "textColor": "#404040",
             "contentIndex": "1",
             "tag": "",
-            "variant": "carousel",
             "headerType_rotator": "top",
             "headerType_carousel": "top",
             "navigationType": "dotted",
             "customContentIndex": 31,
             "font": "default",
-            "themeId": "light",
             "ratingType": "stars",
             "emojiType": "0",
-            "cardColor": "#ffffff",
-            "starsColor": "#fbb000",
-            "textColor": "#404040",
             "transparent": 1,
             "solidShadow": false,
             "hasShadow": false,
@@ -1220,9 +1260,47 @@
         "success": "Thanks, you're on the list.",
         "tags": "newsletter,homepage"
       }
+    },
+    "1797327157d795aa9a": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_c57f55c_Tqr4bn": {
+          "type": "ai_gen_block_c57f55c",
+          "settings": {
+            "desktop_width_percent": 100,
+            "heading": "Tell us about your property",
+            "intro": "Property owners and agents are welcome.",
+            "success_message": "Thank you. Your property enquiry has been submitted.",
+            "error_message": "We could not submit your enquiry. Please review the fields below and try again.",
+            "button_label": "Submit your property",
+            "name_label": "Full name",
+            "email_label": "Email address",
+            "whatsapp_label": "WhatsApp number",
+            "role_label": "I am a",
+            "property_type_label": "Property type",
+            "area_label": "Floor area (sq ft)",
+            "location_label": "Location or Google Maps URL",
+            "rent_label": "Expected monthly rent (LKR)",
+            "listing_label": "Optional listing or photos URL",
+            "notes_label": "Optional additional notes",
+            "choose_option": "Choose an option",
+            "owner_option": "Property owner",
+            "agent_option": "Agent",
+            "retail_option": "Retail space",
+            "warehouse_option": "Warehouse",
+            "both_option": "Both"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_c57f55c_Tqr4bn"
+      ],
+      "settings": {}
     }
   },
   "order": [
+    "rich_text_3MPMK8",
     "snh_hero",
     "snh_quiz",
     "snh_logos",
@@ -1241,6 +1319,7 @@
     "snh_grow",
     "snh_tiktok",
     "snh_instagram",
-    "snh_news"
+    "snh_news",
+    "1797327157d795aa9a"
   ]
 }
