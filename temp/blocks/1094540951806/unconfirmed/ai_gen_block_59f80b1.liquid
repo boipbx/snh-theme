@@ -1,6 +1,103 @@
+{% doc %}
+  @prompt
+    Create a clean mobile-first property enquiry landing page section for Sports Nutrition Hub, welcoming both direct landlords and real estate agents with retail spaces or warehouses for rent in Sri Lanka. Headline: 'Have a retail space or warehouse for rent?' Supporting copy: 'Sports Nutrition Hub is looking for properties for retail and warehousing. If you’re a property owner or an agent with a suitable space, we’d love to hear from you.' Main focus is an accessible lead submission form, not products. Fields: name, WhatsApp number, property owner or agent dropdown, property type dropdown (Retail space, Warehouse, Suitable for both), location or Google Maps link, floor area in sq. ft., expected monthly rent in LKR, optional property listing or photos link, optional additional notes. Button: 'Submit your property'. Supporting text: 'Our team will review your details and contact you if the property looks like a suitable fit.' Use a supported working contact-form submission mechanism, including any required email field, clear validation, success and error feedback; never show success without an actual successful submission. Keep copy editable. Match existing theme branding. This is intended for a separate property landing page, not the homepage or newsletter popup; do not alter those existing areas.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% assign ai_form_id = 'PropertyEnquiryForm-' | append: ai_gen_id %}
+
+{% style %}
+  .ai-property-enquiry-{{ ai_gen_id }} { display:block; width:{{ block.settings.desktop_width_percent }}%; max-width:100%; margin:0 auto; padding:32px 18px; color:#0e0e0e; font-family:inherit; }
+  .ai-property-enquiry-{{ ai_gen_id }} *, .ai-property-enquiry-{{ ai_gen_id }} *::before, .ai-property-enquiry-{{ ai_gen_id }} *::after { box-sizing:border-box; }
+  .ai-property-enquiry-{{ ai_gen_id }}__inner { max-width:760px; margin:0 auto; }
+  .ai-property-enquiry-{{ ai_gen_id }}__intro { margin-bottom:24px; }
+  .ai-property-enquiry-{{ ai_gen_id }}__eyebrow { margin:0 0 10px; color:#bf4512; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+  .ai-property-enquiry-{{ ai_gen_id }}__title { margin:0 0 12px; color:#0e0e0e; font-size:clamp(28px,7vw,44px); line-height:1.12; letter-spacing:-.03em; }
+  .ai-property-enquiry-{{ ai_gen_id }}__copy { color:#343434; font-size:16px; line-height:1.6; }
+  .ai-property-enquiry-{{ ai_gen_id }}__copy p { margin:0; }
+  .ai-property-enquiry-{{ ai_gen_id }}__card { padding:22px 18px; background:#fff; border:1px solid #dedbd6; border-radius:16px; }
+  .ai-property-enquiry-{{ ai_gen_id }}__grid { display:grid; grid-template-columns:1fr; gap:16px; }
+  .ai-property-enquiry-{{ ai_gen_id }}__field { min-width:0; }
+  .ai-property-enquiry-{{ ai_gen_id }}__field--full { grid-column:1/-1; }
+  .ai-property-enquiry-{{ ai_gen_id }} label { display:block; margin:0 0 7px; color:#0e0e0e; font-size:14px; font-weight:650; }
+  .ai-property-enquiry-{{ ai_gen_id }}__required { color:#8a2c08; }
+  .ai-property-enquiry-{{ ai_gen_id }} input, .ai-property-enquiry-{{ ai_gen_id }} select, .ai-property-enquiry-{{ ai_gen_id }} textarea { display:block; width:100%; min-height:48px; padding:12px 13px; border:1px solid #77716b; border-radius:10px; background:#fff; color:#0e0e0e; font:inherit; font-size:16px; }
+  .ai-property-enquiry-{{ ai_gen_id }} textarea { min-height:112px; resize:vertical; }
+  .ai-property-enquiry-{{ ai_gen_id }} input:focus, .ai-property-enquiry-{{ ai_gen_id }} select:focus, .ai-property-enquiry-{{ ai_gen_id }} textarea:focus { outline:3px solid #bf4512; outline-offset:2px; }
+  .ai-property-enquiry-{{ ai_gen_id }}__hint { margin:6px 0 0; color:#4b4946; font-size:13px; line-height:1.45; }
+  .ai-property-enquiry-{{ ai_gen_id }}__button { width:100%; min-height:52px; margin-top:18px; padding:14px 20px; border:0; border-radius:12px; background:#bf4512; color:#fff; font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
+  .ai-property-enquiry-{{ ai_gen_id }}__button:hover { background:#92330d; }
+  .ai-property-enquiry-{{ ai_gen_id }}__button:focus-visible { outline:3px solid #0e0e0e; outline-offset:3px; }
+  .ai-property-enquiry-{{ ai_gen_id }}__support { margin:14px 0 0; color:#343434; font-size:14px; line-height:1.55; }
+  .ai-property-enquiry-{{ ai_gen_id }}__status { margin:0 0 18px; padding:13px 15px; border-radius:10px; line-height:1.5; }
+  .ai-property-enquiry-{{ ai_gen_id }}__status--success { color:#14532d; background:#e8f5ec; border:1px solid #8dc69e; }
+  .ai-property-enquiry-{{ ai_gen_id }}__status--error { color:#7f1d1d; background:#fff0ee; border:1px solid #d98b83; }
+  @media (min-width:700px) { .ai-property-enquiry-{{ ai_gen_id }} { padding:56px 28px; } .ai-property-enquiry-{{ ai_gen_id }}__card { padding:30px; } .ai-property-enquiry-{{ ai_gen_id }}__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; } .ai-property-enquiry-{{ ai_gen_id }}__button { width:auto; min-width:240px; } }
+{% endstyle %}
+
+<div class="ai-property-enquiry-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-property-enquiry-{{ ai_gen_id }}__inner">
+    <header class="ai-property-enquiry-{{ ai_gen_id }}__intro">
+      {% if block.settings.eyebrow != blank %}<p class="ai-property-enquiry-{{ ai_gen_id }}__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+      <h1 class="ai-property-enquiry-{{ ai_gen_id }}__title">{{ block.settings.heading | escape }}</h1>
+      <div class="ai-property-enquiry-{{ ai_gen_id }}__copy">{{ block.settings.intro_copy }}</div>
+    </header>
+    {% form 'contact', id: ai_form_id %}
+      {% if form.posted_successfully? %}<div class="ai-property-enquiry-{{ ai_gen_id }}__status ai-property-enquiry-{{ ai_gen_id }}__status--success" role="status" tabindex="-1">{{ block.settings.success_message | escape }}</div>{% endif %}
+      {% if form.errors %}<div class="ai-property-enquiry-{{ ai_gen_id }}__status ai-property-enquiry-{{ ai_gen_id }}__status--error" role="alert" tabindex="-1"><strong>{{ block.settings.error_heading | escape }}</strong>{{ form.errors | default_errors }}</div>{% endif %}
+      <div class="ai-property-enquiry-{{ ai_gen_id }}__card">
+        <div class="ai-property-enquiry-{{ ai_gen_id }}__grid">
+          <div class="ai-property-enquiry-{{ ai_gen_id }}__field"><label for="PropertyName-{{ ai_gen_id }}">{{ block.settings.name_label | escape }} <span class="ai-property-enquiry-{{ ai_gen_id }}__required" aria-hidden="true">*</span></label><input id="PropertyName-{{ ai_gen_id }}" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name | escape }}" aria-required="true"></div>
+          <div class="ai-property-enquiry-{{ ai_gen_id }}__field"><label for="PropertyEmail-{{ ai_gen_id }}">{{ block.settings.email_label | escape }} <span class="ai-property-enquiry-{{ ai_gen_id }}__required" aria-hidden="true">*</span></label><input id="PropertyEmail-{{ ai_gen_id }}" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}" aria-required="true"></div>
+          <div class="ai-property-enquiry-{{ ai_gen_id }}__field"><label for="PropertyWhatsApp-{{ ai_gen_id }}">{{ block.settings.whatsapp_label | escape }} <span class="ai-property-enquiry-{{ ai_gen_id }}__required" aria-hidden="true">*</span></label><input id="PropertyWhatsApp-{{ ai_gen_id }}" type="tel" name="contact[WhatsApp number]" autocomplete="tel" required aria-required="true"></div>
+          <div class="ai-property-enquiry-{{ ai_gen_id }}__field"><label for="PropertyRole-{{ ai_gen_id }}">{{ block.settings.role_label | escape }} <span class="ai-property-enquiry-{{ ai_gen_id }}__required" aria-hidden="true">*</span></label><select id="PropertyRole-{{ ai_gen_id }}" name="contact[Submitting as]" required aria-required="true"><option value="" selected disabled>{{ block.settings.select_prompt | escape }}</option><option value="Property owner">{{ block.settings.owner_option | escape }}</option><option value="Real estate agent">{{ block.settings.agent_option | escape }}</option></select></div>
+          <div class="ai-property-enquiry-{{ ai_gen_id }}__field"><label for="PropertyType-{{ ai_gen_id }}">{{ block.settings.type_label | escape }} <span class="ai-property-enquiry-{{ ai_gen_id }}__required" aria-hidden="true">*</span></label><select id="PropertyType-{{ ai_gen_id }}" name="contact[Property type]" required aria-required="true"><option value="" selected disabled>{{ block.settings.select_prompt | escape }}</option><option value="Retail space">{{ block.settings.retail_option | escape }}</option><option value="Warehouse">{{ block.settings.warehouse_option | escape }}</option><option value="Suitable for both">{{ block.settings.both_option | escape }}</option></select></div>
+          <div class="ai-property-enquiry-{{ ai_gen_id }}__field"><label for="PropertyArea-{{ ai_gen_id }}">{{ block.settings.area_label | escape }} <span class="ai-property-enquiry-{{ ai_gen_id }}__required" aria-hidden="true">*</span></label><input id="PropertyArea-{{ ai_gen_id }}" type="number" name="contact[Floor area (sq. ft.)]" min="1" step="1" inputmode="numeric" required aria-required="true"></div>
+          <div class="ai-property-enquiry-{{ ai_gen_id }}__field"><label for="PropertyRent-{{ ai_gen_id }}">{{ block.settings.rent_label | escape }} <span class="ai-property-enquiry-{{ ai_gen_id }}__required" aria-hidden="true">*</span></label><input id="PropertyRent-{{ ai_gen_id }}" type="number" name="contact[Expected monthly rent (LKR)]" min="1" step="1" inputmode="numeric" required aria-required="true"></div>
+          <div class="ai-property-enquiry-{{ ai_gen_id }}__field ai-property-enquiry-{{ ai_gen_id }}__field--full"><label for="PropertyLocation-{{ ai_gen_id }}">{{ block.settings.location_label | escape }} <span class="ai-property-enquiry-{{ ai_gen_id }}__required" aria-hidden="true">*</span></label><input id="PropertyLocation-{{ ai_gen_id }}" type="text" name="contact[Location or Google Maps link]" required aria-required="true">{% if block.settings.location_hint != blank %}<p class="ai-property-enquiry-{{ ai_gen_id }}__hint">{{ block.settings.location_hint | escape }}</p>{% endif %}</div>
+          <div class="ai-property-enquiry-{{ ai_gen_id }}__field ai-property-enquiry-{{ ai_gen_id }}__field--full"><label for="PropertyLink-{{ ai_gen_id }}">{{ block.settings.link_label | escape }}</label><input id="PropertyLink-{{ ai_gen_id }}" type="url" name="contact[Property listing or photos link]" inputmode="url"></div>
+          <div class="ai-property-enquiry-{{ ai_gen_id }}__field ai-property-enquiry-{{ ai_gen_id }}__field--full"><label for="PropertyNotes-{{ ai_gen_id }}">{{ block.settings.notes_label | escape }}</label><textarea id="PropertyNotes-{{ ai_gen_id }}" name="contact[Additional notes]" rows="4"></textarea></div>
+        </div>
+        <button class="ai-property-enquiry-{{ ai_gen_id }}__button" type="submit" name="commit">{{ block.settings.button_label | escape }}</button>
+        <p class="ai-property-enquiry-{{ ai_gen_id }}__support">{{ block.settings.supporting_text | escape }}</p>
+      </div>
+    {% endform %}
+  </div>
+</div>
+
 {% schema %}
- {
-   "name": "AI_Block",
-   "tag": "shopify-ai-generated-block"
- }
+{
+  "name": "Property enquiry",
+  "settings": [
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "header", "content": "Page copy" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Property opportunities in Sri Lanka" },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Have a retail space or warehouse for rent?" },
+    { "type": "richtext", "id": "intro_copy", "label": "Supporting copy", "default": "<p>Sports Nutrition Hub is looking for properties for retail and warehousing. If you’re a property owner or an agent with a suitable space, we’d love to hear from you.</p>" },
+    { "type": "text", "id": "supporting_text", "label": "Form supporting text", "default": "Our team will review your details and contact you if the property looks like a suitable fit." },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you. Your property enquiry has been submitted." },
+    { "type": "text", "id": "error_heading", "label": "Error heading", "default": "We couldn’t submit your enquiry." },
+    { "type": "header", "content": "Form labels" },
+    { "type": "text", "id": "name_label", "label": "Name label", "default": "Full name" },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Email address" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp label", "default": "WhatsApp number" },
+    { "type": "text", "id": "role_label", "label": "Role label", "default": "I am a" },
+    { "type": "text", "id": "owner_option", "label": "Owner option", "default": "Property owner" },
+    { "type": "text", "id": "agent_option", "label": "Agent option", "default": "Real estate agent" },
+    { "type": "text", "id": "type_label", "label": "Property type label", "default": "Property type" },
+    { "type": "text", "id": "select_prompt", "label": "Select prompt", "default": "Please select" },
+    { "type": "text", "id": "retail_option", "label": "Retail option", "default": "Retail space" },
+    { "type": "text", "id": "warehouse_option", "label": "Warehouse option", "default": "Warehouse" },
+    { "type": "text", "id": "both_option", "label": "Both option", "default": "Suitable for both" },
+    { "type": "text", "id": "location_label", "label": "Location label", "default": "Location or Google Maps link" },
+    { "type": "text", "id": "location_hint", "label": "Location hint", "default": "Add the town or area, and a Google Maps link if available." },
+    { "type": "text", "id": "area_label", "label": "Floor area label", "default": "Floor area (sq. ft.)" },
+    { "type": "text", "id": "rent_label", "label": "Monthly rent label", "default": "Expected monthly rent (LKR)" },
+    { "type": "text", "id": "link_label", "label": "Optional link label", "default": "Property listing or photos link (optional)" },
+    { "type": "text", "id": "notes_label", "label": "Notes label", "default": "Additional notes (optional)" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Submit your property" }
+  ],
+  "presets": [{ "name": "Property enquiry" }],
+  "tag": null,
+  "class": "property-enquiry-block"
+}
 {% endschema %}
