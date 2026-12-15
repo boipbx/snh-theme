@@ -1,62 +1,102 @@
-.ce .ce-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 24px; scrollbar-width: none; }
+/* SNH "Shop by category" explorer. Structure and settings by Khizer (15 Dec); finish polished 15 Dec:
+   - product shots sit whole and sharp on a white stage inside the tinted tile (no blend, no mask, no crop),
+     one stage size for every tile, so every product reads at the same scale
+   - tabs cross-fade in place (panels share one grid cell, so the page never jumps)
+   - phones and tablets: feature tile on top, the other tiles in a two-row swipe rail with snap
+   - hover: gentle lift + image scale, 250ms; tap targets 44px; v2 tokens for radius, spacing and weights */
+.ce { --ce-pad: 16px; --ce-inset: 12px; --ce-stage-r: 14px; --ce-t: 250ms; }
+
+/* ---- tabs ---- */
+.ce .ce-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--gutter, 20px) * -1) 20px; padding: 2px var(--gutter, 20px); scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter, 20px); }
 .ce .ce-tabs::-webkit-scrollbar { display: none; }
-.ce .ce-tab { flex: 0 0 auto; min-height: 44px; padding: 0 20px; border-radius: var(--snh-radius-pill); border: 1.5px solid var(--snh-line); background: var(--snh-surface); color: var(--snh-ink); font-family: var(--snh-font-body); font-size: 15px; font-weight: 600; cursor: pointer; transition: background var(--snh-dur) var(--snh-ease), color var(--snh-dur) var(--snh-ease), border-color var(--snh-dur) var(--snh-ease); }
+.ce .ce-tab { flex: 0 0 auto; scroll-snap-align: start; min-height: 44px; padding: 0 20px; border-radius: var(--snh-radius-pill); border: 1.5px solid var(--snh-line); background: var(--snh-surface); color: var(--snh-ink); font-family: var(--snh-font-body); font-size: 15px; font-weight: 600; line-height: 1; cursor: pointer; transition: background-color var(--ce-t) var(--snh-ease), color var(--ce-t) var(--snh-ease), border-color var(--ce-t) var(--snh-ease); }
 .ce .ce-tab:hover { border-color: var(--snh-ink); }
 .ce .ce-tab[aria-selected="true"] { background: var(--snh-ink); border-color: var(--snh-ink); color: #fff; }
 .ce .ce-tab:focus-visible { outline: 2px solid var(--snh-accent); outline-offset: 2px; }
-.ce .ce-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 190px; gap: 12px; }
-.ce .ce-tile { position: relative; display: block; overflow: hidden; border-radius: var(--snh-radius-card); background: var(--ce-tint, var(--snh-soft)); color: var(--snh-ink); text-decoration: none; transition: transform 300ms var(--snh-ease), box-shadow 300ms var(--snh-ease); }
-.ce .ce-tile:hover { transform: translateY(-4px); box-shadow: var(--snh-shadow); }
+
+/* ---- panels: stacked in one cell once the script is running, so switching is a fade, not a jump ---- */
+.ce .ce-panels { display: grid; }
+.ce .ce-panels > .ce-panel { grid-area: 1 / 1; min-width: 0; }
+.ce.ce--js .ce-panel { opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity var(--ce-t) var(--snh-ease), transform var(--ce-t) var(--snh-ease), visibility 0s linear var(--ce-t); }
+.ce.ce--js .ce-panel.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity var(--ce-t) var(--snh-ease) 60ms, transform var(--ce-t) var(--snh-ease) 60ms, visibility 0s; }
+
+/* ---- layout: phones and tablets ---- */
+.ce .ce-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ce .ce-rail { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 200px); grid-auto-columns: calc((100% - 12px) / 2.15); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter, 20px); margin-inline: calc(var(--gutter, 20px) * -1); padding: 4px var(--gutter, 20px) 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ce .ce-rail::-webkit-scrollbar { display: none; }
+.ce .ce-rail > .ce-tile { scroll-snap-align: start; }
+
+/* ---- tiles ---- */
+.ce .ce-tile { position: relative; display: block; min-width: 0; overflow: hidden; border-radius: var(--snh-radius-card); background: var(--ce-tint, var(--snh-soft)); color: var(--snh-ink); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform var(--ce-t) var(--snh-ease), box-shadow var(--ce-t) var(--snh-ease); }
 .ce .ce-tile:focus-visible { outline: 2px solid var(--snh-accent); outline-offset: 3px; }
-.ce .ce-hero { grid-column: span 2; grid-row: span 2; }
-.ce .ce-text { position: absolute; z-index: 2; top: 16px; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 4px; }
-.ce .ce-title { font-family: var(--snh-font-display); font-weight: 800; font-size: 18px; line-height: 1.05; letter-spacing: -0.02em; }
-.ce .ce-hero .ce-title { font-size: 30px; letter-spacing: -0.03em; }
-.ce .ce-sub { font-family: var(--snh-font-body); font-size: var(--snh-fs-small); color: var(--snh-muted); }
-.ce .ce-hero .ce-sub { font-size: 15px; max-width: 60%; }
-.ce .ce-icon { position: absolute; right: 16px; bottom: 16px; width: 56px; height: 56px; opacity: .8; }
-.ce .ce-icon svg { width: 100%; height: 100%; }
-.ce .ce-go { position: absolute; z-index: 2; left: 16px; bottom: 16px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--snh-ink); color: #fff; transition: background var(--snh-dur) var(--snh-ease); }
-.ce .ce-go svg, .ce .ce-cta svg { width: 18px; height: 18px; }
-.ce .ce-tile:hover .ce-go { background: var(--snh-accent); }
-.ce .ce-cta { align-self: flex-start; margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--snh-radius-button); background: var(--snh-ink); color: #fff; font-family: var(--snh-font-body); font-weight: 600; font-size: 15px; transition: background var(--snh-dur) var(--snh-ease); }
-.ce .ce-hero:hover .ce-cta { background: var(--snh-accent); }
+.ce .ce-text { position: absolute; z-index: 2; top: var(--ce-pad); left: var(--ce-pad); right: var(--ce-pad); display: flex; flex-direction: column; gap: 4px; }
+.ce .ce-title { font-family: var(--snh-font-display); font-weight: 800; font-size: 16px; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+.ce .ce-sub { font-family: var(--snh-font-body); font-size: var(--snh-fs-small); font-weight: 400; line-height: 1.3; color: var(--snh-muted); }
+.ce .ce-go { position: absolute; z-index: 2; left: var(--ce-inset); bottom: var(--ce-inset); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--snh-ink); color: #fff; transition: background-color var(--ce-t) var(--snh-ease), transform var(--ce-t) var(--snh-ease); }
+.ce .ce-go svg, .ce .ce-cta svg { display: block; width: 18px; height: 18px; }
+.ce .ce-icon { position: absolute; right: var(--ce-pad); bottom: var(--ce-pad); width: 56px; height: 56px; opacity: .8; }
+.ce .ce-icon svg { display: block; width: 100%; height: 100%; }
+
+/* the stage: one white rounded square per tile, the product whole inside it */
+.ce .ce-shot { position: absolute; right: var(--ce-inset); bottom: var(--ce-inset); height: calc(100% - 84px); aspect-ratio: 1; max-width: calc(100% - var(--ce-inset) * 2 - 44px); overflow: hidden; border-radius: var(--ce-stage-r); background: #fff; pointer-events: none; }
+.ce .ce-shot img { display: block; width: 100%; height: 100%; padding: 7%; object-fit: contain; object-position: center; transition: transform var(--ce-t) var(--snh-ease); }
+
+/* feature tile: text, then one wide stage with the three shots side by side at one size */
+.ce .ce-hero { display: flex; flex-direction: column; gap: 20px; padding: var(--ce-pad); }
+.ce .ce-hero .ce-text { position: static; gap: 6px; }
+.ce .ce-hero .ce-title { font-size: 28px; line-height: 1.05; letter-spacing: -0.03em; }
+.ce .ce-hero .ce-sub { font-size: 15px; max-width: 34ch; }
+.ce .ce-cta { align-self: flex-start; margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--snh-radius-button); background: var(--snh-ink); color: #fff; font-family: var(--snh-font-body); font-weight: 600; font-size: 15px; line-height: 1; transition: background-color var(--ce-t) var(--snh-ease); }
+.ce .ce-cta svg { transition: transform var(--ce-t) var(--snh-ease); }
+.ce .ce-shots { margin-top: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 10px; border-radius: var(--ce-stage-r); background: #fff; pointer-events: none; }
+.ce .ce-shots .ce-shot { position: static; height: auto; max-width: none; width: 100%; aspect-ratio: 1; border-radius: 0; background: none; }
+.ce .ce-shots .ce-shot img { padding: 4%; }
+
+/* dark link tiles */
 .ce .ce-tile--dark { background: var(--snh-ink); color: #fff; }
-.ce .ce-tile--dark .ce-sub { color: rgba(255, 255, 255, .7); }
+.ce .ce-tile--dark .ce-sub { color: rgba(255, 255, 255, .72); }
 .ce .ce-tile--dark .ce-go { background: var(--snh-accent); }
 .ce .ce-tile--dark .ce-icon { color: #fff; }
-@media screen and (min-width: 1000px) {
-  .ce .ce-tabs { margin-bottom: 32px; }
-  .ce .ce-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 240px; gap: 16px; }
-  .ce .ce-hero { grid-row: span 2; min-height: 0; }
-  .ce .ce-text { top: 24px; left: 24px; right: 24px; }
-  .ce .ce-title { font-size: 22px; }
+
+/* ---- hover (pointer devices only, so a tap on a phone never sticks) ---- */
+@media (hover: hover) and (pointer: fine) {
+  .ce .ce-tile:hover { transform: translateY(-4px); box-shadow: var(--snh-shadow); }
+  .ce .ce-tile:hover .ce-shot img { transform: scale(1.05); }
+  .ce .ce-tile:hover .ce-go { background: var(--snh-accent); transform: translateX(2px); }
+  .ce .ce-hero:hover .ce-cta { background: var(--snh-accent); }
+  .ce .ce-hero:hover .ce-cta svg { transform: translateX(3px); }
+}
+.ce .ce-tile:active { transform: scale(.985); }
+
+/* ---- tablets: three tiles and a peek across ---- */
+@media screen and (min-width: 700px) and (max-width: 999px) {
+  .ce .ce-rail { grid-auto-columns: calc((100% - 36px) / 3.2); grid-template-rows: repeat(2, 220px); }
+  .ce .ce-hero { flex-direction: row; align-items: stretch; gap: 24px; padding: 24px; }
+  .ce .ce-hero .ce-text { flex: 1 1 0; justify-content: center; }
   .ce .ce-hero .ce-title { font-size: var(--snh-fs-h2); }
-  .ce .ce-hero .ce-text { top: 32px; left: 32px; }
-  .ce .ce-hero .ce-sub { font-size: 16px; }
-  .ce .ce-go { left: 24px; bottom: 24px; width: 44px; height: 44px; }
-  .ce .ce-cta { margin-top: 24px; min-height: 52px; padding: 0 24px; }
-  .ce .ce-icon { right: 24px; bottom: 24px; width: 80px; height: 80px; }
+  .ce .ce-shots { flex: 1.3 1 0; margin-top: 0; align-self: center; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .ce .ce-tile, .ce .ce-shot { transition: none; }
-  .ce .ce-tile:hover, .ce .ce-tile:hover .ce-shot { transform: none; }
-}
-/* Product shots: white backgrounds melt into the tile colour (multiply), framed store photos are cropped to the pack */
-.ce .ce-shot { position: absolute; right: -3%; bottom: -3%; width: 66%; aspect-ratio: 1; overflow: hidden; mix-blend-mode: multiply; pointer-events: none; transition: transform 400ms var(--snh-ease); }
-.ce .ce-shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.ce .ce-shot--crop img { object-fit: cover; transform: scale(1.34); }
-.ce .ce-tile:hover .ce-shot { transform: translateY(-6px) scale(1.04); }
-.ce .ce-shots { position: absolute; left: 2%; right: 2%; bottom: 0; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
-.ce .ce-shots .ce-shot { position: relative; right: auto; bottom: auto; width: 38%; margin: 0 -4%; }
-.ce .ce-shots .ce-shot--main { width: 48%; }
+
+/* ---- desktop: the mosaic (feature tile 2 x 2, eight tiles around it) ---- */
 @media screen and (min-width: 1000px) {
-  .ce .ce-shot { width: 60%; right: -2%; bottom: -2%; }
-  .ce .ce-shots { left: 4%; right: 4%; }
-  .ce .ce-shots .ce-shot { width: 36%; margin: 0 -3%; }
-  .ce .ce-shots .ce-shot--main { width: 44%; }
+  .ce { --ce-pad: 24px; --ce-inset: 16px; --ce-stage-r: 16px; }
+  .ce .ce-tabs { margin: 0 0 32px; padding: 2px; overflow: visible; }
+  .ce .ce-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 248px; gap: 16px; }
+  .ce .ce-rail { display: contents; }
+  .ce .ce-hero { grid-column: span 2; grid-row: span 2; padding: 32px 32px 16px; gap: 24px; }
+  .ce .ce-hero .ce-title { font-size: var(--snh-fs-h1); }
+  .ce .ce-hero .ce-sub { font-size: 16px; }
+  .ce .ce-hero .ce-shots { margin-inline: -16px; padding: 14px; gap: 6px; }
+  .ce .ce-title { font-size: 20px; }
+  .ce .ce-cta { margin-top: 18px; min-height: 48px; padding: 0 22px; }
+  .ce .ce-go { width: 44px; height: 44px; }
+  .ce .ce-shot { height: calc(100% - 96px); max-width: calc(100% - var(--ce-inset) * 2 - 56px); }
+  .ce .ce-icon { right: 24px; bottom: 24px; width: 72px; height: 72px; }
 }
-.ce .ce-shot { -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 50%, transparent 71%); mask-image: radial-gradient(ellipse at 50% 50%, #000 50%, transparent 71%); }
-.ce .ce-shot img { filter: brightness(1.05) contrast(1.06); }
-.ce .ce-shots .ce-shot { margin: 0 -7%; }
-@media screen and (min-width: 1000px) { .ce .ce-shots .ce-shot { margin: 0 -5%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ce .ce-tile, .ce .ce-shot img, .ce .ce-go, .ce .ce-cta, .ce .ce-cta svg, .ce .ce-tab, .ce.ce--js .ce-panel, .ce.ce--js .ce-panel.is-active { transition: none; }
+  .ce.ce--js .ce-panel { transform: none; }
+  .ce .ce-tile:hover, .ce .ce-tile:active, .ce .ce-tile:hover .ce-shot img, .ce .ce-tile:hover .ce-go, .ce .ce-hero:hover .ce-cta svg { transform: none; }
+  .ce .ce-rail { scroll-behavior: auto; }
+}
