@@ -409,7 +409,10 @@
             "tint": "#FFE1C7",
             "image": "shopify://shop_images/clean-cb-39080537358590.webp",
             "image_2": "shopify://shop_images/clean-cb-39053633323262.webp",
-            "image_3": "shopify://shop_images/clean-cb-38992849010942.webp"
+            "image_3": "shopify://shop_images/clean-cb-38992849010942.webp",
+            "cutout": "snh-cut-ce-supplements-2.webp",
+            "cutout_2": "snh-cut-ce-supplements-1.webp",
+            "cutout_3": "snh-cut-ce-supplements-3.webp"
           }
         },
         "t_whey": {
@@ -420,7 +423,8 @@
             "tint": "#FBE3CF",
             "style": "light",
             "icon": "grid",
-            "image": "shopify://shop_images/clean-cb-39051182539006.webp"
+            "image": "shopify://shop_images/clean-cb-39051182539006.webp",
+            "cutout": "snh-cut-ce-whey-protein.webp"
           }
         },
         "t_creatine": {
@@ -431,7 +435,8 @@
             "tint": "#DFE9F5",
             "style": "light",
             "icon": "grid",
-            "image": "shopify://shop_images/clean-cb-39093635154174.webp"
+            "image": "shopify://shop_images/clean-cb-39093635154174.webp",
+            "cutout": "snh-cut-ce-creatine.webp"
           }
         },
         "t_pre": {
@@ -442,7 +447,8 @@
             "tint": "#E9E1FF",
             "style": "light",
             "icon": "grid",
-            "image": "shopify://shop_images/clean-cb-39096741232894.webp"
+            "image": "shopify://shop_images/clean-cb-39096741232894.webp",
+            "cutout": "snh-cut-ce-pre-workout.webp"
           }
         },
         "t_mass": {
@@ -453,7 +459,8 @@
             "tint": "#E8E6E1",
             "style": "light",
             "icon": "grid",
-            "image": "shopify://shop_images/clean-cb-39146909991166.webp"
+            "image": "shopify://shop_images/clean-cb-39146909991166.webp",
+            "cutout": "snh-cut-ce-mass-gainers.webp"
           }
         },
         "t_fat": {
@@ -464,7 +471,8 @@
             "tint": "#D9F2E5",
             "style": "light",
             "icon": "grid",
-            "image": "shopify://shop_images/clean-cb-39041558708478.webp"
+            "image": "shopify://shop_images/clean-cb-39041558708478.webp",
+            "cutout": "snh-cut-ce-fat-burners.webp"
           }
         },
         "t_snacks": {
@@ -475,7 +483,8 @@
             "tint": "#F6E5D2",
             "style": "light",
             "icon": "grid",
-            "image": "shopify://shop_images/clean-cb-39045827100926.webp"
+            "image": "shopify://shop_images/clean-cb-39045827100926.webp",
+            "cutout": "snh-cut-ce-bars-and-snacks.webp"
           }
         },
         "t_testo": {
@@ -486,7 +495,8 @@
             "tint": "#F3E6DA",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-trt-supplement"
+            "product": "applied-nutrition-trt-supplement",
+            "cutout": "snh-cut-ce-testosterone-support.webp"
           }
         },
         "t_brands": {
@@ -512,7 +522,10 @@
               "revive-omega-3",
               "sis-advanced-multivitamin",
               "revive-magnesium-glycinate"
-            ]
+            ],
+            "cutout": "snh-cut-ce-vitamins-and-wellness-2.webp",
+            "cutout_2": "snh-cut-ce-vitamins-and-wellness-1.webp",
+            "cutout_3": "snh-cut-ce-vitamins-and-wellness-3.webp"
           }
         },
         "t_multi": {
@@ -523,7 +536,8 @@
             "tint": "#FFE8B8",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-multi-vitamin-complex"
+            "product": "applied-nutrition-multi-vitamin-complex",
+            "cutout": "snh-cut-ce-multivitamins.webp"
           }
         },
         "t_min": {
@@ -534,7 +548,8 @@
             "tint": "#DCE6F7",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-zma"
+            "product": "applied-nutrition-zma",
+            "cutout": "snh-cut-ce-minerals.webp"
           }
         },
         "t_omega": {
@@ -545,7 +560,8 @@
             "tint": "#FBE3E1",
             "style": "light",
             "icon": "grid",
-            "product": "sis-super-strength-omega-3"
+            "product": "sis-super-strength-omega-3",
+            "cutout": "snh-cut-ce-fish-oil-and-omega.webp"
           }
         },
         "t_herbs": {
@@ -556,7 +572,8 @@
             "tint": "#E1EEDB",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-berberine-1000mg"
+            "product": "applied-nutrition-berberine-1000mg",
+            "cutout": "snh-cut-ce-herbs-and-natural.webp"
           }
         },
         "t_beauty": {
@@ -567,7 +584,8 @@
             "tint": "#FBE0E7",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-wellness-collagen-supplement"
+            "product": "applied-nutrition-wellness-collagen-supplement",
+            "cutout": "snh-cut-ce-beauty-hair-and-skin.webp"
           }
         },
         "t_letter": {
@@ -578,7 +596,8 @@
             "tint": "#FFF4D6",
             "style": "light",
             "icon": "grid",
-            "product": "revive-vitamin-d3-k2"
+            "product": "revive-vitamin-d3-k2",
+            "cutout": "snh-cut-ce-letter-vitamins.webp"
           }
         },
         "t_joint": {
@@ -589,7 +608,8 @@
             "tint": "#E3EEF0",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-marine-collagen"
+            "product": "applied-nutrition-marine-collagen",
+            "cutout": "snh-cut-ce-joint-and-mobility.webp"
           }
         },
         "t_sleep": {
@@ -600,7 +620,8 @@
             "tint": "#E5E3F5",
             "style": "light",
             "icon": "grid",
-            "image": "shopify://shop_images/clean-cb-39115466047742.webp"
+            "image": "shopify://shop_images/clean-cb-39115466047742.webp",
+            "cutout": "snh-cut-ce-sleep-health.webp"
           }
         },
         "tab_sport": {
@@ -614,7 +635,10 @@
             "tint": "#DFE9F5",
             "image": "shopify://shop_images/clean-cb-39096886755582.webp",
             "image_2": "shopify://shop_images/clean-cb-38996597309694.webp",
-            "image_3": "shopify://shop_images/clean-cb-39191530799358.webp"
+            "image_3": "shopify://shop_images/clean-cb-39191530799358.webp",
+            "cutout": "snh-cut-ce-sports-and-performance-2.webp",
+            "cutout_2": "snh-cut-ce-sports-and-performance-1.webp",
+            "cutout_3": "snh-cut-ce-sports-and-performance-3.webp"
           }
         },
         "t_muscle": {
@@ -625,7 +649,8 @@
             "tint": "#FBE3CF",
             "style": "light",
             "icon": "grid",
-            "image": "shopify://shop_images/clean-cb-39080879653118.webp"
+            "image": "shopify://shop_images/clean-cb-39080879653118.webp",
+            "cutout": "snh-cut-ce-muscle-and-strength.webp"
           }
         },
         "t_fatloss": {
@@ -636,7 +661,8 @@
             "tint": "#D9F2E5",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-l-carnitine-liquid-3000"
+            "product": "applied-nutrition-l-carnitine-liquid-3000",
+            "cutout": "snh-cut-ce-fat-loss.webp"
           }
         },
         "t_gels": {
@@ -647,7 +673,8 @@
             "tint": "#FFEFD6",
             "style": "light",
             "icon": "bolt",
-            "image": "shopify://shop_images/clean-cb-38996597276926.webp"
+            "image": "shopify://shop_images/clean-cb-38996597276926.webp",
+            "cutout": "snh-cut-ce-energy-gels-and-endurance.webp"
           }
         },
         "t_elec": {
@@ -658,7 +685,8 @@
             "tint": "#DDEFFA",
             "style": "light",
             "icon": "drop",
-            "product": "sis-go-hydro-tablets"
+            "product": "sis-go-hydro-tablets",
+            "cutout": "snh-cut-ce-electrolytes.webp"
           }
         },
         "t_amino": {
@@ -669,7 +697,8 @@
             "tint": "#EDE4FF",
             "style": "light",
             "icon": "grid",
-            "product": "raw-nutrition-eaa-plus"
+            "product": "raw-nutrition-eaa-plus",
+            "cutout": "snh-cut-ce-aminos-and-bcaa.webp"
           }
         },
         "t_informed": {
@@ -681,7 +710,8 @@
             "tint": "#E3E8F2",
             "style": "light",
             "icon": "shield",
-            "image": "shopify://shop_images/clean-cb-39004430991614.webp"
+            "image": "shopify://shop_images/clean-cb-39004430991614.webp",
+            "cutout": "snh-cut-ce-informed-sport.webp"
           }
         },
         "t_glut": {
@@ -692,7 +722,8 @@
             "tint": "#F6E5D2",
             "style": "light",
             "icon": "grid",
-            "product": "revive-glutamine"
+            "product": "revive-glutamine",
+            "cutout": "snh-cut-ce-glutamine.webp"
           }
         },
         "t_bundles": {
@@ -737,7 +768,7 @@
         "t_bundles"
       ],
       "settings": {
-        "eyebrow": "Shop by category",
+        "eyebrow": "",
         "heading": "Everything you need, *sorted*",
         "link_label": "Shop all products",
         "link_url": "/collections/everything",
@@ -1218,7 +1249,7 @@
         "offer_3"
       ],
       "settings": {
-        "eyebrow": "Offers",
+        "eyebrow": "",
         "heading": "Bundle & *save*",
         "lead": "The products you already buy, stacked for less. Real savings on every bundle.",
         "link_label": "All bundles",
@@ -1226,7 +1257,9 @@
         "link_style": "link",
         "count_word": "bundles",
         "you_save": "You save",
-        "bg": "#F5F5F7"
+        "bg": "#F5F5F7",
+        "badge_label": "Bundle",
+        "cutouts": "3-month-daily, her-wellness, longevity-premium, 3-month-magnesium, executive-stack, creatine-starter, bar-box-12, revive-strength, endurance-trial-pack, race-day-pack-1-0, race-day-pack-2-0"
       }
     },
     "snh_elite": {

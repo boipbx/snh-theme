@@ -24,6 +24,15 @@
   --snh-dur-reveal: 500ms;
   --snh-shadow: 0 8px 24px rgba(0, 0, 0, .08);
 
+  /* Motion system (15 Dec): shared by Shop by category and Bundle & save. Transform, opacity and filter only. */
+  --snh-m-ease: cubic-bezier(.22, .61, .36, 1);
+  --snh-m-hover: 280ms;
+  --snh-m-tab: 420ms;
+  --snh-m-enter: 800ms;
+  --snh-m-stagger: 60ms;
+  --snh-m-rise: 12px;
+  --snh-m-blur: 4px;
+
   --snh-radius-button: 12px;
   --snh-radius-input: 12px;
   --snh-radius-card: 20px;
