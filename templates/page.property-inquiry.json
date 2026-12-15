@@ -12,12 +12,6 @@
     "rich_text_zAxVfe": {
       "type": "rich-text",
       "blocks": {
-        "subheading_w4wVHi": {
-          "type": "subheading",
-          "settings": {
-            "text": "Subheading"
-          }
-        },
         "heading_VfjD3H": {
           "type": "heading",
           "settings": {
@@ -35,7 +29,6 @@
         }
       },
       "block_order": [
-        "subheading_w4wVHi",
         "heading_VfjD3H",
         "richtext_eMyY8p"
       ],
@@ -86,18 +79,6 @@
       ],
       "name": "Property enquiry form",
       "settings": {}
-    },
-    "main": {
-      "type": "snh-page",
-      "settings": {
-        "eyebrow": "",
-        "heading": "Have a retail space or warehouse for rent?",
-        "lead": "Sports Nutrition Hub is looking for properties for retail and warehousing. If you’re a property owner or an agent with a suitable space, we’d love to hear from you",
-        "content": "",
-        "cream": false,
-        "contact_fallback": false,
-        "hide_on_elite": true
-      }
     },
     "elite": {
       "type": "snh-elite-page",
@@ -172,7 +153,6 @@
   "order": [
     "rich_text_zAxVfe",
     "blocks_GLa4fG",
-    "main",
     "elite"
   ]
 }
