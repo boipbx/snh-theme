@@ -2,12 +2,14 @@
   SNH "Bundle & save": one card per bundle collection. Each card leads with the real saving
   (best % off among in-stock bundles, from compare-at prices), then shows that best-value bundle
   with its photo and price. Collections without discounts show "From" the lowest price instead.
+  15 Dec polish (cards layout): red only on the % and the "You save" pill, whole product photo in the
+  mini-card, equal card heights with the CTA at the bottom, snap carousel on phones, entrance on scroll.
 {%- endcomment -%}
 {%- assign hid = 'bundle-' | append: section.id -%}
 {{ 'snh-bundles.css' | asset_url | stylesheet_tag }}
 {%- assign layout = section.settings.layout | default: "cards" -%}
 {%- if layout == "cards" -%}
-<section class="v2 v-section bx" aria-labelledby="{{ hid }}" style="--bx-bg: {{ section.settings.bg | default: '#F5F5F7' }};">
+<section class="v2 v-section bx" id="bx-{{ section.id }}" aria-labelledby="{{ hid }}" style="--bx-bg: {{ section.settings.bg | default: '#F5F5F7' }};">
   <div class="v-wrap">
     {%- render 'snh-v2-head', s: section.settings, id: hid -%}
     <div class="bx__row">
@@ -63,7 +65,7 @@
           </div>
           {%- if hero != blank -%}
             <div class="bx__deal">
-              <div class="bx__img">{%- if hero.featured_image -%}{{ hero.featured_image | image_url: width: 640 | image_tag: loading: 'lazy', alt: hero.title, sizes: '(max-width: 899px) 70vw, 26vw', widths: '320,480,640' }}{%- endif -%}</div>
+              <div class="bx__img">{%- if hero.featured_image -%}{{ hero.featured_image | image_url: width: 384 | image_tag: loading: 'lazy', alt: hero.title, sizes: '(max-width: 899px) 96px, 128px', widths: '128,192,256,384' }}{%- endif -%}</div>
               <div class="bx__info">
                 <span class="bx__name">{{ hero.title | escape }}</span>
                 <span class="bx__price">{{ hero.price | money_without_trailing_zeros }}{%- if hero.compare_at_price > hero.price -%}<s>{{ hero.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}</span>
@@ -80,6 +82,22 @@
     </div>
   </div>
 </section>
+{%- comment -%} Entrance on scroll: cards rise in once. Skipped in the editor and under reduced motion. {%- endcomment -%}
+<script>
+  (function () {
+    var el = document.getElementById('bx-{{ section.id }}');
+    if (!el || !('IntersectionObserver' in window) || (window.Shopify && Shopify.designMode)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+    el.classList.add('bx--js');
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect(); el.classList.add('is-in');
+      setTimeout(function () { el.classList.add('is-done'); }, 1200);
+    }, { rootMargin: '0px 0px -12% 0px' });
+    io.observe(el);
+  })();
+</script>
 
 {%- endif -%}
 {%- if layout == 'spotlight' -%}
