@@ -1,0 +1,90 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "snh-page",
+      "settings": {
+        "contact_fallback": true,
+        "hide_on_elite": true
+      }
+    },
+    "elite": {
+      "type": "snh-elite-page",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "q": "Is SNH Elite really free?",
+            "a": "<p>Yes. Your account is free and starts at Bronze with [welcome] welcome points.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "q": "How do I earn points?",
+            "a": "<p>Sign in before you check out, online or in store. Bronze earns [bronze], Silver [silver] and Gold [gold] back in points on your order subtotal.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "q": "How do I move up to Silver or Gold?",
+            "a": "<p>We add up your paid orders over the year. Silver starts at [silver_from] and Gold at [gold_from].</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "q": "How do I redeem?",
+            "a": "<p>At [redeem] points, open your account dashboard and choose <b>Trade [redeem] points</b>. We email you [reward] off.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "q": "What happens when I refund an order?",
+            "a": "<p>The points from the refunded amount come off your balance, so it stays correct.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "q": "Why hasn't my tier or balance updated yet?",
+            "a": "<p>Points and tiers update once a paid order syncs. Use the same email at checkout as on your account so the order counts.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6"
+      ],
+      "settings": {
+        "eyebrow": "SNH Elite · free to join",
+        "heading": "Every order *pays* you back",
+        "lead": "Earn [bronze] back in points on every order, online or in store. Spend more in a year and it goes up to [silver], then [gold].",
+        "sample_name": "Your name here",
+        "how_heading": "Join, earn, redeem",
+        "tiers_heading": "Three tiers. Your spend sets the level.",
+        "faq_heading": "Questions, answered",
+        "cta_heading": "Start earning on your *next* order",
+        "only_elite": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "elite"
+  ]
+}
