@@ -329,3 +329,15 @@ Not acted on, with reason:
 ## R13.9 Limits
 - WebKit: home sections were captured at 390, 768 and 1440. The product page in WebKit was stopped twice by
   Shopify's "verify you are human" check. It was not bypassed and not retried further.
+
+## R13.10 Lighthouse (mobile, 3 runs each, live and preview back to back, medians)
+| Page | Theme | Score | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- |
+| Home | live | 49 | 4.13 s | 1418 ms | 0 |
+| Home | preview | 51 | 3.84 s | 1895 ms | 0 |
+| Product | live | 48 | 4.53 s | 1401 ms | 0 |
+| Product | preview | 49 | 4.24 s | 1183 ms | 0 |
+Target 85+ not met. TBT swings by 600 ms run to run on this machine (home live ran 1347 to 2136 ms across the two
+sessions), so the home TBT gap is inside the noise. CLS target met (0; 0.005 to 0.03 in a scripted full-page scroll,
+0.05 on the product page only where the reviews app injects its widget).
+Screenshots and clips: docs/golive/round13/.
