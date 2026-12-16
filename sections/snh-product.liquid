@@ -180,7 +180,7 @@
           {%- if sp_inf -%}<span class="sp-inf" title="Informed Sport certified"><img src="{{ 'snh-informed-sport-white.png' | asset_url }}" alt="Informed Sport certified" width="112" height="112" loading="eager" data-no-lift></span>{%- endif -%}
           {%- if gal_count > 1 -%}
             <div class="sp-progress" aria-hidden="true"><span data-sp-progress style="--n: {{ gal_count }}"></span></div>
-            <span class="sp-count" data-sp-count aria-hidden="true">1 / {{ gal_count }}</span>
+            {%- comment -%} Round 15: no "1 / 12" counter; the thumbnails show the position {%- endcomment -%}
           {%- endif -%}
         </div>
       </div>
@@ -201,7 +201,25 @@
                 links to the brand). The block stays in the templates so nothing breaks; it renders nothing. {%- endcomment -%}
 
             {%- when 'title' -%}
-              <h1 class="sp-b sp-title" data-g="head" {{ block.shopify_attributes }}>{{ short_title | strip }}</h1>
+              {%- comment -%} Round 15: a small rating line above the title (stars, score, count; links to the reviews). Real
+                review data only: with no reviews the line is not shown. The title steps down a size when it is long so it
+                stays within two lines on a phone. {%- endcomment -%}
+              {%- liquid
+                assign t_count = product.metafields.reviews.rating_count.value | default: 0
+                assign t_val = product.metafields.reviews.rating.value.rating | default: 0
+                assign t_pct = t_val | times: 20 | round
+                assign t_len = short_title | strip | size
+                assign t_cls = ''
+                if t_len > 60
+                  assign t_cls = ' sp-title--xl'
+                elsif t_len > 40
+                  assign t_cls = ' sp-title--long'
+                endif
+              -%}
+              {%- if t_count > 0 -%}
+                <a class="sp-b sp-rate" href="#reviews" aria-label="Rated {{ t_val | round: 1 }} out of 5 from {{ t_count }} review{% if t_count != 1 %}s{% endif %}"><span class="sp-rate__stars" style="--r: {{ t_pct }}%" aria-hidden="true">★★★★★</span><b>{{ t_val | round: 1 }}</b><span class="sp-rate__n">({{ t_count }} review{% if t_count != 1 %}s{% endif %})</span></a>
+              {%- endif -%}
+              <h1 class="sp-b sp-title{{ t_cls }}" data-g="head" {{ block.shopify_attributes }}>{{ short_title | strip }}</h1>
 
             {%- when 'rating' -%}
               {%- comment -%} 26 Nov: ONE meta row: stock · ★ rating (count) · Earn N points (the SNH points line merged in here;
@@ -224,17 +242,14 @@
                   assign m_pts = v.price | times: rate_hi | divided_by: 100 | divided_by: 100 | times: 100 | money_without_currency | split: '.' | first
                 endif
               -%}
-              <div class="sp-b sp-meta" data-g="head" data-sp-sync="meta" {{ block.shopify_attributes }}>
-                <span class="sp-meta__i sp-stock">
-                  {%- if v.available == false -%}<span class="sp-dot sp-dot--out"></span>Sold out
-                  {%- elsif v.inventory_management == 'shopify' and v.inventory_quantity > 0 and v.inventory_quantity <= low_at -%}<span class="sp-dot sp-dot--low"></span>Only {{ v.inventory_quantity }} left
-                  {%- else -%}<span class="sp-dot"></span>In stock{%- endif -%}
-                </span>
-                {%- if r_count > 0 -%}
-                  <a class="sp-meta__i sp-stars" href="#reviews" aria-label="Rated {{ r_val | round: 1 }} out of 5 from {{ r_count }} review{% if r_count != 1 %}s{% endif %}"><span class="sp-star" aria-hidden="true">★</span>{{ r_val | round: 1 }} <span class="sp-meta__n">({{ r_count }})</span></a>
-                {%- endif -%}
+              {%- comment -%} Round 15: no grey pills. Stock is a small coloured dot with text; points is one quiet line with the bolt.
+                The rating moved above the title (title block) and is not repeated here. {%- endcomment -%}
+              <div class="sp-b sp-meta sp-meta--quiet" data-g="head" data-sp-sync="meta" {{ block.shopify_attributes }}>
+                {%- if v.available == false -%}<span class="sp-stock sp-stock--out"><span class="sp-dot sp-dot--out"></span>Sold out</span>
+                {%- elsif v.inventory_management == 'shopify' and v.inventory_quantity > 0 and v.inventory_quantity <= low_at -%}<span class="sp-stock sp-stock--low"><span class="sp-dot sp-dot--low"></span>Only {{ v.inventory_quantity }} left</span>
+                {%- else -%}<span class="sp-stock"><span class="sp-dot"></span>In stock</span>{%- endif -%}
                 {%- if v.price > 0 -%}
-                  <button type="button" class="sp-meta__i sp-earn" data-sp-modal="elite">Earn {% unless customer %}<span class="sp-earn__x">up to </span>{% endunless %}<b>{{ m_pts }}</b> points</button>
+                  <button type="button" class="sp-earn" data-sp-modal="elite">{% render 'snh-product-icon', name: 'zap' %}<span>Earn {% unless customer %}up to {% endunless %}<b>{{ m_pts }}</b> points</span></button>
                 {%- endif -%}
               </div>
 
@@ -373,7 +388,8 @@
             {%- when 'koko' -%}
               {%- if v.price > 0 -%}
                 <p class="sp-b sp-line sp-kokoline" data-g="price" data-sp-sync="koko" {{ block.shopify_attributes }}>
-                  <span>or 3 × <b>{{ v.price | divided_by: 300.0 | round | times: 100 | money_without_trailing_zeros }}</b> with</span>{% render 'snh-koko-logo', h: 16, class: 'sp-koko' %}
+                  {%- comment -%} Round 15: one quiet line: Koko logo (no pill behind it), "3 × Rs X", info {%- endcomment -%}
+                  {% render 'snh-koko-logo', h: 16, class: 'sp-koko' %}<span><span class="visually-hidden">Pay in 3 instalments with Koko: </span>3 × <b>{{ v.price | divided_by: 300.0 | round | times: 100 | money_without_trailing_zeros }}</b></span>
                   <button type="button" class="sp-info" data-sp-modal="payment" aria-label="How Koko and other payment options work">i</button>
                 </p>
               {%- endif -%}

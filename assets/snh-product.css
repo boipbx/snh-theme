@@ -740,3 +740,84 @@
 }
 /* Round 14: on an info image nothing sits on the panel: the Informed Sport mark steps aside with the counter and brand badge */
 .sp-stage.is-info .sp-inf, .sp-gal:has(.sp-stage.is-info) .sp-inf { opacity: 0; pointer-events: none; transition: opacity 160ms ease-out; }
+
+/* ════ Round 15: gallery. No counter, no lane or panel behind the thumbnails at any width. The photo area is plain white
+   edge to edge; the thumbnails float on the left as small white tiles (soft shadow, thin dark outline when active, a mask
+   fades the list at whichever end has more). The image is inset by the rail's width so nothing is ever covered. The
+   Informed Sport mark sits top-right with no disc behind it; the brand logo sits under the photo. ════ */
+.sp .sp-gal, .sp .sp-gal:not(.sp-gal--single) { background: #fff; }
+.sp .sp-gal:not(.sp-gal--single) { display: block; position: relative; padding: 0; --sp-rail-w: 68px; }
+.sp .sp-gal .sp-progress, .sp .sp-gal .sp-count { display: none; }
+.sp .sp-gal:has(.sp-floatbrand) { padding-bottom: 40px; }
+.sp .sp-gal:not(.sp-gal--single) .sp-rail { order: 0; position: absolute; z-index: 3; top: 12px; bottom: 12px; left: 6px; right: auto; transform: none;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; box-sizing: border-box; width: 56px; height: auto; max-height: none; margin: 0; padding: 6px;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: none; scrollbar-width: none; background: none; opacity: 1; pointer-events: auto;
+  -webkit-mask-image: none; mask-image: none; }
+.sp .sp-gal:has(.sp-floatbrand):not(.sp-gal--single) .sp-rail { bottom: 52px; }
+.sp .sp-gal:not(.sp-gal--single) .sp-rail.has-more-end { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); }
+.sp .sp-gal:not(.sp-gal--single) .sp-rail.has-more-top { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px); mask-image: linear-gradient(to bottom, transparent, #000 32px); }
+.sp .sp-gal:not(.sp-gal--single) .sp-rail.has-more-top.has-more-end { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+.sp .sp-gal:not(.sp-gal--single) .sp-rail .sp-thumb { flex: 0 0 44px; box-sizing: border-box; width: 44px; height: 44px; padding: 3px; border: 0; border-radius: 10px; background: #fff !important;
+  box-shadow: 0 0 0 1px rgba(14, 14, 14, .06), 0 2px 8px rgba(14, 14, 14, .1); scroll-snap-align: none; transition: box-shadow 160ms cubic-bezier(.23, 1, .32, 1); }
+.sp .sp-gal:not(.sp-gal--single) .sp-rail .sp-thumb[aria-selected="true"] { border: 0; box-shadow: 0 0 0 1.5px #0E0E0E, 0 2px 8px rgba(14, 14, 14, .1); }
+@media (hover: hover) and (pointer: fine) { .sp .sp-gal:not(.sp-gal--single) .sp-rail .sp-thumb:not([aria-selected="true"]):hover { box-shadow: 0 0 0 1px rgba(14, 14, 14, .28), 0 2px 8px rgba(14, 14, 14, .1); } }
+.sp .sp-gal:not(.sp-gal--single) .sp-slide > img { left: var(--sp-rail-w); width: calc(100% - var(--sp-rail-w) - var(--pad)) !important; }
+.sp .sp-gal .sp-floatbrand, .sp .sp-gal:not(.sp-gal--single) .sp-floatbrand, .sp .sp-stage.is-info .sp-floatbrand, .sp .sp-stage.is-dark .sp-floatbrand { position: absolute; top: 100%; bottom: auto; left: var(--sp-gutter); right: auto; margin-top: 12px; opacity: 1; pointer-events: auto; }
+.sp .sp-gal .sp-inf, .sp .sp-gal:not(.sp-gal--single) .sp-inf { top: 12px; right: 12px; left: auto; width: 30px; height: 30px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.sp .sp-gal .sp-inf img { filter: invert(1); }
+.sp .sp-stage.is-dark .sp-inf img { filter: none; }
+@media (min-width: 1024px) {
+  .sp .sp-gal:not(.sp-gal--single) { --sp-rail-w: 96px; }
+  .sp .sp-gal:not(.sp-gal--single) .sp-rail { top: 16px; bottom: 16px; left: 10px; width: 72px; gap: 10px; }
+  .sp .sp-gal:has(.sp-floatbrand):not(.sp-gal--single) .sp-rail { bottom: 56px; }
+  .sp .sp-gal:not(.sp-gal--single) .sp-rail .sp-thumb { flex-basis: 60px; width: 60px; height: 60px; padding: 4px; border-radius: 12px; }
+  .sp .sp-gal .sp-floatbrand, .sp .sp-gal:not(.sp-gal--single) .sp-floatbrand { left: 0; }
+  .sp .sp-gal .sp-inf, .sp .sp-gal:not(.sp-gal--single) .sp-inf { top: 16px; right: 16px; width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .sp .sp-gal .sp-rail .sp-thumb { transition: none; } }
+
+/* ════ Round 15: title and price block, calm. Rating line → title → price row → value line → Koko line → stock and
+   points. One type family, three sizes, one muted tone; 8px rhythm; no pills. ════ */
+.sp .sp-buy > .sp-rate { order: 1; }
+.sp .sp-buy > .sp-b.sp-rate { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 24px; margin-top: 14px; font-size: 13px; line-height: 1.4; color: var(--sp-ink); text-decoration: none; }
+.sp-rate__stars { font-size: 13px; letter-spacing: 1.5px; line-height: 1; background: linear-gradient(90deg, #E0A21C var(--r, 100%), #D9D6CF var(--r, 100%)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.sp-rate b { font-weight: 600; }
+.sp-rate__n { color: var(--sp-muted); }
+@media (hover: hover) and (pointer: fine) { .sp-rate:hover .sp-rate__n { text-decoration: underline; text-underline-offset: 3px; } }
+.sp-rate:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 3px; border-radius: 4px; }
+.sp .sp-buy > .sp-b.sp-title { margin-top: 14px; font-size: 22px; font-weight: 600; line-height: 1.18; letter-spacing: -.018em; text-wrap: balance; }
+.sp .sp-buy > .sp-b.sp-rate + .sp-b.sp-title { margin-top: 4px; }
+.sp .sp-buy > .sp-b.sp-title.sp-title--long { font-size: 20px; }
+.sp .sp-buy > .sp-b.sp-title.sp-title--xl { font-size: 18px; line-height: 1.22; }
+@media (min-width: 1024px) {
+  .sp .sp-buy > .sp-b.sp-rate { margin-top: 4px; }
+  .sp .sp-buy > .sp-b.sp-title { margin-top: 4px; font-size: 30px; line-height: 1.14; }
+  .sp .sp-buy > .sp-b.sp-rate + .sp-b.sp-title { margin-top: 6px; }
+  .sp .sp-buy > .sp-b.sp-title.sp-title--long { font-size: 27px; }
+  .sp .sp-buy > .sp-b.sp-title.sp-title--xl { font-size: 24px; }
+}
+.sp .sp-buy > .sp-b.sp-price { margin-top: 10px; gap: 6px; }
+.sp .sp-price__row { align-items: center; gap: 4px 10px; }
+.sp .sp-price__now { font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+.sp .sp-price__was { font-size: 15px; font-weight: 400; color: var(--sp-muted); text-decoration-thickness: 1px; }
+.sp .sp-price__save { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 6px; background: #E9F5EE; color: #17693A; font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.sp .sp-price__per { font-size: 13.5px; line-height: 1.45; color: var(--sp-muted); }
+@media (min-width: 1024px) { .sp .sp-price__now { font-size: 28px; } }
+.sp .sp-buy > .sp-b.sp-kokoline { display: flex; align-items: center; gap: 8px; min-height: 24px; margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--sp-muted); }
+.sp .sp-kokoline .sp-koko { height: 14px; width: auto; margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.sp .sp-kokoline b { font-weight: 600; color: var(--sp-ink); }
+.sp .sp-kokoline .sp-info { width: 16px; height: 16px; margin-left: 0; font-size: 10.5px; }
+.sp .sp-buy > .sp-b.sp-meta.sp-meta--quiet { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 18px; margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--sp-muted); }
+.sp-meta--quiet .sp-stock { display: inline-flex; align-items: center; gap: 7px; min-height: 24px; font-weight: 500; color: #17693A; white-space: nowrap; }
+.sp-meta--quiet .sp-stock--low { color: #A65A0A; }
+.sp-meta--quiet .sp-stock--out { color: var(--sp-muted); }
+.sp .sp-meta--quiet .sp-dot { flex: none; width: 7px; height: 7px; box-shadow: none; background: #1E9E55; }
+.sp .sp-meta--quiet .sp-dot--low { background: #D9811C; }
+.sp .sp-meta--quiet .sp-dot--out { background: #9A9A9A; }
+.sp .sp-meta--quiet .sp-earn { position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 0; border-radius: 0; background: none; font: inherit; color: var(--sp-muted); white-space: nowrap; cursor: pointer; }
+.sp .sp-meta--quiet .sp-earn::after { content: ""; position: absolute; inset: -10px -6px; }
+.sp .sp-meta--quiet .sp-earn .sp-ico { width: 14px; height: 14px; color: var(--sp-accent); }
+.sp .sp-meta--quiet .sp-earn b { font-weight: 600; color: var(--sp-ink); }
+@media (hover: hover) and (pointer: fine) { .sp .sp-meta--quiet .sp-earn:hover { background: none; text-decoration: underline; text-underline-offset: 3px; } }
+.sp .sp-meta--quiet .sp-earn:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 3px; border-radius: 4px; }
+.sp .sp-buy > .sp-hr, .sp .sp-buy > .sp-b.sp-meta + .sp-hr { margin-top: 16px; }
