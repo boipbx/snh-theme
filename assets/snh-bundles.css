@@ -153,3 +153,7 @@ section.v2.v-section.bx.bx { display: block; padding: var(--section) 0; border: 
 @media (prefers-reduced-motion: reduce) {
   .bxs .bxs__img img, .bxr .bxr__img img, .bxp .bxp__img img, .bxp .bxp__card { transition: none; transform: none; }
 }
+
+/* Round 13 review: the saving reads first in the deal row; name and price rows line up across cards with or without a tag */
+.bx .bx__tag { margin-top: 4px; padding: 5px 11px; font: 700 13px/1.4 var(--snh-font-body); }
+.bx .bx__info { justify-content: flex-start; min-height: 80px; }
