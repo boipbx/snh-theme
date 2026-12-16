@@ -234,7 +234,7 @@
                   <a class="sp-meta__i sp-stars" href="#reviews" aria-label="Rated {{ r_val | round: 1 }} out of 5 from {{ r_count }} review{% if r_count != 1 %}s{% endif %}"><span class="sp-star" aria-hidden="true">★</span>{{ r_val | round: 1 }} <span class="sp-meta__n">({{ r_count }})</span></a>
                 {%- endif -%}
                 {%- if v.price > 0 -%}
-                  <button type="button" class="sp-meta__i sp-earn" data-sp-modal="elite">Earn {% unless customer %}up to {% endunless %}<b>{{ m_pts }}</b> points</button>
+                  <button type="button" class="sp-meta__i sp-earn" data-sp-modal="elite">Earn {% unless customer %}<span class="sp-earn__x">up to </span>{% endunless %}<b>{{ m_pts }}</b> points</button>
                 {%- endif -%}
               </div>
 
@@ -435,7 +435,11 @@
               {%- comment -%} 16 Nov: sold out → WhatsApp restock link; follows the chosen variant (data-sp-sync) {%- endcomment -%}
               <div data-sp-sync="restock">{%- unless v.available -%}{%- render 'snh-restock', product: product -%}{%- endunless -%}</div>
               {%- comment -%} 30 Nov: the quiz stays one tap away now that the slide-up card is gone {%- endcomment -%}
-              <a class="sp-quizlink" href="/?snh-quiz=open">Not sure it's the right one? Take the 60-second quiz →</a>
+              <a class="sp-quizlink" href="/?snh-quiz=open">
+                <svg class="sp-quizlink__ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+                <span class="sp-quizlink__t">Not sure it's the right one? <b>Take the 60-second quiz</b></span>
+                <svg class="sp-quizlink__go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
 
             {%- when 'whatsapp' -%}
               {%- if wa != blank -%}
@@ -477,8 +481,8 @@
 
             {%- when 'elite' -%}
               <button type="button" class="sp-b sp-elite" data-sp-modal="elite" {{ block.shopify_attributes }}>
-                {%- render 'snh-product-icon', name: 'zap' -%}
-                <span>{% render 'snh-elite-mark' %} · earn up to {{ rate_hi }}% back in points</span>
+                {%- render 'snh-elite-mark', tone: 'dark', class: 'sp-elite__mark' -%}
+                <span class="sp-elite__t">Up to {{ rate_hi }}% back<span class="sp-elite__x"> in points</span></span>
                 <span class="sp-elite__cta">{% if customer %}Your points{% else %}Join free{% endif %}</span>
               </button>
 

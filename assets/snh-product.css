@@ -610,3 +610,118 @@
 /* 30 Nov: quiz link under the buy box (replaces the removed slide-up card as the product-page entry) */
 .sp-quizlink { display: inline-block; margin-top: 10px; font-size: .86rem; font-weight: 600; color: var(--snh-ink, #17130F); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(23, 19, 15, .3); }
 .sp-quizlink:hover { color: #C9481A; text-decoration-color: currentColor; }
+
+/* ════ Round 13: product page tightening, phones first (390). Same colours and look; one rhythm:
+   4px inside a line group · 8px between related lines · 12px between controls · 16px between groups. ════ */
+
+/* crumbs: less air above the photo so photo + title + price fit the first screen */
+@media (max-width: 1023px) { .sp-crumbs { padding-block: 12px; } .sp:not(:has(.sp-crumbs)) .sp-grid { padding-top: 12px; } }
+
+/* gallery: swipe with a firm snap */
+.sp-slides { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+.sp-slide { scroll-snap-stop: always; }
+@media (prefers-reduced-motion: reduce) { .sp-slides { scroll-behavior: auto; } }
+
+@media (max-width: 1023px) {
+  /* thumbnails: a vertical rail over the right edge of the photo (no row under it). It scrolls inside itself and
+     fades at whichever end has more; the active thumb carries the outline. */
+  .sp-gal:not(.sp-gal--single) { display: block; position: relative; }
+  .sp-gal:not(.sp-gal--single) .sp-progress { display: none; }
+  .sp-gal:not(.sp-gal--single) .sp-rail { order: 0; position: absolute; z-index: 3; top: 50%; right: 10px; left: auto; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; width: 52px; max-height: min(72%, 300px); padding: 4px;
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y proximity; scrollbar-width: none; }
+  .sp-gal:not(.sp-gal--single) .sp-rail.has-more-end { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+  .sp-gal:not(.sp-gal--single) .sp-rail.has-more-top { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28px); mask-image: linear-gradient(to bottom, transparent, #000 28px); }
+  .sp-gal:not(.sp-gal--single) .sp-rail.has-more-top.has-more-end { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+  .sp-gal:not(.sp-gal--single) .sp-rail .sp-thumb { flex: 0 0 44px; width: 44px; height: 44px; padding: 2px; border: 1px solid rgba(12, 12, 13, .1); border-radius: 10px; box-shadow: 0 1px 4px rgba(14, 14, 14, .08); scroll-snap-align: center; transition: border-color 160ms ease-out, box-shadow 160ms ease-out; }
+  .sp-gal:not(.sp-gal--single) .sp-rail .sp-thumb[aria-selected="true"] { border-color: var(--sp-ink); box-shadow: 0 0 0 1px var(--sp-ink); }
+  .sp-rail .sp-thumb:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 1px; }
+  /* overlays keep clear of the rail: counter top-left, brand logo bottom-left, Informed Sport mark beside the counter */
+  .sp-gal:not(.sp-gal--single) .sp-count { top: 12px; left: var(--sp-gutter); right: auto; }
+  .sp-gal.sp-gal--inf:not(.sp-gal--single) .sp-count { left: var(--sp-gutter); }
+  .sp-gal:not(.sp-gal--single) .sp-floatbrand { right: auto; left: var(--sp-gutter); bottom: 12px; }
+  .sp-gal:not(.sp-gal--single) .sp-inf { top: 10px; right: auto; left: calc(var(--sp-gutter) + 64px); }
+}
+
+/* head group: title → price → per serving → Koko, one compact block */
+.sp-b.sp-title { margin-top: 12px; }
+.sp-buy > .sp-b.sp-price { margin-top: 6px; gap: 2px; }
+.sp-buy > .sp-b.sp-kokoline { margin-top: 4px; min-height: 24px; }
+.sp-price__per { line-height: 1.5; }
+
+/* stock · rating · points: three even chips on one row */
+.sp-buy > .sp-b.sp-meta { margin-top: 12px; flex-wrap: wrap; gap: 6px; font-size: 13px; line-height: 1; }
+.sp-meta__i { box-sizing: border-box; min-height: 32px; padding: 0 11px; border-radius: 999px; background: #F5F4F1; gap: 6px; }
+.sp-meta__i + .sp-meta__i::before { content: none; }
+.sp-meta .sp-dot { width: 6px; height: 6px; box-shadow: none; }
+.sp-meta .sp-star { color: #E0A21C; }
+.sp-meta .sp-stars, .sp-meta .sp-earn { gap: 5px; }
+@media (hover: hover) and (pointer: fine) { .sp-earn:hover, .sp-meta .sp-stars:hover { text-decoration: none; background: #ECEAE5; } }
+.sp-meta__i:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 2px; }
+@media (max-width: 479px) { .sp-earn__x { display: none; } }
+.sp-buy > .sp-hr, .sp-buy > .sp-b.sp-meta + .sp-hr { margin-top: 16px; }
+.sp-buy > .sp-hr + .sp-b { margin-top: 16px; }
+
+/* options, quantity, buttons: 44px targets, 12px between controls */
+.sp-opts { gap: 16px; }
+.sp-opt { gap: 8px; }
+.sp-pill > span:first-of-type { min-height: 44px; }
+.sp-buy > .sp-opts + .sp-b, .sp-buy > [data-g="buy"] { margin-top: 16px; }
+.sp-buttons { gap: 10px; }
+.sp-buyrow { grid-template-columns: 128px minmax(0, 1fr); gap: 10px; }
+.sp-qty { grid-template-columns: 44px 1fr 44px; width: 128px; }
+.sp-qty button { width: 44px; }
+
+/* pickup: pin, one line, a clear link under it */
+.pua { margin-top: 14px; }
+.pua__line { align-items: center; gap: 8px; min-height: 24px; white-space: nowrap; }
+.pua__line > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pua__line .sp-ico { flex: 0 0 16px; color: #1D7A3E; }
+.pua__line.is-off .sp-ico { color: #8A8A8A; }
+.pua__line.is-off { white-space: normal; }
+.pua__more { margin: 0 0 0 24px; }
+.pua__more summary { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 13px; font-weight: 600; text-decoration-color: rgba(14, 14, 14, .3); }
+.pua__more summary::after { content: ""; width: 6px; height: 6px; margin: -3px 0 0 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform 160ms ease-out; }
+.pua__more[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.pua__more summary:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 2px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .pua__more summary:hover { text-decoration-color: currentColor; } }
+
+/* quiz: a small light card, clearly secondary to Add to basket */
+.sp-quizlink { box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin-top: 12px; padding: 8px 14px; border-radius: 12px; background: #F5F4F1; font-size: 13px; font-weight: 400; line-height: 1.35; color: #4A4A4A; text-decoration: none; transition: background-color 160ms ease-out; }
+.sp-quizlink__ico { flex: 0 0 18px; color: var(--sp-accent); }
+.sp-quizlink__t { flex: 1 1 auto; min-width: 0; }
+.sp-quizlink__t b { font-weight: 600; color: var(--sp-ink); white-space: nowrap; }
+.sp-quizlink__go { flex: 0 0 16px; color: var(--sp-ink); transition: transform 160ms ease-out; }
+.sp-quizlink:hover { color: #4A4A4A; }
+.sp-quizlink:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .sp-quizlink:hover { background: #ECEAE5; } .sp-quizlink:hover .sp-quizlink__go { transform: translateX(3px); } }
+.sp-buy > .sp-quizlink + .sp-b { margin-top: 12px; }
+
+/* trust: three equal columns, icon over label */
+.sp-trust, .sp-buy > .sp-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; justify-content: stretch; }
+.sp-buy > .sp-b.sp-trust { margin-top: 16px; padding-block: 4px; }
+.sp-trust li + li { border-left: 1px solid var(--sp-line); }
+.sp-trust button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; width: 100%; min-height: 44px; padding: 4px 6px; font-size: 12.5px; line-height: 1.3; text-align: center; color: #4A4A4A; }
+.sp-trust .sp-ico { flex: 0 0 18px; width: 18px; height: 18px; }
+.sp-trust button:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 0; border-radius: 8px; }
+
+/* benefit ticks */
+.sp-benefits { gap: 10px; }
+.sp-benefits li { align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.45; }
+.sp-benefits .sp-ico { box-sizing: border-box; flex: 0 0 20px; width: 20px; height: 20px; margin-top: 1px; padding: 4px; border-radius: 50%; background: #E7F4EC; color: #146C3A; stroke-width: 2.6; }
+
+/* SNH Elite: logo · one line · CTA, centred, never wraps */
+.sp-elite { align-items: center; gap: 10px; min-height: 52px; padding: 8px 8px 8px 16px; border-radius: 14px; font-size: 13.5px; line-height: 1.2; white-space: nowrap; }
+.sp-elite .sp-elite__mark { flex: 0 0 auto; font-size: 17px; vertical-align: 0; align-items: center; }
+.sp-elite__t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: rgba(255, 255, 255, .78); }
+.sp-elite__cta { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 36px; margin-left: auto; padding: 0 14px; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; color: var(--sp-ink); }
+.sp-elite__cta::after { content: none; }
+.sp-elite:focus-visible { outline: 2px solid var(--sp-accent); outline-offset: 2px; }
+@media (max-width: 479px) { .sp-elite__x { display: none; } }
+@media (hover: hover) and (pointer: fine) { .sp-elite__cta { transition: background-color 160ms ease-out; } .sp-elite:hover .sp-elite__cta { background: #F1EEE8; } }
+
+/* sticky bar: transform only, appears once the main button has scrolled away */
+.sp-sticky { transition: transform 240ms cubic-bezier(.23, 1, .32, 1), visibility 0s 240ms; padding-bottom: env(safe-area-inset-bottom, 0px); height: auto; min-height: 64px; }
+.sp-sticky.is-on { transition: transform 240ms cubic-bezier(.23, 1, .32, 1); }
+.sp-sticky__in { min-height: 64px; }
+@media (prefers-reduced-motion: reduce) { .sp-sticky, .sp-sticky.is-on { transition: none; } .pua__more summary::after, .sp-quizlink__go { transition: none; } }

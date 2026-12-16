@@ -18,9 +18,9 @@
       {%- assign pa_ok = pa | where: 'available', true -%}
       <div class="pua__v" data-pua-v="{{ vv.id }}"{% unless vv.id == variant.id %} hidden{% endunless %}>
         {%- if pa_ok.size > 0 -%}
-          <p class="pua__line"><span class="pua__dot" aria-hidden="true"></span><span>Pickup available at <b>{{ pa_ok.first.location.name }}</b> · {{ pa_ok.first.pick_up_time | default: 'Usually ready in 24 hours' | downcase }}</span></p>
+          <p class="pua__line">{% render 'snh-product-icon', name: 'pin' %}<span>Pickup at <b>{{ pa_ok.first.location.name }}</b> · {{ pa_ok.first.pick_up_time | default: 'Usually ready in 24 hours' | downcase | remove: 'usually ' }}</span></p>
         {%- else -%}
-          <p class="pua__line is-off"><span class="pua__dot" aria-hidden="true"></span><span>Pickup not available for this option right now</span></p>
+          <p class="pua__line is-off">{% render 'snh-product-icon', name: 'pin' %}<span>Pickup not available for this option right now</span></p>
         {%- endif -%}
         <details class="pua__more">
           <summary>Check other outlets</summary>

@@ -4,7 +4,16 @@
   assign mins = words | divided_by: 220 | at_least: 1
   assign cat = a.tags.first | default: 'Guide' | replace: '-', ' ' | capitalize
 -%}
+{%- liquid
+  assign pk = false
+  if a.image and a.image.aspect_ratio < 1.3
+    assign pk = true
+  endif
+-%}
 <a class="post" href="{{ a.url }}">
-  <span class="post__img">{%- if a.image -%}{{ a.image | image_url: width: 700 | image_tag: width: 700, height: 438, loading: 'lazy', alt: '', sizes: '(max-width: 767px) 100vw, 33vw', widths: '350,500,700' }}{%- endif -%}</span>
+  <span class="post__img{% if pk %} post__img--pack{% endif %}{% unless a.image %} post__img--cover{% endunless %}">
+    {%- if a.image -%}{{ a.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 767px) 78vw, 33vw', widths: '350,500,700' }}
+    {%- else -%}<span class="post__cover" aria-hidden="true"><i class="post__cover-logo"></i><span class="post__cover-t">{{ cat | escape }}</span></span>{%- endif -%}
+  </span>
   <span class="post__t">{{ a.title | escape }}</span><span class="post__m">{{ mins }} min read · {{ cat | escape }}</span>
 </a>

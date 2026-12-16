@@ -92,6 +92,14 @@
       mark(i);
     }
     thumbs.forEach(function (t) { t.addEventListener('click', function () { go(+t.getAttribute('data-sp-thumb')); }); });
+    // Round 13: the thumbnail rail fades at whichever end has more to scroll
+    if (rail) {
+      var fade = function () {
+        rail.classList.toggle('has-more-top', rail.scrollTop > 4);
+        rail.classList.toggle('has-more-end', rail.scrollTop + rail.clientHeight < rail.scrollHeight - 4);
+      };
+      rail.addEventListener('scroll', fade, { passive: true }); window.addEventListener('resize', fade, { passive: true }); fade();
+    }
     if (list) {
       var raf;
       list.addEventListener('scroll', function () {
@@ -234,7 +242,7 @@
         ticking = false;
         // Round 11: also while the main button is still below the first screen, so a buy button is always in view
         var r = main.getBoundingClientRect();
-        var on = (r.bottom < 0 || r.top > window.innerHeight) && !(foot && foot.getBoundingClientRect().top < window.innerHeight);
+        var on = r.bottom < 0 && !(foot && foot.getBoundingClientRect().top < window.innerHeight);
         if (on === last) return;
         last = on;
         sticky.classList.toggle('is-on', on);
