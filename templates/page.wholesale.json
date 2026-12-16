@@ -15,7 +15,7 @@
         "image": "shopify://shop_images/snh_dehiwala.webp",
         "image_mobile": "shopify://shop_images/instore.webp",
         "crumb": "Wholesale",
-        "eyebrow": "SNH wholesale · Sri Lanka",
+        "eyebrow": "",
         "heading": "Wholesale supplements for *gyms*, retailers and coaches",
         "sub": "Authentic sports nutrition at trade prices, straight from the official SiS distributor in Sri Lanka. Bulk whey protein, creatine and more, delivered island-wide from our Colombo stores.",
         "cta_label": "Apply for a wholesale account",
@@ -78,7 +78,7 @@
     "intro": {
       "type": "snh-biz-copy",
       "settings": {
-        "eyebrow": "Trade supply",
+        "eyebrow": "",
         "heading": "Your wholesale *supplement* partner in Sri Lanka",
         "body": "<p>Sports Nutrition Hub supplies gyms, supplement stores, pharmacies, coaches and teams across Sri Lanka with the same authentic products we sell in our own stores. Every tub is sourced directly from the brand or its authorised distributor, so you never have to explain a grey-market label or a missing batch code to your customers.</p><p>Whether you need <strong>bulk whey protein</strong> for a gym shop, <strong>creatine wholesale in Colombo</strong> for a busy counter, or a steady supply of electrolytes and gels for an endurance team, one account covers it. You get a single price list, one point of contact and stock that ships from Colombo to every district.</p>",
         "image": "shopify://shop_images/khizerinsid.webp",
@@ -138,7 +138,7 @@
         "card_5"
       ],
       "settings": {
-        "eyebrow": "Who it's for",
+        "eyebrow": "",
         "heading": "Built for the people who *keep Sri Lanka training*",
         "intro": "<p>Our wholesale accounts are set up around how you actually sell, from a reception shelf to a full retail floor.</p>",
         "columns": "5",
@@ -233,7 +233,7 @@
         "tile_9"
       ],
       "settings": {
-        "eyebrow": "The range",
+        "eyebrow": "",
         "heading": "What you can *stock*",
         "intro": "<p>Choose from the full SNH catalogue. Each category below links to the live range, so you can see every flavour and size before you ask for prices.</p>",
         "style": "white"
@@ -242,7 +242,7 @@
     "lines": {
       "type": "snh-biz-products",
       "settings": {
-        "eyebrow": "Popular with partners",
+        "eyebrow": "",
         "heading": "Bestselling *wholesale* lines",
         "intro": "<p>The products our partners reorder most. Trade pricing is shared with approved accounts, so prices here show on request.</p>",
         "collection": "whey-protein",
@@ -454,7 +454,7 @@
         "step_4"
       ],
       "settings": {
-        "eyebrow": "How it works",
+        "eyebrow": "",
         "heading": "From application to *delivery* in four steps",
         "style": "ink"
       }
@@ -520,7 +520,7 @@
         "card_6"
       ],
       "settings": {
-        "eyebrow": "Partner benefits",
+        "eyebrow": "",
         "heading": "What a wholesale account *gives you*",
         "outro": "<p>Terms depend on your business type and order volume, and we confirm them in writing when your account is approved. Ready to start? <a href=\"#biz-form\">Apply for a wholesale account</a>, or browse <a href=\"/collections/whey-protein\">whey protein</a>, <a href=\"/collections/creatine\">creatine</a> and the <a href=\"/collections/sis\">Science in Sport range</a>.</p>",
         "columns": "3",
@@ -530,7 +530,7 @@
     "why": {
       "type": "snh-biz-copy",
       "settings": {
-        "eyebrow": "Why SNH",
+        "eyebrow": "",
         "heading": "Authentic stock you can *stand behind*",
         "body": "<p>Counterfeit and parallel-imported supplements are a real problem in Sri Lanka. They damage trust in your business the moment a customer spots a wrong label or a suspicious taste. As the <strong>official Science in Sport distributor</strong> and a direct partner of leading protein and creatine brands, SNH gives you a supply chain you can explain to any customer.</p><p>Our three Colombo stores sell these products every day, so we know what moves, which flavours sell out and what athletes ask for next. That knowledge comes with your account: we will tell you what to stock for a gym in Kandy, a pharmacy in Galle or a team in Jaffna, not just send a catalogue.</p><p>Want to see us first? Visit one of our <a href=\"/#stores\">SNH stores</a>, or read about <a href=\"/pages/snh-elite\">SNH Elite</a>, the loyalty club your customers may already belong to.</p>",
         "style": "cream"
@@ -540,7 +540,7 @@
       "type": "snh-biz-form",
       "settings": {
         "kind": "wholesale",
-        "eyebrow": "Wholesale application",
+        "eyebrow": "",
         "heading": "Apply for a *wholesale* account",
         "intro": "<p>Tell us about your business and what you would like to stock. We reply within one working day with next steps and a price list for approved accounts.</p>",
         "point_1": "No obligation and no fee to apply",
@@ -608,7 +608,7 @@
         "question_6"
       ],
       "settings": {
-        "eyebrow": "Wholesale FAQ",
+        "eyebrow": "",
         "heading": "Wholesale *questions*",
         "lead": "Call or WhatsApp [whatsapp] for anything not covered here.",
         "show_cta": true,

@@ -14,7 +14,7 @@
       "settings": {
         "layout": "statement",
         "tone": "cream",
-        "eyebrow": "Join the team",
+        "eyebrow": "",
         "heading": "Build your *career* with SNH",
         "text": "<p>Explore current opportunities at Sports Nutrition Hub and find a role where you can grow, contribute and make an impact.</p>",
         "cta": "See open roles",
@@ -37,7 +37,7 @@
       "type": "snh-contact",
       "settings": {
         "heading": "Do you have any question?",
-        "eyebrow": "Contact Us",
+        "eyebrow": "",
         "lead": "<p>Questions about an order, a product or your plan? Send us a message or WhatsApp the team.</p>"
       }
     },

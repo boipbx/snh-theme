@@ -149,7 +149,7 @@
         "collapsible_text_zEQder"
       ],
       "settings": {
-        "eyebrow": "The details",
+        "eyebrow": "",
         "heading": "Everything *inside*",
         "cream": false
       }
@@ -171,7 +171,7 @@
         "judge_me_reviews_review_widget_qYFmbi"
       ],
       "settings": {
-        "eyebrow": "Reviews",
+        "eyebrow": "",
         "heading": "What customers *say*",
         "anchor": "reviews",
         "cream": true
@@ -182,7 +182,7 @@
       "settings": {
         "intent": "complementary",
         "limit": 4,
-        "eyebrow": "Pairs well with",
+        "eyebrow": "",
         "heading": "Frequently bought *together*",
         "cream": false
       }
@@ -269,7 +269,7 @@
         "blog": "news",
         "fallback_blog": "news",
         "limit": 3,
-        "eyebrow": "Learn more",
+        "eyebrow": "",
         "heading": "Know what you're *taking*",
         "link_label": "All guides",
         "link_url": "/blogs/news"
@@ -353,7 +353,7 @@
       ],
       "name": "SNH FAQ Support",
       "settings": {
-        "eyebrow": "Support desk",
+        "eyebrow": "",
         "heading": "FAQ’s",
         "subheading": "<p>Our customer support is available everyday: 10am–7pm.</p>",
         "cta_label": "Contact for more",
@@ -374,7 +374,7 @@
     "snh_why": {
       "type": "snh-why-us",
       "settings": {
-        "eyebrow": "Why choose us",
+        "eyebrow": "",
         "heading": "The SNH *standard*",
         "lead": "Shop trusted brands backed by our expert guidance, secure checkout, and fast delivery across Sri Lanka."
       },
@@ -457,7 +457,7 @@
     "snh_faq": {
       "type": "snh-faq",
       "settings": {
-        "eyebrow": "Support · every day, 10am–7pm",
+        "eyebrow": "",
         "heading": "Questions, *answered*",
         "lead": "Call or WhatsApp [whatsapp] for anything not covered here.",
         "style": "light"

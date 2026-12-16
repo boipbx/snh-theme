@@ -15,7 +15,7 @@
         "image": "shopify://shop_images/snhnuge.webp",
         "image_mobile": "shopify://shop_images/snh_dehiwala.webp",
         "crumb": "Franchise partner",
-        "eyebrow": "SNH franchise opportunity · Sri Lanka",
+        "eyebrow": "",
         "heading": "Open an SNH store in *your city*",
         "sub": "Since 2020, SNH has grown from a bedroom stockroom into three outlets, 12 brands, 1,600+ five-star Google reviews and one of Sri Lanka's busiest health supplement and vitamin websites, with 60,000+ visits a month. It's all built on one promise: 100% authentic. Now we're looking for partners to take that promise island-wide, with our stock, systems, training and marketing behind you from day one.",
         "cta_label": "Enquire about a franchise",
@@ -79,7 +79,7 @@
     "intro": {
       "type": "snh-biz-copy",
       "settings": {
-        "eyebrow": "Franchise opportunity",
+        "eyebrow": "",
         "heading": "A health supplement & vitamin store franchise built on *trust*",
         "body": "<p>Sports Nutrition Hub gives customers authentic supplements, vitamins, a wide range of products and unmatched service.</p><p>&nbsp;Today SNH runs three stores in Dehiwala, Wattala and Nugegoda, supplies gyms and retailers island-wide, and rewards thousands of customers through SNH Elite. SNH also has a very strong online store catering to customers island-wide.&nbsp;<br/>SNH also has established exclusively and mutual authorization for all the brands It works with, giving customers a source of trust but more importantly giving potential franchisees assurance in longevity and success of the business. &nbsp;</p><p>The <strong>SNH franchise</strong> lets you bring that model to your city. You run the store and know the local community; we bring the brand, the supply chain, the systems and the playbook that already works in our own shops. It is a <strong>franchise opportunity in Sri Lanka</strong> for people who care about fitness & health and want a retail business with a clear plan behind it.</p>",
         "image": "shopify://shop_images/instore.webp",
@@ -151,7 +151,7 @@
       ],
       "settings": {
         "anchor": "",
-        "eyebrow": "Why SNH",
+        "eyebrow": "",
         "heading": "Why partner *with us*",
         "intro": "",
         "outro": "",
@@ -193,7 +193,7 @@
         "photo_3"
       ],
       "settings": {
-        "eyebrow": "Our stores",
+        "eyebrow": "",
         "heading": "Proven stores in *Colombo*",
         "intro": "<p>Every franchise follows the layout, range and service standard of our own stores. Visit one before you apply, or see all <a href=\"/#stores\">SNH store locations</a>.</p>",
         "style": "white"
@@ -243,7 +243,7 @@
       ],
       "settings": {
         "anchor": "",
-        "eyebrow": "Ideal partner",
+        "eyebrow": "",
         "heading": "What we *look for*",
         "intro": "",
         "outro": "",
@@ -313,7 +313,7 @@
       ],
       "settings": {
         "anchor": "",
-        "eyebrow": "What you get",
+        "eyebrow": "",
         "heading": "Everything you need to *open and grow*",
         "intro": "",
         "outro": "",
@@ -368,7 +368,7 @@
         "step_5"
       ],
       "settings": {
-        "eyebrow": "The process",
+        "eyebrow": "",
         "heading": "From enquiry to *opening day*",
         "intro": "",
         "style": "ink"
@@ -378,7 +378,7 @@
       "type": "snh-biz-form",
       "settings": {
         "kind": "franchise",
-        "eyebrow": "Franchise enquiry",
+        "eyebrow": "",
         "heading": "Start your *SNH franchise* enquiry",
         "intro": "<p>Tell us where you would like to open and a little about yourself. Every enquiry is read by the SNH founders.</p>",
         "point_1": "Confidential, no obligation",
@@ -396,7 +396,7 @@
     "invest": {
       "type": "snh-biz-copy",
       "settings": {
-        "eyebrow": "Investment",
+        "eyebrow": "",
         "heading": "Investment *overview*",
         "body": "<p>Investment details shared after the first call. The total depends on the size of the unit, its location and the opening range, so we walk you through a full breakdown once we understand your plans.</p><p>Until then, explore what customers buy most: <a href=\"/collections/whey-protein\">whey protein</a>, <a href=\"/collections/creatine\">creatine</a>, <a href=\"/collections/sis\">Science in Sport</a> and <a href=\"/pages/snh-elite\">SNH Elite</a> rewards. If you run a gym or store and want to stock SNH products rather than open a franchise, see <a href=\"/pages/wholesale-1\">wholesale</a>.</p>",
         "image_alt": "",
@@ -460,7 +460,7 @@
         "question_6"
       ],
       "settings": {
-        "eyebrow": "Franchise FAQ",
+        "eyebrow": "",
         "heading": "Franchise *questions*",
         "lead": "Call or WhatsApp [whatsapp] for anything not covered here.",
         "show_cta": true,

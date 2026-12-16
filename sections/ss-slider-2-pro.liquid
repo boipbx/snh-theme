@@ -597,7 +597,6 @@
           <header class="dk__header">
             {%- if section.settings.eyebrow != blank -%}
               {%- assign clean_eyebrow = section.settings.eyebrow | replace: '💪', '' | replace: '⚡', '' | replace: '🛡️', '' | replace: '🌸', '' | replace: '💎', '' | replace: '🥤', '' | replace: '🧬', '' | replace: '🍃', '' | replace: '🔥', '' | replace: '🌿', '' | replace: '✨', '' | replace: '⭐', '' | replace: '🏋️‍♂️', '' | replace: '🏋️‍♀️', '' | replace: '🥛', '' | replace: '🍫', '' | replace: '🏆', '' | replace: '🎯', '' | replace: '🚀', '' | replace: '💥', '' | replace: '🥇', '' | replace: '💯', '' | replace: '🧠', '' | replace: '💧', '' | strip -%}
-              <span class="dk__eyebrow">{{ clean_eyebrow }}</span>
             {%- endif -%}
             {%- if section.settings.heading != blank -%}
               <{{ title_tag }} id="snh-deck-title-{{ section.id }}" class="dk__title">{{ section.settings.heading }}</{{ title_tag }}>

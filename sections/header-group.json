@@ -64,11 +64,11 @@
             "type_all": "/collections/supplements",
             "brands": "Applied Nutrition, RAW Nutrition, Myprotein, Dymatize, MuscleTech, RYSE",
             "promo_1_image": "shopify://shop_images/ryse_mobile_banner.jpg",
-            "promo_1_eyebrow": "New launch",
+            "promo_1_eyebrow": "",
             "promo_1_label": "The all-new RYSE range",
             "promo_1_link": "/collections/ryse",
             "promo_2_image": "shopify://shop_images/the-sulek-stack_mobike.jpg",
-            "promo_2_eyebrow": "Just landed",
+            "promo_2_eyebrow": "",
             "promo_2_label": "The Sulek Stack by RAW",
             "promo_2_link": "/collections/the-sulek-stack",
             "best_collection": "whey-protein"
@@ -88,11 +88,11 @@
             "type_all": "/collections/vitamins-minerals",
             "brands": "Revive, Vitabiotics, Healthspan Elite, Applied Nutrition, Trace Minerals, Centrum",
             "promo_1_image": "shopify://shop_images/revive_mobile.jpg",
-            "promo_1_eyebrow": "Brand in focus",
+            "promo_1_eyebrow": "",
             "promo_1_label": "Revive daily wellness",
             "promo_1_link": "/collections/revive",
             "promo_2_image": "shopify://shop_images/IMG_4447.jpg",
-            "promo_2_eyebrow": "Daily essentials",
+            "promo_2_eyebrow": "",
             "promo_2_label": "Vitamins & well-being",
             "promo_2_link": "/collections/vitamins-minerals",
             "best_collection": "vitamins-wellness"
@@ -112,11 +112,11 @@
             "type_all": "/collections/sis",
             "brands": "Science in Sport, Applied Nutrition, Surge, EHP Labs, Revive, Myprotein",
             "promo_1_image": "shopify://shop_images/the-sulek-stack_mobike.jpg",
-            "promo_1_eyebrow": "Just landed",
+            "promo_1_eyebrow": "",
             "promo_1_label": "The Sulek Stack by RAW",
             "promo_1_link": "/collections/the-sulek-stack",
             "promo_2_image": "shopify://shop_images/ryse_mobile_banner.jpg",
-            "promo_2_eyebrow": "New launch",
+            "promo_2_eyebrow": "",
             "promo_2_label": "The all-new RYSE range",
             "promo_2_link": "/collections/ryse",
             "best_collection": "energy-and-endurance"
@@ -136,11 +136,11 @@
             "type_all": "/collections/accessories-1",
             "brands": "SNH, Applied Nutrition, RAW Nutrition",
             "promo_1_image": "shopify://shop_images/imgi_29_1f9f6567-6e04-4fd9-8b8d-2cf6428d6199.jpg",
-            "promo_1_eyebrow": "Accessories",
+            "promo_1_eyebrow": "",
             "promo_1_label": "SNH shakers",
             "promo_1_link": "/collections/accessories-1",
             "promo_2_image": "shopify://shop_images/revive_mobile.jpg",
-            "promo_2_eyebrow": "Brand in focus",
+            "promo_2_eyebrow": "",
             "promo_2_label": "Revive daily wellness",
             "promo_2_link": "/collections/revive",
             "best_collection": "accessories"
@@ -360,7 +360,7 @@
           "type": "mobile_promo",
           "settings": {
             "image": "shopify://shop_images/ryse_mobile_banner.jpg",
-            "eyebrow": "New launch",
+            "eyebrow": "",
             "label": "The all-new RYSE range",
             "link": "/collections/ryse"
           }
@@ -369,7 +369,7 @@
           "type": "mobile_promo",
           "settings": {
             "image": "shopify://shop_images/cricket.jpg",
-            "eyebrow": "SNH Elite",
+            "eyebrow": "",
             "label": "Earn [bronze]–[gold] back",
             "link": "/account/register"
           }

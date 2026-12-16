@@ -21,7 +21,6 @@
   <section class="active" aria-labelledby="{{ sid }}-act-h">
     <div class="active__top">
       <div class="active__id">
-        <p class="eyebrow">Active order</p>
         <h2 class="app__h3" id="{{ sid }}-act-h">Order {{ act[0] }} · <span class="active__st">{{ act[16] }}</span></h2>
         <p class="app__muted">Placed {{ act[2] | date: '%d %b' }} · {{ act[10] }} item{% if act[10] != '1' %}s{% endif %} · {{ act[8] | money_without_trailing_zeros }}</p>
       </div>

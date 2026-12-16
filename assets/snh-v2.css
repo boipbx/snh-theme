@@ -2914,3 +2914,9 @@ html body .quote__text { font-size: max(1em, .92em); line-height: 1.45; }
 :is(.snh-text-btn, .sp-btn[data-sp-buynow], .sp-modal .sp-btn--line, .sqb__more, [data-quiz-back], [data-qz-retake], .snh-np__no):focus-visible { outline: 2px solid var(--cta-bg); outline-offset: 2px; }
 
 :is(.snh-text-btn, .sp-btn[data-sp-buynow], .sp-modal .sp-btn--line, .sqb__more, [data-quiz-back], [data-qz-retake], .snh-np__no)[hidden] { display: none !important; }
+
+/* Round 13: no eyebrows. Article cards carry one meta line under the title ("6 min read · Caffeine"). */
+.post__meta { margin: 0; font-size: 13px; line-height: 1.5; color: var(--grey-2); }
+.post__t { margin-top: 8px; }
+.hs__vendor { font-size: 12px; line-height: 1.4; color: var(--grey-2); }
+.sisx__title { margin: 0; font-family: var(--snh-font-display, inherit); font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }

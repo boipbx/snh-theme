@@ -3,7 +3,7 @@
     "why": {
       "type": "snh-why-us",
       "settings": {
-        "eyebrow": "Why choose us",
+        "eyebrow": "",
         "heading": "The SNH *standard*",
         "lead": "QA page for the R19 background video slot (dev only).",
         "bg_video_url": "asset:snh-sis-video.mp4",
@@ -53,7 +53,7 @@
     "why_tile": {
       "type": "snh-why-us",
       "settings": {
-        "eyebrow": "Tile variant",
+        "eyebrow": "",
         "heading": "Video in the *tile*",
         "lead": "",
         "bg_video_url": "asset:snh-sis-video.mp4",
@@ -85,7 +85,7 @@
     "plain": {
       "type": "snh-why-us",
       "settings": {
-        "eyebrow": "No video",
+        "eyebrow": "",
         "heading": "Current *look*",
         "lead": ""
       },

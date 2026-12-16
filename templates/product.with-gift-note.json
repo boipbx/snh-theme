@@ -129,7 +129,7 @@
       "blocks": {},
       "block_order": [],
       "settings": {
-        "eyebrow": "The details",
+        "eyebrow": "",
         "heading": "Everything *inside*",
         "cream": false
       }
@@ -139,7 +139,7 @@
       "settings": {
         "intent": "complementary",
         "limit": 4,
-        "eyebrow": "Pairs well with",
+        "eyebrow": "",
         "heading": "Frequently bought *together*",
         "cream": false
       }
@@ -226,7 +226,7 @@
         "blog": "news",
         "fallback_blog": "news",
         "limit": 3,
-        "eyebrow": "Learn more",
+        "eyebrow": "",
         "heading": "Know what you're *taking*",
         "link_label": "All guides",
         "link_url": "/blogs/news"
@@ -243,7 +243,7 @@
     "snh_why": {
       "type": "snh-why-us",
       "settings": {
-        "eyebrow": "Why choose us",
+        "eyebrow": "",
         "heading": "The SNH *standard*",
         "lead": "Shop trusted brands backed by our expert guidance, secure checkout, and fast delivery across Sri Lanka."
       },
@@ -326,7 +326,7 @@
     "snh_faq": {
       "type": "snh-faq",
       "settings": {
-        "eyebrow": "Support · every day, 10am–7pm",
+        "eyebrow": "",
         "heading": "Questions, *answered*",
         "lead": "Call or WhatsApp [whatsapp] for anything not covered here.",
         "style": "light"

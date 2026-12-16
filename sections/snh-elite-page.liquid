@@ -64,7 +64,6 @@
     </div>
     <div class="v-wrap ep2__hero-in">
       <div class="ep__copy">
-        <p class="eyebrow">{{ s.eyebrow | escape }}</p>
         <h1 class="ep__h" id="ep-h-{{ section.id }}">{{ heading }}</h1>
         <p class="ep__lead">{{ s.lead | escape | replace: '[bronze]', v[0] | replace: '[silver]', v[1] | replace: '[gold]', v[2] | replace: '[welcome]', v[3] }}</p>
         <ul class="ep2__stats" role="list">
@@ -93,7 +92,6 @@
   <section class="v-section" aria-labelledby="ep-how-{{ section.id }}">
     <div class="v-wrap ep__block">
       <div class="ep__bh">
-        <p class="eyebrow">How it works</p>
         <h2 class="ep__h2" id="ep-how-{{ section.id }}">{{ s.how_heading | escape }}</h2>
       </div>
       <ol class="ep2__steps" role="list">
@@ -143,7 +141,6 @@
   <section class="v-section v-section--cream" aria-labelledby="ep-tiers-{{ section.id }}">
     <div class="v-wrap ep__block">
       <div class="ep__bh">
-        <p class="eyebrow">Tiers</p>
         <h2 class="ep__h2" id="ep-tiers-{{ section.id }}">{{ s.tiers_heading | escape }}</h2>
         <p class="ep__sub">Your tier comes from what you spend with us in a year. Higher tier, more points per rupee.</p>
       </div>
@@ -181,7 +178,6 @@
   <section class="v-section" id="ep-calc-{{ section.id }}" aria-labelledby="ep-calc-h-{{ section.id }}">
     <div class="v-wrap ep2__calc">
       <div class="ep__bh">
-        <p class="eyebrow">Work it out</p>
         <h2 class="ep__h2" id="ep-calc-h-{{ section.id }}">What would you <em>earn</em>?</h2>
         <p class="ep__sub">Move the slider to what you spend with us in a normal month.</p>
       </div>
@@ -220,7 +216,6 @@ A 15% reward every birthday
   <section class="v-section v-section--cream" aria-labelledby="ep-perks-{{ section.id }}">
     <div class="v-wrap ep__block">
       <div class="ep__bh">
-        <p class="eyebrow">Perks</p>
         <h2 class="ep__h2" id="ep-perks-{{ section.id }}">What each tier <em>gets</em></h2>
       </div>
       <div class="ep2__perks" data-perks>
@@ -265,7 +260,6 @@ A 15% reward every birthday
     <section class="v-section" aria-labelledby="ep-faq-{{ section.id }}">
       <div class="v-wrap ep__faq">
         <div class="ep__bh">
-          <p class="eyebrow">Good to know</p>
           <h2 class="ep__h2" id="ep-faq-{{ section.id }}">{{ s.faq_heading | escape }}</h2>
         </div>
         <div>

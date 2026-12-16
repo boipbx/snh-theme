@@ -225,7 +225,7 @@
                     {%- if b.settings[pi] != blank or b.settings[pl] != blank -%}
                       <a class="mpromo" href="{{ b.settings[pu] | default: '#' }}">
                         {%- if b.settings[pi] != blank -%}{{ b.settings[pi] | image_url: width: 700 | image_tag: width: 350, height: 438, loading: 'lazy', alt: '', sizes: '260px', widths: '350,520,700' }}{%- endif -%}
-                        <span class="mpromo__body"><span class="eyebrow">{{ b.settings[pe] | escape }}</span><span class="mpromo__label">{{ b.settings[pl] | escape }}</span></span></a>
+                        <span class="mpromo__body"><span class="mpromo__label">{{ b.settings[pl] | escape }}</span></span></a>
                     {%- endif -%}
                   {%- endfor -%}
                 </div>
@@ -335,7 +335,7 @@
             {%- for p in mpromos -%}
               <a class="mpromo" href="{{ p.settings.link | default: '#' }}" {{ p.shopify_attributes }}>
                 {%- if p.settings.image != blank -%}{{ p.settings.image | image_url: width: 500 | image_tag: width: 250, height: 312, loading: 'lazy', alt: '' }}{%- endif -%}
-                <span class="mpromo__body"><span class="eyebrow">{{ p.settings.eyebrow | escape }}</span><span class="mpromo__label">{{ p.settings.label | escape }}</span></span></a>
+                <span class="mpromo__body"><span class="mpromo__label">{{ p.settings.label | escape }}</span></span></a>
             {%- endfor -%}
           </div>
         {%- endif -%}
@@ -368,7 +368,7 @@
                     {%- if b.settings[pi] != blank or b.settings[pl] != blank -%}
                       <a class="mpromo" href="{{ b.settings[pu] | default: '#' }}">
                         {%- if b.settings[pi] != blank -%}{{ b.settings[pi] | image_url: width: 500 | image_tag: width: 250, height: 312, loading: 'lazy', alt: '' }}{%- endif -%}
-                        <span class="mpromo__body"><span class="eyebrow">{{ b.settings[pe] | escape }}</span><span class="mpromo__label">{{ b.settings[pl] | escape }}</span></span></a>
+                        <span class="mpromo__body"><span class="mpromo__label">{{ b.settings[pl] | escape }}</span></span></a>
                     {%- endif -%}
                   {%- endfor -%}
                 </div>

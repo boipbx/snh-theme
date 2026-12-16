@@ -12,7 +12,7 @@
       "type": "snh-stores",
       "settings": {
         "anchor": "stores",
-        "eyebrow": "Visit us",
+        "eyebrow": "",
         "heading": "Three stores, open every *day*",
         "link_label": "All locations",
         "link_url": "/pages/location",
@@ -66,14 +66,14 @@
       "type": "snh-contact",
       "settings": {
         "heading": "Do you have any questions?",
-        "eyebrow": "Contact",
+        "eyebrow": "",
         "lead": "<p>CALL US ON +94 76 486 3359 FOR URGENT ENQUIRIES</p>"
       }
     },
     "snh_grow": {
       "type": "snh-grow",
       "settings": {
-        "eyebrow": "For business",
+        "eyebrow": "",
         "heading": "Grow *with SNH*"
       },
       "blocks": {
@@ -81,7 +81,7 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/khizerinsid.webp",
-            "eyebrow": "Wholesale",
+            "eyebrow": "",
             "title": "Stock SNH in your gym or store",
             "text": "Trade prices on authentic whey, creatine and SiS for gyms, retailers and coaches.",
             "cta": "Apply for wholesale",
@@ -92,7 +92,7 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/snhnuge.webp",
-            "eyebrow": "Franchise",
+            "eyebrow": "",
             "title": "Open an SNH store in your city",
             "text": "A proven supplement store, with supply, training and marketing behind you.",
             "cta": "Explore the franchise",
