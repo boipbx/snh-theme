@@ -1,7 +1,7 @@
 /* ════ Round 14: "The SNH standard", lighter. Same content and numbers. One dark gradient over the video so text is
    crisp on every frame; the orders stat stands alone (no box); the points are a plain list with hairlines, line icons
    with no tinted square, sentence case; about one phone screen tall. Desktop and tablet use the same language. ════ */
-.sbx--video::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(12, 10, 9, .90) 0%, rgba(12, 10, 9, .80) 45%, rgba(12, 10, 9, .92) 100%); }
+.sbx--video::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(12, 10, 9, .5) 0%, rgba(12, 10, 9, .22) 45%, rgba(12, 10, 9, .55) 100%); }
 .sbx .sbx__big, .sbx--video-section .sbx__big { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; justify-content: flex-start; gap: 12px; }
 .sbx .sbx__glow { display: none; }
 .sbx .sbx__num { font-weight: 600; text-shadow: none; }
@@ -37,3 +37,4 @@
   .sbx .sbx__title { font-size: 14px; line-height: 1.25; font-weight: 500; }
   .sbx--video .snh-bgv__ov { opacity: 1; }
 }
+.sbx .sbx__nb { white-space: nowrap; }
