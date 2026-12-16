@@ -730,3 +730,11 @@
   .sp-gal:has(.sp-stage.is-info) .sp-rail { opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sp-gal:not(.sp-gal--single) .sp-rail { transition: none; } }
+
+/* ════ Round 14: the thumbnail rail gets its own lane. It used to float over the right edge of the photo and could sit on a
+   wide pack shot or a nutrition panel. Now the photo area ends before the rail starts, so nothing is ever covered. ════ */
+@media (max-width: 1023.98px) {
+  .sp-gal:not(.sp-gal--single) { padding-right: 60px; background: var(--sp-cream); }
+  .sp-gal:not(.sp-gal--single) .sp-rail { top: 0; bottom: 0; right: 4px; transform: none; max-height: none; justify-content: safe center; }
+  .sp-gal:has(.sp-stage.is-info) .sp-rail { opacity: 1; pointer-events: auto; }
+}
