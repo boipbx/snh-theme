@@ -2926,7 +2926,7 @@ html body .quote__text { font-size: max(1em, .92em); line-height: 1.45; }
    branded ink cover. The title underlines on hover / keyboard focus only. ── */
 .post__img { position: relative; display: block; aspect-ratio: 16 / 10; background: #fff; }
 .post__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: none; transition: transform 300ms cubic-bezier(.23, 1, .32, 1); }
-.post__img--pack img { object-fit: contain; transform: scale(1.18); }
+.post__img--pack img { object-fit: contain; transform: scale(1.18); clip-path: inset(7.6%); }  /* the clip removes the store frame on all four sides, matching what the scale cuts top and bottom */
 .post:hover .post__img img { transform: none; }
 .post:hover .post__img--pack img { transform: scale(1.18); }
 @media (hover: hover) and (pointer: fine) {

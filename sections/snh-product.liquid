@@ -175,7 +175,7 @@
           {%- if fl_url != blank -%}
             {%- assign fl_h = product.vendor | handleize -%}{%- assign fl_col = collections[fl_h] -%}
             {%- assign fl_href = product.vendor | url_for_vendor -%}{%- if fl_col.url != blank -%}{%- assign fl_href = fl_col.url -%}{%- endif -%}
-            <a class="sp-floatbrand" href="{{ fl_href }}" aria-label="Shop all {{ product.vendor | escape }}"><img src="{{ fl_url }}" alt="" loading="lazy" data-no-lift></a>
+            <a class="sp-floatbrand" href="{{ fl_href }}" aria-label="Shop all {{ product.vendor | escape }}"><img src="{{ fl_url }}" alt="" width="96" height="24" loading="lazy" data-no-lift></a>
           {%- endif -%}
           {%- if sp_inf -%}<span class="sp-inf" title="Informed Sport certified"><img src="{{ 'snh-informed-sport-white.png' | asset_url }}" alt="Informed Sport certified" width="112" height="112" loading="eager" data-no-lift></span>{%- endif -%}
           {%- if gal_count > 1 -%}

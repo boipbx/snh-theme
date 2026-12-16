@@ -2,7 +2,7 @@
    One accent (brand orange) on the saving and the "You save" tag. The bundle photo is a transparent cut-out in its
    own square inside the soft row: no box behind it, no blend mode, never over the number or the text. */
 .bx { --bx-accent: var(--snh-accent, #E0521C); --bx-accent-ink: var(--v-accent, #BF4512); --bx-soft: #F5F5F7; --bx-e: var(--snh-m-ease, cubic-bezier(.22, .61, .36, 1)); --bx-big: 76px; }
-section.v2.v-section.bx.bx { background: var(--bx-bg, #F5F5F7); }
+section.v2.v-section.bx.bx { display: block; padding: var(--section) 0; border: 0; border-radius: 0; background: var(--bx-bg, #F5F5F7); }  /* resets the product-page ".bx" box (snh-v2.css), which shares the class name */
 .bx .bx__row { min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(86%, 340px); gap: 12px; margin-inline: calc(var(--gutter, 20px) * -1); padding: 2px var(--gutter, 20px) 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter, 20px); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .bx .bx__row::-webkit-scrollbar { display: none; }
 .bx .bx__card { position: relative; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 18px; padding: 20px; border-radius: var(--snh-radius-card); background: #fff; color: var(--snh-ink); text-decoration: none; transition: transform 240ms var(--bx-e); -webkit-tap-highlight-color: transparent; }
