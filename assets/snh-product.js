@@ -74,7 +74,9 @@
       if (count) count.textContent = (i + 1) + ' / ' + slides.length;
       // 14 Nov: info images (nutrition panels etc.) get the whole frame: the counter and brand badge step aside
       var stg = root.querySelector('.sp-stage'), sl = slides[i];
-      if (stg && sl) stg.classList.toggle('is-info', sl.classList.contains('sp-slide--info'));
+      // Round 14: a panel-shaped image (clearly wider or taller than square, e.g. a nutrition table) counts as info too
+      var im = sl && !sl.classList.contains('sp-slide--clean') ? sl.querySelector('img') : null, ar = im && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1;
+      if (stg && sl) stg.classList.toggle('is-info', sl.classList.contains('sp-slide--info') || ar > 1.25 || ar < 0.8);
       if (stg && sl) stg.classList.toggle('is-dark', !!sl.__dark);
       slides.forEach(function (x, k) { if (k === i) x.setAttribute('data-active', ''); else x.removeAttribute('data-active'); });
       var t = thumbs[i];

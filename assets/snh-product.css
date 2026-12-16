@@ -738,3 +738,5 @@
   .sp-gal:not(.sp-gal--single) .sp-rail { top: 0; bottom: 0; right: 4px; transform: none; max-height: none; justify-content: safe center; }
   .sp-gal:has(.sp-stage.is-info) .sp-rail { opacity: 1; pointer-events: auto; }
 }
+/* Round 14: on an info image nothing sits on the panel: the Informed Sport mark steps aside with the counter and brand badge */
+.sp-stage.is-info .sp-inf, .sp-gal:has(.sp-stage.is-info) .sp-inf { opacity: 0; pointer-events: none; transition: opacity 160ms ease-out; }
