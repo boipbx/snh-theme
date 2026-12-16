@@ -303,3 +303,29 @@ entrance 800 ms, stagger 60 ms, rise 12 px, blur 4 px. Only transform, opacity a
   comparison is fair; the absolute scores are lower than a real phone would show.
 - A score of 85+ is not reachable from theme files alone: most of the blocking time comes from app scripts
   (reviews, loyalty, chat, analytics) that the rules say not to touch. Reported honestly rather than gamed.
+
+## R13.7 Found while testing, fixed on the preview branch
+- Cart drawer showed "Sign in to earn NaN points" and "Rs 0 away from free delivery". Cause: the cart config JSON
+  had a trailing comma whenever the last bestseller pick was sold out, so the whole config failed to parse. This is
+  on the LIVE theme today as well. Fixed in `snippets/snh-cart-cfg.liquid` on the preview branch only (the live
+  theme is not touched until "publish theme").
+- `.bx` is also the class of the product-page bundle box, whose rule gave the home Bundle & save section a 16 px
+  inset, a border and almost no top padding. Reset on the section.
+
+## R13.8 Independent review (an agent that had not seen the work, scoring from real-preview screenshots)
+Acted on: gallery showing a slice of the previous photo at 768 and 1440 (a CSS smooth-scroll I had added made the
+script's jump to the variant photo animate; removed), tabs cut at the phone edge (three tabs now share the row with
+two-line labels under 480 px), "Supplements" label not centred, saving tag too quiet (now 13 px bold), deal rows
+not lining up on the card without a saving, thin products looking smaller than tubs (six cut-outs rebalanced),
+"Check other outlets" tap height (44 px), thumbnail outline colour now the same accent on phone and desktop,
+hero photo focus raised on tabs 2 and 3 so hands and hair stay in frame.
+Not acted on, with reason:
+- "Lighter rectangles behind cut-outs": checked the files; there is no haze. Those products are white tubs.
+- Greyscale hero photos: the three photos were supplied in black and white and are used as supplied.
+- Empty "Rated by real customers" block: the reviews app did not load in the headless browser; same on live.
+- Footer dashes, uppercase "SNH standard" card titles: Khizer's sections, outside this brief.
+- The rail overlapping the edge of wide pack shots: inherent to an overlay; on text images the rail hides.
+
+## R13.9 Limits
+- WebKit: home sections were captured at 390, 768 and 1440. The product page in WebKit was stopped twice by
+  Shopify's "verify you are human" check. It was not bypassed and not retried further.
