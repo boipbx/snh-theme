@@ -88,8 +88,10 @@
   "page": {% if page %}true{% else %}false{% endif %},
   "picksProducts": [
     {%- if gh == '' or customer == nil -%}
+      {%- assign first_p = true -%}
       {%- for p in picks_products -%}{%- unless p.available -%}{%- continue -%}{%- endunless -%}{%- assign v = p.selected_or_first_available_variant -%}
-        {"id": {{ p.id }}, "vid": {{ v.id }}, "title": {{ p.title | json }}, "vendor": {{ p.vendor | json }}, "price": {{ v.price }}, "image": {{ p.featured_image | image_url: width: 200 | json }}, "url": {{ p.url | json }}, "multi": {% if p.variants.size > 1 %}true{% else %}false{% endif %}}{%- unless forloop.last -%},{%- endunless -%}
+        {%- unless first_p -%},{%- endunless -%}{%- assign first_p = false -%}
+        {"id": {{ p.id }}, "vid": {{ v.id }}, "title": {{ p.title | json }}, "vendor": {{ p.vendor | json }}, "price": {{ v.price }}, "image": {{ p.featured_image | image_url: width: 200 | json }}, "url": {{ p.url | json }}, "multi": {% if p.variants.size > 1 %}true{% else %}false{% endif %}}
       {%- endfor -%}
     {%- endif -%}
   ],
