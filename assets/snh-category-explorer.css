@@ -118,3 +118,15 @@
   .ce .ce-tabs .ce-tab { min-width: 0; min-height: 48px; padding: 4px 6px; font-size: 13px; line-height: 1.2; white-space: normal; text-wrap: balance; }
   .ce .ce-cut { width: 70%; }
 }
+
+/* Round 14: one action per tile. The photo tile has no button: the whole tile is the link and carries the same round
+   arrow as every other tile, bottom-left, with the title and line sitting just above it. */
+.ce .ce-hero .ce-text { bottom: calc(var(--ce-pad) + 36px + 12px); }
+.ce .ce-hero--photo .ce-go { background: #fff; color: var(--snh-ink); }
+.ce .ce-hero--photo .ce-go::before { display: none; }
+@media (min-width: 1000px) {
+  .ce .ce-hero .ce-text { bottom: calc(28px + 40px + 14px); }
+  .ce .ce-hero .ce-go { left: 28px; bottom: 28px; }
+}
+.ce .head { margin-bottom: 20px; }
+@media (min-width: 900px) { .ce .head { margin-bottom: 28px; } }

@@ -768,7 +768,7 @@
       "settings": {
         "eyebrow": "",
         "heading": "Everything you need, *sorted*",
-        "link_label": "Shop all products",
+        "link_label": "",
         "link_url": "/collections/everything",
         "link_style": "link",
         "products_word": "products",
@@ -782,7 +782,7 @@
           "type": "benefit",
           "settings": {
             "icon": "star",
-            "title": "1600+ 5 STAR REVIEWS",
+            "title": "1600+ 5-star reviews",
             "text": "Sri Lanka’s highest and best reviewed Google Store! \nUnmatched service & product quality. \nSecuring Sri Lanka’s No.1 Health Supplement & Vitamin Brand"
           }
         },
@@ -806,7 +806,7 @@
           "type": "benefit",
           "settings": {
             "icon": "shield",
-            "title": "100% AUTHENTIC",
+            "title": "100% authentic",
             "text": "All products imported directly from the brands!"
           }
         },
@@ -814,7 +814,7 @@
           "type": "benefit",
           "settings": {
             "icon": "card",
-            "title": "FAIR PRICING",
+            "title": "Fair pricing",
             "text": "Transparent prices with frequent bundles and member only deals."
           }
         },
@@ -822,7 +822,7 @@
           "type": "benefit",
           "settings": {
             "icon": "badge",
-            "title": "RANGE OF PAYMENTS",
+            "title": "Range of payments",
             "text": "SSL checkout with cards, bank transfer, cash on delivery & KOKO"
           }
         },
@@ -830,7 +830,7 @@
           "type": "benefit",
           "settings": {
             "icon": "truck",
-            "title": "FAST ISLAND-WIDE DELIVERY",
+            "title": "Fast island-wide delivery",
             "text": "Safely delivering your parcels on the same day within Colombo and within 2-3 working days for out of Colombo orders!"
           }
         },
@@ -838,7 +838,7 @@
           "type": "benefit",
           "settings": {
             "icon": "bolt",
-            "title": "LOYALTY POINTS",
+            "title": "Loyalty points",
             "text": "[bronze]–[gold] back on every order as an SNH Elite member."
           }
         }
@@ -1186,7 +1186,7 @@
         "trust_2_title": "Official distributor",
         "trust_2_text": "Sourced direct by SNH in Sri Lanka",
         "strip_title": "Bestselling SiS",
-        "strip_link_label": "Shop all Science in Sport",
+        "strip_link_label": "",
         "strip_link": "/collections/sis",
         "products": [
           "sis-go-hydro-tablets",

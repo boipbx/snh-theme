@@ -8,7 +8,8 @@
   <{{ htag }} class="v-h1" id="{{ id }}">{% render 'snh-v2-heading', text: s.heading %}</{{ htag }}>
   {%- if s.lead != blank -%}<p class="lead">{{ s.lead | escape }}</p>{%- endif -%}
 </div>
-{%- if s.link_label != blank -%}
+{%- comment -%} Round 14: nolink = the section already has its own action (one action per thing) {%- endcomment -%}
+{%- if s.link_label != blank and nolink != true -%}
   {%- if s.link_style == 'button' -%}<a class="v-btn v-btn--ink" href="{{ s.link_url | default: '#' }}"><span>{{ s.link_label | escape }}</span></a>
   {%- else -%}<a class="v-link" href="{{ s.link_url | default: '#' }}">{{ s.link_label | escape }}</a>{%- endif -%}
 {%- endif -%}

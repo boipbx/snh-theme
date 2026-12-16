@@ -5,6 +5,7 @@
 {%- assign benefits = section.blocks | where: 'type', 'benefit' -%}
 {%- assign st = section.settings -%}
 {%- capture bgv -%}{%- render 'snh-bg-video', video: st.bg_video, url: st.bg_video_url, poster: st.bg_poster, overlay: st.bg_overlay, class: 'sbx__bgv' -%}{%- endcapture -%}
+{{ 'snh-standard.css' | asset_url | stylesheet_tag }}
 <section class="v2 v-section v-section--dark sbx{% if bgv != blank %} sbx--video sbx--video-{{ st.bg_area | default: 'section' }}{% endif %}" aria-labelledby="{{ hid }}" data-sbx>
   {%- if bgv != blank and st.bg_area != 'tile' -%}{{ bgv }}{%- endif -%}
   <div class="v-wrap">
@@ -54,12 +55,13 @@
         io.disconnect();
         sec.classList.add('is-in');
         if (!n || !target || reduce) return;
-        var t0 = null, d = 1800;
-        n.textContent = '0';
+        // Round 14: a subtle count-up (the last fifth of the number, 900 ms), not a run from zero
+        var t0 = null, d = 900, from = Math.round(target * 0.8);
+        n.textContent = from.toLocaleString('en-US');
         requestAnimationFrame(function step(t) {
           t0 = t0 || t;
           var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
-          n.textContent = Math.round(target * e).toLocaleString('en-US');
+          n.textContent = Math.round(from + (target - from) * e).toLocaleString('en-US');
           if (k < 1) requestAnimationFrame(step);
         });
       }, { threshold: 0.25 }).observe(sec);

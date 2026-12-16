@@ -17,7 +17,7 @@
 {%- assign cut_handles = section.settings.cutouts | remove: ' ' | split: ',' -%}
 <section class="v2 v-section bx" id="bx-{{ section.id }}" aria-labelledby="{{ hid }}" style="--bx-bg: {{ section.settings.bg | default: '#F5F5F7' }};">
   <div class="v-wrap">
-    {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+    {%- render 'snh-v2-head', s: section.settings, id: hid, nolink: true -%}
     <div class="bx__row">
       {%- for b in section.blocks -%}
         {%- liquid
@@ -93,6 +93,13 @@
           <span class="bx__cta">{{ b.settings.cta | escape }}{% render 'snh-v2-icon', name: 'arrow' %}</span>
         </a>
       {%- endfor -%}
+      {%- comment -%} Round 14: the header link is gone; on the swipe rail one small end card keeps the full list reachable {%- endcomment -%}
+      {%- if section.settings.link_label != blank -%}
+        <a class="bx__end" href="{{ section.settings.link_url | default: routes.collections_url }}">
+          <span class="bx__end-go" aria-hidden="true">{% render 'snh-v2-icon', name: 'arrow' %}</span>
+          <span class="bx__end-t">{{ section.settings.link_label | escape }}</span>
+        </a>
+      {%- endif -%}
     </div>
   </div>
 </section>
@@ -150,7 +157,7 @@
   -%}
   <section class="v2 v-section bxs" aria-labelledby="{{ hid }}">
     <div class="v-wrap">
-      {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+      {%- render 'snh-v2-head', s: section.settings, id: hid, nolink: true -%}
       {%- if top != blank -%}
         {%- assign ts = top.compare_at_price | minus: top.price -%}
         <a class="bxs__hero" href="{{ top.url }}">
@@ -202,7 +209,7 @@
 {%- elsif layout == 'rail' -%}
   <section class="v2 v-section bxr" aria-labelledby="{{ hid }}">
     <div class="v-wrap">
-      {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+      {%- render 'snh-v2-head', s: section.settings, id: hid, nolink: true -%}
       <div class="bxr__tabs">
         {%- for b in section.blocks -%}
           <input type="radio" class="bxr__radio" name="bxr-{{ section.id }}" id="bxr-{{ section.id }}-{{ forloop.index }}" {% if forloop.first %}checked{% endif %}>
@@ -238,7 +245,7 @@
 {%- elsif layout == 'poster' -%}
   <section class="v2 v-section bxp" aria-labelledby="{{ hid }}">
     <div class="v-wrap">
-      {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+      {%- render 'snh-v2-head', s: section.settings, id: hid, nolink: true -%}
       <div class="bxp__row">
         {%- for b in section.blocks -%}
           {%- liquid
