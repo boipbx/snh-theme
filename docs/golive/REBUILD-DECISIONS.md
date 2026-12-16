@@ -237,3 +237,69 @@ entrance 800 ms, stagger 60 ms, rise 12 px, blur 4 px. Only transform, opacity a
 ## R6. Checks
 - A local liquidjs render is used only as a smoke test for broken markup. It is not judged and not shown.
   Design judging and every screenshot wait for the real preview (?preview_theme_id=...), per the brief.
+
+# Round 13 (full redo on the real preview, theme 191750832382)
+
+## R13.1 Skills
+- `npx ui-skills` was not run: the safety rules allow skill files only, no installs or bundled scripts. The
+  SKILL.md files were fetched one by one from the URLs in the ui-skills registry and read as guidance. Same for
+  aitmpl.com: the claude-code-templates repo was cloned (skills folder only) and the files read; nothing executed.
+- Loaded: ui-skills-root, impeccable, frontend-design, better-ui, improve-ui, improve-animations (+ its audit
+  reference), interaction-design, frontend-ui-engineering, fixing-motion-performance, fixing-accessibility,
+  performance, the design.md example; from aitmpl: core-web-vitals, mobile-design, accessibility,
+  shopify-development, ui-ux-pro-max, frontend-design, web-performance-optimization.
+- The three reference prompts named in the brief (N07 dashboard, Axion Studio, Maya Lind bento) are not in this
+  thread: the whole transcript was searched and they do not appear. The quality bar used instead is the brief
+  itself, the skills above and Khizer's live sections. Flagged at the top of the report.
+
+## R13.2 Eyebrows
+- Removed at the source (snh-v2-head and every section, snippet and block that printed one) and blanked in every
+  template and section-group JSON (163 values in 30 files).
+- Kept, because they are content and not a label over a heading: the product vendor on product cards, field
+  labels on the Elite card ("Member", "Points"), badges and chips. Shop-the-look vendor and the store-slider strip
+  title keep their text under new class names.
+- `sections/ss-header-4.liquid` still contains two eyebrow class names. It is one of Khizer's older headers, is
+  not used by any template or section group, and was left untouched so his original stays intact.
+- Blog cards, guide cards and collection guide tiles: the category moved from above the title into the meta line
+  under it ("6 min read · Caffeine"). Blog index cards: date and read time moved under the title.
+- Collection hero count ("33 products") now sits after the title in sentence case.
+
+## R13.3 Shop by category
+- Hero tile: one lifestyle photo per tab from the three attachments, saved as 1200 and 640 px webp with srcset.
+  Image 2 was described as two women; it shows a man and a woman celebrating. Used as given for Vitamins & Wellness.
+- Focus points set per photo so the subject stays in frame at every width (48% 42%, 50% 24%, 50% 22%).
+- Tile titles 600 at 15 to 17 px, hero title 24 to 32 px at 600: the same weight as page headings.
+- Six tile photos swapped for clean single pack shots from the same collections (real store photos), because the
+  collection images were styled shots or multi-packs that could not sit at one size on one baseline.
+- All 22 cut-outs regenerated on one canvas: same optical area, baseline, right and bottom inset, shadow.
+- Active tab: dark pill; the orange outline was a focus style of mine firing on click. Now keyboard only.
+
+## R13.4 Bundle & save
+- Back on Khizer's light card layout. Kept on top: clean cut-outs on the card colour (no blend modes), number and
+  "%" as one no-wrap unit, image in its own cell so it cannot overlap, one deal-row height, aligned buttons, a
+  subtle count-up (starts at 60 % of the value, 600 ms, once).
+- Third card shows "Rs 3,999" at the same size and colour as the percentages, with "Packs from" as its lead line.
+- The BUNDLE tag is not drawn: the section title already says bundle and the tag was one of the things colliding
+  with the image.
+
+## R13.5 Product page
+- Thumbnails: vertical rail over the right edge of the photo on phones and tablets (as it was before 14 Nov, then
+  on the left). It scrolls inside itself with a fade at whichever end has more, 44 px thumbs, ink outline on the
+  active one. The progress bar under the photo is hidden on phones (the rail and the "3 / 12" counter already say
+  there is more). Counter, brand logo and the Informed Sport mark moved to the left side so nothing sits under
+  the rail. Known trade-off: on wide pack shots the rail overlaps the edge of the photo, as an overlay does.
+- Sticky add-to-basket bar: now appears only after the main button has scrolled out of view, as the brief says.
+  Before, it also showed on load while the button was still below the fold and covered the stock row.
+- Stock, rating and points are three chips. "up to" in the points chip is hidden under 480 px so the row never
+  wraps.
+- Pickup: "Pickup at Nugegoda · ready in 24 hours" with a pin icon. "usually" is dropped from the pickup time so
+  it fits one line at 360; the outlet list still shows per-outlet status.
+- Elite strip: logo, "Up to 10% back in points" ("in points" hidden under 480 px), white pill CTA.
+- Guide cards: one 16:10 cover. Landscape featured images fill it. The store's square framed pack shots are shown
+  whole on white. An article with no image gets an ink cover with the SNH mark and the category.
+
+## R13.6 Speed
+- Lighthouse in this container is noisy and slow (shared CPU). Live and preview are measured back to back so the
+  comparison is fair; the absolute scores are lower than a real phone would show.
+- A score of 85+ is not reachable from theme files alone: most of the blocking time comes from app scripts
+  (reviews, loyalty, chat, analytics) that the rules say not to touch. Reported honestly rather than gamed.
