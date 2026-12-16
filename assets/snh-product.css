@@ -761,7 +761,7 @@
   box-shadow: 0 0 0 1px rgba(14, 14, 14, .06), 0 2px 8px rgba(14, 14, 14, .1); scroll-snap-align: none; transition: box-shadow 160ms cubic-bezier(.23, 1, .32, 1); }
 .sp .sp-gal:not(.sp-gal--single) .sp-rail .sp-thumb[aria-selected="true"] { border: 0; box-shadow: 0 0 0 1.5px #0E0E0E, 0 2px 8px rgba(14, 14, 14, .1); }
 @media (hover: hover) and (pointer: fine) { .sp .sp-gal:not(.sp-gal--single) .sp-rail .sp-thumb:not([aria-selected="true"]):hover { box-shadow: 0 0 0 1px rgba(14, 14, 14, .28), 0 2px 8px rgba(14, 14, 14, .1); } }
-.sp .sp-gal:not(.sp-gal--single) .sp-slide > img { left: var(--sp-rail-w); width: calc(100% - var(--sp-rail-w) - var(--pad)) !important; }
+.sp .sp-gal:not(.sp-gal--single) .sp-slides .sp-slide > img { left: var(--sp-rail-w) !important; width: calc(100% - var(--sp-rail-w) - var(--pad)) !important; }
 .sp .sp-gal .sp-floatbrand, .sp .sp-gal:not(.sp-gal--single) .sp-floatbrand, .sp .sp-stage.is-info .sp-floatbrand, .sp .sp-stage.is-dark .sp-floatbrand { position: absolute; top: 100%; bottom: auto; left: var(--sp-gutter); right: auto; margin-top: 12px; opacity: 1; pointer-events: auto; }
 .sp .sp-gal .sp-inf, .sp .sp-gal:not(.sp-gal--single) .sp-inf { top: 12px; right: 12px; left: auto; width: 30px; height: 30px; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
 .sp .sp-gal .sp-inf img { filter: invert(1); }

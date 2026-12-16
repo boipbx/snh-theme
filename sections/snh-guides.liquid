@@ -8,8 +8,7 @@
       {%- assign shown = 0 -%}
       {%- for a in b.articles -%}
         {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
-        {%- if a.image == blank -%}{%- continue -%}{%- endif -%}
-        <a class="post" href="{{ a.url }}"><div class="post__img{% if a.image.aspect_ratio < 1.3 %} post__img--pack{% endif %}">{{ a.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 899px) 78vw, 33vw', widths: '400,600,800' }}</div>
+        <a class="post" href="{{ a.url }}"><div class="post__img">{%- render 'snh-article-cover', a: a, sizes: '(max-width: 899px) 78vw, 33vw' -%}</div>
           {%- liquid
             assign words = a.content | strip_html | split: ' ' | size
             assign mins = words | divided_by: 220 | at_least: 1

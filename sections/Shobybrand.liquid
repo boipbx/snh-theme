@@ -187,7 +187,7 @@
                 {%- if printed == false and hit -%}
                   <a class="sbb-note" href="{{ a.url }}" data-sbb-note>
                     <span class="sbb-note__media">
-                      {%- if a.image -%}<img src="{{ a.image | image_url: width: 560 }}" alt="{{ a.title | escape }}" loading="lazy">{%- endif -%}
+                      {%- render 'snh-article-cover', a: a, sizes: '280px' -%}
                     </span>
                     <span class="sbb-note__body">
                       <span class="sbb-note__label">Journal &middot; {{ b_name }}</span>

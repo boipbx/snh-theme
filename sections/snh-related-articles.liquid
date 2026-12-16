@@ -85,7 +85,7 @@
       {%- for a in fb.articles limit: 12 -%}
         {%- if shown >= limit -%}{%- break -%}{%- endif -%}
         {%- assign key = ',' | append: a.id | append: ',' -%}
-        {%- if picked contains key or a.image == blank -%}{%- continue -%}{%- endif -%}
+        {%- if picked contains key -%}{%- continue -%}{%- endif -%}
         {%- render 'snh-v2-post', a: a -%}
         {%- assign picked = picked | append: a.id | append: ',' -%}
         {%- assign shown = shown | plus: 1 -%}

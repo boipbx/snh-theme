@@ -11,7 +11,7 @@
 <article class="art-tile" style="--om: {{ ord[0] }}; --ot: {{ ord[1] }}; --od: {{ ord[2] }}">
   <a class="art-tile__in" href="{{ article.url }}">
     <span class="art-tile__img">
-      {%- if article.image -%}{{ article.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '360,500,700', sizes: '(max-width: 999px) 50vw, 25vw', alt: article.image.alt | default: '' }}{%- else -%}{{ 'image' | placeholder_svg_tag: 'art-tile__ph' }}{%- endif -%}
+      {%- render 'snh-article-cover', a: article, sizes: '(max-width: 999px) 50vw, 25vw' -%}
     </span>
     <span class="art-tile__b">
       <span class="art-tile__t">{{ article.title | escape }}</span>

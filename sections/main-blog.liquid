@@ -629,14 +629,8 @@
             <article class="snh-article{% if is_featured %} snh-article--featured{% endif %}" style="--snh-card-index: {{ forloop.index0 }};">
               <a href="{{ article.url }}" class="snh-article-link" aria-label="{{ article.title | escape }}">
                 <div class="snh-article-media">
-                  {%- if article.image != blank -%}
-                    {%- assign image_alt = article.image.alt | default: article.title | escape -%}
-                    {{ article.image | image_url: width: 1500 | image_tag: widths: '375, 550, 750, 900, 1100, 1300, 1500', sizes: image_sizes, class: 'snh-article-image', loading: loading_attr, fetchpriority: fetch_priority, alt: image_alt }}
-                  {%- else -%}
-                    <div class="snh-placeholder">
-                      <span>SNH</span>
-                    </div>
-                  {%- endif -%}
+                  {%- comment -%} Round 15: real cover photo or branded fallback, never a pack shot {%- endcomment -%}
+                  {%- render 'snh-article-cover', a: article, sizes: image_sizes, cls: 'snh-article-image', loading: loading_attr, fp: fetch_priority -%}
 
                   {%- if section.settings.show_category and article.tags.size > 0 -%}
                     <span class="snh-article-category">{{ article.tags.first }}</span>

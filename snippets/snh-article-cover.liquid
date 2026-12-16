@@ -1,0 +1,31 @@
+{%- comment -%}
+  Round 15: the cover image for an article card. Product pack shots are never used as covers.
+  1. an article whose own featured image is a proper landscape photo (not a square pack shot) keeps it;
+  2. otherwise the mapped lifestyle photo from assets (snh-cover-<article handle>-800.webp / -1400.webp, 16:10, sources and
+     photographers in docs/golive/round15/blog-covers.md on the docs branch), with its focal point;
+  3. otherwise a clean branded cover (logo + category).
+  a: article · sizes: img sizes · cls: extra img classes · loading: lazy|eager · fp: fetchpriority
+  The map below is generated: "|handle=focal point|".
+{%- endcomment -%}
+{%- liquid
+  assign cov_map = '|the-fake-supplement-epidemic-in-sri-lanka-and-how-we-built-a-safe-haven=61% 50%|the-ultimate-sports-nutrition-guide-for-sri-lankan-athletes-2026=50% 50%|the-colombo-fitness-blueprint-balancing-diet-work-traffic-and-gains=58% 43%|top-gyms-in-dehiwala-wattala-nugegoda-where-to-train-and-how-to-fuel=50% 48%|busting-the-potassium-myth-why-sodium-and-magnesium-are-the-real-kings-of-cramp-prevention=50% 50%|energy-gels-explained-when-to-take-them=52% 57%|sis-go-hydro-tablets-guide=50% 50%|sis-go-isotonic-vs-beta-fuel=55% 48%|whey-protein-concentrate-vs-isolate-sri-lanka=50% 24%|evening-pre-workout-caffeine-vs-stimulant-free=50% 50%|omega-3-fish-oil-buying-guide-sri-lanka=50% 50%|l-theanine-benefits-sleep-focus-when-to-take=75% 50%|match-day-nutrition-guide-best-supplements-for-rugby-amp-cricket-in-sri-lanka=55% 48%|how-to-hit-your-protein-goals-on-a-sri-lankan-diet=50% 50%|hypotonic-vs-isotonic-vs-water-the-real-science-of-tropical-sweat=50% 37%|preventing-muscle-breakdown-mid-match-the-role-of-eaas-and-citrulline-in-endurance=44% 35%|a-beginner-s-guide-to-sustaining-performance-in-local-tournaments=60% 50%|what-is-magnesium-glycinate=55% 52%|magnesium-glycinate-for-sleep-stress-recovery=55% 50%|pickleball-electrolytes-hydration=65% 50%|energy-gels-cricket-rugby-padel-pickleball=45% 50%|how-to-take-creatine-monohydrate-every-day=55% 50%|mass-gainer-vs-whey-protein-sri-lanka=45% 55%|collagen-vs-whey-protein-sri-lanka=45% 37%|tudca-liver-health-explained-sri-lanka=50% 45%|revive-glucose-supplement-without-diabetes=55% 50%|the-hidden-health-dangers-what-actually-happens-when-you-take-fake-supplements=50% 50%|does-creatine-make-you-fat-the-truth-about-creatine-in-sri-lanka=40% 52%|the-executive-athlete-defeating-the-3-pm-office-slump-in-colombo=50% 43%|the-sri-lankan-hardgainer-s-guide-how-to-build-muscle-when-you-can-t-gain-weight=65% 50%|the-endurance-carb-blueprint-sustaining-peak-power-over-multi-hour-tournaments=50% 43%|the-tournament-turnaround-how-to-recover-tonight-and-win-again-tomorrow=55% 48%|electrolytes-explained-when-water-isnt-enough=45% 48%|do-you-need-magnesium-glycinate=55% 43%|energy-gels-badminton-squash-rowing=55% 50%|protein-bars-vs-protein-shakes-sri-lanka=55% 50%|clear-whey-vs-regular-whey=50% 50%|can-you-take-creatine-and-whey-protein-together=55% 49%|astragin-vs-bioperine-benefits-absorption=50% 58%|the-padel-explosion-high-velocity-endurance-in-the-colombo-heat=35% 57%|the-sponsored-event-survival-guide-fueling-for-the-island-s-biggest-sports-stage=50% 48%|school-athlete-nutrition-sri-lanka-parents-guide=65% 50%|how-to-read-protein-powder-label-sri-lanka=50% 50%|stop-guessing-how-to-verify-your-supplements-using-batch-codes-in-sri-lanka=50% 50%|the-sri-lankan-woman-s-guide-to-fat-loss-why-protein-wont-make-you-bulky=65% 32%|choose-sports-nutrition-store-sri-lanka=50% 50%|padel-electrolytes-hydration=50% 43%|'
+  assign cov_key = '|' | append: a.handle | append: '='
+  assign cov_n = ''
+  assign cov_focus = '50% 50%'
+  if cov_map contains cov_key
+    assign cov_n = a.handle
+    assign cov_focus = cov_map | split: cov_key | last | split: '|' | first
+  endif
+  assign cov_load = loading | default: 'lazy'
+  assign cov_sizes = sizes | default: '(max-width: 767px) 80vw, 33vw'
+  assign cov_cat = a.tags.first | default: 'Guide' | replace: '-', ' ' | capitalize
+-%}
+{%- if a.image and a.image.aspect_ratio >= 1.3 -%}
+  {{- a.image | image_url: width: 1400 | image_tag: class: 'snhcov', loading: cov_load, alt: '', sizes: cov_sizes, widths: '400,800,1400' -}}
+{%- elsif cov_n != '' -%}
+  {%- assign cov_s = 'snh-cover-' | append: cov_n | append: '-800.webp' | asset_url -%}
+  {%- assign cov_l = 'snh-cover-' | append: cov_n | append: '-1400.webp' | asset_url -%}
+  <img class="snhcov{% if cls != blank %} {{ cls }}{% endif %}" src="{{ cov_s }}" srcset="{{ cov_s }} 800w, {{ cov_l }} 1400w" sizes="{{ cov_sizes }}" width="1400" height="875" loading="{{ cov_load }}"{% if fp != blank %} fetchpriority="{{ fp }}"{% endif %} alt="" style="object-position: {{ cov_focus }}" data-no-lift>
+{%- else -%}
+  <span class="snhcov-fb" aria-hidden="true"><i class="snhcov-fb__logo"></i><span class="snhcov-fb__t">{{ cov_cat | escape }}</span></span>
+{%- endif -%}

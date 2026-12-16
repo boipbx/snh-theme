@@ -49,9 +49,7 @@ Supported variables
     {%- assign article = item -%}
 
     <a href="{{ article.url }}" data-instant class="predictive-search-result group">
-      {%- if article.image -%}
-        {{- article.image | image_url: width: article.image.width | image_tag: sizes: '96px', widths: '96,192' -}}
-      {%- endif -%}
+      {%- render 'snh-article-cover', a: article, sizes: '96px' -%}
 
       <div class="v-stack justify-items-start gap-2 sm:gap-3">
         {%- if section.settings.show_article_category and article.tags.size > 0 -%}
