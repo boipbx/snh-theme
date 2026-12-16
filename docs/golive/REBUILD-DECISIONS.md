@@ -341,3 +341,18 @@ Target 85+ not met. TBT swings by 600 ms run to run on this machine (home live r
 sessions), so the home TBT gap is inside the noise. CLS target met (0; 0.005 to 0.03 in a scripted full-page scroll,
 0.05 on the product page only where the reviews app injects its widget).
 Screenshots and clips: docs/golive/round13/.
+
+## Round 14: final polish (16 Dec)
+
+Theme branch `feat/live-sync-15dec`, commits 190816a, 598183f, a5c3bac, b465c96, 1a40d77. Nothing published, live theme untouched.
+
+- **R14.1 One action per section.** `snh-v2-head` takes `nolink: true`; a section never shows a header link and a button for the same job.
+  Removed: (1) "Shop all products" link under the Shop by category heading; (2) the white "Shop all" button on the photo hero tile, replaced by the same round arrow as the other tiles, bottom-left, whole tile is the link; (3) "All bundles" link under the Bundle & save intro; (4) "Shop all Science in Sport" link in the SiS strip, because the slide above it already has "Shop Science in Sport" to the same collection (/collections/sis).
+  Kept, because they are the only action for their job: All brands, Shop all RYSE, bestsellers Shop all, All articles, All locations, Elite join/sign in, hero buttons, FAQ WhatsApp, TikTok follow.
+  All labels and links stay in the section settings, so each can be switched back on in the theme editor.
+- **R14.2 Bundle & save.** Card button is an outlined pill, not a full-width black slab; the whole card is still the link. Phone/tablet rail ends with a small "All bundles" card (to /collections/bundle-offers). On desktop the three cards fill the row and there is no end card: the brief asked for it on the mobile rail only.
+- **R14.3 Spacing.** Heading-to-content gap in both sections reduced to 20px (28-32px on desktop) now the links are gone.
+- **R14.4 The SNH standard.** Titles changed to sentence case in `templates/index.json` exactly as given in the brief; numbers and claims unchanged. Styling moved to a new `assets/snh-standard.css` (keeps `snh-v2.css` under the size check). Gradient overlay over the film; worst-case text contrast computed at about 12:1 (white), 7:1 (muted and orange text). Stat has no box; count-up runs the last fifth of the number in 0.9 s. Points are a two-column list with hairlines, line icons, no tinted squares, equal 60px rows. Section is 413px tall at 360-430 (was 480 at 390). Hyphenated words never break at the hyphen. Desktop and tablet: same language, three columns with Khizer's descriptions. The section is also used on product pages, where it gets the same styling.
+- **R14.5 Product gallery rail.** On phones and tablets the thumbnail rail has its own lane beside the photo instead of floating over it, so it cannot cover a pack shot or panel. On info and panel-shaped images (wider than 1.25:1 or taller than 0.8:1) the counter, brand badge and Informed Sport mark step aside.
+- **R14.6 Live vs branch.** Compared home, product, collection, cart, blog and brand pages on live and preview (section order, headings, text, links, images). Section order identical on every page; header, footer, announcement bar and popups identical. Every difference found is one of our intended changes. Nothing newer on live needed bringing in.
+- **R14.7 Not done / not seen.** WebKit product page: Shopify's browser check appeared on the single slow attempt; stopped, not retried. Needs a look on a real iPhone.
