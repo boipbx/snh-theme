@@ -410,9 +410,8 @@
             "image": "shopify://shop_images/clean-cb-39080537358590.webp",
             "image_2": "shopify://shop_images/clean-cb-39053633323262.webp",
             "image_3": "shopify://shop_images/clean-cb-38992849010942.webp",
-            "cutout": "snh-cut-ce-supplements-2.webp",
-            "cutout_2": "snh-cut-ce-supplements-1.webp",
-            "cutout_3": "snh-cut-ce-supplements-3.webp"
+            "photo": "snh-ce-photo-supplements",
+            "photo_focus": "48% 42%"
           }
         },
         "t_whey": {
@@ -523,9 +522,9 @@
               "sis-advanced-multivitamin",
               "revive-magnesium-glycinate"
             ],
-            "cutout": "snh-cut-ce-vitamins-and-wellness-2.webp",
-            "cutout_2": "snh-cut-ce-vitamins-and-wellness-1.webp",
-            "cutout_3": "snh-cut-ce-vitamins-and-wellness-3.webp"
+            "photo": "snh-ce-photo-vitamins",
+            "photo_focus": "50% 24%",
+            "text": "Daily health, from multivitamins to sleep"
           }
         },
         "t_multi": {
@@ -636,9 +635,8 @@
             "image": "shopify://shop_images/clean-cb-39096886755582.webp",
             "image_2": "shopify://shop_images/clean-cb-38996597309694.webp",
             "image_3": "shopify://shop_images/clean-cb-39191530799358.webp",
-            "cutout": "snh-cut-ce-sports-and-performance-2.webp",
-            "cutout_2": "snh-cut-ce-sports-and-performance-1.webp",
-            "cutout_3": "snh-cut-ce-sports-and-performance-3.webp"
+            "photo": "snh-ce-photo-sports",
+            "photo_focus": "50% 22%"
           }
         },
         "t_muscle": {
@@ -1258,7 +1256,6 @@
         "count_word": "bundles",
         "you_save": "You save",
         "bg": "#F5F5F7",
-        "badge_label": "Bundle",
         "cutouts": "3-month-daily, her-wellness, longevity-premium, 3-month-magnesium, executive-stack, creatine-starter, bar-box-12, revive-strength, endurance-trial-pack, race-day-pack-1-0, race-day-pack-2-0"
       }
     },

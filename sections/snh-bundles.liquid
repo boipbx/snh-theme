@@ -8,11 +8,11 @@
 {%- assign layout = section.settings.layout | default: "cards" -%}
 {%- if layout == "cards" -%}
 {%- comment -%}
-  Savings cards. The big % (brand orange, counts up once) is the hero; under it the collection name and one quiet
-  line, then the best-value bundle as one stack: name, price, struck price, "You save" pill. The bundle photo is a
-  transparent cut-out from theme assets (snh-cut-bx-<product handle>.webp) for the handles listed in the
-  "Cut-outs" setting; it sits straight on the card and overlaps its top-right edge. Other bundles fall back to the
-  product photo, which is white like the card.
+  Savings cards: Khizer's layout (label, big saving, collection name, count, then the best-value bundle in a
+  soft row, then the button). Round 13 fixes on top: the % is locked to the number as one unit, the bundle photo
+  is a transparent cut-out from theme assets (snh-cut-bx-<product handle>.webp, handles listed in "Cut-outs")
+  in its own square beside the text, so it never overlaps anything; the third card shows its lowest price at
+  the same weight as the other two; equal heights with aligned price rows and buttons; a short count-up, once.
 {%- endcomment -%}
 {%- assign cut_handles = section.settings.cutouts | remove: ' ' | split: ',' -%}
 <section class="v2 v-section bx" id="bx-{{ section.id }}" aria-labelledby="{{ hid }}" style="--bx-bg: {{ section.settings.bg | default: '#F5F5F7' }};">
@@ -58,39 +58,39 @@
           assign title = b.settings.title | default: c.title
         -%}
         <a class="bx__card" href="{{ link }}" style="--bx-k: {{ forloop.index0 }};" {{ b.shopify_attributes }}>
-          {%- if hero != blank -%}
-            <span class="bx__media" aria-hidden="true">
-              {%- if cut_handles contains hero.handle -%}
-                <img class="bx__cut" src="{{ 'snh-cut-bx-' | append: hero.handle | append: '.webp' | asset_url }}" alt="" width="720" height="720" loading="lazy" decoding="async">
-                {%- if section.settings.badge_label != blank -%}<span class="bx__badge">{{ section.settings.badge_label | escape }}</span>{%- endif -%}
-              {%- elsif hero.featured_image -%}
-                {{ hero.featured_image | image_url: width: 480 | image_tag: class: 'bx__cut bx__cut--photo', loading: 'lazy', alt: '', sizes: '(max-width: 899px) 150px, 210px', widths: '160,240,320,480' }}
-              {%- endif -%}
-            </span>
-          {%- endif -%}
           <span class="bx__top">
             {%- if best_pct > 0 -%}
-              <span class="bx__big" aria-label="{{ b.settings.save_label | escape }} {{ best_pct }}%"><span class="bx__num" data-bx-count="{{ best_pct }}" style="min-width: {{ best_pct | append: '' | size }}ch;" aria-hidden="true">{{ best_pct }}</span><span class="bx__pct" aria-hidden="true">%</span></span>
-            {%- else -%}
-              <span class="bx__big bx__big--price">{{ min_price | money_without_trailing_zeros }}</span>
+              <span class="bx__lead">{{ b.settings.save_label | escape }}</span>
+              <span class="bx__big" aria-label="{{ best_pct }}%"><span class="bx__num" data-bx-count="{{ best_pct }}" aria-hidden="true">{{ best_pct }}</span><span class="bx__pct" aria-hidden="true">%</span></span>
+            {%- elsif min_price > 0 -%}
+              {%- assign cur = min_price | money_without_trailing_zeros | strip_html | split: ' ' | first -%}
+              {%- assign amt = min_price | money_without_trailing_zeros | strip_html | remove_first: cur | strip -%}
+              <span class="bx__lead">{{ b.settings.from_label | escape }}</span>
+              <span class="bx__big bx__big--price" aria-label="{{ min_price | money_without_trailing_zeros | strip_html }}">{%- if amt != blank -%}<span class="bx__cur" aria-hidden="true">{{ cur }}</span><span class="bx__num" aria-hidden="true">{{ amt }}</span>{%- else -%}<span class="bx__num" aria-hidden="true">{{ cur }}</span>{%- endif -%}</span>
             {%- endif -%}
             <span class="bx__title">{{ title | escape }}</span>
-            <span class="bx__quiet">
-              {%- if best_pct > 0 -%}{{ b.settings.save_label | escape }} {{ best_pct }}%{%- else -%}{{ b.settings.from_label | escape }} {{ min_price | money_without_trailing_zeros }}{%- endif -%}
-              &nbsp;·&nbsp;{{ c.products_count }} {{ section.settings.count_word | escape }}{% if b.settings.note != blank %}&nbsp;·&nbsp;{{ b.settings.note | escape }}{% endif -%}
-            </span>
+            <span class="bx__meta">{{ c.products_count }} {{ section.settings.count_word | escape }}{% if b.settings.note != blank %}&nbsp;·&nbsp;{{ b.settings.note | escape }}{% endif %}</span>
           </span>
           {%- if hero != blank -%}
             <span class="bx__deal">
-              <span class="bx__name">{{ hero.title | escape }}</span>
-              <span class="bx__price">{{ hero.price | money_without_trailing_zeros }}{%- if hero.compare_at_price > hero.price -%}<s>{{ hero.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}</span>
-              {%- if hero.compare_at_price > hero.price -%}
-                {%- assign hs = hero.compare_at_price | minus: hero.price -%}
-                <span class="bx__tag">{{ section.settings.you_save | escape }} {{ hs | money_without_trailing_zeros }}</span>
-              {%- endif -%}
+              <span class="bx__img">
+                {%- if cut_handles contains hero.handle -%}
+                  <img src="{{ 'snh-cut-bx-' | append: hero.handle | append: '.webp' | asset_url }}" alt="" width="720" height="720" loading="lazy" decoding="async">
+                {%- elsif hero.featured_image -%}
+                  {{ hero.featured_image | image_url: width: 320 | image_tag: class: 'bx__photo', loading: 'lazy', alt: '', sizes: '112px', widths: '160,240,320' }}
+                {%- endif -%}
+              </span>
+              <span class="bx__info">
+                <span class="bx__name">{{ hero.title | escape }}</span>
+                <span class="bx__price">{{ hero.price | money_without_trailing_zeros }}{%- if hero.compare_at_price > hero.price -%}<s>{{ hero.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}</span>
+                {%- if hero.compare_at_price > hero.price -%}
+                  {%- assign hs = hero.compare_at_price | minus: hero.price -%}
+                  <span class="bx__tag">{{ section.settings.you_save | escape }} {{ hs | money_without_trailing_zeros }}</span>
+                {%- endif -%}
+              </span>
             </span>
           {%- endif -%}
-          <span class="bx__cta"><span class="bx__roll"><span>{{ b.settings.cta | escape }}</span><span aria-hidden="true">{{ b.settings.cta | escape }}</span></span>{% render 'snh-v2-icon', name: 'arrow' %}</span>
+          <span class="bx__cta">{{ b.settings.cta | escape }}{% render 'snh-v2-icon', name: 'arrow' %}</span>
         </a>
       {%- endfor -%}
     </div>
@@ -104,14 +104,14 @@
     var row = el.querySelector('.bx__row');
     if (!row || row.getBoundingClientRect().top < window.innerHeight * 0.85) return;
     var nums = Array.prototype.slice.call(el.querySelectorAll('[data-bx-count]'));
-    nums.forEach(function (n) { n.textContent = '0'; });
+    nums.forEach(function (n) { n.textContent = Math.round((+n.getAttribute('data-bx-count') || 0) * 0.6); });
     el.classList.add('bx--wait');
     function count(n, delay) {
-      var to = +n.getAttribute('data-bx-count') || 0, t0 = null, dur = 1100;
+      var to = +n.getAttribute('data-bx-count') || 0, t0 = null, dur = 600;
       function step(t) {
         if (t0 === null) t0 = t + delay;
         var x = Math.min(1, Math.max(0, (t - t0) / dur)), e = 1 - Math.pow(1 - x, 3);
-        n.textContent = Math.round(to * e);
+        n.textContent = Math.round(to * (0.6 + 0.4 * e));
         if (x < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
@@ -121,7 +121,7 @@
       io.disconnect();
       el.classList.add('is-in'); el.classList.remove('bx--wait');
       nums.forEach(function (n, i) { count(n, 150 + i * 60); });
-      setTimeout(function () { el.classList.remove('is-in'); }, 1500);
+      setTimeout(function () { el.classList.remove('is-in'); }, 900);
     }, { rootMargin: '0px 0px -12% 0px' });
     io.observe(row);
   })();
@@ -312,7 +312,6 @@
     { "type": "select", "id": "link_style", "label": "Link style", "options": [{ "value": "link", "label": "Underlined link" }, { "value": "button", "label": "Ink button" }], "default": "link" },
     { "type": "text", "id": "count_word", "label": "Word after bundle count", "default": "bundles" },
     { "type": "text", "id": "you_save", "label": "Saving label", "default": "You save" },
-    { "type": "text", "id": "badge_label", "label": "Badge on the bundle photo", "default": "Bundle" },
     { "type": "textarea", "id": "cutouts", "label": "Cut-outs (product handles)", "info": "Comma-separated handles of bundles that have a transparent cut-out in theme assets, named snh-cut-bx-HANDLE.webp. Other bundles show their product photo." },
     { "type": "header", "content": "Deal spotlight layout" },
     { "type": "text", "id": "spot_label", "label": "Spotlight label", "default": "Best deal right now" },

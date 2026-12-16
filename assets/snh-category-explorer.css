@@ -1,112 +1,110 @@
 /* SNH "Shop by category" (sections/snh-category-explorer.liquid)
-   Cut-outs sit straight on the tile colour: no blend mode, no mask, no box behind them.
-   Motion tokens come from snh-design-system.css (--snh-m-*). Only transform, opacity and filter are animated. */
-.ce { --ce-e: var(--snh-m-ease, cubic-bezier(.22, .61, .36, 1)); --ce-h: var(--snh-m-hover, 280ms); --ce-pad: 16px; }
+   Round 13: quieter. One lifestyle photo fills each tab's feature tile; small tiles carry one cut-out each, all
+   on the same 600px canvas (same size, baseline, inset and shadow), never cropped by the tile.
+   No blend mode, no mask, no box behind products. Only transform and opacity are animated. */
+.ce { --ce-e: var(--snh-m-ease, cubic-bezier(.22, .61, .36, 1)); --ce-h: var(--snh-m-hover, 240ms); --ce-pad: 16px; --ce-gap: 12px; }
 
 /* ---- tabs: one dark pill slides between equal-width tabs ---- */
-.ce .ce-tabsw { margin: 0 calc(var(--gutter, 20px) * -1) 20px; padding: 2px var(--gutter, 20px); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ce .ce-tabsw { margin: 0 calc(var(--gutter, 20px) * -1) 16px; padding: 3px var(--gutter, 20px); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .ce .ce-tabsw::-webkit-scrollbar { display: none; }
 .ce .ce-tabs { position: relative; display: inline-grid; grid-template-columns: repeat(var(--ce-n, 3), 1fr); width: max-content; vertical-align: top; padding: 4px; border-radius: var(--snh-radius-pill); background: #F1EEE9; }
-.ce .ce-pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--ce-n, 3)); border-radius: var(--snh-radius-pill); background: var(--snh-ink); transform: translateX(calc(var(--ce-i, 0) * 100%)); transition: transform var(--snh-m-tab, 420ms) var(--ce-e); will-change: transform; }
-.ce .ce-tab { position: relative; z-index: 1; min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--snh-radius-pill); background: none; color: var(--snh-ink); font-family: var(--snh-font-body); font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ce .ce-tab[aria-selected="true"] { color: #fff; }
-.ce .ce-tab:focus-visible { outline: 2px solid var(--snh-accent); outline-offset: 2px; }
+.ce .ce-pill { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--ce-n, 3)); border-radius: var(--snh-radius-pill); background: var(--snh-ink); transform: translateX(calc(var(--ce-i, 0) * 100%)); transition: transform 300ms cubic-bezier(.77, 0, .175, 1); }
+.ce .ce-tabs .ce-tab { position: relative; z-index: 1; min-height: 44px; margin: 0; padding: 0 18px; border: 0; border-radius: var(--snh-radius-pill); background: none; box-shadow: none; outline: 0; color: var(--snh-ink); font-family: var(--snh-font-body); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 200ms ease; }
+.ce .ce-tabs .ce-tab[aria-selected="true"] { color: #fff; }
+.ce .ce-tabs .ce-tab:focus { outline: 0; box-shadow: none; }
+.ce .ce-tabs .ce-tab:focus-visible { outline: 2px solid var(--snh-ink); outline-offset: 3px; }
 
-/* ---- panels: stacked in one cell, cross-fade with an 8px rise ---- */
+/* ---- panels: stacked in one cell, cross-fade in place ---- */
 .ce .ce-panels { display: grid; }
 .ce .ce-panel { grid-area: 1 / 1; min-width: 0; }
-.ce.ce--js .ce-panel { opacity: 0; transform: translateY(8px); visibility: hidden; pointer-events: none; transition: opacity 180ms var(--ce-e), transform 180ms var(--ce-e), visibility 0s linear 180ms; }
-.ce.ce--js .ce-panel.is-active { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity var(--snh-m-tab, 420ms) var(--ce-e) 90ms, transform var(--snh-m-tab, 420ms) var(--ce-e) 90ms, visibility 0s; }
+.ce.ce--js .ce-panel { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 160ms ease, visibility 0s linear 160ms; }
+.ce.ce--js .ce-panel.is-active { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 260ms var(--ce-e) 80ms, visibility 0s; }
 
-/* ---- grid: feature tile, then a two-row swipe rail (phones, tablets) ---- */
-.ce .ce-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.ce .ce-rail { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, 196px); grid-auto-columns: calc((100% - 12px) / 2.12); gap: 12px; margin-inline: calc(var(--gutter, 20px) * -1); padding: 2px var(--gutter, 20px) 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter, 20px); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+/* ---- grid: feature tile, then one swipe rail (phones, tablets) ---- */
+.ce .ce-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ce-gap); }
+.ce .ce-rail { display: grid; grid-auto-flow: column; grid-template-rows: 176px; grid-auto-columns: calc((100% - var(--ce-gap) * 2) / 2.25); gap: var(--ce-gap); margin-inline: calc(var(--gutter, 20px) * -1); padding: 0 var(--gutter, 20px) 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter, 20px); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .ce .ce-rail::-webkit-scrollbar { display: none; }
 .ce .ce-rail .ce-tile { scroll-snap-align: start; }
 
 /* ---- tiles ---- */
-.ce .ce-tile { position: relative; isolation: isolate; display: block; min-width: 0; border-radius: var(--snh-radius-card); color: var(--snh-ink); text-decoration: none; transition: transform var(--ce-h) var(--ce-e); -webkit-tap-highlight-color: transparent; }
-.ce .ce-tile::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; box-shadow: 0 22px 40px -20px rgba(14, 14, 14, .34), 0 6px 14px -8px rgba(14, 14, 14, .16); opacity: 0; transition: opacity var(--ce-h) var(--ce-e); pointer-events: none; }
-.ce .ce-tile:focus-visible { outline: 2px solid var(--snh-accent); outline-offset: 3px; }
+.ce .ce-tile { position: relative; isolation: isolate; display: block; min-width: 0; margin: 0; border-radius: var(--snh-radius-card); color: var(--snh-ink); text-decoration: none; transition: transform var(--ce-h) var(--ce-e); -webkit-tap-highlight-color: transparent; }
+.ce .ce-tile::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; box-shadow: 0 18px 32px -18px rgba(14, 14, 14, .28), 0 4px 10px -6px rgba(14, 14, 14, .12); opacity: 0; transition: opacity var(--ce-h) ease; pointer-events: none; }
+.ce .ce-tile:focus-visible { outline: 2px solid var(--snh-ink); outline-offset: 3px; }
 .ce .ce-bg { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--ce-tint, var(--snh-soft)); }
-.ce .ce-hero { height: 300px; }
-.ce .ce-text { position: absolute; z-index: 2; top: var(--ce-pad); left: var(--ce-pad); right: var(--ce-pad); display: flex; flex-direction: column; gap: 4px; }
-.ce .ce-title { font-family: var(--snh-font-display); font-weight: 800; font-size: 17px; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
-.ce .ce-sub { font-family: var(--snh-font-body); font-size: var(--snh-fs-small, 13px); line-height: 1.35; color: rgba(14, 14, 14, .62); }
-.ce .ce-hero .ce-title { font-size: 32px; line-height: 1; letter-spacing: -0.035em; }
-.ce .ce-hero .ce-sub { font-size: 15px; max-width: 26ch; }
+.ce .ce-text { position: absolute; z-index: 2; top: var(--ce-pad); left: var(--ce-pad); right: var(--ce-pad); display: flex; flex-direction: column; gap: 2px; }
+.ce .ce-title { font-family: var(--snh-font-display); font-weight: 600; font-size: 15px; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+.ce .ce-sub { font-family: var(--snh-font-body); font-size: 13px; line-height: 1.4; color: rgba(14, 14, 14, .6); }
 
-/* cut-out: 600x600 canvas, product baked bottom-right with its contact shadow. Bleeds past the right edge. */
-.ce .ce-cut { position: absolute; right: -4%; bottom: 6px; width: 76%; height: auto; aspect-ratio: 1; max-width: none; object-fit: contain; object-position: right bottom; transform-origin: 80% 100%; transition: transform var(--ce-h) var(--ce-e); pointer-events: none; }
-.ce .ce-icon { position: absolute; right: var(--ce-pad); bottom: var(--ce-pad); width: 56px; height: 56px; color: #fff; opacity: .85; transition: transform var(--ce-h) var(--ce-e); }
+/* cut-out: every file is the same 600px canvas with the product at the bottom right, so one rule places them all */
+.ce .ce-cut { position: absolute; right: 8px; bottom: 6px; width: 62%; height: auto; aspect-ratio: 1; max-width: none; object-fit: contain; object-position: right bottom; transform-origin: 70% 100%; transition: transform var(--ce-h) var(--ce-e); pointer-events: none; }
+.ce .ce-icon { position: absolute; right: var(--ce-pad); bottom: var(--ce-pad); width: 48px; height: 48px; color: #fff; opacity: .85; }
 .ce .ce-icon svg { width: 100%; height: 100%; }
 
-/* feature tile: three cut-outs as one overlapping group, the middle one forward and larger */
-.ce .ce-group { position: absolute; left: 0; right: 0; bottom: 10px; height: 50%; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
-.ce .ce-g { position: relative; z-index: 1; flex: 0 1 auto; width: auto; height: 80%; max-width: 34%; object-fit: contain; object-position: center bottom; margin-inline: -4%; transform-origin: 50% 100%; transition: transform var(--ce-h) var(--ce-e); }
-.ce .ce-g--c { z-index: 2; height: 100%; max-width: 42%; }
-
-/* arrow circle: turns orange by fading an orange layer in, the arrow turns -45deg */
-.ce .ce-go { position: absolute; z-index: 2; left: var(--ce-pad); bottom: var(--ce-pad); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--snh-ink); color: #fff; overflow: hidden; }
-.ce .ce-go::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--snh-accent); opacity: 0; transition: opacity var(--ce-h) var(--ce-e); }
-.ce .ce-go svg, .ce .ce-cta svg { position: relative; width: 18px; height: 18px; transition: transform var(--ce-h) var(--ce-e); }
+/* arrow circle */
+.ce .ce-go { position: absolute; z-index: 2; left: var(--ce-pad); bottom: var(--ce-pad); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--snh-ink); color: #fff; overflow: hidden; }
+.ce .ce-go::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--snh-accent); opacity: 0; transition: opacity var(--ce-h) ease; }
+.ce .ce-go svg, .ce .ce-cta svg { position: relative; width: 16px; height: 16px; transition: transform var(--ce-h) var(--ce-e); }
 .ce .ce-tile--dark .ce-bg { background: var(--snh-ink); }
 .ce .ce-tile--dark { color: #fff; }
 .ce .ce-tile--dark .ce-sub { color: rgba(255, 255, 255, .7); }
-.ce .ce-tile--dark .ce-go::before { opacity: 1; }
+.ce .ce-tile--dark .ce-go { background: #fff; color: var(--snh-ink); }
+.ce .ce-tile--dark .ce-go::before { display: none; }
 
-/* feature button: label rolls up on hover, arrow turns */
-.ce .ce-cta { align-self: flex-start; margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--snh-radius-button); background: var(--snh-ink); color: #fff; font-family: var(--snh-font-body); font-weight: 600; font-size: 15px; line-height: 20px; }
+/* ---- feature tile: the photo fills it, text sits bottom left on a soft shade ---- */
+.ce .ce-hero { height: auto; aspect-ratio: 7 / 6; }
+.ce .ce-photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform 600ms var(--ce-e); }
+.ce .ce-hero--photo .ce-bg { background: #1a1a1a; }
+.ce .ce-hero--photo .ce-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .44) 28%, rgba(0, 0, 0, 0) 62%), linear-gradient(to right, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, 0) 55%); pointer-events: none; }
+.ce .ce-hero .ce-text { top: auto; bottom: var(--ce-pad); gap: 4px; }
+.ce .ce-hero .ce-title { font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; }
+.ce .ce-hero .ce-sub { font-size: 14px; max-width: 34ch; }
+.ce .ce-hero--photo, .ce .ce-hero--photo .ce-sub { color: #fff; }
+.ce .ce-hero--photo .ce-sub { color: rgba(255, 255, 255, .86); }
+.ce .ce-cta { align-self: flex-start; margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: var(--snh-radius-button); background: var(--snh-ink); color: #fff; font-family: var(--snh-font-body); font-weight: 600; font-size: 14px; line-height: 20px; }
+.ce .ce-hero--photo .ce-cta { background: #fff; color: var(--snh-ink); }
 .ce .ce-roll { display: block; height: 20px; overflow: hidden; }
-.ce .ce-roll > span { display: block; height: 20px; transition: transform 300ms var(--ce-e); }
+.ce .ce-roll > span { display: block; height: 20px; transition: transform 260ms var(--ce-e); }
 
 @media (hover: hover) and (pointer: fine) {
-  .ce .ce-tile:hover { transform: translateY(-3px); }
+  .ce .ce-tile:hover { transform: translateY(-2px); }
   .ce .ce-tile:hover::after { opacity: 1; }
-  .ce .ce-tile:hover .ce-cut { transform: translateY(-4px) scale(1.05); }
-  .ce .ce-tile:hover .ce-icon { transform: translateY(-4px) scale(1.05); }
+  .ce .ce-tile:hover .ce-cut { transform: scale(1.04); }
   .ce .ce-tile:hover .ce-go::before { opacity: 1; }
   .ce .ce-tile:hover .ce-go svg, .ce .ce-hero:hover .ce-cta svg { transform: rotate(-45deg); }
-  .ce .ce-tile--dark:hover .ce-go svg { transform: rotate(-45deg); }
-  .ce .ce-hero:hover .ce-g--c { transform: translateY(-4px) scale(1.05); }
-  .ce .ce-hero:hover .ce-g--l { transform: translate(-4px, -2px) scale(1.02); }
-  .ce .ce-hero:hover .ce-g--r { transform: translate(4px, -2px) scale(1.02); }
+  .ce .ce-hero:hover .ce-photo { transform: scale(1.03); }
   .ce .ce-hero:hover .ce-roll > span { transform: translateY(-100%); }
 }
-.ce .ce-tile:active { transform: scale(.985); }
+.ce .ce-tile:active { transform: scale(.985); transition-duration: 120ms; }
 
-/* ---- entrance on scroll, once (classes set by the section script) ---- */
-.ce.ce--wait .ce-panel.is-active .ce-tile { opacity: 0; transform: translateY(var(--snh-m-rise, 12px)); filter: blur(var(--snh-m-blur, 4px)); }
-.ce.is-in .ce-panel.is-active .ce-tile { animation: ce-rise var(--snh-m-enter, 800ms) var(--ce-e) both; animation-delay: calc(var(--ce-k, 0) * var(--snh-m-stagger, 60ms)); }
-@keyframes ce-rise { from { opacity: 0; transform: translateY(var(--snh-m-rise, 12px)); filter: blur(var(--snh-m-blur, 4px)); } to { opacity: 1; transform: none; filter: blur(0); } }
+/* ---- entrance on scroll, once (classes set by the section script): opacity and a small rise only ---- */
+.ce.ce--wait .ce-panel.is-active .ce-tile { opacity: 0; transform: translateY(8px); }
+.ce.is-in .ce-panel.is-active .ce-tile { animation: ce-rise 420ms var(--ce-e) both; animation-delay: calc(var(--ce-k, 0) * 40ms); }
+@keyframes ce-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-@media screen and (min-width: 700px) and (max-width: 999px) {
-  .ce .ce-hero { height: 280px; }
-  .ce .ce-hero .ce-title { font-size: 40px; }
-  .ce .ce-group { left: 44%; right: 2%; height: 78%; bottom: 14px; }
-  .ce .ce-rail { grid-auto-columns: calc((100% - 36px) / 3.2); grid-template-rows: repeat(2, 216px); }
-  .ce .ce-cut { width: 70%; }
+@media screen and (min-width: 600px) and (max-width: 999px) {
+  .ce .ce-hero { aspect-ratio: 16 / 9; }
+  .ce .ce-hero .ce-title { font-size: 28px; }
+  .ce .ce-rail { grid-auto-columns: calc((100% - var(--ce-gap) * 3) / 3.3); grid-template-rows: 196px; }
 }
 @media screen and (min-width: 1000px) {
-  .ce { --ce-pad: 24px; }
-  .ce .ce-tabsw { margin: 0 0 28px; padding: 2px; overflow: visible; }
-  .ce .ce-tab { padding: 0 24px; }
-  .ce .ce-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 248px; gap: 16px; }
+  .ce { --ce-pad: 20px; --ce-gap: 16px; }
+  .ce .ce-tabsw { margin: 0 0 24px; padding: 3px; overflow: visible; }
+  .ce .ce-tabs .ce-tab { padding: 0 22px; font-size: 15px; }
+  .ce .ce-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 232px; }
   .ce .ce-rail { display: contents; }
-  .ce .ce-hero { grid-column: span 2; grid-row: span 2; height: auto; }
-  .ce .ce-title { font-size: 21px; }
-  .ce .ce-hero .ce-text { top: 32px; left: 32px; right: 32px; gap: 8px; }
-  .ce .ce-hero .ce-title { font-size: clamp(38px, 3.6vw, 52px); }
+  .ce .ce-hero { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  .ce .ce-title { font-size: 17px; }
+  .ce .ce-sub { font-size: 14px; }
+  .ce .ce-hero .ce-text { left: 28px; right: 28px; bottom: 28px; gap: 6px; }
+  .ce .ce-hero .ce-title { font-size: 32px; }
   .ce .ce-hero .ce-sub { font-size: 16px; }
-  .ce .ce-cta { margin-top: 16px; min-height: 48px; padding: 0 22px; }
-  .ce .ce-group { height: 56%; bottom: 18px; }
-  .ce .ce-cut { width: 68%; right: -3%; bottom: 8px; }
-  .ce .ce-go { width: 44px; height: 44px; }
-  .ce .ce-icon { width: 76px; height: 76px; }
+  .ce .ce-cta { margin-top: 14px; min-height: 46px; padding: 0 20px; font-size: 15px; }
+  .ce .ce-cut { width: 60%; right: 12px; bottom: 10px; }
+  .ce .ce-go { width: 40px; height: 40px; }
+  .ce .ce-icon { width: 60px; height: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ce .ce-pill, .ce .ce-tile, .ce .ce-tile::after, .ce .ce-cut, .ce .ce-g, .ce .ce-icon, .ce .ce-go::before, .ce .ce-go svg, .ce .ce-cta svg, .ce .ce-roll > span { transition: none; }
-  .ce.ce--js .ce-panel, .ce.ce--js .ce-panel.is-active { transition: none; transform: none; }
-  .ce.ce--wait .ce-panel.is-active .ce-tile, .ce.is-in .ce-panel.is-active .ce-tile { opacity: 1; transform: none; filter: none; animation: none; }
-  .ce .ce-tile:hover, .ce .ce-tile:active, .ce .ce-tile:hover .ce-cut, .ce .ce-hero:hover .ce-g, .ce .ce-tile:hover .ce-go svg, .ce .ce-hero:hover .ce-roll > span { transform: none; }
+  .ce .ce-pill, .ce .ce-tile, .ce .ce-tile::after, .ce .ce-cut, .ce .ce-photo, .ce .ce-go::before, .ce .ce-go svg, .ce .ce-cta svg, .ce .ce-roll > span { transition: none; }
+  .ce.ce--wait .ce-panel.is-active .ce-tile, .ce.is-in .ce-panel.is-active .ce-tile { opacity: 1; transform: none; animation: none; }
+  .ce .ce-tile:hover, .ce .ce-tile:active, .ce .ce-tile:hover .ce-cut, .ce .ce-hero:hover .ce-photo, .ce .ce-tile:hover .ce-go svg, .ce .ce-hero:hover .ce-roll > span { transform: none; }
 }

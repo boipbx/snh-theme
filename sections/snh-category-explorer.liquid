@@ -1,7 +1,9 @@
 {%- comment -%}
   SNH "Shop by category" explorer: tabs that follow the main menu (Supplements, Vitamins & Wellness, Sports & Performance).
   Blocks in order: a "Tab" block starts a group (its feature tile); the "Tile" blocks after it belong to that tab.
-  Photos are transparent cut-outs kept in theme assets (snh-cut-*.webp) and named in each block's "Cut-out" setting:
+  The feature tile of each tab is one lifestyle photo (theme asset or picked image) that fills the tile, with the
+  title, one line and the button on it in white. Small tiles use transparent cut-outs kept in theme assets
+  (snh-cut-*.webp) and named in each block's "Cut-out" setting:
   they sit straight on the tile colour, no blend mode and no box behind them. Without a cut-out a tile shows its
   picked image as it is (use a transparent file), else its icon.
   Motion: one dark pill slides between tabs, panels cross-fade in place (all panels share one grid cell, so the
@@ -38,18 +40,18 @@
         {%- assign hc = b.settings.collection -%}
         {%- assign hlink = b.settings.link | default: hc.url | default: '#' -%}
         {%- assign k = 0 -%}
+        {%- assign pos = 'object-position: ' | append: b.settings.photo_focus | default: 'object-position: 50% 30%' -%}
         <div class="ce-panel{% if panel_index == 0 %} is-active{% endif %}" role="tabpanel" id="ce-panel-{{ b.id }}" aria-labelledby="ce-tab-{{ b.id }}" data-ce-panel="{{ b.id }}" {% if panel_index > 0 %}hidden{% endif %}>
           <div class="ce-grid">
-            <a class="ce-tile ce-hero" href="{{ hlink }}" style="--ce-tint: {{ b.settings.tint }}; --ce-k: 0;" {{ b.shopify_attributes }}>
+            {%- assign has_photo = false -%}{%- if b.settings.photo != blank or b.settings.image != blank -%}{%- assign has_photo = true -%}{%- endif -%}
+            <a class="ce-tile ce-hero{% if has_photo %} ce-hero--photo{% endif %}" href="{{ hlink }}" style="--ce-tint: {{ b.settings.tint }}; --ce-k: 0;" {{ b.shopify_attributes }}>
               <span class="ce-bg" aria-hidden="true">
-                {%- if b.settings.cutout != blank or b.settings.cutout_2 != blank or b.settings.cutout_3 != blank -%}
-                  <span class="ce-group">
-                    {%- if b.settings.cutout_2 != blank -%}<img class="ce-g ce-g--l" {% if panel_index == 0 %}src{% else %}data-ce-src{% endif %}="{{ b.settings.cutout_2 | asset_url }}" alt="" loading="lazy" decoding="async">{%- endif -%}
-                    {%- if b.settings.cutout != blank -%}<img class="ce-g ce-g--c" {% if panel_index == 0 %}src{% else %}data-ce-src{% endif %}="{{ b.settings.cutout | asset_url }}" alt="" loading="lazy" decoding="async">{%- endif -%}
-                    {%- if b.settings.cutout_3 != blank -%}<img class="ce-g ce-g--r" {% if panel_index == 0 %}src{% else %}data-ce-src{% endif %}="{{ b.settings.cutout_3 | asset_url }}" alt="" loading="lazy" decoding="async">{%- endif -%}
-                  </span>
+                {%- if b.settings.photo != blank -%}
+                  {%- assign p_lg = b.settings.photo | append: '-1200.webp' | asset_url -%}
+                  {%- assign p_sm = b.settings.photo | append: '-640.webp' | asset_url -%}
+                  <img class="ce-photo" {% if panel_index == 0 %}src="{{ p_lg }}" srcset="{{ p_sm }} 640w, {{ p_lg }} 1200w"{% else %}data-ce-src="{{ p_lg }}" data-ce-srcset="{{ p_sm }} 640w, {{ p_lg }} 1200w"{% endif %} sizes="(max-width: 999px) 100vw, 46vw" width="1200" height="1200" alt="" loading="lazy" decoding="async" style="{{ pos }}">
                 {%- elsif b.settings.image != blank -%}
-                  <span class="ce-group">{{ b.settings.image | image_url: width: 900 | image_tag: class: 'ce-g ce-g--c', loading: 'lazy', alt: '', sizes: '(max-width: 999px) 50vw, 22vw', widths: '400,600,900' }}</span>
+                  {{ b.settings.image | image_url: width: 1200 | image_tag: class: 'ce-photo', loading: 'lazy', alt: '', sizes: '(max-width: 999px) 100vw, 46vw', widths: '640,900,1200', style: pos }}
                 {%- endif -%}
               </span>
               <span class="ce-text">
@@ -99,7 +101,7 @@
     var panels = Array.prototype.slice.call(root.querySelectorAll('[data-ce-panel]'));
     var bar = root.querySelector('.ce-tabs'), wrap = root.querySelector('.ce-tabsw');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function load(p) { p.querySelectorAll('img[data-ce-src]').forEach(function (im) { im.src = im.getAttribute('data-ce-src'); im.removeAttribute('data-ce-src'); }); }
+    function load(p) { p.querySelectorAll('img[data-ce-src]').forEach(function (im) { var ss = im.getAttribute('data-ce-srcset'); if (ss) { im.srcset = ss; im.removeAttribute('data-ce-srcset'); } im.src = im.getAttribute('data-ce-src'); im.removeAttribute('data-ce-src'); }); }
     function show(id, focus) {
       tabs.forEach(function (t, i) {
         var on = t.getAttribute('data-ce-tab') === id;
@@ -146,7 +148,7 @@
       if (!es[0].isIntersecting) return;
       io.disconnect();
       root.classList.add('is-in'); root.classList.remove('ce--wait');
-      setTimeout(function () { root.classList.remove('is-in'); }, 1700);
+      setTimeout(function () { root.classList.remove('is-in'); }, 1100);
     }, { rootMargin: '0px 0px -10% 0px' });
     io.observe(grid);
   })();
@@ -176,12 +178,11 @@
       { "type": "text", "id": "text", "label": "Line under heading", "info": "Leave blank to show the product count." },
       { "type": "text", "id": "cta", "label": "Button label", "default": "Shop all" },
       { "type": "url", "id": "link", "label": "Link", "info": "Leave blank to link to the collection." },
-      { "type": "text", "id": "cutout", "label": "Cut-out, middle (theme asset file)", "info": "Transparent cut-out in theme assets, for example snh-cut-ce-supplements-2.webp. Shown in front." },
-      { "type": "text", "id": "cutout_2", "label": "Cut-out, left (theme asset file)" },
-      { "type": "text", "id": "cutout_3", "label": "Cut-out, right (theme asset file)" },
-      { "type": "image_picker", "id": "image", "label": "Main image (used when no cut-out is named)", "info": "Use a transparent PNG or WebP." },
-      { "type": "image_picker", "id": "image_2", "label": "Left image" },
-      { "type": "image_picker", "id": "image_3", "label": "Right image" },
+      { "type": "text", "id": "photo", "label": "Photo (theme asset name)", "info": "Lifestyle photo in theme assets, without size or extension, for example snh-ce-photo-supplements (files -640.webp and -1200.webp). Fills the tile." },
+      { "type": "text", "id": "photo_focus", "label": "Photo focus point", "default": "50% 30%", "info": "Where the subject is, left% top%. Keeps faces in frame when the tile crops the photo." },
+      { "type": "image_picker", "id": "image", "label": "Photo from the store (used when no theme photo is named)", "info": "Fills the tile. Use a photo, not a cut-out." },
+      { "type": "image_picker", "id": "image_2", "label": "Left image (not used by this layout)" },
+      { "type": "image_picker", "id": "image_3", "label": "Right image (not used by this layout)" },
       { "type": "product_list", "id": "products", "label": "Products (not used by this layout)", "limit": 3 },
       { "type": "color", "id": "tint", "label": "Background colour", "default": "#FFE1C7" }
     ] },
