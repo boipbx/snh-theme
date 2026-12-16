@@ -2943,3 +2943,8 @@ html body .quote__text { font-size: max(1em, .92em); line-height: 1.45; }
 @media (hover: hover) and (pointer: fine) { .post:hover .post__t { text-decoration: underline; text-underline-offset: 3px; } }
 .post:focus-visible { outline: 2px solid var(--snh-ink, #0E0E0E); outline-offset: 4px; border-radius: 12px; }
 @media (prefers-reduced-motion: reduce) { .post__img img { transition: none; } }
+
+/* Round 13: no label above a title. Collection count and guide-tile meta sit after the title, in sentence case. */
+.colhero__count { order: 0; margin: 4px 0 0; font: 500 13px/1.5 var(--sans); letter-spacing: 0; text-transform: none; }
+.colhero__head .colhero__count, .colhero--bleed .colhero__count { margin: 0; }
+.art-tile__m { font: 500 13px/1.5 var(--sans); letter-spacing: 0; color: rgba(255, 255, 255, .78); }

@@ -303,7 +303,7 @@
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
-    margin-bottom: 14px;
+    margin: 10px 0 0;
     color: var(--snh-muted);
     font-size: 12px;
     font-weight: 740;
@@ -644,6 +644,8 @@
                 </div>
 
                 <div class="snh-article-body">
+                  <h2 class="snh-article-title">{{ article.title }}</h2>
+
                   {%- if section.settings.show_date or section.settings.show_author or section.settings.show_reading_time -%}
                     <div class="snh-article-meta">
                       {%- if section.settings.show_date -%}
@@ -659,8 +661,6 @@
                       {%- endif -%}
                     </div>
                   {%- endif -%}
-
-                  <h2 class="snh-article-title">{{ article.title }}</h2>
 
                   {%- if section.settings.show_excerpt -%}
                     <p class="snh-article-excerpt">
