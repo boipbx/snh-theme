@@ -88,6 +88,7 @@
   "page": {% if page %}true{% else %}false{% endif %},
   "picksProducts": [
     {%- if gh == '' or customer == nil -%}
+      {%- comment -%} Round 13: the comma is written before every pick after the first. It used to follow every pick but the loop's last, so a sold-out last pick left ",]" and the whole config failed to parse. {%- endcomment -%}
       {%- assign first_p = true -%}
       {%- for p in picks_products -%}{%- unless p.available -%}{%- continue -%}{%- endunless -%}{%- assign v = p.selected_or_first_available_variant -%}
         {%- unless first_p -%},{%- endunless -%}{%- assign first_p = false -%}
