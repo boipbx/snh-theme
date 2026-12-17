@@ -1111,3 +1111,5 @@ a.wk__nm:hover { color: var(--v-accent); text-decoration: underline; text-underl
 @media (min-width: 700px) { .pro__acts .v-btn { flex: none; } }
 .pro__id .app__tier { display: block; }
 .pro__id .app__tier .app__dot { display: inline-block; margin-right: 6px; vertical-align: 1px; }
+.wk.wk--account { grid-template-columns: minmax(0, 1fr); }
+.wk--account .wk--track, .wk--account .wk--track > * { min-width: 0; max-width: 100%; }

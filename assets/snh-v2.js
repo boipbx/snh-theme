@@ -781,9 +781,14 @@
     var form = document.querySelector('form.snh-bar-form'); if (!form) return;
     var bar = form.querySelector('.snh-bar'), parts = '.snh-find, .snh-goals, .snh-brands, .snh-nomatch, .snh-recs';
     var on = false, tick = false, start = 0;
-    function measure() { start = form.getBoundingClientRect().top + scrollY; }
+    // Round 18: on desktop the bar never changes shape. It sticks with its search and brand rows tucked under the
+    // header (a negative sticky offset), so only the controls row stays in view and nothing shifts.
+    var wide = matchMedia('(min-width: 1000px)'), row = form.querySelector('.snh-bar__row');
+    function tuck() { form.style.top = ''; if (!wide.matches || !row) return; var base = parseFloat(getComputedStyle(form).top) || 0, off = row.getBoundingClientRect().top - form.getBoundingClientRect().top; if (off > 0) form.style.top = (base - off) + 'px'; }
+    function measure() { start = form.getBoundingClientRect().top + scrollY; if (!on) tuck(); }
     function sync() {
       tick = false;
+      if (wide.matches && row) return;
       var past = scrollY > start + 160;
       if (past === on) return;
       on = past;
