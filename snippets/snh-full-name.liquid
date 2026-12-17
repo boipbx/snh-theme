@@ -1,0 +1,35 @@
+{%- comment -%}
+  Round 18: the full product name, brand first: brand in bold, product name after it in the surrounding weight.
+  "RAW Nutrition Essential Pre-Workout", "Science in Sport GO Electrolyte Powder". The product name never appears without
+  its brand. A short brand word the title already starts with ("SiS", "TRACE") is dropped so the brand is not said twice.
+  product: the product. Outputs: <b class="bn">Brand</b> Name
+{%- endcomment -%}
+{%- capture fn_brand -%}{% render 'snh-brand-name', vendor: product.vendor %}{%- endcapture -%}
+{%- capture fn_rest -%}{% render 'snh-v2-title', product: product, short: true %}{%- endcapture -%}
+{%- liquid
+  assign fn_brand = fn_brand | strip
+  assign fn_rest = fn_rest | strip
+  assign fn_vk = product.vendor | downcase
+  assign fn_drop = ''
+  if fn_vk == 'science in sport'
+    assign fn_drop = 'sis '
+  elsif fn_vk == 'trace minerals'
+    assign fn_drop = 'trace '
+  elsif fn_vk == 'sports nutrition hub (snh)'
+    assign fn_drop = 'snh '
+  endif
+  if fn_drop != ''
+    assign fn_head = fn_rest | slice: 0, fn_drop.size | downcase
+    if fn_head == fn_drop
+      assign fn_len = fn_rest.size | minus: fn_drop.size
+      assign fn_rest = fn_rest | slice: fn_drop.size, fn_len | strip
+    endif
+  endif
+  assign fn_bl = fn_brand | downcase | append: ' '
+  assign fn_head = fn_rest | slice: 0, fn_bl.size | downcase
+  if fn_head == fn_bl
+    assign fn_len = fn_rest.size | minus: fn_bl.size
+    assign fn_rest = fn_rest | slice: fn_bl.size, fn_len | strip
+  endif
+-%}
+{%- if fn_brand != blank -%}<b class="bn">{{ fn_brand }}</b> {% endif -%}{{ fn_rest }}

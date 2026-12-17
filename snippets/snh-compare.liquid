@@ -1,45 +1,96 @@
 {%- comment -%}
-  "Compare" on the product page (11 Nov, rework 2). Only products of the SAME product type (whey with whey, creatine
-  with creatine, never a fat burner next to a protein), taken from this product's category collections (brand
-  collections are skipped). Other brands, plus this product's other sizes (e.g. 25 -> 60 servings); the swap rail is
-  sorted by price per serving so better-value options come first. The customer taps products in the rail to put them
-  in a column; x removes. Rows: price, per serving (with the saving vs this product), servings, flavours, key specs,
-  rating. All data is rendered by Liquid (no extra requests). product
+  Round 18: honest comparisons only. A product is compared with products that serve the same purpose:
+  - focused product types (whey, creatine, pre-workout, fat burners, collagen, electrolytes, energy gels, mass gainers,
+    aminos): the same product type;
+  - broad types (vitamins and wellness, protein snacks, accessories): only products that share one of this product's
+    ingredient or category collections (magnesium with magnesium, multivitamin with multivitamin, liver support with
+    liver support), plus two purpose groups read from the product handle (glucose support, sleep support).
+  Bundles are never compared. With no real comparable the section is not drawn.
 {%- endcomment -%}
 {%- liquid
-  assign skip = ',all,sale,bestsellers,best-sellers,new,new-arrivals,frontpage,offers,bundles,bundle-offers,recommended-products-seguno,'
-  assign vh = product.vendor | handleize
-  assign vfirst = vh | split: '-' | first
-  assign vd = product.vendor | downcase
   assign cur_v = product.selected_or_first_available_variant
   assign pool = ','
   assign n = 0
-  assign ncol = 0
+  assign ptype_d = product.type | downcase
+  assign focused = ",whey protein,creatine,pre-workout,fat burners,collagen,electrolytes,energy gels,mass gainer,amino's & bcaa,"
+  assign narrow = ',ashwagandha,berberine,calcium,citrus-bergamot,collagen,fish-oil-omega,glutamine,greens,kidney-support,liver-support,magnesium,mens-multivitamins,multivitamins,womens-multivitamins,probiotics,shilajit,vitamin-b,vitamin-c,vitamin-d,vitamin-k,zinc,iron,protein-bars,protein-oats,carb-snacks,lifting-straps,wrist-wraps,hair-supplement,skin-nails-supplement,'
+  assign tkey = ',' | append: ptype_d | append: ','
+  assign is_focused = false
+  if focused contains tkey
+    assign is_focused = true
+  endif
   if product.type != blank and product.type != 'Bundle'
-    for c in product.collections
-      assign ck = ',' | append: c.handle | append: ','
-      if skip contains ck or c.handle contains vh or c.handle contains vfirst
-        continue
-      endif
-      assign ct = c.title | downcase
-      if ct contains vd
-        continue
-      endif
-      if ncol >= 6
-        break
-      endif
-      assign ncol = ncol | plus: 1
-      for p in c.products limit: 80
-        if p.id == product.id or p.available == false or p.type != product.type or n >= 30
+    if is_focused
+      assign skip = ',all,all-products,sale,bestsellers,best-sellers,new,new-arrivals,frontpage,offers,bundles,bundle-offers,recommended-products-seguno,informed-sports,supplements,train-perform,muscle-and-strength,health-wellness,'
+      assign vh = product.vendor | handleize
+      assign vfirst = vh | split: '-' | first
+      assign ncol = 0
+      for c in product.collections
+        assign ck = ',' | append: c.handle | append: ','
+        if skip contains ck or c.handle contains vh or c.handle contains vfirst
           continue
         endif
-        assign key = ',' | append: p.handle | append: ','
-        unless pool contains key
-          assign pool = pool | append: p.handle | append: ','
-          assign n = n | plus: 1
-        endunless
+        if ncol >= 6
+          break
+        endif
+        assign ncol = ncol | plus: 1
+        for p in c.products limit: 80
+          if p.id == product.id or p.available == false or p.type != product.type or n >= 30
+            continue
+          endif
+          assign key = ',' | append: p.handle | append: ','
+          unless pool contains key
+            assign pool = pool | append: p.handle | append: ','
+            assign n = n | plus: 1
+          endunless
+        endfor
       endfor
-    endfor
+    else
+      for c in product.collections
+        assign ck = ',' | append: c.handle | append: ','
+        unless narrow contains ck
+          continue
+        endunless
+        for p in c.products limit: 40
+          if p.id == product.id or p.available == false or p.type != product.type or n >= 20
+            continue
+          endif
+          assign key = ',' | append: p.handle | append: ','
+          unless pool contains key
+            assign pool = pool | append: p.handle | append: ','
+            assign n = n | plus: 1
+          endunless
+        endfor
+      endfor
+      assign grp = ''
+      if product.handle contains 'berberine' or product.handle contains 'glucose'
+        assign grp = 'berberine,glucose'
+      elsif product.handle contains 'sleep-support'
+        assign grp = 'sleep-support'
+      endif
+      if grp != ''
+        assign grp_words = grp | split: ','
+        assign grp_col = collections['vitamins-wellness']
+        for p in grp_col.products limit: 120
+          if p.id == product.id or p.available == false or p.type != product.type
+            continue
+          endif
+          assign hit = false
+          for gw in grp_words
+            if p.handle contains gw
+              assign hit = true
+            endif
+          endfor
+          if hit
+            assign key = ',' | append: p.handle | append: ','
+            unless pool contains key
+              assign pool = pool | append: p.handle | append: ','
+              assign n = n | plus: 1
+            endunless
+          endif
+        endfor
+      endif
+    endif
   endif
   assign handles = pool | split: ','
   assign cur_sz = ''
@@ -72,8 +123,8 @@
   <div class="v-wrap">
     <div class="cmpx__top">
       <div>
-        <h2 class="cmpx__h" id="cmpx-h-{{ product.id }}">Compare and save</h2>
-        <p class="cmpx__lead">Best value per serving first. Tap one to put it side by side.</p>
+        <h2 class="cmpx__h" id="cmpx-h-{{ product.id }}">Compare similar products</h2>
+        <p class="cmpx__lead">Same kind of product only. Tap one to put it side by side.</p>
       </div>
       <label class="cmpx__diff"><input type="checkbox" role="switch" data-cmpx-diff><span class="cmpx__sw" aria-hidden="true"></span><span>Only differences</span></label>
     </div>
@@ -191,6 +242,30 @@
     .cmpx .cmpx__top .cmpx__h { font-size: 24px !important; line-height: 1.15 !important; }
     .cmpx .cmpx__top .cmpx__lead, .cmpx .cmpx__diff { font-size: 14px !important; }
   }
+  /* Round 18: same language as the rest of the page: no boxes around the picked products, no white panel, hairline
+     rows, cut-outs on the page background; the rail options are quiet pills */
+  .cmpx__h { font: 600 clamp(22px, 2.4vw, 28px)/1.15 var(--sans); letter-spacing: -.015em; }
+  .cmpx__grid { padding: 0; border-radius: 0; background: none; }
+  .cmpx__heads .cmpx__col, .cmpx__heads .cmpx__col.is-me { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .cmpx__heads .cmpx__col:has(.cmpx__add) { border: 1px dashed #D9D5CE; border-radius: 12px; }
+  .cmpx__heads .cmpx__x { top: 0; right: 0; background: #F3F1EC; }
+  .cmpx__pic { justify-content: flex-start; }
+  .cmpx__pic img { mix-blend-mode: multiply; }
+  .cmpx__tag { color: #6E6E6E; font-weight: 500; }
+  .cmpx__name { font-weight: 500; font-size: 14px; }
+  .cmpx__opt { width: auto; max-width: 240px; padding: 5px 14px 5px 5px; border: 0; border-radius: 999px; background: #F3F1EC; transition: background-color .15s ease; }
+  .cmpx__opt img { width: 36px; height: 36px; border-radius: 50%; background: #fff; }
+  .cmpx__opt { grid-template-columns: 36px minmax(0, 1fr); }
+  .cmpx__opt.is-on { background: var(--ink, #0E0E0E); color: #fff; box-shadow: none; }
+  .cmpx__opt.is-on .cmpx__os, .cmpx__opt.is-on .cmpx__os em { color: rgba(255,255,255,.78); }
+  .cmpx__ot { -webkit-line-clamp: 1; font-weight: 500; }
+  .cmpx__os em { display: inline; margin-left: 6px; }
+  .cmpx__row { border-top-color: rgba(14,14,14,.1); }
+  .cmpx__v.is-best b, .cmpx__v.is-best { color: inherit; }
+  .cmpx__best, .cmpx__save { color: #1E7A43; font-weight: 600; }
+  @media (hover: hover) and (pointer: fine) { .cmpx__opt:not(.is-on):hover { background: #EAE7E0; } }
+  @media (hover: none) { .cmpx__opt:hover { border-color: transparent; } .cmpx__x:hover { background: #F3F1EC; color: #555; } }
+  @media (max-width: 749px) { .cmpx__heads .cmpx__col { padding: 0; } .cmpx__opt { width: auto; } }
 </style>
 <script>
 (function () {
@@ -205,7 +280,10 @@
   var list = function (s) { return String(s || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean); };
   var short = function (d) { var t = String(d.t || ''), v = String(d.v || ''); if (v && t.toLowerCase().indexOf(v.toLowerCase() + ' ') === 0) t = t.slice(v.length + 1); if (d.sz && d.sv) t = t.replace(/\s*-?\s*\d+\s*Servings/i, '') + ' · ' + d.sv + ' servings'; return t; };
   var me = data[0], byH = {}; data.forEach(function (d) { byH[d.h] = d; });
-  var saving = function (d) { return me.ps && d.ps && d.h !== me.h && d.ps < me.ps ? Math.round((1 - d.ps / me.ps) * 100) : 0; };
+  /* Round 18: per-serving maths only between true like-for-like: the same format (powder with powder, capsules with capsules, gummies with gummies) */
+  var fmt = function (d) { var x = (String(d.h) + ' ' + String(d.t)).toLowerCase(); return /gumm/.test(x) ? 'g' : /capsule|caps\b|tablet|softgel|chew/.test(x) ? 'c' : /\bbar\b|bars|bake|cookie|oats/.test(x) ? 'b' : /gel|shot|stick|resin|oil|drops|liquid/.test(x) ? 'l' : 'p'; };
+  var like = function (d) { return fmt(d) === fmt(me); };
+  var saving = function (d) { return me.ps && d.ps && d.h !== me.h && d.ps < me.ps && like(d) ? Math.round((1 - d.ps / me.ps) * 100) : 0; };
   /* drop sample/trial sizes (under 15 servings) when this product is a full size, and duplicate titles */
   var seenT = {}; seenT[me.t.toLowerCase() + (me.sz ? me.sv : '')] = 1;
   data = [me].concat(data.slice(1).filter(function (d) {
@@ -213,7 +291,7 @@
     var k = d.t.toLowerCase() + (d.sz ? d.sv : ''); if (seenT[k]) return false; seenT[k] = 1; return true;
   }));
   if (data.length < 2) { root.hidden = true; return; }
-  var others = data.slice(1).sort(function (a, b) { return (a.ps || 1e12) - (b.ps || 1e12); });
+  var others = data.slice(1).sort(function (a, b) { return (like(b) - like(a)) || ((a.ps || 1e12) - (b.ps || 1e12)); });
   var cols = function () { return matchMedia('(max-width: 749px)').matches ? 2 : 3; };
   var picked = [me.h].concat(others.slice(0, 2).map(function (d) { return d.h; }));
   function railHTML() {
@@ -245,7 +323,7 @@
     ];
     var only = diff && diff.checked, real = cur.filter(Boolean), html = '';
     /* 26 Nov: the best value in a row is highlighted: lowest price and lowest price per serving, most servings */
-    var BEST = { 'Price': function (d) { return -d.p; }, 'Per serving': function (d) { return d.ps ? -d.ps : null; }, 'Servings': function (d) { return d.sv || null; } };
+    var allLike = real.every(like); var BEST = allLike ? { 'Per serving': function (d) { return d.ps ? -d.ps : null; } } : {};
     ROWS.forEach(function (r) {
       var cells = cur.map(function (d) { return d ? r[1](d) : ''; });
       var best = -1, bf = BEST[r[0]];
@@ -255,7 +333,7 @@
       var keys = real.map(function (d) { return String(r[2](d) || '').toLowerCase(); });
       var differs = keys.some(function (k) { return k !== keys[0]; });
       html += '<div class="cmpx__row"' + (only && !differs ? ' hidden' : '') + '><p class="cmpx__lbl">' + r[0] + '</p><div class="cmpx__vals">' +
-        cells.map(function (x, i) { return '<div class="cmpx__v' + (i === best && x ? ' is-best' : '') + '">' + (x || (cur[i] ? '<span class="cmpx__na">–</span>' : '')) + (i === best && x ? '<span class="cmpx__best">Best value</span>' : '') + '</div>'; }).join('') + '</div></div>';
+        cells.map(function (x, i) { return '<div class="cmpx__v' + (i === best && x ? ' is-best' : '') + '">' + (x || (cur[i] ? '<span class="cmpx__na">–</span>' : '')) + (i === best && x ? '<span class="cmpx__best">Lowest per serving</span>' : '') + '</div>'; }).join('') + '</div></div>';
     });
     html += '<div class="cmpx__row cmpx__row--go"><p class="cmpx__lbl"></p><div class="cmpx__vals">' + cur.map(function (d) {
       return '<div class="cmpx__v">' + (!d || d.h === me.h ? '' : '<a class="cmpx__go" href="' + esc(d.u) + '">View product</a>') + '</div>';

@@ -929,3 +929,17 @@
 @media (hover: hover) and (pointer: fine) { .sp .sp-chips a.sp-chip:hover, .sp .sp-chips button.sp-chip:hover { background: #EAE7E0; } }
 .sp .sp-chips .sp-chip:focus-visible { outline: 2px solid var(--sp-ink, #0E0E0E); outline-offset: 2px; }
 .sp .sp-buy > .sp-b.sp-meta.sp-chips + .sp-hr, .sp .sp-buy > .sp-hr { margin-top: 16px; }
+
+/* ════ Round 18: brand logo above the title; one heading with the full name, brand first ════
+   The logo is the brand's own artwork on no background at one height, linking to the brand page. The heading holds
+   brand + product name at one size: brand bold, product name regular. */
+.sp .sp-buy > .sp-b.sp-brand--logo { min-height: 28px; padding: 3px 0; }
+.sp .sp-buy > .sp-b.sp-brand--logo img { display: block; width: auto; height: 22px; max-width: 150px; object-fit: contain; object-position: left center; }
+@media (hover: hover) and (pointer: fine) { .sp .sp-buy > .sp-b.sp-brand--logo { transition: opacity .15s ease; } .sp .sp-buy > .sp-b.sp-brand--logo:hover { opacity: .7; text-decoration: none; } }
+.sp .sp-buy > .sp-b.sp-title, .sp .sp-buy > .sp-b.sp-brand + .sp-b.sp-title { margin-top: 8px; font-weight: 400; }
+.sp .sp-title .bn, .sp-sticky__name .bn { font-weight: 700; }
+.sp-sticky__name { font-weight: 400; }
+@media (min-width: 1024px) {
+  .sp .sp-buy > .sp-b.sp-brand--logo img { height: 26px; max-width: 180px; }
+  .sp .sp-buy > .sp-b.sp-title, .sp .sp-buy > .sp-b.sp-brand + .sp-b.sp-title { margin-top: 10px; }
+}

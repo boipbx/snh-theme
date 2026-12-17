@@ -1,0 +1,37 @@
+{%- comment -%}
+  Round 18: the proper display name of a brand, never raw vendor capitals ("REVIVE" -> "Revive"). vendor: product.vendor.
+  Capture it: {%- capture n -%}{% render 'snh-brand-name', vendor: product.vendor %}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign bn_key = vendor | downcase | strip
+  case bn_key
+    when 'raw'
+      echo 'RAW Nutrition'
+    when 'science in sport'
+      echo 'Science in Sport'
+    when 'sports nutrition hub (snh)'
+      echo 'Sports Nutrition Hub'
+    when 'myprotein'
+      echo 'Myprotein'
+    when 'healthspan elite'
+      echo 'Healthspan Elite'
+    when 'vitabiotics'
+      echo 'Vitabiotics'
+    when 'revive'
+      echo 'Revive'
+    when 'surge'
+      echo 'Surge'
+    when 'ryse'
+      echo 'RYSE'
+    when 'redcon1'
+      echo 'REDCON1'
+    when 'ehplabs'
+      echo 'EHPlabs'
+    when 'phd'
+      echo 'PhD'
+    when 'muscletech'
+      echo 'MuscleTech'
+    else
+      echo vendor | escape
+  endcase
+-%}

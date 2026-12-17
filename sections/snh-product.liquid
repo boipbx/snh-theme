@@ -209,30 +209,29 @@
                   assign t_cls = ' sp-title--long'
                 endif
               -%}
-              {%- comment -%} Round 16: brand name as plain bold text above the title, linking to the brand's collection. {%- endcomment -%}
+              {%- comment -%} Round 18: the brand's real logo above the title (no background, one height, links to the brand
+                page; nothing when a brand has no logo), then ONE heading holding the full name, brand first in bold. {%- endcomment -%}
               {%- if product.vendor != blank -%}
                 {%- assign bn_h = product.vendor | handleize -%}{%- assign bn_col = collections[bn_h] -%}
                 {%- assign bn_href = product.vendor | url_for_vendor -%}{%- if bn_col.url != blank -%}{%- assign bn_href = bn_col.url -%}{%- endif -%}
-                {%- liquid
-                  assign bn_name = product.vendor
-                  case product.vendor
-                    when 'RAW'
-                      assign bn_name = 'RAW Nutrition'
-                    when 'SCIENCE IN SPORT'
-                      assign bn_name = 'Science in Sport'
-                    when 'Sports Nutrition Hub (SNH)'
-                      assign bn_name = 'Sports Nutrition Hub'
-                    when 'MYPROTEIN'
-                      assign bn_name = 'Myprotein'
-                    when 'HEALTHSPAN ELITE'
-                      assign bn_name = 'Healthspan Elite'
-                    when 'VITABIOTICS'
-                      assign bn_name = 'Vitabiotics'
-                  endcase
-                -%}
-                <a class="sp-b sp-brand" href="{{ bn_href }}">{{ bn_name | escape }}</a>
+                {%- capture bn_name -%}{% render 'snh-brand-name', vendor: product.vendor %}{%- endcapture -%}
+                {%- capture bn_logo -%}{% render 'snh-brand-logo-url', vendor: product.vendor, width: 320 %}{%- endcapture -%}
+                {%- assign bn_logo = bn_logo | strip -%}
+                {%- if bn_logo != blank -%}
+                  <a class="sp-b sp-brand sp-brand--logo" href="{{ bn_href }}" aria-label="{{ bn_name | strip | escape }}: see all products"><img src="{{ bn_logo }}" alt="{{ bn_name | strip | escape }}" height="24" loading="eager" decoding="async" data-no-lift></a>
+                {%- endif -%}
               {%- endif -%}
-              <h1 class="sp-b sp-title{{ t_cls }}" data-g="head" {{ block.shopify_attributes }}>{{ short_title | strip }}</h1>
+              {%- capture full_name -%}{% render 'snh-full-name', product: product %}{%- endcapture -%}
+              {%- liquid
+                assign t_len = full_name | strip_html | strip | size
+                assign t_cls = ''
+                if t_len > 64
+                  assign t_cls = ' sp-title--xl'
+                elsif t_len > 44
+                  assign t_cls = ' sp-title--long'
+                endif
+              -%}
+              <h1 class="sp-b sp-title{{ t_cls }}" data-g="head" {{ block.shopify_attributes }}>{{ full_name | strip }}</h1>
               {%- comment -%} Round 17: the rating is a pill in the row under the Koko line (rating block), not a line here. {%- endcomment -%}
 
             {%- when 'rating' -%}
@@ -569,7 +568,7 @@
       <div class="sp-wrap sp-sticky__in">
         {%- if thumb -%}<span class="sp-sticky__img">{{ thumb | image_url: width: 120 | image_tag: width: 40, height: 40, alt: '', loading: 'lazy', data-no-lift: '' }}</span>{%- endif -%}
         <span class="sp-sticky__text">
-          <span class="sp-sticky__name">{{ short_title | strip }}</span>
+          <span class="sp-sticky__name">{%- render 'snh-full-name', product: product -%}</span>
           <span class="sp-sticky__price" data-sp-sync="sprice">{{ v.price | money_without_trailing_zeros }}{% unless product.has_only_default_variant %}<span> · {{ v.title | remove: ' - Informed-Sport Tested' | replace: ' / ', ' · ' | escape }}</span>{% endunless %}</span>
         </span>
         <button type="submit" class="sp-btn sp-btn--ink" form="{{ form_id }}" tabindex="-1" data-sp-sync="satc"{% unless v.available %} disabled{% endunless %}>{% if v.available %}Add to basket{% else %}Sold out{% endif %}</button>
