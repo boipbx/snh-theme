@@ -30,6 +30,12 @@
       /* only text that sits directly on this panel, not on a nested card with its own background */
       var own = true; for (var a = p; a && a !== e; a = a.parentElement) { var cs = getComputedStyle(a); if (cs.backgroundImage !== 'none' || (cs.backgroundColor.match(/[\d.]+/g) || [0, 0, 0, 0])[3] !== '0' && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') { own = false; break; } } if (own) out.push(getComputedStyle(p).color); } return out; }
   function ok(bg, cols) { var b = lum(bg); for (var i = 0; i < cols.length; i++) { var f = lum(cols[i]); if ((Math.max(f, b) + 0.05) / (Math.min(f, b) + 0.05) < 4.5) return false; } return true; }
+  /* Card and button links: the theme's underline rule for body links replaces their own background, which left dark text on dark panels. Give each block-level link back the background its article stylesheet set. */
+  var sheets = [].filter.call(document.styleSheets, function (x) { return x.ownerNode && root.contains(x.ownerNode); });
+  function walk(rules, fn) { for (var n = 0; n < rules.length; n++) { var r = rules[n]; if (r.selectorText) fn(r); else if (r.cssRules && (!r.media || !r.media.mediaText || matchMedia(r.media.mediaText).matches)) walk(r.cssRules, fn); } }
+  [].forEach.call(root.querySelectorAll('a[class]'), function (a) { if (getComputedStyle(a).display === 'inline') return; var bc = '', bg = '';
+    sheets.forEach(function (x) { try { walk(x.cssRules, function (r) { try { if (!a.matches(r.selectorText)) return; } catch (err) { return; } var c = r.style.backgroundColor, g = r.style.backgroundImage, v = r.style.getPropertyValue('background'); if (v && v.indexOf('var(') > -1) { bc = v; bg = ''; return; } if (c && c !== 'initial') bc = c; if (g) bg = g.indexOf('(') > -1 ? g : ''; }); } catch (err) {} });
+    a.style.background = (bg ? bg + ' ' : '') + (bc || 'transparent'); });
   for (var i = 0; i < els.length; i++) { var e = els[i], s = getComputedStyle(e), bi = s.backgroundImage; if (bi.indexOf('gradient') === -1 || s.display.indexOf('inline') === 0 || e.offsetHeight < 48) continue;
     var cols = textColours(e), base = bi.slice(Math.max(bi.lastIndexOf('linear-gradient'), bi.lastIndexOf('radial-gradient'))), stops = base.match(/rgba?\([^)]+\)/g) || [], r = 0, g = 0, b = 0, k = 0;
     for (var j = 0; j < stops.length; j++) { var c = stops[j].match(/[\d.]+/g).map(Number); if (c.length > 3 && c[3] < 0.9) continue; r += c[0]; g += c[1]; b += c[2]; k++; }
