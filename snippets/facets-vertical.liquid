@@ -929,7 +929,7 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
         if (inPage.length) return;
         var host = bar.closest('form') || bar;
         if (host.dataset.snhDocked) return;
-        var grid = document.querySelector('#product-grid, .product-list, [class*="product-grid" i]');
+        var grid = document.querySelector('#product-grid, .product-list, [class*="product-grid" i], .collection__results');
         if (!grid) return;
         var anchor = grid;
         while (anchor.parentElement && anchor.parentElement.tagName !== 'MAIN' && !/section/i.test(anchor.parentElement.className || '')) {
@@ -1192,6 +1192,10 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
       });
       document.querySelectorAll('[data-snh-rail]').forEach(wireRail);
     }
+    /* R21: no layout shift. The page calls this the moment the results container is parsed (an inline script in
+       main-collection / main-search), so the bar is already in its place when the grid first paints. boot() still
+       runs at DOMContentLoaded and wires everything (dock is guarded, so it happens once). */
+    window.__snhBarEarly = function () { try { dock(); purgeThemeFilters(); } catch (e) {} };
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', boot);
     } else {

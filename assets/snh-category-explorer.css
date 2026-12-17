@@ -130,3 +130,11 @@
 }
 .ce .head { margin-bottom: 20px; }
 @media (min-width: 900px) { .ce .head { margin-bottom: 28px; } }
+
+/* Round 21: the product can never sit under the title, the count or the arrow. The small tiles become a column:
+   text on top, then the picture box takes what is left; the cut-out (whole product, bottom-centred on its canvas)
+   is contained in the right-hand 58% of that box. */
+.r21 .ce .ce-tile:not(.ce-hero) { display: flex; flex-direction: column; background: var(--ce-tint, var(--snh-soft)); }
+.r21 .ce .ce-tile:not(.ce-hero) .ce-text { position: relative; order: 1; flex: none; top: auto; left: auto; right: auto; padding: var(--ce-pad) var(--ce-pad) 0; }
+.r21 .ce .ce-tile:not(.ce-hero) .ce-bg { position: relative; order: 2; flex: 1 1 0; min-height: 0; inset: auto; background: none; }
+.r21 .ce .ce-tile:not(.ce-hero) .ce-cut { top: 4px; right: 10px; bottom: 8px; width: 58%; height: calc(100% - 12px); aspect-ratio: auto; object-position: right bottom; }
