@@ -1,0 +1,130 @@
+{
+  "_how": "Paste 'snh_sports' back into templates/index.json 'sections' and add \"snh_sports\" to 'order' after \"snh_hero\". Paste 'slide_sport' into sections.snh_hero.blocks and add \"slide_sport\" to its block_order after \"slide_1\".",
+  "order_before": [
+    "snh_hero",
+    "snh_sports",
+    "snh_quiz",
+    "snh_logos",
+    "snh_ways",
+    "snh_explore",
+    "snh_why",
+    "snh_look",
+    "snh_goals",
+    "snh_sis",
+    "snh_bundles",
+    "snh_elite",
+    "snh_best",
+    "snh_reviews",
+    "snh_guides",
+    "snh_faq",
+    "snh_stores",
+    "snh_grow",
+    "snh_tiktok",
+    "snh_instagram",
+    "snh_news"
+  ],
+  "hero_block_order_before": [
+    "slide_1",
+    "slide_sport",
+    "slide_2",
+    "slide_3",
+    "slide_4",
+    "slide_5",
+    "slide_6"
+  ],
+  "snh_sports": {
+    "type": "snh-sport-tiles",
+    "blocks": {
+      "sport_padel": {
+        "type": "sport",
+        "settings": {
+          "name": "Padel",
+          "line": "Hydration for long rallies",
+          "asset": "snh-sport-padel-tile.webp",
+          "focal_x": 50,
+          "focal_y": 35,
+          "link": ""
+        }
+      },
+      "sport_rowing": {
+        "type": "sport",
+        "settings": {
+          "name": "Rowing",
+          "line": "Fuel for long, hard sessions",
+          "asset": "snh-sport-rowing-tile.webp",
+          "focal_x": 50,
+          "focal_y": 40,
+          "link": ""
+        }
+      },
+      "sport_pickleball": {
+        "type": "sport",
+        "settings": {
+          "name": "Pickleball",
+          "line": "",
+          "asset": "",
+          "focal_x": 50,
+          "focal_y": 30,
+          "link": ""
+        }
+      },
+      "sport_badminton": {
+        "type": "sport",
+        "settings": {
+          "name": "Badminton",
+          "line": "",
+          "asset": "",
+          "focal_x": 50,
+          "focal_y": 30,
+          "link": ""
+        }
+      },
+      "sport_rugby": {
+        "type": "sport",
+        "settings": {
+          "name": "Rugby",
+          "line": "",
+          "asset": "",
+          "focal_x": 50,
+          "focal_y": 30,
+          "link": ""
+        }
+      }
+    },
+    "block_order": [
+      "sport_padel",
+      "sport_rowing",
+      "sport_pickleball",
+      "sport_badminton",
+      "sport_rugby"
+    ],
+    "settings": {
+      "eyebrow": "",
+      "heading": "Shop by *sport*",
+      "lead": "",
+      "link_label": "",
+      "link_url": "",
+      "link_style": "link",
+      "anchor": "sports",
+      "fallback_page": "endurance-athletes"
+    }
+  },
+  "slide_sport": {
+    "type": "slide",
+    "settings": {
+      "kind": "overlay",
+      "label": "Shop by sport",
+      "asset_desktop": "snh-sport-padel-hero-1600.webp",
+      "asset_desktop_large": "snh-sport-padel-hero-2400.webp",
+      "asset_mobile": "snh-sport-padel-hero-m.webp",
+      "pos": "60% 35%",
+      "mpos": "50% 25%",
+      "heading": "Fuel for *your sport*.",
+      "sub": "Hydration, energy and recovery, picked sport by sport.",
+      "cta": "Shop by sport",
+      "link": "#sports",
+      "cta2": "",
+      "link2": ""
+    }
+  }
+}
