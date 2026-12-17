@@ -821,3 +821,39 @@
 @media (hover: hover) and (pointer: fine) { .sp .sp-meta--quiet .sp-earn:hover { background: none; text-decoration: underline; text-underline-offset: 3px; } }
 .sp .sp-meta--quiet .sp-earn:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 3px; border-radius: 4px; }
 .sp .sp-buy > .sp-hr, .sp .sp-buy > .sp-b.sp-meta + .sp-hr { margin-top: 16px; }
+
+/* ════ Round 16: product top, last pass before publish.
+   Order: brand name → title → rating → price → per serving → Koko → stock and points. The brand is plain bold text that
+   links to the brand's collection; the logo under the photo is gone. Price: "Rs" smaller and lighter than the figure,
+   tabular figures. Desktop: no border or panel on the photo, its top lines up with the brand name, the photo column is
+   sticky and never taller than the window, and the two columns share the header's container. ════ */
+.sp .sp-buy > .sp-brand { order: 1; }
+.sp .sp-buy > .sp-rate { order: 2; }
+.sp .sp-buy > .sp-b.sp-brand { align-self: flex-start; display: inline-flex; align-items: center; min-height: 24px; margin-top: 12px; font-size: 13.5px; font-weight: 700; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--sp-ink); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) { .sp .sp-buy > .sp-b.sp-brand:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.sp .sp-buy > .sp-b.sp-brand:focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 3px; border-radius: 4px; }
+.sp .sp-buy > .sp-b.sp-title, .sp .sp-buy > .sp-b.sp-brand + .sp-b.sp-title { margin-top: 2px; font-weight: 700; }
+.sp .sp-buy > .sp-b.sp-rate, .sp .sp-buy > .sp-b.sp-title + .sp-b.sp-rate { margin-top: 6px; }
+.sp .sp-buy > .sp-b.sp-price { margin-top: 14px; gap: 2px; }
+.sp .sp-price__row { align-items: baseline; gap: 4px 10px; }
+.sp .sp-price__now { display: inline-flex; align-items: baseline; gap: 4px; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; white-space: nowrap; }
+.sp .sp-price__cur { font-size: .58em; font-weight: 500; letter-spacing: 0; color: var(--sp-muted); }
+.sp .sp-price__was { font-variant-numeric: tabular-nums; }
+.sp .sp-price__save { align-self: center; font-variant-numeric: tabular-nums; }
+.sp .sp-price__per { margin: 0; font-variant-numeric: tabular-nums; }
+.sp .sp-buy > .sp-b.sp-kokoline { margin-top: 12px; min-height: 24px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.sp .sp-buy > .sp-b.sp-meta.sp-meta--quiet { margin-top: 4px; min-height: 24px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.sp .sp-kokoline .sp-koko { display: block; flex: none; position: relative; top: -.5px; }
+.sp .sp-meta--quiet .sp-earn .sp-ico { flex: none; position: relative; top: -.5px; }
+.sp .sp-meta--quiet .sp-stock, .sp .sp-meta--quiet .sp-earn { line-height: 24px; }
+.sp .sp-gal .sp-stage, .sp .sp-gal .sp-slides { border: 0; border-radius: 0; box-shadow: none; background: #fff; }
+@media (min-width: 1024px) {
+  .sp .sp-grid { grid-template-columns: minmax(0, 13fr) minmax(0, 11fr); column-gap: 56px; align-items: start; }
+  .sp .sp-gal, .sp .sp-gal:not(.sp-gal--single) { position: sticky; top: var(--sp-top); align-self: start; justify-self: start; width: 100%;
+    max-width: max(420px, calc(100vh - var(--sp-top) - 32px)); }
+  .sp .sp-buy { max-width: 520px; justify-self: end; width: 100%; }
+  .sp .sp-buy > .sp-b.sp-brand { margin-top: 0; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .sp .sp-gal, .sp .sp-gal:not(.sp-gal--single) { max-width: 600px; margin-inline: auto; }
+}

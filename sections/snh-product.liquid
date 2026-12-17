@@ -169,14 +169,7 @@
             {%- endfor -%}
             {%- if gal_count == 0 -%}<li class="sp-slide">{{ 'product-1' | placeholder_svg_tag }}</li>{%- endif -%}
           </ul>
-          {%- comment -%} 11 Nov: the brand logo floats on the photo and opens the brand's collection {%- endcomment -%}
-          {%- capture fl_url -%}{% render 'snh-brand-logo-url', vendor: product.vendor, width: 300 %}{%- endcapture -%}
-          {%- assign fl_url = fl_url | strip -%}
-          {%- if fl_url != blank -%}
-            {%- assign fl_h = product.vendor | handleize -%}{%- assign fl_col = collections[fl_h] -%}
-            {%- assign fl_href = product.vendor | url_for_vendor -%}{%- if fl_col.url != blank -%}{%- assign fl_href = fl_col.url -%}{%- endif -%}
-            <a class="sp-floatbrand" href="{{ fl_href }}" aria-label="Shop all {{ product.vendor | escape }}"><img src="{{ fl_url }}" alt="" width="96" height="24" loading="lazy" data-no-lift></a>
-          {%- endif -%}
+          {%- comment -%} Round 16: no brand logo on or under the photo; the brand name is a text link above the title. {%- endcomment -%}
           {%- if sp_inf -%}<span class="sp-inf" title="Informed Sport certified"><img src="{{ 'snh-informed-sport-white.png' | asset_url }}" alt="Informed Sport certified" width="112" height="112" loading="eager" data-no-lift></span>{%- endif -%}
           {%- if gal_count > 1 -%}
             <div class="sp-progress" aria-hidden="true"><span data-sp-progress style="--n: {{ gal_count }}"></span></div>
@@ -216,10 +209,33 @@
                   assign t_cls = ' sp-title--long'
                 endif
               -%}
+              {%- comment -%} Round 16: brand name as plain bold text above the title, linking to the brand's collection. {%- endcomment -%}
+              {%- if product.vendor != blank -%}
+                {%- assign bn_h = product.vendor | handleize -%}{%- assign bn_col = collections[bn_h] -%}
+                {%- assign bn_href = product.vendor | url_for_vendor -%}{%- if bn_col.url != blank -%}{%- assign bn_href = bn_col.url -%}{%- endif -%}
+                {%- liquid
+                  assign bn_name = product.vendor
+                  case product.vendor
+                    when 'RAW'
+                      assign bn_name = 'RAW Nutrition'
+                    when 'SCIENCE IN SPORT'
+                      assign bn_name = 'Science in Sport'
+                    when 'Sports Nutrition Hub (SNH)'
+                      assign bn_name = 'Sports Nutrition Hub'
+                    when 'MYPROTEIN'
+                      assign bn_name = 'Myprotein'
+                    when 'HEALTHSPAN ELITE'
+                      assign bn_name = 'Healthspan Elite'
+                    when 'VITABIOTICS'
+                      assign bn_name = 'Vitabiotics'
+                  endcase
+                -%}
+                <a class="sp-b sp-brand" href="{{ bn_href }}">{{ bn_name | escape }}</a>
+              {%- endif -%}
+              <h1 class="sp-b sp-title{{ t_cls }}" data-g="head" {{ block.shopify_attributes }}>{{ short_title | strip }}</h1>
               {%- if t_count > 0 -%}
                 <a class="sp-b sp-rate" href="#reviews" aria-label="Rated {{ t_val | round: 1 }} out of 5 from {{ t_count }} review{% if t_count != 1 %}s{% endif %}"><span class="sp-rate__stars" style="--r: {{ t_pct }}%" aria-hidden="true">★★★★★</span><b>{{ t_val | round: 1 }}</b><span class="sp-rate__n">({{ t_count }} review{% if t_count != 1 %}s{% endif %})</span></a>
               {%- endif -%}
-              <h1 class="sp-b sp-title{{ t_cls }}" data-g="head" {{ block.shopify_attributes }}>{{ short_title | strip }}</h1>
 
             {%- when 'rating' -%}
               {%- comment -%} 26 Nov: ONE meta row: stock · ★ rating (count) · Earn N points (the SNH points line merged in here;
@@ -366,7 +382,8 @@
               -%}
               <div class="sp-b sp-price" data-g="price" data-sp-sync="price" {{ block.shopify_attributes }}>
                 <p class="sp-price__row">
-                  <span class="sp-price__now">{{ v.price | money_without_trailing_zeros }}</span>
+                  {%- assign p_fig = v.price | money_without_trailing_zeros | strip_html | remove: 'Rs.' | remove: 'Rs' | remove: 'LKR' | strip -%}
+                  <span class="sp-price__now"><span class="sp-price__cur">Rs </span>{{ p_fig }}</span>
                   {%- comment -%} bundles without a compare-at price show their bought-separately total (snippets/snh-v2-retail) {%- endcomment -%}
                   {%- assign p_was = v.compare_at_price | default: 0 -%}
                   {%- unless p_was > v.price -%}
