@@ -1,0 +1,133 @@
+{%- comment -%}
+  Round 16: "What you get" on bundle pages, in the current design language. One row per item in the bundle
+  (custom.bundle_contents, quantities from custom.bundle_quantities): the item's clean photo with no box behind it,
+  its name, its size or servings, its own live price, linking to the product. Then a summary: the total if bought
+  separately (the sum of the rows), the bundle price and the same "You save Rs X" tag as the homepage bundle cards.
+  Nothing is invented: every figure is a live price. Out-of-stock items are struck through and, when the whole bundle is
+  unavailable, a notice names the item (same wording as the earlier custom Liquid block in templates/product.json,
+  which this replaces on screen; that block is still in the template and in git).
+  product: the bundle.
+{%- endcomment -%}
+{%- liquid
+  assign items = product.metafields.custom.bundle_contents.value
+  assign qtys = product.metafields.custom.bundle_quantities.value
+  assign bv = product.selected_or_first_available_variant
+  assign total_count = 0
+  assign fixed_count = 0
+  assign oos_count = 0
+  assign sep_total = 0
+  assign sep_ok = true
+  for p in items
+    assign q = 1
+    assign qi = forloop.index0
+    for qq in qtys
+      if forloop.index0 == qi
+        assign q = qq | plus: 0
+      endif
+    endfor
+    if q < 1
+      assign q = 1
+    endif
+    assign total_count = total_count | plus: 1
+    if p.variants.size == 1
+      assign fixed_count = fixed_count | plus: 1
+    endif
+    unless p.available
+      assign oos_count = oos_count | plus: 1
+    endunless
+    if p.price_varies
+      assign sep_ok = false
+    endif
+    assign line = p.price | times: q
+    assign sep_total = sep_total | plus: line
+  endfor
+-%}
+{%- if total_count > 0 -%}
+  <div class="bc">
+    <h2 class="bc__h">What you get <span class="bc__n">{{ total_count }} item{% if total_count != 1 %}s{% endif %}</span></h2>
+    <ul class="bc__list" role="list">
+      {%- for p in items -%}
+        {%- liquid
+          assign q = 1
+          assign qi = forloop.index0
+          for qq in qtys
+            if forloop.index0 == qi
+              assign q = qq | plus: 0
+            endif
+          endfor
+          if q < 1
+            assign q = 1
+          endif
+          capture bc_img
+            render 'snh-clean-img', product: p, width: 160
+          endcapture
+          assign bc_img = bc_img | strip
+          assign bc_clean = true
+          if bc_img == blank and p.featured_image != blank
+            assign bc_img = p.featured_image | image_url: width: 160
+            assign bc_clean = false
+          endif
+          assign bc_fv = p.variants.first
+          capture bc_text
+            echo p.title
+            echo ' '
+            echo bc_fv.title
+          endcapture
+          capture bc_sv
+            render 'snh-servings', product: p, text: bc_text
+          endcapture
+          assign bc_sv = bc_sv | strip | plus: 0
+          assign bc_sub = ''
+          if p.variants.size > 1
+            assign bc_opt = p.options.first | downcase
+            assign bc_sub = 'Your choice of ' | append: bc_opt
+          elsif bc_sv > 1
+            assign bc_sub = bc_sv | append: ' servings'
+          elsif bc_fv.title != 'Default Title'
+            assign bc_sub = bc_fv.title
+          endif
+          assign bc_line = p.price | times: q
+        -%}
+        <li class="bc__item{% unless p.available %} bc__item--oos{% endunless %}">
+          <a class="bc__link" href="{{ p.url }}">
+            <span class="bc__img{% unless bc_clean %} bc__img--orig{% endunless %}">{%- if bc_img != blank -%}<img src="{{ bc_img }}" alt="" width="80" height="80" loading="lazy" data-no-lift>{%- endif -%}</span>
+            <span class="bc__txt">
+              <span class="bc__name">{% if q > 1 %}<span class="bc__qty">{{ q }} ×</span> {% endif %}{{ p.title | escape }}</span>
+              {%- if p.available == false -%}<span class="bc__sub bc__sub--oos">Out of stock</span>
+              {%- elsif bc_sub != blank -%}<span class="bc__sub">{{ bc_sub | escape }}</span>{%- endif -%}
+            </span>
+            <span class="bc__price">{% if p.price_varies %}<span class="bc__from">From </span>{% endif %}{{ bc_line | money_without_trailing_zeros }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if sep_total > bv.price -%}
+      <div class="bc__sum">
+        <p class="bc__row"><span>{% if sep_ok %}Bought separately{% else %}Bought separately, from{% endif %}</span><s>{{ sep_total | money_without_trailing_zeros }}</s></p>
+        <p class="bc__row bc__row--now"><span>Bundle price</span><b>{{ bv.price | money_without_trailing_zeros }}</b></p>
+        <p class="bc__saverow"><span class="bc__save">You save {{ sep_total | minus: bv.price | money_without_trailing_zeros }}{% unless sep_ok %} or more{% endunless %}</span></p>
+      </div>
+    {%- endif -%}
+    <p class="bc__note">
+      {%- if fixed_count == total_count -%}
+        All {{ total_count }} ship together in one box. There is nothing to choose; just add it to your cart.
+      {%- else -%}
+        All {{ total_count }} ship together in one box.
+      {%- endif -%}
+    </p>
+  </div>
+  {%- if oos_count > 0 and product.available == false -%}
+    <div class="bc-oos">
+      <p class="bc-oos__t">Temporarily unavailable</p>
+      <p class="bc-oos__b">
+        {%- if oos_count == 1 -%}
+          This bundle is on hold because one item in it is out of stock:
+        {%- else -%}
+          This bundle is on hold because {{ oos_count }} items in it are out of stock:
+        {%- endif -%}
+        {{ ' ' }}{% assign printed = 0 %}{% for p in items %}{% unless p.available %}{% if printed > 0 %}, {% endif %}<a href="{{ p.url }}">{{ p.title | escape }}</a>{% assign printed = printed | plus: 1 %}{% endunless %}{% endfor %}.
+        Everything else is ready to go, so it will come back as soon as {% if oos_count == 1 %}that item is{% else %}those items are{% endif %} restocked.
+      </p>
+    </div>
+  {%- endif -%}
+{%- endif -%}

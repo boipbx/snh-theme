@@ -523,7 +523,16 @@
               <div class="sp-b sp-text" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
 
             {%- when 'liquid' -%}
-              <div class="sp-b" {{ block.shopify_attributes }}>{{ block.settings.liquid }}</div>
+              {%- comment -%} Round 16: on bundles the "What you get" custom Liquid block is drawn by
+                snippets/snh-bundle-contents instead (same data, current design). Any other custom Liquid is untouched. {%- endcomment -%}
+              {%- assign bc_is = false -%}
+              {%- if block.id contains 'also_included' or block.settings.liquid contains 'snh-fixed' or block.settings.liquid contains 'snh-oos' -%}{%- assign bc_is = true -%}{%- endif -%}
+              {%- if bc_is and product.metafields.custom.bundle_contents.value != blank -%}
+                <div class="sp-b sp-bc" data-sp-sync="bundle" {{ block.shopify_attributes }}>{%- render 'snh-bundle-contents', product: product -%}</div>
+              {%- elsif bc_is -%}
+              {%- else -%}
+                <div class="sp-b" {{ block.shopify_attributes }}>{{ block.settings.liquid }}</div>
+              {%- endif -%}
           {%- endcase -%}
         {%- endfor -%}
       </div>

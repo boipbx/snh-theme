@@ -857,3 +857,44 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .sp .sp-gal, .sp .sp-gal:not(.sp-gal--single) { width: 100%; max-width: 600px; justify-self: center; }
 }
+
+/* ════ Round 16: bundle "What you get" (snippets/snh-bundle-contents). Sentence-case heading, one clean row per item
+   (photo with no box, name, size, its own price), then the totals and the same "You save" tag as the homepage bundle
+   cards. No side border, no uppercase label, no outlined thumbnails. Works for 2 to 6 items from 360 to 1440. ════ */
+.sp .sp-buy > .sp-b.sp-bc:empty { display: none; }
+.bc { padding: 0; background: none; }
+.bc__h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; font: 600 17px/1.3 Inter, system-ui, sans-serif; letter-spacing: -.01em; text-transform: none; color: var(--sp-ink, #0E0E0E); }
+.bc__n { font-weight: 400; font-size: 13.5px; letter-spacing: 0; color: var(--sp-muted, #6E6E6E); white-space: nowrap; }
+.bc__list { display: grid; gap: 0; margin: 8px 0 0; padding: 0; list-style: none; }
+.bc__item { margin: 0; padding: 0; }
+.bc__item + .bc__item { border-top: 1px solid rgba(14, 14, 14, .08); }
+.bc__link { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 72px; padding: 8px 0; color: inherit; text-decoration: none; }
+.bc__img { display: block; width: 56px; height: 56px; }
+.bc__img img { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; border-radius: 0; background: none; }
+.bc__img--orig img { mix-blend-mode: multiply; }
+.bc__txt { display: grid; gap: 2px; min-width: 0; }
+.bc__name { font-size: 15px; font-weight: 500; line-height: 1.3; color: var(--sp-ink, #0E0E0E); overflow-wrap: anywhere; }
+.bc__qty { font-weight: 700; }
+.bc__sub { font-size: 13px; line-height: 1.4; color: var(--sp-muted, #6E6E6E); }
+.bc__sub--oos { font-weight: 600; color: #B42814; }
+.bc__price { font-size: 14.5px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--sp-ink, #0E0E0E); white-space: nowrap; text-align: right; }
+.bc__from { font-weight: 400; color: var(--sp-muted, #6E6E6E); }
+.bc__item--oos .bc__img { opacity: .4; }
+.bc__item--oos .bc__name, .bc__item--oos .bc__price { text-decoration: line-through; color: var(--sp-muted, #6E6E6E); }
+@media (hover: hover) and (pointer: fine) { .bc__link:hover .bc__name { text-decoration: underline; text-underline-offset: 3px; } .bc__item--oos .bc__link:hover .bc__name { text-decoration: line-through; } }
+.bc__link:focus-visible { outline: 2px solid var(--sp-ink, #0E0E0E); outline-offset: 2px; border-radius: 8px; }
+.bc__sum { display: grid; gap: 6px; margin-top: 8px; padding-top: 16px; border-top: 1px solid rgba(14, 14, 14, .16); }
+.bc__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; font-size: 14px; line-height: 1.4; color: var(--sp-muted, #6E6E6E); font-variant-numeric: tabular-nums; }
+.bc__row s { text-decoration-thickness: 1px; white-space: nowrap; }
+.bc__row--now { font-size: 15px; color: var(--sp-ink, #0E0E0E); }
+.bc__row--now span { font-weight: 500; }
+.bc__row--now b { font-size: 17px; font-weight: 600; white-space: nowrap; }
+.bc__saverow { display: flex; justify-content: flex-end; margin: 4px 0 0; }
+.bc__save { display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px; background: #BF4512; color: #fff; font: 700 13px/1.4 Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bc__note { margin: 14px 0 0; font-size: 13px; line-height: 1.45; color: var(--sp-muted, #6E6E6E); }
+.bc-oos { margin-top: 12px; padding: 16px 20px; border-radius: 16px; background: #FBEDEA; }
+.bc-oos__t { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: #B42814; }
+.bc-oos__b { margin: 0; font-size: 14px; line-height: 1.5; color: var(--sp-ink, #0E0E0E); }
+.bc-oos__b a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 379px) { .bc__link { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; } .bc__img { width: 48px; height: 48px; } .bc__name { font-size: 14.5px; } }
+@media (min-width: 1024px) { .bc__link { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; min-height: 80px; } .bc__img { width: 64px; height: 64px; } }

@@ -1,107 +1,45 @@
 {%- render 'section-spacing-collapsing' -%}
-
-{%- assign background_color = article.metafields.banner.background_color.value | default: section.settings.banner_background -%}
-{%- assign text_color = article.metafields.banner.text_color.value | default: section.settings.banner_text_color -%}
-{%- assign article_image = section.settings.image | default: article.image -%}
-
-<style>
-  #shopify-section-{{ section.id }} .article-banner {
-    --article-banner-background: {%- if background_color != blank -%}{{ background_color.rgb }}{%- else -%}var(--text-color) / 0.05{%- endif -%};
-    --article-banner-badge-background: var(--text-color) / 0.12;
-
-    {% if text_color != blank %}
-      --text-color: {{ text_color.rgb }};
-    {% endif %}
-   }
-
-  #shopify-section-{{ section.id }} {
-    --article-max-width: {{ section.settings.content_width }};
-    --article-banner-column-gap: var(--spacing-10);
-    --article-banner-grid: auto / auto;
-    --article-banner-before-height: 100%;
-    --article-banner-max-width: var(--container-max-width);
-    --article-banner-content-padding-block-start: {% if section.settings.allow_transparent_header %}var(--spacing-5){% else %}var(--spacing-10){% endif %};
-    --article-banner-content-padding-block-end: var(--spacing-10);
-    --article-banner-content-padding-inline: var(--container-gutter);
-    --article-banner-image-overlay: {% if section.settings.layout == 'image_text_overlay' %}{{ section.settings.overlay_color.rgb }} / {{ section.settings.overlay_opacity | divided_by: 100.0 }}{% else %}0 0 0 / 0{% endif %};
-
-    {%- if section.settings.allow_transparent_header -%}
-      --article-banner-padding-block-start: var(--header-height);
-
-      margin-block-start: calc(-1 * var(--header-height) * var(--section-is-first));
-    {%- endif -%}
-  }
-
-  {%- if article_image == blank -%}
-    #shopify-section-{{ section.id }} {
-      --article-banner-grid-area: auto;
-    }
-
-    @media screen and (min-width: 700px) {
-      #shopify-section-{{ section.id }} {
-        --article-banner-content-padding-block-start: {% if section.settings.allow_transparent_header %}var(--spacing-4){% else %}var(--spacing-12){% endif %};
-        --article-banner-content-padding-block-end: var(--spacing-12);
-      }
-    }
-  {%- endif -%}
-
-  {%- if article_image != blank -%}
-    @media screen and (min-width: 1150px) {
-      #shopify-section-{{ section.id }} {
-        --article-banner-before-height: calc(100% - (var(--article-banner-image-offset) * min(100vw, var(--container-max-width))));
-        --article-banner-image-offset: {% if section.settings.layout == 'content_first' %}0.12{% else %}0.07{% endif %};
-        --article-banner-grid: {% if section.settings.layout == 'image_left_text_right' %}"image content" / {% if article_image.aspect_ratio <= 1 %}5fr 7fr{% else %}7fr 5fr{% endif %}{% elsif section.settings.layout == 'image_text_overlay' %}auto{% endif %};
-
-        {% unless section.settings.allow_transparent_header %}
-          --article-banner-padding-block-start: var(--spacing-9);
-        {% endunless %}
-
-        {%- if section.settings.layout == 'image_text_overlay' or section.settings.layout == 'content_first' -%}
-          --article-banner-grid-area: {% if section.settings.layout == 'image_text_overlay' %}1 / -1{% elsif section.settings.layout == 'content_first' %}auto{% endif %};
-        {%- endif -%}
-
-        {%- unless section.settings.layout == 'image_text_overlay' -%}
-          --article-banner-content-padding-inline: 0;
-        {%- endunless -%}
-
-        {%- if section.settings.layout == 'image_left_text_right' -%}
-          --article-banner-vertical-alignement: start;
-          --article-banner-meta-vertical-alignment: flex-start;
-          --article-banner-horizontal-alignement: flex-end;
-          --article-banner-content-padding-block-end: calc((100% - var(--article-banner-before-height)) + var(--spacing-10));
-        {%- elsif section.settings.layout == 'image_text_overlay' -%}
-          --article-banner-badge-background: 0 0 0 / 0 ;
-        {%- else-%}
-          {% if section.settings.allow_transparent_header %}
-            --article-banner-content-padding-block-start: var(--spacing-12)
-          {% endif %};
-
-          --article-banner-max-width: 1000px;
-        {%- endif -%}
-      }
-    }
-
-    @media screen and (min-width: 1400px) {
-      #shopify-section-{{ section.id }} {
-        {%- if section.settings.layout == 'image_left_text_right' -%}
-          --article-banner-column-gap: var(--spacing-16);
-          --article-banner-content-padding-block-end: calc((100% - var(--article-banner-before-height)) + var(--spacing-20));
-        {%- endif -%}
-      }
-    }
-  {%- endif -%}
-</style>
-
-<div class="article" {% if section.settings.allow_transparent_header %}allow-transparent-header{% endif %}>
-  {%- render 'article-banner', show_date: section.settings.show_date, show_author: section.settings.show_author, show_comments_count: section.settings.show_comments_count, layout: section.settings.layout, article_image: article_image -%}
-
-  <div class="container">
-    <div class="article-content v-stack gap-8 sm:gap-10">
+{%- comment -%}
+  Round 16: the article page in the site's own language. Back link, title in the standard heading style, one meta line,
+  the cover photo (snippets/snh-article-cover: real photo or the branded fallback, never a pack shot), the body at a
+  comfortable reading width, then the products the article links to (the standard product card) and three related
+  articles (the standard article card). The earlier banner version is in git (before feat/round16-blog-bundles).
+{%- endcomment -%}
+{{ 'snh-journal.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign words = article.content | strip_html | split: ' ' | size
+  assign mins = words | divided_by: 220 | at_least: 1
+  assign cat = article.tags.first | default: 'Guide' | replace: '-', ' ' | capitalize
+-%}
+<article class="v2 ar">
+  <div class="v-wrap">
+    <header class="ar-head">
+      <a class="ar-back" href="{{ blog.url }}">{% render 'snh-v2-icon', name: 'arrow' %}<span>All guides</span></a>
+      <h1 class="v-h1 ar-title">{{ article.title | escape }}</h1>
+      <p class="ar-meta">{{ mins }} min read · {{ cat | escape }}{% if section.settings.show_date %} · <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %b %Y' }}</time>{% endif %}{% if section.settings.show_author and article.author != blank %} · {{ article.author | escape }}{% endif %}</p>
+    </header>
+    <div class="ar-cover">{%- render 'snh-article-cover', a: article, sizes: '(max-width: 1039px) 100vw, 960px', loading: 'eager', fp: 'high' -%}</div>
+    <div class="ar-body">
       <div class="prose">
         {{ article.content }}
       </div>
-
+      {%- comment -%} Flatten the gradient panels that articles bring with them: each becomes the flat average of its own base colours. Text colours are left alone. {%- endcomment -%}
+      <script>(function () { var root = document.querySelector('.ar-body .prose'); if (!root) return; var els = root.querySelectorAll('div, section, aside, article, header, footer, li, blockquote, figure, details');
+  function lum(c) { var m = (c.match(/[\d.]+/g) || [0, 0, 0]).map(Number), f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]); }
+  function textColours(e) { var out = [], w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, null), n; while ((n = w.nextNode()) && out.length < 12) { var p = n.parentElement; if (!n.nodeValue.trim() || !p || p.tagName === 'STYLE' || p.tagName === 'SCRIPT') continue;
+      /* only text that sits directly on this panel, not on a nested card with its own background */
+      var own = true; for (var a = p; a && a !== e; a = a.parentElement) { var cs = getComputedStyle(a); if (cs.backgroundImage !== 'none' || (cs.backgroundColor.match(/[\d.]+/g) || [0, 0, 0, 0])[3] !== '0' && cs.backgroundColor !== 'rgba(0, 0, 0, 0)') { own = false; break; } } if (own) out.push(getComputedStyle(p).color); } return out; }
+  function ok(bg, cols) { var b = lum(bg); for (var i = 0; i < cols.length; i++) { var f = lum(cols[i]); if ((Math.max(f, b) + 0.05) / (Math.min(f, b) + 0.05) < 4.5) return false; } return true; }
+  for (var i = 0; i < els.length; i++) { var e = els[i], s = getComputedStyle(e), bi = s.backgroundImage; if (bi.indexOf('gradient') === -1 || s.display.indexOf('inline') === 0 || e.offsetHeight < 48) continue;
+    var cols = textColours(e), base = bi.slice(Math.max(bi.lastIndexOf('linear-gradient'), bi.lastIndexOf('radial-gradient'))), stops = base.match(/rgba?\([^)]+\)/g) || [], r = 0, g = 0, b = 0, k = 0;
+    for (var j = 0; j < stops.length; j++) { var c = stops[j].match(/[\d.]+/g).map(Number); if (c.length > 3 && c[3] < 0.9) continue; r += c[0]; g += c[1]; b += c[2]; k++; }
+    /* candidates: the panel's own average tone, then ink, then cream; the first one every text on the panel reads on wins. If none does, the panel is left exactly as it was. */
+    var cand = (k ? ['rgb(' + Math.round(r / k) + ', ' + Math.round(g / k) + ', ' + Math.round(b / k) + ')'] : []).concat(['rgb(14, 14, 14)', 'rgb(241, 238, 233)']), pick = null;
+    for (var q = 0; q < cand.length; q++) { if (ok(cand[q], cols)) { pick = cand[q]; break; } }
+    if (!pick) continue; e.style.backgroundImage = 'none'; e.style.backgroundColor = pick; e.style.boxShadow = 'none'; } })();</script>
       {%- if section.settings.show_share_buttons -%}
+        {%- assign share_label = 'general.social.share' | t -%}
+        {%- assign share_url = shop.url | append: article.url -%}
         <div class="share-buttons gap-3">
           {%- assign share_label = 'general.social.share' | t -%}
           {%- assign share_url = shop.url | append: article.url -%}
@@ -122,18 +60,105 @@
         </div>
       {%- endif -%}
     </div>
-
-    {%- for block in section.blocks -%}
-      {%- case block.type -%}
-        {%- when 'navigation' -%}
-          {%- render 'article-navigation', show_date: section.settings.show_date, show_author: section.settings.show_author, show_comments_count: section.settings.show_comments_count, block_attributes: block.shopify_attributes -%}
-
-        {%- when 'comments' -%}
-          {%- render 'article-comments', show_gravatar: block.settings.show_gravatar, comments_pagination: block.settings.comments_per_page, block_attributes: block.shopify_attributes -%}
-      {%- endcase -%}
-    {%- endfor -%}
   </div>
-</div>
+
+  {%- comment -%} Products this article links to (in the order they appear), in the standard product card. {%- endcomment -%}
+  {%- liquid
+    assign ar_handles = ''
+    assign ar_count = 0
+    assign ar_tries = 0
+    assign ar_chunks = article.content | split: '/products/'
+  -%}
+  {%- capture ar_cards -%}
+    {%- for ch in ar_chunks offset: 1 -%}
+      {%- if ar_count >= 4 or ar_tries >= 12 -%}{%- break -%}{%- endif -%}
+      {%- assign ar_h = ch | split: '"' | first | split: "'" | first | split: '?' | first | split: '#' | first | split: '/' | first | split: '<' | first | split: ' ' | first | strip | downcase -%}
+      {%- assign ar_key = '|' | append: ar_h | append: '|' -%}
+      {%- if ar_h == blank or ar_handles contains ar_key -%}{%- continue -%}{%- endif -%}
+      {%- assign ar_handles = ar_handles | append: ar_key -%}
+      {%- assign ar_tries = ar_tries | plus: 1 -%}
+      {%- assign ar_p = all_products[ar_h] -%}
+      {%- if ar_p.id != blank and ar_p.available -%}
+        {%- render 'snh-v2-card', product: ar_p, sizes: '(max-width: 1023px) 50vw, 300px' -%}
+        {%- assign ar_count = ar_count | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- comment -%} Fewer than four linked products: fill from the first collection the article links to. {%- endcomment -%}
+    {%- if ar_count < 4 -%}
+      {%- assign ar_cchunks = article.content | split: '/collections/' -%}
+      {%- assign ar_ctries = 0 -%}
+      {%- for ch in ar_cchunks offset: 1 -%}
+        {%- if ar_count >= 4 or ar_ctries >= 3 -%}{%- break -%}{%- endif -%}
+        {%- assign ar_ch = ch | split: '"' | first | split: "'" | first | split: '?' | first | split: '#' | first | split: '/' | first | split: '<' | first | split: ' ' | first | strip | downcase -%}
+        {%- if ar_ch == blank or ar_ch == 'all' or ar_ch == 'vendors' or ar_ch == 'types' -%}{%- continue -%}{%- endif -%}
+        {%- assign ar_ctries = ar_ctries | plus: 1 -%}
+        {%- assign ar_col = collections[ar_ch] -%}
+        {%- for cp in ar_col.products limit: 12 -%}
+          {%- if ar_count >= 4 -%}{%- break -%}{%- endif -%}
+          {%- assign ar_key = '|' | append: cp.handle | append: '|' -%}
+          {%- if cp.available -%}{%- unless ar_handles contains ar_key -%}
+            {%- assign ar_handles = ar_handles | append: ar_key -%}
+            {%- render 'snh-v2-card', product: cp, sizes: '(max-width: 1023px) 50vw, 300px' -%}
+            {%- assign ar_count = ar_count | plus: 1 -%}
+          {%- endunless -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- if ar_count > 0 -%}
+    <section class="v-section ar-sec" aria-labelledby="ar-products">
+      <div class="v-wrap">
+        <div class="head"><div class="head__text"><h2 class="v-h1" id="ar-products">In this <span class="serif">guide</span></h2></div></div>
+        <div class="ar-cards" data-n="{{ ar_count }}">{{ ar_cards }}</div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'navigation' -%}
+        {%- comment -%} Three more articles: same topic first, then the newest. {%- endcomment -%}
+        {%- liquid
+          assign rel_ids = ''
+          assign rel_n = 0
+          assign rel_tag = article.tags.first
+        -%}
+        {%- capture rel_cards -%}
+          {%- if rel_tag != blank -%}
+            {%- for a in blog.articles limit: 50 -%}
+              {%- if rel_n >= 3 -%}{%- break -%}{%- endif -%}
+              {%- if a.id != article.id and a.tags contains rel_tag -%}
+                {%- render 'snh-v2-post', a: a -%}
+                {%- assign rel_n = rel_n | plus: 1 -%}
+                {%- assign rel_ids = rel_ids | append: '|' | append: a.id | append: '|' -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {%- for a in blog.articles limit: 50 -%}
+            {%- if rel_n >= 3 -%}{%- break -%}{%- endif -%}
+            {%- assign rel_key = '|' | append: a.id | append: '|' -%}
+            {%- if a.id != article.id -%}{%- unless rel_ids contains rel_key -%}
+              {%- render 'snh-v2-post', a: a -%}
+              {%- assign rel_n = rel_n | plus: 1 -%}
+            {%- endunless -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if rel_n > 0 -%}
+          <section class="v-section ar-sec" aria-labelledby="ar-more" {{ block.shopify_attributes }}>
+            <div class="v-wrap">
+              <div class="head"><div class="head__text"><h2 class="v-h1" id="ar-more">Keep <span class="serif">reading</span></h2></div>
+                <a class="v-link" href="{{ blog.url }}">All guides</a></div>
+              <div class="posts ar-posts">{{ rel_cards }}</div>
+            </div>
+          </section>
+        {%- endif -%}
+      {%- when 'comments' -%}
+        <div class="v-wrap ar-comments">
+          {%- render 'article-comments', show_gravatar: block.settings.show_gravatar, comments_pagination: block.settings.comments_per_page, block_attributes: block.shopify_attributes -%}
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+</article>
 
 {% schema %}
 {
