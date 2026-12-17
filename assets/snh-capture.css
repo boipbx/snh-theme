@@ -8,6 +8,8 @@
 .ecf__ok svg { width: 18px; height: 18px; flex: none; }
 .ecf__err { font: 500 13px/1.5 var(--sans); color: #A3271D; }
 @media (max-width: 399px) { .ecf__row { flex-direction: column; } .ecf__go { justify-content: center; } }
+/* R21: the form never grows past its band (the Subscribe button ran off the screen at 400-599px) */
+.news__form .ecf { flex: 1 1 100%; width: 100%; min-width: 0; }
 
 .ecm { width: min(840px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: var(--white); color: var(--ink); box-shadow: 0 32px 80px rgba(12, 12, 13, .35); }
 .ecm::backdrop { background: rgba(12, 12, 13, .55); }
