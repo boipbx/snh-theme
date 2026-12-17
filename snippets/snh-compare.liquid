@@ -13,7 +13,7 @@
   assign n = 0
   assign ptype_d = product.type | downcase
   assign focused = ",whey protein,creatine,pre-workout,fat burners,collagen,electrolytes,energy gels,mass gainer,amino's & bcaa,"
-  assign narrow = ',ashwagandha,berberine,calcium,citrus-bergamot,collagen,fish-oil-omega,glutamine,greens,kidney-support,liver-support,magnesium,mens-multivitamins,multivitamins,womens-multivitamins,probiotics,shilajit,vitamin-b,vitamin-c,vitamin-d,vitamin-k,zinc,iron,protein-bars,protein-oats,carb-snacks,lifting-straps,wrist-wraps,hair-supplement,skin-nails-supplement,'
+  assign narrow = ',ashwagandha,berberine,calcium,citrus-bergamot,collagen,fish-oil-omega,glutamine,greens,kidney-support,liver-support,magnesium,mens-multivitamins,multivitamins,womens-multivitamins,probiotics,shilajit,vitamin-b,vitamin-c,vitamin-d,vitamin-k,zinc,iron,protein-bars,protein-oats,carb-snacks,lifting-straps,wrist-wraps,'
   assign tkey = ',' | append: ptype_d | append: ','
   assign is_focused = false
   if focused contains tkey
@@ -46,14 +46,49 @@
         endfor
       endfor
     else
+      assign kwmap = 'zinc:zinc,magnesium:magnesium,calcium:calcium,vitamin-b:vitamin-b,vitamin-c:vitamin-c,vitamin-d:d3|vitamin-d,vitamin-k:k2|vitamin-k,ashwagandha:ashwagandha,shilajit:shilajit,collagen:collagen|collapure,glutamine:glutamine,iron:iron,probiotics:biotic,fish-oil-omega:omega,berberine:berberine' | split: ','
       for c in product.collections
         assign ck = ',' | append: c.handle | append: ','
         unless narrow contains ck
           continue
         endunless
+        comment
+          ingredient collections also hold blends (the zinc collection holds a sleep formula), so both products must
+          carry the ingredient in their own handle; purpose collections (liver support, multivitamins) need no keyword
+        endcomment
+        assign kws = ''
+        for kv in kwmap
+          assign kvp = kv | split: ':'
+          if kvp[0] == c.handle
+            assign kws = kvp[1]
+          endif
+        endfor
+        assign kwl = kws | split: '|'
+        if kws != ''
+          assign mine = false
+          for kw in kwl
+            if product.handle contains kw
+              assign mine = true
+            endif
+          endfor
+          unless mine
+            continue
+          endunless
+        endif
         for p in c.products limit: 40
           if p.id == product.id or p.available == false or p.type != product.type or n >= 20
             continue
+          endif
+          if kws != ''
+            assign theirs = false
+            for kw in kwl
+              if p.handle contains kw
+                assign theirs = true
+              endif
+            endfor
+            unless theirs
+              continue
+            endunless
           endif
           assign key = ',' | append: p.handle | append: ','
           unless pool contains key
@@ -278,16 +313,19 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var rs = function (c) { return 'Rs ' + Math.round(c / 100).toLocaleString('en-US'); };
   var list = function (s) { return String(s || '').split('|').map(function (x) { return x.trim(); }).filter(Boolean); };
-  var short = function (d) { var t = String(d.t || ''), v = String(d.v || ''); if (v && t.toLowerCase().indexOf(v.toLowerCase() + ' ') === 0) t = t.slice(v.length + 1); if (d.sz && d.sv) t = t.replace(/\s*-?\s*\d+\s*Servings/i, '') + ' · ' + d.sv + ' servings'; return t; };
+  var short = function (d) { var t = String(d.fn || d.t || ''); if (d.sz && d.sv) t = t.replace(/\s*-?\s*\d+\s*Servings/i, '') + ' · ' + d.sv + ' servings'; return t; };
   var me = data[0], byH = {}; data.forEach(function (d) { byH[d.h] = d; });
   /* Round 18: per-serving maths only between true like-for-like: the same format (powder with powder, capsules with capsules, gummies with gummies) */
   var fmt = function (d) { var x = (String(d.h) + ' ' + String(d.t)).toLowerCase(); return /gumm/.test(x) ? 'g' : /capsule|caps\b|tablet|softgel|chew/.test(x) ? 'c' : /\bbar\b|bars|bake|cookie|oats/.test(x) ? 'b' : /gel|shot|stick|resin|oil|drops|liquid/.test(x) ? 'l' : 'p'; };
   var like = function (d) { return fmt(d) === fmt(me); };
   var saving = function (d) { return me.ps && d.ps && d.h !== me.h && d.ps < me.ps && like(d) ? Math.round((1 - d.ps / me.ps) * 100) : 0; };
   /* drop sample/trial sizes (under 15 servings) when this product is a full size, and duplicate titles */
+  /* Round 18: a single-ingredient product is not compared with a full formula (beta alanine with a pre-workout) */
+  var kind = function (d) { return d.ty === 'pre-workout' && /beta alanine|citrulline|arginine|taurine|tyrosine|glycerol|agmatine/i.test(d.t) && !/pre[- ]?workout/i.test(d.t) ? 's' : 'f'; };
   var seenT = {}; seenT[me.t.toLowerCase() + (me.sz ? me.sv : '')] = 1;
   data = [me].concat(data.slice(1).filter(function (d) {
     if (me.sv >= 15 && d.sv && d.sv < 15) return false;
+    if (kind(d) !== kind(me)) return false;
     var k = d.t.toLowerCase() + (d.sz ? d.sv : ''); if (seenT[k]) return false; seenT[k] = 1; return true;
   }));
   if (data.length < 2) { root.hidden = true; return; }

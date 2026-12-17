@@ -86,8 +86,12 @@
   if sz
     assign url = best_v.url
   endif
+  capture fn
+    render 'snh-full-name', product: p
+  endcapture
+  assign fn = fn | strip_html | strip
 -%}
-{"h":{% if sz %}{{ p.handle | append: '~' | append: best_v.id | json }}{% else %}{{ p.handle | json }}{% endif %},"t":{{ p.title | json }},"u":{{ url | json }},"v":{{ p.vendor | json }},"sz":{% if sz %}true{% else %}false{% endif %},
+{"fn":{{ fn | json }},"ty":{{ p.type | downcase | json }},"h":{% if sz %}{{ p.handle | append: '~' | append: best_v.id | json }}{% else %}{{ p.handle | json }}{% endif %},"t":{{ p.title | json }},"u":{{ url | json }},"v":{{ p.vendor | json }},"sz":{% if sz %}true{% else %}false{% endif %},
 "img":{% if cimg != blank %}{{ cimg | json }}{% elsif img %}{{ img | image_url: width: 360 | json }}{% else %}""{% endif %},"cl":{% if cimg != blank %}true{% else %}false{% endif %},
 "p":{{ price }},"was":{% if was > price %}{{ was }}{% else %}0{% endif %},"ps":{{ ps }},"sv":{{ best_sv }},
 "fl":{{ fls | json }},"rv":{{ rv | round: 1 | json }},"rc":{{ rc }},
