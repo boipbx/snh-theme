@@ -233,9 +233,7 @@
                 <a class="sp-b sp-brand" href="{{ bn_href }}">{{ bn_name | escape }}</a>
               {%- endif -%}
               <h1 class="sp-b sp-title{{ t_cls }}" data-g="head" {{ block.shopify_attributes }}>{{ short_title | strip }}</h1>
-              {%- if t_count > 0 -%}
-                <a class="sp-b sp-rate" href="#reviews" aria-label="Rated {{ t_val | round: 1 }} out of 5 from {{ t_count }} review{% if t_count != 1 %}s{% endif %}"><span class="sp-rate__stars" style="--r: {{ t_pct }}%" aria-hidden="true">★★★★★</span><b>{{ t_val | round: 1 }}</b><span class="sp-rate__n">({{ t_count }} review{% if t_count != 1 %}s{% endif %})</span></a>
-              {%- endif -%}
+              {%- comment -%} Round 17: the rating is a pill in the row under the Koko line (rating block), not a line here. {%- endcomment -%}
 
             {%- when 'rating' -%}
               {%- comment -%} 26 Nov: ONE meta row: stock · ★ rating (count) · Earn N points (the SNH points line merged in here;
@@ -258,14 +256,18 @@
                   assign m_pts = v.price | times: rate_hi | divided_by: 100 | divided_by: 100 | times: 100 | money_without_currency | split: '.' | first
                 endif
               -%}
-              {%- comment -%} Round 15: no grey pills. Stock is a small coloured dot with text; points is one quiet line with the bolt.
-                The rating moved above the title (title block) and is not repeated here. {%- endcomment -%}
-              <div class="sp-b sp-meta sp-meta--quiet" data-g="head" data-sp-sync="meta" {{ block.shopify_attributes }}>
-                {%- if v.available == false -%}<span class="sp-stock sp-stock--out"><span class="sp-dot sp-dot--out"></span>Sold out</span>
-                {%- elsif v.inventory_management == 'shopify' and v.inventory_quantity > 0 and v.inventory_quantity <= low_at -%}<span class="sp-stock sp-stock--low"><span class="sp-dot sp-dot--low"></span>Only {{ v.inventory_quantity }} left</span>
-                {%- else -%}<span class="sp-stock"><span class="sp-dot"></span>In stock</span>{%- endif -%}
+              {%- comment -%} Round 17: three soft pills in one row under the Koko line: stock (dot), rating (links to the reviews;
+                left out when the product has no reviews) and points (opens the SNH Elite sheet). When the row is too narrow,
+                assets/snh-product.js shortens the points text step by step (data-fit) before anything wraps. {%- endcomment -%}
+              <div class="sp-b sp-meta sp-chips" data-g="head" data-sp-sync="meta" data-sp-chips {{ block.shopify_attributes }}>
+                {%- if v.available == false -%}<span class="sp-chip sp-chip--stock"><span class="sp-dot sp-dot--out"></span>Sold out</span>
+                {%- elsif v.inventory_management == 'shopify' and v.inventory_quantity > 0 and v.inventory_quantity <= low_at -%}<span class="sp-chip sp-chip--stock"><span class="sp-dot sp-dot--low"></span>Only {{ v.inventory_quantity }} left</span>
+                {%- else -%}<span class="sp-chip sp-chip--stock"><span class="sp-dot"></span>In stock</span>{%- endif -%}
+                {%- if r_count > 0 -%}
+                  <a class="sp-chip sp-chip--rate" href="#reviews" aria-label="Rated {{ r_val | round: 1 }} out of 5 from {{ r_count }} review{% if r_count != 1 %}s{% endif %}"><span class="sp-chip__star" aria-hidden="true">★</span><b>{{ r_val | round: 1 }}</b><span class="sp-chip__n">({{ r_count }})</span></a>
+                {%- endif -%}
                 {%- if v.price > 0 -%}
-                  <button type="button" class="sp-earn" data-sp-modal="elite">{% render 'snh-product-icon', name: 'zap' %}<span>Earn {% unless customer %}up to {% endunless %}<b>{{ m_pts }}</b> points</span></button>
+                  <button type="button" class="sp-chip sp-chip--earn" data-sp-modal="elite" aria-label="Earn {% unless customer %}up to {% endunless %}{{ m_pts }} points">{% render 'snh-product-icon', name: 'zap' %}<span aria-hidden="true"><span class="sp-chip__earn">Earn </span>{% unless customer %}<span class="sp-chip__upto">up to </span>{% endunless %}<b>{{ m_pts }}</b><span class="sp-chip__long"> points</span><span class="sp-chip__short"> pts</span></span></button>
                 {%- endif -%}
               </div>
 

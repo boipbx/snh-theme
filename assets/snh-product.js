@@ -278,7 +278,21 @@
     });
   }
 
-  function boot() { document.querySelectorAll('[data-sp]').forEach(init); }
+  /* Round 17: keep the stock / rating / points pills on one row. Try the full points text first, then shorter steps. */
+  function fitChips() {
+    document.querySelectorAll('[data-sp-chips]').forEach(function (row) {
+      for (var step = 0; step <= 3; step++) {
+        row.setAttribute('data-fit', String(step));
+        if (row.scrollWidth <= row.clientWidth + 1) break;
+      }
+    });
+  }
+  var chipsTimer;
+  window.addEventListener('resize', function () { clearTimeout(chipsTimer); chipsTimer = setTimeout(fitChips, 120); });
+  document.addEventListener('variant:change', function () { setTimeout(fitChips, 0); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitChips);
+
+  function boot() { document.querySelectorAll('[data-sp]').forEach(init); fitChips(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   document.addEventListener('shopify:section:load', boot);
 })();
