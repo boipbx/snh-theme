@@ -1,16 +1,15 @@
 {%- comment -%}
-  SNH Shop the Look / Brand of the month (prototype section.hs): campaign image with numbered hotspot dots on the
-  left, numbered product list on the right. Product blocks keep the old section's schema (product, horizontal and
-  vertical position). Dots and list items are linked both ways; desktop opens a popover card at the dot, mobile a
-  bottom sheet (assets/snh-v2.js data-v2="hotspots").
-  SNH Elite points strip: tier-aware earn rate from the customer's total spend vs the thresholds below.
-  Round 11 (OLD-COMPONENTS.md §3): the list items are your horizontal product cards (pack shot, name, price +
-  compare-at, "or 3 × Rs X with KOKO", "+ Add"); phones get them as a swipe rail under the image, like the old
-  section. The SNH Elite strip is your dark bar ("● SNH ELITE" · "You'll earn Rs X back in points") and follows the
-  product that's active (dot or card, hover or tap). Brand logo setting: "Shop the look:" + the logo as the heading.
+  SNH Shop the look (Round 18 rebuild). A campaign image that always fills its frame (focal point setting), small
+  quiet markers on the products, and a clean product row: beside the image on desktop, a swipe row beneath it on
+  phones. Tapping a marker highlights its product card and scrolls the row to it; a card highlights its marker.
+  Editable in the theme editor: image, focal point, frame shape for phone and desktop, marker size and style, and per
+  marker the product and its x / y position, separately for phone and desktop.
+  Cards: clean cut-out photo, brand + name (brand first), price, one action, a clear sold-out state.
+  The old numbered list, popover card and bottom sheet are gone (git history keeps them).
 {%- endcomment -%}
 {%- liquid
   assign hid = 'stl-' | append: section.id
+  assign img = section.settings.image
   assign points_rate = settings.snh_rate_bronze | default: 3
   if customer
     assign tier = customer.metafields.custom.loyalty_tier.value
@@ -21,94 +20,119 @@
       assign points_rate = settings.snh_rate_silver | default: 7
     endif
   endif
-  assign img = section.settings.image
 -%}
-<section class="v2 v-section v-section--cream hs" aria-labelledby="{{ hid }}" data-v2="hotspots" data-popover="{{ section.settings.popover }}">
+<section class="v2 v-section v-section--cream stl stl--{{ section.settings.marker_style }}" aria-labelledby="{{ hid }}" data-stl
+  style="--stl-fx:{{ section.settings.focal_x }}%;--stl-fy:{{ section.settings.focal_y }}%;--stl-ar:{{ section.settings.ratio_desktop }};--stl-ar-m:{{ section.settings.ratio_mobile }};--stl-dot:{{ section.settings.marker_size }}px">
   <div class="v-wrap">
-    {%- if section.settings.brand_logo != blank -%}
-      <div class="head"><div class="head__text">
-        <h2 class="v-h1 hs__brandh" id="{{ hid }}"><span>Shop the look:</span>{{ section.settings.brand_logo | image_url: height: 112 | image_tag: height: 56, alt: section.settings.brand_logo.alt | default: 'Brand of the month', class: 'hs__logo' }}</h2>
-        {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
-      </div>
-      {%- if section.settings.link_label != blank -%}<a class="v-link" href="{{ section.settings.link_url | default: '#' }}">{{ section.settings.link_label | escape }}</a>{%- endif -%}
-      </div>
-    {%- else -%}
-      {%- render 'snh-v2-head', s: section.settings, id: hid -%}
-    {%- endif -%}
-    <div class="hs__grid">
-      <div class="hs__media">
-        <div class="hs__frame">
-          {%- if img != blank -%}
-            {{ img | image_url: width: 1400 | image_tag: width: 2000, height: 2000, loading: 'lazy', alt: section.settings.image_alt, sizes: '(max-width: 1023px) 100vw, 58vw', widths: '600,900,1400,2000', class: 'hs__img-main' }}
-          {%- else -%}
-            {{ 'lifestyle-1' | placeholder_svg_tag: 'hs__img-main hs__ph' }}
-          {%- endif -%}
-          {%- for b in section.blocks -%}
-            {%- assign p = b.settings.product -%}
-            {%- if p == blank -%}{%- continue -%}{%- endif -%}
-            <button class="hs__dot" type="button" style="left:{{ b.settings.horizontal_position }}%;top:{{ b.settings.vertical_position }}%;--x:{{ b.settings.horizontal_position }};--y:{{ b.settings.vertical_position }}" data-spot="{{ forloop.index0 }}" aria-label="{{ forloop.index }}: {{ p.title | escape }}" aria-expanded="false" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" {{ b.shopify_attributes }}><span>{{ forloop.index }}</span></button>
-          {%- endfor -%}
-        </div>
+    {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+    <div class="stl__grid">
+      <div class="stl__frame">
+        {%- if img != blank -%}
+          {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', alt: section.settings.image_alt, sizes: '(max-width: 899px) 100vw, 46vw', widths: '600,900,1200,1600', class: 'stl__img' }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'stl__img stl__ph' }}
+        {%- endif -%}
         {%- for b in section.blocks -%}
           {%- assign p = b.settings.product -%}
           {%- if p == blank -%}{%- continue -%}{%- endif -%}
-          <div class="hs__pop" data-pop="{{ forloop.index0 }}" hidden role="dialog" aria-modal="false" aria-label="{{ p.title | escape }}">
-            <button class="hs__close" type="button" aria-label="Close">×</button>
-            {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 320 | image_tag: width: 160, height: 160, loading: 'lazy', alt: '' }}{%- endif -%}
-            <div class="hs__popbody"><span class="hs__vendor">{{ p.vendor | escape }}</span><a class="hs__name" href="{{ p.url }}">{% render 'snh-v2-title', product: p, short: true %}</a><span class="hs__price">{{ p.price | money_without_trailing_zeros }}</span>
-              <div class="hs__popcta">{% render 'snh-v2-stl-add', product: p, cls: 'v-btn v-btn--accent v-btn--sm', label: 'Add to basket' %}<a class="v-link" href="{{ p.url }}">View</a></div></div>
-          </div>
+          <button class="stl__dot" type="button" data-stl-dot="{{ forloop.index0 }}" aria-controls="{{ hid }}-c{{ forloop.index0 }}" aria-label="Show {{ p.title | escape }}"
+            style="--x:{{ b.settings.horizontal_position }}%;--y:{{ b.settings.vertical_position }}%;--mx:{{ b.settings.mobile_x }}%;--my:{{ b.settings.mobile_y }}%" {{ b.shopify_attributes }}><i aria-hidden="true"></i></button>
         {%- endfor -%}
       </div>
-      <div class="hs__scrim" hidden></div>
-      <div class="hs__side">
-       <div class="hs__stack">
-        <ol class="hs__list">
-          {%- for b in section.blocks -%}
-            {%- assign p = b.settings.product -%}
-            {%- if p == blank -%}{%- continue -%}{%- endif -%}
-            {%- liquid
-              assign pts_i = p.price | times: points_rate | divided_by: 10000.0 | round | times: 100
-              capture retail
-                render 'snh-v2-retail', product: p
-              endcapture
-              assign retail = retail | strip | plus: 0
-              assign third = p.price | divided_by: 300.0 | round | times: 100
-            -%}
-            <li class="hs__item hpc" data-spot="{{ forloop.index0 }}" data-earn="{{ pts_i | money_without_trailing_zeros }}">
-              <span class="hs__n">{{ forloop.index }}</span>
-              <a class="hs__img" href="{{ p.url }}" tabindex="-1" aria-label="{{ p.title | escape }}"><span class="card__img">{%- if p.featured_image -%}{{ p.featured_image | image_url: width: 300 | image_tag: width: 150, height: 150, loading: 'lazy', alt: '', data-v2-lift: '' }}{%- endif -%}</span></a>
-              <span class="hs__info">
-                <span class="hpc__brand">{{ p.vendor | escape }}</span>
-                <a class="hs__name" href="{{ p.url }}">{% render 'snh-v2-title', product: p, short: true %}</a>
-                <span class="hs__price">{% if p.price_varies %}From {% endif %}{{ p.price | money_without_trailing_zeros }}{% if retail > p.price %} <s>{{ retail | money_without_trailing_zeros }}</s>{% endif %}</span>
-                <span class="hpc__koko">or 3 × {{ third | money_without_trailing_zeros }} with {% render 'snh-koko-logo', h: 13 %}</span>
-              </span>
-              {%- render 'snh-v2-stl-add', product: p, cls: 'hpc__add', label: '+ Add' -%}
-            </li>
-          {%- endfor -%}
-        </ol>
-        {%- if section.settings.show_points -%}
-          {%- assign first = section.blocks.first.settings.product -%}
-          {%- if first != blank -%}
-            {%- assign pts = first.price | times: points_rate | divided_by: 10000.0 | round | times: 100 -%}
-            <a class="hs__pts" href="{% if customer %}{{ routes.account_url }}#rewards{% else %}{{ routes.account_login_url }}{% endif %}" data-hs-pts>
-              <span class="hs__pts-tag">{% render 'snh-elite-mark', tone: 'dark' %}</span>
-              <span class="hs__pts-t">{% if customer %}You'll earn{% else %}Sign in to earn{% endif %} <strong data-hs-earn>{{ pts | money_without_trailing_zeros }}</strong> back in points{% if customer %} ({{ points_rate }}%){% endif %}</span>
+      <ul class="stl__row" data-stl-row role="list">
+        {%- for b in section.blocks -%}
+          {%- assign p = b.settings.product -%}
+          {%- if p == blank -%}{%- continue -%}{%- endif -%}
+          {%- capture cimg -%}{% render 'snh-clean-img', product: p, width: 480 %}{%- endcapture -%}
+          {%- assign cimg = cimg | strip -%}
+          {%- capture retail -%}{% render 'snh-v2-retail', product: p %}{%- endcapture -%}
+          {%- assign retail = retail | strip | plus: 0 -%}
+          {%- assign pts_i = p.price | times: points_rate | divided_by: 10000.0 | round | times: 100 -%}
+          <li class="stl__card{% unless p.available %} is-out{% endunless %}" id="{{ hid }}-c{{ forloop.index0 }}" data-stl-card="{{ forloop.index0 }}" data-earn="{{ pts_i | money_without_trailing_zeros }}">
+            <a class="stl__pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+              {%- if cimg != blank -%}<img src="{{ cimg }}" alt="" width="240" height="240" loading="lazy" data-no-lift>
+              {%- elsif p.featured_image -%}{{ p.featured_image | image_url: width: 480 | image_tag: width: 240, height: 240, loading: 'lazy', alt: '', class: 'stl__orig' }}{%- endif -%}
             </a>
-          {%- endif -%}
-        {%- endif -%}
-       </div>
-      </div>
+            <a class="stl__name" href="{{ p.url }}">{% render 'snh-full-name', product: p %}</a>
+            <div class="stl__foot">
+              <span class="stl__price">{% if p.available %}{% if p.price_varies %}<small>From</small> {% endif %}{{ p.price | money_without_trailing_zeros }}{% if retail > p.price %} <s>{{ retail | money_without_trailing_zeros }}</s>{% endif %}{% else %}<span class="stl__out">Sold out</span>{% endif %}</span>
+              {%- if p.available -%}{%- render 'snh-v2-stl-add', product: p, cls: 'stl__add', label: 'Add' -%}{%- else -%}<a class="stl__add stl__add--view" href="{{ p.url }}">View</a>{%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
     </div>
+    {%- if section.settings.show_points -%}
+      {%- assign first = section.blocks.first.settings.product -%}
+      {%- if first != blank -%}
+        {%- assign pts = first.price | times: points_rate | divided_by: 10000.0 | round | times: 100 -%}
+        <a class="stl__pts" href="{% if customer %}{{ routes.account_url }}#rewards{% else %}{{ routes.account_login_url }}{% endif %}">{% if customer %}You'll earn{% else %}Sign in to earn{% endif %} <strong data-stl-earn>{{ pts | money_without_trailing_zeros }}</strong> back in SNH Elite points{% if customer %} ({{ points_rate }}%){% endif %}</a>
+      {%- endif -%}
+    {%- endif -%}
   </div>
+  <style>
+    .stl__grid { display: grid; gap: 16px; }
+    .stl__frame { position: relative; overflow: hidden; aspect-ratio: var(--stl-ar-m, 1); border-radius: 20px; background: #E9E5DE; isolation: isolate; }
+    .stl__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--stl-fx, 50%) var(--stl-fy, 50%); }
+    .stl__dot { position: absolute; left: var(--mx); top: var(--my); z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .stl__dot i { position: relative; display: block; width: var(--stl-dot, 22px); height: var(--stl-dot, 22px); border-radius: 50%; background: rgba(255, 255, 255, .28); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .9), 0 1px 6px rgba(0, 0, 0, .18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform .2s cubic-bezier(.2, .8, .3, 1), background-color .2s ease; }
+    .stl__dot i::before { content: ""; position: absolute; inset: 0; margin: auto; width: 32%; height: 32%; border-radius: 50%; background: #fff; transition: transform .2s cubic-bezier(.2, .8, .3, 1); }
+    .stl__dot i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7); opacity: 0; animation: stl-pulse 2.6s cubic-bezier(.2, .6, .3, 1) infinite; }
+    .stl__dot:nth-of-type(2) i::after { animation-delay: .5s; } .stl__dot:nth-of-type(3) i::after { animation-delay: 1s; } .stl__dot:nth-of-type(4) i::after { animation-delay: 1.5s; }
+    .stl--ring .stl__dot i { background: rgba(255, 255, 255, .12); } .stl--ring .stl__dot i::before { transform: scale(0); }
+    .stl--solid .stl__dot i { background: rgba(255, 255, 255, .92); } .stl--solid .stl__dot i::before { background: #0E0E0E; }
+    .stl__dot.is-on i { transform: scale(1.18); background: #BF4512; } .stl__dot.is-on i::before { background: #fff; transform: none; } .stl__dot.is-on i::after { animation: none; }
+    .stl__dot:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+    @keyframes stl-pulse { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+    .stl__row { display: flex; gap: 10px; margin: 0 calc(var(--gutter, 20px) * -1); padding: 2px var(--gutter, 20px) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter, 20px); scrollbar-width: none; list-style: none; }
+    .stl__row::-webkit-scrollbar { display: none; }
+    .stl__card { flex: 0 0 min(46%, 200px); scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0; padding: 12px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 0 #0E0E0E; transition: box-shadow .2s ease; }
+    .stl__card.is-on { box-shadow: 0 0 0 1.5px #0E0E0E; }
+    .stl__pic { display: block; aspect-ratio: 1; }
+    .stl__pic img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s cubic-bezier(.2, .8, .3, 1); }
+    .stl__pic .stl__orig { mix-blend-mode: multiply; }
+    .stl__card.is-on .stl__pic img { transform: scale(1.04); }
+    .stl__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.6em; margin-top: 10px; font: 400 14px/1.3 var(--sans); color: #0E0E0E; text-decoration: none; }
+    .stl__name .bn { font-weight: 700; }
+    .stl__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; }
+    .stl__price { min-width: 0; font: 600 15px/1.2 var(--sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .stl__price small { font-size: 12px; font-weight: 400; color: #6E6E6E; } .stl__price s { margin-left: 2px; font-size: 12px; font-weight: 400; color: #8A8A8A; }
+    .stl__out { font-weight: 500; font-size: 13px; color: #6E6E6E; }
+    .stl__add { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 56px; height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #0E0E0E; color: #fff; font: 600 13px/1 var(--sans); text-decoration: none; cursor: pointer; transition: transform .15s ease, background-color .15s ease; }
+    .stl__add .v-tick { display: none; }
+    .stl__add:active { transform: scale(.96); }
+    .stl__add--view { background: #F3F1EC; color: #0E0E0E; }
+    .stl__card.is-out .stl__pic img { opacity: .45; filter: grayscale(1); }
+    .stl__card.is-out .stl__name { color: #6E6E6E; }
+    .stl__pts { display: block; margin-top: 14px; font: 400 13px/1.4 var(--sans); color: #6E6E6E; text-decoration: none; }
+    .stl__pts strong { font-weight: 600; color: #BF4512; }
+    @media (hover: hover) and (pointer: fine) { .stl__add:not(.stl__add--view):hover { background: #BF4512; } .stl__dot:hover i { transform: scale(1.12); } .stl__pts:hover { text-decoration: underline; text-underline-offset: 3px; } }
+    @media (min-width: 900px) {
+      .stl__grid { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: 24px; align-items: stretch; }
+      .stl__frame { aspect-ratio: var(--stl-ar, 1); border-radius: 24px; }
+      .stl__dot { left: var(--x); top: var(--y); }
+      .stl__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; margin: 0; padding: 0; overflow: visible; }
+      .stl__card { padding: 16px; }
+      .stl__pic { aspect-ratio: auto; flex: 1 1 0; min-height: 120px; }
+      .stl__name { font-size: 15px; }
+      .stl__pts { margin-top: 18px; font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .stl__dot i::after { animation: none; } .stl__dot i, .stl__pic img, .stl__card { transition: none; } }
+  </style>
   <script>
-    /* the Elite strip follows the active product (dot or card; hover, focus or tap) */
     (function (sec) {
-      var strip = sec.querySelector('[data-hs-earn]');
-      if (!strip) return;
-      function to(i) { var it = sec.querySelector('.hs__item[data-spot="' + i + '"]'); if (it && it.dataset.earn) strip.textContent = it.dataset.earn; }
-      ['mouseover', 'focusin', 'click'].forEach(function (t) { sec.addEventListener(t, function (e) { var d = e.target.closest('[data-spot]'); if (d) to(d.getAttribute('data-spot')); }); });
+      if (!sec) return;
+      var row = sec.querySelector('[data-stl-row]'), earn = sec.querySelector('[data-stl-earn]');
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function set(i, scroll) {
+        sec.querySelectorAll('[data-stl-dot]').forEach(function (d) { var on = d.getAttribute('data-stl-dot') === String(i); d.classList.toggle('is-on', on); d.setAttribute('aria-pressed', on); });
+        sec.querySelectorAll('[data-stl-card]').forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-stl-card') === String(i)); });
+        var card = sec.querySelector('[data-stl-card="' + i + '"]'); if (!card) return;
+        if (earn && card.dataset.earn) earn.textContent = card.dataset.earn;
+        if (scroll && row.scrollWidth > row.clientWidth + 2) row.scrollTo({ left: card.offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft || 0), behavior: reduce ? 'auto' : 'smooth' });
+      }
+      sec.addEventListener('click', function (e) { var d = e.target.closest('[data-stl-dot]'); if (d) set(d.getAttribute('data-stl-dot'), true); });
+      ['mouseover', 'focusin'].forEach(function (t) { row.addEventListener(t, function (e) { var c = e.target.closest('[data-stl-card]'); if (c) set(c.getAttribute('data-stl-card'), false); }); });
     })(document.currentScript.closest('section'));
   </script>
   {%- for b in section.blocks -%}
@@ -125,130 +149,38 @@
   "class": "snh-sec",
   "max_blocks": 6,
   "settings": [
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "Brand of the month"
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "Shop the *look*",
-      "info": "Wrap a word in *asterisks* for the serif italic."
-    },
-    {
-      "type": "image_picker",
-      "id": "brand_logo",
-      "label": "Brand logo",
-      "info": "When set, the heading reads \"Shop the look:\" + this logo instead of the text heading."
-    },
-    {
-      "type": "text",
-      "id": "link_label",
-      "label": "Button label",
-      "default": "Shop all"
-    },
-    {
-      "type": "url",
-      "id": "link_url",
-      "label": "Button link"
-    },
-    {
-      "type": "select",
-      "id": "link_style",
-      "label": "Button style",
-      "options": [
-        {
-          "value": "button",
-          "label": "Ink button"
-        },
-        {
-          "value": "link",
-          "label": "Underlined link"
-        }
-      ],
-      "default": "button"
-    },
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Campaign image",
-      "info": "Square, 2000 × 2000px. Place each product's dot with its block's position sliders."
-    },
-    {
-      "type": "checkbox",
-      "id": "popover",
-      "label": "Quick product card at the dot (desktop)",
-      "default": true,
-      "info": "Phones always open a bottom sheet."
-    },
-    {
-      "type": "text",
-      "id": "image_alt",
-      "label": "Image description"
-    },
-    {
-      "type": "header",
-      "content": "SNH Elite points strip"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_points",
-      "label": "Show points strip",
-      "default": true,
-      "info": "Signed-in members see their tier's earn rate; guests are invited to sign in."
-    }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop the *look*", "info": "Wrap a word in *asterisks* for the accent." },
+    { "type": "text", "id": "link_label", "label": "Button label", "default": "Shop all" },
+    { "type": "url", "id": "link_url", "label": "Button link" },
+    { "type": "select", "id": "link_style", "label": "Button style", "options": [ { "value": "button", "label": "Ink button" }, { "value": "link", "label": "Underlined link" } ], "default": "button" },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Campaign image", "info": "The image always fills its frame. Use the focal point so the important part stays in view when it is cropped." },
+    { "type": "text", "id": "image_alt", "label": "Image description" },
+    { "type": "range", "id": "focal_x", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Focal point: left to right", "default": 50 },
+    { "type": "range", "id": "focal_y", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Focal point: top to bottom", "default": 50 },
+    { "type": "select", "id": "ratio_mobile", "label": "Frame shape on phones", "options": [ { "value": "1", "label": "Square" }, { "value": "4 / 5", "label": "Portrait 4:5" }, { "value": "4 / 3", "label": "Landscape 4:3" }, { "value": "16 / 9", "label": "Wide 16:9" } ], "default": "1" },
+    { "type": "select", "id": "ratio_desktop", "label": "Frame shape on desktop", "options": [ { "value": "1", "label": "Square" }, { "value": "4 / 5", "label": "Portrait 4:5" }, { "value": "4 / 3", "label": "Landscape 4:3" }, { "value": "16 / 9", "label": "Wide 16:9" } ], "default": "1" },
+    { "type": "header", "content": "Markers" },
+    { "type": "range", "id": "marker_size", "min": 14, "max": 36, "step": 2, "unit": "px", "label": "Marker size", "default": 22 },
+    { "type": "select", "id": "marker_style", "label": "Marker style", "options": [ { "value": "glass", "label": "Glass dot" }, { "value": "ring", "label": "Ring only" }, { "value": "solid", "label": "Solid white" } ], "default": "glass" },
+    { "type": "header", "content": "SNH Elite points line" },
+    { "type": "checkbox", "id": "show_points", "label": "Show points line", "default": true, "info": "Signed-in members see their tier's earn rate; guests are invited to sign in." }
   ],
   "blocks": [
     {
       "type": "product",
-      "name": "Product",
+      "name": "Product marker",
       "settings": [
-        {
-          "type": "product",
-          "id": "product",
-          "label": "Product"
-        },
-        {
-          "type": "range",
-          "id": "horizontal_position",
-          "min": 5,
-          "max": 95,
-          "step": 1,
-          "unit": "%",
-          "label": "Horizontal position",
-          "default": 30
-        },
-        {
-          "type": "range",
-          "id": "vertical_position",
-          "min": 5,
-          "max": 95,
-          "step": 1,
-          "unit": "%",
-          "label": "Vertical position",
-          "default": 30
-        }
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "header", "content": "Position on desktop" },
+        { "type": "range", "id": "horizontal_position", "min": 3, "max": 97, "step": 1, "unit": "%", "label": "Left to right", "default": 30 },
+        { "type": "range", "id": "vertical_position", "min": 3, "max": 97, "step": 1, "unit": "%", "label": "Top to bottom", "default": 30 },
+        { "type": "header", "content": "Position on phones" },
+        { "type": "range", "id": "mobile_x", "min": 3, "max": 97, "step": 1, "unit": "%", "label": "Left to right", "default": 30 },
+        { "type": "range", "id": "mobile_y", "min": 3, "max": 97, "step": 1, "unit": "%", "label": "Top to bottom", "default": 30 }
       ]
     }
   ],
-  "presets": [
-    {
-      "name": "SNH shop the look",
-      "blocks": [
-        {
-          "type": "product"
-        },
-        {
-          "type": "product"
-        },
-        {
-          "type": "product"
-        }
-      ]
-    }
-  ]
+  "presets": [ { "name": "SNH shop the look", "blocks": [ { "type": "product" }, { "type": "product" }, { "type": "product" } ] } ]
 }
 {% endschema %}

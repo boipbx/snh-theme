@@ -42,11 +42,24 @@
     </a>
   {%- endfor -%}
 {%- endcapture -%}
+<style>
+  /* Round 18: sentence-case heading at the site's section size, count as a figure, one quiet link, logos even and unboxed */
+  .shopify-section > .mqd .mqd__title, .shopify-section:has(> .qzb) + .shopify-section > .mqd .mqd__title { max-width: 16ch; font: 600 clamp(22px, 2.4vw, 30px)/1.15 var(--sans); letter-spacing: -.02em; text-transform: none; }
+  .mqd .mqd__title .serif { color: inherit; }
+  .mqd .mqd__count--fig, .shopify-section:has(> .qzb) + .shopify-section > .mqd .mqd__count--fig { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 0; color: rgba(255, 255, 255, .72); font: 400 15px/1 var(--sans); }
+  .mqd .mqd__count--fig b { font: 700 clamp(44px, 5vw, 60px)/.9 var(--sans); letter-spacing: -.03em; color: #BF4512; font-variant-numeric: tabular-nums; }
+  .mqd .mqd__link, .shopify-section:has(> .qzb) + .shopify-section > .mqd .mqd__link { margin-top: 18px; min-height: 32px; font-size: 14px; font-weight: 500; color: #fff; }
+  .mqd .logo, .mqd .logo:hover, .mqd .logo:focus-visible { transform: none; background: none; border: 0; box-shadow: none; }
+  .mqd .logo img { opacity: .82; transition: opacity .2s ease; }
+  @media (hover: hover) and (pointer: fine) { .mqd .logo:hover img { opacity: 1; } }
+  .mqd .mq__rail { will-change: transform; }
+</style>
 <section class="v2 mqd mq{% if two %} mqd--two{% endif %}" aria-labelledby="{{ hid }}" style="--mq-logo-h: {{ section.settings.logo_height }}px">
   <div class="v-wrap mqd__in">
     <div class="mqd__head">
       <h2 class="mqd__title" id="{{ hid }}">{% render 'snh-v2-heading', text: section.settings.heading %}</h2>
-      {%- if section.settings.show_count -%}<p class="mqd__count">{{ count | escape }}</p>{%- endif -%}
+      {%- comment -%} Round 18: the count is a clear figure in the button orange, with its word beside it {%- endcomment -%}
+      {%- if section.settings.show_count -%}{%- assign count_n = count | split: ' ' | first -%}{%- assign count_w = count | remove_first: count_n | strip -%}<p class="mqd__count mqd__count--fig"><b>{{ count_n | escape }}</b>{% if count_w != blank %} <span>{{ count_w | escape }}</span>{% endif %}</p>{%- endif -%}
       {%- if section.settings.link_label != blank -%}<a class="mqd__link" href="{{ section.settings.link_url | default: '/collections/all' }}">{{ section.settings.link_label | escape }}<span aria-hidden="true">→</span></a>{%- endif -%}
     </div>
     <div class="mqd__rows">

@@ -144,11 +144,13 @@
       "type": "snh-quiz-band",
       "settings": {
         "heading": "Not sure what to buy? *Get your plan in 60 seconds.*",
-        "subline": "Answer a few quick questions and we'll match you with the right stack and a free workout plan built around your goal, schedule and sport.",
         "cta": "Find my stack",
         "note": "Free · no sign-up needed to see your stack",
         "stack_map": "",
-        "bundle_handles": "training-strength-bundles, daily-health-wellness-bundles, endurance-bundles, bundle-offers"
+        "bundle_handles": "training-strength-bundles, daily-health-wellness-bundles, endurance-bundles, bundle-offers",
+        "step_1": "Answer a few questions",
+        "step_2": "Get your stack",
+        "step_3": "Get your plan"
       }
     },
     "snh_logos": {
@@ -279,7 +281,7 @@
         "logo_13"
       ],
       "settings": {
-        "heading": "AUTHORIZED DISTRIBUTORS OF *LEADING* BRANDS",
+        "heading": "Authorized distributors of *leading* brands",
         "show_count": true,
         "count": "",
         "link_label": "All brands",
@@ -870,8 +872,10 @@
           "type": "product",
           "settings": {
             "product": "ryse-loaded-protein-2lb",
-            "horizontal_position": 48,
-            "vertical_position": 67
+            "horizontal_position": 49,
+            "vertical_position": 64,
+            "mobile_x": 49,
+            "mobile_y": 64
           }
         },
         "product_2": {
@@ -879,23 +883,29 @@
           "settings": {
             "product": "ryse-loaded-pump-25-servings",
             "horizontal_position": 28,
-            "vertical_position": 62
+            "vertical_position": 66,
+            "mobile_x": 28,
+            "mobile_y": 66
           }
         },
         "product_3": {
           "type": "product",
           "settings": {
             "product": "ryse-loaded-pre-workout",
-            "horizontal_position": 83,
-            "vertical_position": 66
+            "horizontal_position": 84,
+            "vertical_position": 67,
+            "mobile_x": 84,
+            "mobile_y": 67
           }
         },
         "product_4": {
           "type": "product",
           "settings": {
             "product": "ryse-loaded-pre-max",
-            "horizontal_position": 15,
-            "vertical_position": 57
+            "horizontal_position": 14,
+            "vertical_position": 64,
+            "mobile_x": 14,
+            "mobile_y": 64
           }
         }
       },
@@ -906,15 +916,19 @@
         "product_4"
       ],
       "settings": {
-        "eyebrow": "",
         "heading": "Shop the *look*: RYSE",
         "link_label": "Shop all RYSE",
         "link_url": "/collections/ryse",
         "link_style": "button",
         "image": "shopify://shop_images/brand_of_the_month_-_ryse.jpg",
-        "popover": true,
         "image_alt": "RYSE brand of the month: Loaded Protein, Pump, Pre and Pre MAX",
-        "show_points": true
+        "show_points": true,
+        "focal_x": 50,
+        "focal_y": 50,
+        "ratio_mobile": "1",
+        "ratio_desktop": "1",
+        "marker_size": 22,
+        "marker_style": "glass"
       }
     },
     "snh_goals": {
