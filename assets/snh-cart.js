@@ -103,7 +103,7 @@
       this.picks(cart);
       // Round 14: the shared engine for the empty basket; the bestseller picks stay as the fallback
       var rw = $('[data-snh-reco="empty"]', this.el), pk = $('[data-cart-picks]', this.el);
-      if (rw) { rw.addEventListener('snh-reco:render', function () { if (pk) pk.hidden = true; }); widget(rw); }
+      if (rw) { if (pk && rw.hasAttribute('data-hold')) pk.hidden = true; rw.addEventListener('snh-reco:render', function () { if (pk) pk.hidden = true; }); widget(rw); }
       this.emit('render', cart);
       return;
     }
@@ -959,7 +959,7 @@
           el.dispatchEvent(new CustomEvent('snh-reco:render', { bubbles: true, detail: d }));
         });
       });
-    }).catch(function () {}).then(function () { if (el.hasAttribute('data-hold')) { el.removeAttribute('data-hold'); el.style.minHeight = ''; if (!el.firstChild) el.hidden = true; } });
+    }).catch(function () {}).then(function () { if (el.hasAttribute('data-hold')) { el.removeAttribute('data-hold'); el.style.minHeight = ''; if (!el.firstChild) { el.hidden = true; var pk0 = el.parentNode && el.parentNode.querySelector('[data-cart-picks]'); if (pk0) pk0.hidden = false; } } });
   }
   function widgets() { $$('[data-snh-reco]').forEach(widget); }
 

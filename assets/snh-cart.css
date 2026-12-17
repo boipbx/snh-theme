@@ -562,3 +562,6 @@
 .sft__pts a { color: var(--ink, #17130F); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .sft__line, .sft__rate, .sft__elite { display: none !important; }
 .sup__save { white-space: nowrap; }
+
+/* R21: the basket page holds its height while the basket loads (no layout shift) */
+@media (min-width: 1024px) { .scp__grid { min-height: 630px; } }
