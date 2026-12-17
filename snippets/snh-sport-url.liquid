@@ -8,7 +8,7 @@
   assign sp_view = 'sport-' | append: sp_h
   if link != blank
     echo link
-  elsif pages[sp_h].id
+  elsif pages[sp_h].handle == sp_h
     echo pages[sp_h].url
     if pages[sp_h].template_suffix != sp_view
       echo '?view=' | append: sp_view

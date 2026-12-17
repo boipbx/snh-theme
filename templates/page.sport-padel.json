@@ -83,7 +83,7 @@
           "type": "sport",
           "settings": {
             "name": "Rowing",
-            "line": "Fuel for early starts and hard pieces",
+            "line": "Fuel for long, hard sessions",
             "asset": "snh-sport-rowing-tile.webp",
             "focal_x": 50,
             "focal_y": 40,

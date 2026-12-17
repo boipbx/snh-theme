@@ -74,7 +74,7 @@
           "type": "sport",
           "settings": {
             "name": "Padel",
-            "line": "Hydration and energy for long rallies",
+            "line": "Hydration for long rallies",
             "asset": "snh-sport-padel-tile.webp",
             "focal_x": 50,
             "focal_y": 35,
@@ -85,7 +85,7 @@
           "type": "sport",
           "settings": {
             "name": "Rowing",
-            "line": "Fuel for early starts and hard pieces",
+            "line": "Fuel for long, hard sessions",
             "asset": "snh-sport-rowing-tile.webp",
             "focal_x": 50,
             "focal_y": 40,
