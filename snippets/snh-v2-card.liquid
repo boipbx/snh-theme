@@ -187,6 +187,60 @@
     assign pc_bundle = true
   endif
 -%}
+{%- comment -%}
+  ROUND 21: THE ONE CARD (pc21). Soft neutral image panel → one heading (brand bold, name lighter, 2 lines) → one quiet
+  line (★ rating (count) only from real Judge.me data, then "6 flavours") → price bottom-left, a filled "Add" button
+  bottom-right ("Sold out" disabled when out of stock). Informed Sport mark sits bare on the panel. Same card on light and
+  dark sections. Styles: assets/snh-card21.css. compact: true = the small version (same order). Gate: r21 (below).
+{%- endcomment -%}
+{%- assign r21 = false -%}{%- if template.suffix contains 'r21' -%}{%- assign r21 = true -%}{%- endif -%}
+{%- if r21 -%}
+{%- capture pc21_name -%}{% render 'snh-full-name', product: product %}{%- endcapture -%}
+<product-card class="pc21{% unless product.available %} pc21--out{% endunless %}{% if compact %} pc21--sm{% endif %}" handle="{{ product.handle }}">
+  <a class="pc21__media" href="{{ product.url }}" aria-label="{{ title_full }}" tabindex="-1">
+    {%- capture clean1 -%}{% render 'snh-clean-img', product: product, width: 'base' %}{%- endcapture -%}{%- assign clean1 = clean1 | strip -%}
+    {%- if clean1 != blank -%}
+      {%- assign cj = '?' -%}{%- if clean1 contains '?' -%}{%- assign cj = '&' -%}{%- endif -%}
+      <img class="pc21__img is-clean" src="{{ clean1 }}{{ cj }}width=600" srcset="{{ clean1 }}{{ cj }}width=300 300w, {{ clean1 }}{{ cj }}width=400 400w, {{ clean1 }}{{ cj }}width=600 600w, {{ clean1 }}{{ cj }}width=800 800w" sizes="{{ img_sizes }}" alt="" width="600" height="600" {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} data-no-lift>
+    {%- elsif img1 -%}
+      {%- capture pc21_cls -%}pc21__img{% if framed1 %} is-framed{% endif %}{%- endcapture -%}
+      {%- if eager -%}
+        {{- img1 | image_url: width: 800 | image_tag: width: 600, height: 600, loading: 'eager', fetchpriority: 'high', sizes: img_sizes, widths: '300,400,600,800', alt: '', class: pc21_cls, data-no-lift: '' -}}
+      {%- else -%}
+        {{- img1 | image_url: width: 800 | image_tag: width: 600, height: 600, loading: 'lazy', decoding: 'async', sizes: img_sizes, widths: '300,400,600,800', alt: '', class: pc21_cls, data-no-lift: '' -}}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'pc21__img' }}
+    {%- endif -%}
+    {%- if is_inf -%}<img class="pc21__inf" src="{{ 'snh-informed-sport-black.png' | asset_url }}" alt="Informed Sport certified" title="Informed Sport certified" width="80" height="80" loading="lazy" data-no-lift>{%- endif -%}
+  </a>
+  <div class="pc21__body">
+    <h3 class="pc21__name"><a href="{{ product.url }}" title="{{ title_full }}">{{ pc21_name | strip }}</a></h3>
+    <p class="pc21__meta">
+      {%- if r_count > 0 and r_value > 0 -%}<span class="pc21__rate" aria-label="Rated {{ r_value }} out of 5 from {{ r_count }} reviews"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.600 7.7l5.800-.8z" fill="currentColor"/></svg><b>{{ r_value }}</b> ({{ r_count }})</span>{%- endif -%}
+      {%- if chip != blank -%}<span class="pc21__opt">{{ chip }}</span>{%- endif -%}
+    </p>
+    {%- if price_note != blank -%}
+      <div class="pc21__foot"><p class="pc21__req">{{ price_note | escape }}</p></div>
+    {%- else -%}
+    <div class="pc21__foot">
+      <p class="pc21__price">
+        {%- if product.available and saving > 0 -%}<s class="pc21__was"><span class="v-sr">Was </span>{{ retail | money_without_trailing_zeros }}</s>
+        {%- elsif product.price_varies -%}<span class="pc21__from">From</span>{%- endif -%}
+        <span class="pc21__now{% if product.available and saving > 0 %} is-sale{% endif %}">{{ product.price | money_without_trailing_zeros }}</span>
+      </p>
+      {%- if product.available == false -%}
+        <button class="pc21__add" type="button" disabled>Sold out</button>
+      {%- elsif multi -%}
+        <button class="pc21__add" type="button" data-v2-pick="{{ product.handle }}" aria-haspopup="dialog" aria-label="Add {{ title_full }}: choose options">Add</button>
+      {%- else -%}
+        <button class="pc21__add" type="button" data-v2-add="{{ v.id }}" aria-label="Add {{ title_full }} to basket">Add</button>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+  </div>
+</product-card>
+{%- else -%}
 {%- assign pc_v = product.vendor | downcase -%}<product-card class="card pc{% if pc_bundle %} pc--bundle{% endif %}{% if is_inf %} pc--inf{% endif %}{% if pc_v contains 'science in sport' %} pc--sis{% endif %}{% unless product.available %} pc--out card--out{% endunless %}" handle="{{ product.handle }}"{% if position %} style="--o: {{ position | times: 10 }}"{% endif %}>
   <div class="pc__frame">
     <a class="card__tile pc__shot" href="{{ product.url }}" aria-label="{{ title_full }}" tabindex="-1">
@@ -262,3 +316,4 @@
     {%- endif -%}
   </div>
 </product-card>
+{%- endif -%}

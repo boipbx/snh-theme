@@ -9,7 +9,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
 
 <!doctype html>
 
-<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}" class="snh-accent-{{ settings.snh_heading_accent | default: 'orange' }}">
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}" class="snh-accent-{{ settings.snh_heading_accent | default: 'orange' }}{% if template.suffix contains 'r21' %} r21{% endif %}">
   <head>
 {% include 'booster-seo' %}
     <meta charset="utf-8">
@@ -136,6 +136,8 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {{- 'snh-v2.css' | asset_url | stylesheet_tag: preload: true -}}
     {{- 'snh-covers.css' | asset_url | stylesheet_tag -}}
     {{- 'snh-v2-ship.css' | asset_url | stylesheet_tag: preload: true -}}
+    {%- comment -%} Round 21: the one product card {%- endcomment -%}
+    {%- if template.suffix contains 'r21' -%}{{- 'snh-card21.css' | asset_url | stylesheet_tag -}}{%- endif -%}
     {%- comment -%} 30 Nov (urgent): the warm base + orange ambience only on collection pages (incl. Bundle offers) and search
       results; every other template is plain white. body class tpl-<template> keeps it from leaking. {%- endcomment -%}
     {%- assign snh_amb = false -%}{%- if template.name == 'collection' or template.name == 'search' -%}{%- assign snh_amb = true -%}{%- endif -%}

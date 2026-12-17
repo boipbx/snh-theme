@@ -1,0 +1,152 @@
+{
+  "sections": {
+    "hero": {
+      "type": "snh-sport-hero",
+      "settings": {
+        "heading": "Padel",
+        "intro": "Short sprints, sharp turns and long rallies in the heat. Start hydrated, keep your energy steady and recover for the next match.",
+        "cta": "Shop the picks",
+        "asset_desktop": "snh-sport-padel-hero-1600.webp",
+        "asset_desktop_large": "snh-sport-padel-hero-2400.webp",
+        "asset_mobile": "snh-sport-padel-hero-m.webp",
+        "pos_x": 60,
+        "pos_y": 10,
+        "mpos_x": 50,
+        "mpos_y": 25
+      }
+    },
+    "picks": {
+      "type": "snh-bestsellers",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "label": "All",
+            "products": [
+              "sis-go-hydro-tablets",
+              "sis-hydro-electrolyte-drink-mix",
+              "sis-go-isotonic-energy-gel",
+              "sis-go-energy-electrolyte-gel",
+              "sis-go-electrolyte-powder",
+              "myprotein-impact-protein-bar",
+              "sis-rego-rapid-recovery-powder-500g",
+              "snh-shaker-bottle-750ml-orange"
+            ],
+            "collection": "electrolytes"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Picked for *padel*",
+        "link_label": "",
+        "link_url": "",
+        "link_style": "link",
+        "limit": 8,
+        "anchor": "picks"
+      }
+    },
+    "athlete": {
+      "type": "snh-sport-athlete",
+      "settings": {
+        "heading": "On court with *SNH*",
+        "name": "",
+        "role": "",
+        "text": "Photographed on court for SNH: shaker by the net, electrolytes in the bag.",
+        "cta": "",
+        "asset": "snh-sport-padel-athlete.webp",
+        "focal_x": 50,
+        "focal_y": 30,
+        "flip": false
+      }
+    },
+    "guides": {
+      "type": "snh-guides",
+      "settings": {
+        "tag": "padel",
+        "limit": 3,
+        "label": "Guide",
+        "eyebrow": "",
+        "heading": "Padel *guides*",
+        "link_label": "All articles",
+        "link_url": "/blogs/news",
+        "link_style": "link"
+      }
+    },
+    "sports": {
+      "type": "snh-sport-tiles",
+      "blocks": {
+        "sport_rowing": {
+          "type": "sport",
+          "settings": {
+            "name": "Rowing",
+            "line": "Fuel for long, hard sessions",
+            "asset": "snh-sport-rowing-tile.webp",
+            "focal_x": 50,
+            "focal_y": 40,
+            "link": ""
+          }
+        },
+        "sport_pickleball": {
+          "type": "sport",
+          "settings": {
+            "name": "Pickleball",
+            "line": "",
+            "asset": "",
+            "focal_x": 50,
+            "focal_y": 30,
+            "link": ""
+          }
+        },
+        "sport_badminton": {
+          "type": "sport",
+          "settings": {
+            "name": "Badminton",
+            "line": "",
+            "asset": "",
+            "focal_x": 50,
+            "focal_y": 30,
+            "link": ""
+          }
+        },
+        "sport_rugby": {
+          "type": "sport",
+          "settings": {
+            "name": "Rugby",
+            "line": "",
+            "asset": "",
+            "focal_x": 50,
+            "focal_y": 30,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "sport_rowing",
+        "sport_pickleball",
+        "sport_badminton",
+        "sport_rugby"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "More *sports*",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "link_style": "link",
+        "anchor": "sports",
+        "fallback_page": "endurance-athletes"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "picks",
+    "athlete",
+    "guides",
+    "sports"
+  ]
+}

@@ -1,0 +1,61 @@
+/* ROUND 21: THE ONE PRODUCT CARD (snippets/snh-v2-card → .pc21; compact .pc21--sm; the basket's JS cards use the same
+   classes). Order: image panel → name (brand bold) → rating / options line → price + Add. One design on light and dark. */
+.pc21 { --pc21-pad: 8px; --pc21-r: 20px; position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%; padding: var(--pc21-pad);
+  border-radius: var(--pc21-r); background: #fff; color: #0E0E0E; text-align: left;
+  box-shadow: 0 0 0 1px rgba(14, 14, 14, .07), 0 1px 2px rgba(14, 14, 14, .04), 0 6px 18px -8px rgba(14, 14, 14, .10);
+  transition: box-shadow 220ms cubic-bezier(.22, 1, .36, 1), transform 220ms cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) { .pc21:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(14, 14, 14, .09), 0 2px 4px rgba(14, 14, 14, .05), 0 14px 28px -10px rgba(14, 14, 14, .18); } }
+.pc21__media { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: calc(var(--pc21-r) - var(--pc21-pad)); background: #F4F4F2; }
+@supports not (aspect-ratio: 1 / 1) { .pc21__media { height: 0; padding-top: 100%; } }
+.pc21__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 9%; object-fit: contain; mix-blend-mode: multiply; }
+.pc21__img.is-framed { padding: 0; transform: scale(1.02); clip-path: inset(9% 6% 6% 6%); }
+.pc21--out .pc21__img { opacity: .55; filter: grayscale(.5); }
+.pc21__inf { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; background: none; border-radius: 0; opacity: .88; }
+.pc21__body { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 12px 6px 6px; }
+.pc21__name { margin: 0; font: 400 14px/1.3 Inter, system-ui, sans-serif; letter-spacing: -.005em; color: #3A3A3A; height: 2.6em; overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.pc21__name a { color: inherit; text-decoration: none; }
+.pc21__name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.pc21__name b, .pc21__name .bn { font-weight: 700; color: #0E0E0E; }
+.pc21__meta { display: flex; align-items: center; gap: 6px; min-width: 0; height: 18px; margin: 4px 0 0; font: 400 12px/18px Inter, system-ui, sans-serif; color: #6E6E6E; white-space: nowrap; overflow: hidden; }
+.pc21__rate { display: inline-flex; align-items: center; gap: 3px; font-variant-numeric: tabular-nums; flex: none; }
+.pc21__rate svg { color: #E8A317; flex: none; }
+.pc21__rate b { font-weight: 600; color: #0E0E0E; }
+.pc21__rate + .pc21__opt::before { content: "·"; margin-right: 6px; }
+.pc21__opt { overflow: hidden; text-overflow: ellipsis; }
+.pc21__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; min-height: 54px; }
+.pc21__price { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; margin: 0; font-variant-numeric: tabular-nums; }
+.pc21__was, .pc21__from { font: 400 12px/1.2 Inter, system-ui, sans-serif; color: #6E6E6E; }
+.pc21__now { font: 700 18px/1.15 Inter, system-ui, sans-serif; letter-spacing: -.02em; color: #0E0E0E; white-space: nowrap; }
+.pc21__now.is-sale { color: #BF4512; }
+.pc21--out .pc21__now { color: #6E6E6E; }
+.pc21__req { margin: 0; font: 500 13px/1.3 Inter, system-ui, sans-serif; color: #6E6E6E; }
+.pc21__add { position: relative; z-index: 2; flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px;
+  background: #0E0E0E; color: #fff; font: 600 14px/1 Inter, system-ui, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms ease-out, background-color 160ms ease-out; }
+.pc21__add::after { content: ""; position: absolute; inset: -4px; }
+@media (hover: hover) { .pc21__add:not(:disabled):hover { background: #BF4512; } }
+.pc21__add:not(:disabled):active { transform: scale(.97); }
+.pc21__add:focus-visible, .pc21__name a:focus-visible { outline: 2px solid #BF4512; outline-offset: 2px; }
+.pc21__add:disabled { background: #ECECEA; color: #6E6E6E; cursor: default; padding: 0 12px; font-weight: 500; }
+.pc21__add.is-busy { opacity: .6; pointer-events: none; }
+.pc21__add.is-added { background: #1F7A44; }
+/* phones (two cards a row): tighter padding, the price never collides with the button */
+@media (max-width: 479px) {
+  .pc21 { --pc21-pad: 6px; --pc21-r: 18px; }
+  .pc21__body { padding: 10px 4px 4px; }
+  .pc21__name { font-size: 13px; }
+  .pc21__now { font-size: 16.5px; }
+  .pc21__add { min-width: 56px; padding: 0 14px; font-size: 13.5px; }
+  .pc21__add:disabled { padding: 0 9px; font-size: 12.5px; }
+  .pc21__inf { width: 26px; height: 26px; top: 6px; right: 6px; }
+}
+/* compact: basket suggestions, mini lists. Same order, smaller panel. */
+.pc21--sm { --pc21-pad: 6px; --pc21-r: 16px; }
+.pc21--sm .pc21__body { padding: 8px 4px 4px; }
+.pc21--sm .pc21__name { font-size: 13px; }
+.pc21--sm .pc21__now { font-size: 15.5px; }
+.pc21--sm .pc21__foot { min-height: 46px; padding-top: 6px; }
+.pc21--sm .pc21__add { height: 36px; min-width: 52px; padding: 0 13px; font-size: 13px; }
+.pc21--sm .pc21__add::after { inset: -6px; }
+@media (prefers-reduced-motion: reduce) { .pc21, .pc21__add { transition: none; } .pc21:hover { transform: none; } }
