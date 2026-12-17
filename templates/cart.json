@@ -16,14 +16,14 @@
         "free_delivery_tolerance": 100,
         "try_collection": "protein-bars",
         "picks_products": [
-          "applied-nutrition-creatine-monohydrate",
           "sis-go-hydro-tablets",
-          "applied-nutrition-critical-whey-2kg",
           "sis-go-isotonic-energy-gel",
           "raw-cbum-itholate-protein",
           "raw-thavage-pre-workout",
           "ryse-loaded-protein-2lb",
-          "ryse-loaded-pre-workout"
+          "ryse-loaded-pre-workout",
+          "applied-nutrition-creatine-monohydrate",
+          "applied-nutrition-critical-whey-2kg"
         ]
       },
       "blocks": {

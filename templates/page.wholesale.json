@@ -389,7 +389,6 @@
         }
       },
       "block_order": [
-        "logo_1",
         "logo_2",
         "logo_3",
         "logo_4",
@@ -401,7 +400,8 @@
         "logo_10",
         "logo_11",
         "logo_12",
-        "logo_13"
+        "logo_13",
+        "logo_1"
       ],
       "settings": {
         "heading": "Brands we *supply*",

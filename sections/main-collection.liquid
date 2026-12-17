@@ -186,14 +186,12 @@
   comment
     Round 20 image bank: the SNH rowing shoot photo takes over the endurance header (the padel
     close-ups were too tight for this wide banner, so hydration and gear keep their photos).
-    Hidden test view (?view=r20) only, until switched on.
+    Switched on for everyone.
   endcomment
   assign ch_file = ch_topic
-  if template.suffix == 'r20'
-    if ch_topic == 'endurance'
-      assign ch_file = 'endurance2'
-      assign ch_focal = '55% 24%'
-    endif
+  if ch_topic == 'endurance'
+    assign ch_file = 'endurance2'
+    assign ch_focal = '55% 24%'
   endif
 -%}
 {%- if use_art == false -%}

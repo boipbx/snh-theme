@@ -13,12 +13,9 @@
   assign brand_blocks = section.blocks | where: 'type', 'brand'
   comment
     Round 20: sport-first menus (Shop by sport instead of Top brands / Bestsellers, second level in Shop by type).
-    Shown only on the hidden test view (?view=r20) until switched on.
+    Switched on for everyone; set r20 to false to bring the old menus back.
   endcomment
-  assign r20 = false
-  if template.suffix == 'r20'
-    assign r20 = true
-  endif
+  assign r20 = true
   assign sport_blocks = section.blocks | where: 'type', 'sport'
   assign logo = section.settings.logo
   assign logo_h = 24

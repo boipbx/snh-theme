@@ -25,8 +25,8 @@
             "eyebrow": "",
             "heading": "Serious fuel for *serious* training.",
             "sub": "Authentic supplements from the brands athletes trust, delivered same-day across Colombo.",
-            "cta": "Shop bestsellers",
-            "link": "#shop",
+            "cta": "Shop supplements",
+            "link": "#categories",
             "cta2": "Find your goal",
             "link2": "#goals"
           }
@@ -125,10 +125,29 @@
             "cta2": "",
             "link2": ""
           }
+        },
+        "slide_sport": {
+          "type": "slide",
+          "settings": {
+            "kind": "overlay",
+            "label": "Shop by sport",
+            "asset_desktop": "snh-sport-padel-hero-1600.webp",
+            "asset_desktop_large": "snh-sport-padel-hero-2400.webp",
+            "asset_mobile": "snh-sport-padel-hero-m.webp",
+            "pos": "60% 35%",
+            "mpos": "50% 25%",
+            "heading": "Fuel for *your sport*.",
+            "sub": "Hydration, energy and recovery, picked sport by sport.",
+            "cta": "Shop by sport",
+            "link": "#sports",
+            "cta2": "",
+            "link2": ""
+          }
         }
       },
       "block_order": [
         "slide_1",
+        "slide_sport",
         "slide_2",
         "slide_3",
         "slide_4",
@@ -268,7 +287,6 @@
         }
       },
       "block_order": [
-        "logo_1",
         "logo_2",
         "logo_3",
         "logo_4",
@@ -278,7 +296,8 @@
         "logo_8",
         "logo_10",
         "logo_12",
-        "logo_13"
+        "logo_13",
+        "logo_1"
       ],
       "settings": {
         "heading": "Authorized distributors of *leading* brands",
@@ -425,7 +444,7 @@
             "style": "light",
             "icon": "grid",
             "image": "shopify://shop_images/clean-cb-39051182539006.webp",
-            "cutout": "snh-cut-ce-whey-protein.webp"
+            "cutout": "snh-cut-ce2-whey-protein.webp"
           }
         },
         "t_creatine": {
@@ -437,7 +456,7 @@
             "style": "light",
             "icon": "grid",
             "image": "shopify://shop_images/clean-cb-39093635154174.webp",
-            "cutout": "snh-cut-ce-creatine.webp"
+            "cutout": "snh-cut-ce2-creatine.webp"
           }
         },
         "t_pre": {
@@ -449,7 +468,7 @@
             "style": "light",
             "icon": "grid",
             "image": "shopify://shop_images/clean-cb-39096741232894.webp",
-            "cutout": "snh-cut-ce-pre-workout.webp"
+            "cutout": "snh-cut-ce2-pre-workout.webp"
           }
         },
         "t_mass": {
@@ -537,8 +556,8 @@
             "tint": "#FFE8B8",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-multi-vitamin-complex",
-            "cutout": "snh-cut-ce-multivitamins.webp"
+            "product": "revive-multi-vitamin",
+            "cutout": "snh-cut-ce2-multivitamins.webp"
           }
         },
         "t_min": {
@@ -549,8 +568,8 @@
             "tint": "#DCE6F7",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-zma",
-            "cutout": "snh-cut-ce-minerals.webp"
+            "product": "trace-magnesium-glycinate-180",
+            "cutout": "snh-cut-ce2-minerals.webp"
           }
         },
         "t_omega": {
@@ -573,8 +592,8 @@
             "tint": "#E1EEDB",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-berberine-1000mg",
-            "cutout": "snh-cut-ce-herbs-and-natural.webp"
+            "product": "trace-shilajit-capsules",
+            "cutout": "snh-cut-ce2-herbs-and-natural.webp"
           }
         },
         "t_beauty": {
@@ -585,8 +604,8 @@
             "tint": "#FBE0E7",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-wellness-collagen-supplement",
-            "cutout": "snh-cut-ce-beauty-hair-and-skin.webp"
+            "product": "perfectil-biotherapy-body-oil",
+            "cutout": "snh-cut-ce2-beauty-hair-and-skin.webp"
           }
         },
         "t_letter": {
@@ -609,8 +628,8 @@
             "tint": "#E3EEF0",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-marine-collagen",
-            "cutout": "snh-cut-ce-joint-and-mobility.webp"
+            "product": "revive-collapure-grass-fed-collagen",
+            "cutout": "snh-cut-ce2-joint-and-mobility.webp"
           }
         },
         "t_sleep": {
@@ -650,7 +669,7 @@
             "style": "light",
             "icon": "grid",
             "image": "shopify://shop_images/clean-cb-39080879653118.webp",
-            "cutout": "snh-cut-ce-muscle-and-strength.webp"
+            "cutout": "snh-cut-ce2-muscle-and-strength.webp"
           }
         },
         "t_fatloss": {
@@ -661,8 +680,8 @@
             "tint": "#D9F2E5",
             "style": "light",
             "icon": "grid",
-            "product": "applied-nutrition-l-carnitine-liquid-3000",
-            "cutout": "snh-cut-ce-fat-loss.webp"
+            "product": "muscletech-nitrotech-ripped-4lb",
+            "cutout": "snh-cut-ce2-fat-loss.webp"
           }
         },
         "t_gels": {
@@ -1053,14 +1072,14 @@
           "settings": {
             "label": "All",
             "products": [
-              "applied-nutrition-creatine-monohydrate",
               "sis-go-hydro-tablets",
-              "applied-nutrition-critical-whey-2kg",
               "sis-go-isotonic-energy-gel",
               "raw-cbum-itholate-protein",
               "raw-thavage-pre-workout",
               "ryse-loaded-protein-2lb",
-              "ryse-loaded-pre-workout"
+              "ryse-loaded-pre-workout",
+              "applied-nutrition-creatine-monohydrate",
+              "applied-nutrition-critical-whey-2kg"
             ],
             "collection": ""
           }
@@ -1070,9 +1089,9 @@
           "settings": {
             "label": "Protein",
             "products": [
-              "applied-nutrition-critical-whey-2kg",
               "raw-cbum-itholate-protein",
-              "ryse-loaded-protein-2lb"
+              "ryse-loaded-protein-2lb",
+              "applied-nutrition-critical-whey-2kg"
             ],
             "collection": ""
           }
@@ -1093,9 +1112,9 @@
           "settings": {
             "label": "Strength",
             "products": [
-              "applied-nutrition-creatine-monohydrate",
               "raw-thavage-pre-workout",
-              "ryse-loaded-pre-workout"
+              "ryse-loaded-pre-workout",
+              "applied-nutrition-creatine-monohydrate"
             ],
             "collection": ""
           }
@@ -1633,10 +1652,88 @@
         "success": "Thanks, you're on the list.",
         "tags": "newsletter,homepage"
       }
+    },
+    "snh_sports": {
+      "type": "snh-sport-tiles",
+      "blocks": {
+        "sport_padel": {
+          "type": "sport",
+          "settings": {
+            "name": "Padel",
+            "line": "Hydration for long rallies",
+            "asset": "snh-sport-padel-tile.webp",
+            "focal_x": 50,
+            "focal_y": 35,
+            "link": ""
+          }
+        },
+        "sport_rowing": {
+          "type": "sport",
+          "settings": {
+            "name": "Rowing",
+            "line": "Fuel for long, hard sessions",
+            "asset": "snh-sport-rowing-tile.webp",
+            "focal_x": 50,
+            "focal_y": 40,
+            "link": ""
+          }
+        },
+        "sport_pickleball": {
+          "type": "sport",
+          "settings": {
+            "name": "Pickleball",
+            "line": "",
+            "asset": "",
+            "focal_x": 50,
+            "focal_y": 30,
+            "link": ""
+          }
+        },
+        "sport_badminton": {
+          "type": "sport",
+          "settings": {
+            "name": "Badminton",
+            "line": "",
+            "asset": "",
+            "focal_x": 50,
+            "focal_y": 30,
+            "link": ""
+          }
+        },
+        "sport_rugby": {
+          "type": "sport",
+          "settings": {
+            "name": "Rugby",
+            "line": "",
+            "asset": "",
+            "focal_x": 50,
+            "focal_y": 30,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "sport_padel",
+        "sport_rowing",
+        "sport_pickleball",
+        "sport_badminton",
+        "sport_rugby"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by *sport*",
+        "lead": "",
+        "link_label": "",
+        "link_url": "",
+        "link_style": "link",
+        "anchor": "sports",
+        "fallback_page": "endurance-athletes"
+      }
     }
   },
   "order": [
     "snh_hero",
+    "snh_sports",
     "snh_quiz",
     "snh_logos",
     "snh_ways",
@@ -1644,10 +1741,10 @@
     "snh_why",
     "snh_look",
     "snh_goals",
-    "snh_best",
     "snh_sis",
     "snh_bundles",
     "snh_elite",
+    "snh_best",
     "snh_reviews",
     "snh_guides",
     "snh_faq",

@@ -21,6 +21,17 @@
               break
             endif
           endfor
+          comment
+            Round 20: the tile picture leads with another brand when the collection has one in stock near the top
+          endcomment
+          for cp in c.products limit: 12
+            unless cp.vendor contains 'Applied'
+              if cp.available
+                assign tp = cp
+                break
+              endif
+            endunless
+          endfor
           assign label = b.settings.label | default: c.title
         -%}
         {%- capture cut -%}{%- if tp -%}{%- render 'snh-clean-img', product: tp, width: 600 -%}{%- endif -%}{%- endcapture -%}
