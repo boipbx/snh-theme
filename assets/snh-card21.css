@@ -66,3 +66,6 @@
 .ssugs:has(.ssug--r21) { padding-top: 2px; }
 .stl__card.stl__card--r21 { padding: 0; background: none; box-shadow: none; border-radius: 18px; }
 .stl__card--r21.is-on .pc21 { box-shadow: 0 0 0 1.5px #0E0E0E; }
+.pc21--out .pc21__now { font-size: 14px; font-weight: 600; }
+.pc21--sm.pc21--out .pc21__now { font-size: 13px; }
+.pc21__rate + .pc21__why { display: none; }
