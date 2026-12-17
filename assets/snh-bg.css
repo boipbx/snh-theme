@@ -48,3 +48,19 @@ body.snh-amb-on .snh-bar { background-color: transparent !important; }
 /* text keeps 4.5:1 at the glow peak */
 body.snh-amb-on { --grey-2: #57524C; --grey-1: #4A4540; }
 body.snh-amb-on :is(.colhero__count, .breadcrumbs, .breadcrumb, .colhero__crumbs, .colhero__crumbs a, .snh-mtrig__n, .snh-find__count, .pc__was) { color: #57524C !important; }
+
+/* Round 20 · one plain canvas for collection and search pages (no gradient, no white band): the search row, brand
+   row and filter bar sit on the page background; the bar is solid canvas with one soft hairline so cards never show
+   through when it is stuck under the header. Cards stay white. */
+body.snh-amb-on { background-color: #F6F4F1 !important; background-image: none !important; }
+body.snh-amb-on .snh-amb { display: none !important; }
+body.snh-amb-on form.snh-bar-form { background-color: #F6F4F1 !important; box-shadow: none !important; border-bottom: 0 !important; isolation: isolate; }
+body.snh-amb-on form.snh-bar-form::before { content: ""; display: block !important; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; pointer-events: none; background: #F6F4F1 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: 0 0 0 100vmax #F6F4F1, 0 1px 0 0 rgba(12, 12, 13, .1); clip-path: inset(0 -100vmax -1px -100vmax); }
+body.snh-amb-on.snh-sheet-open form.snh-bar-form::before { display: none !important; }
+body.snh-amb-on form.snh-bar-form .snh-bar { background: transparent !important; }
+body.snh-amb-on form.snh-bar-form :is(.snh-find, .snh-brands) { border-block-end: 0 !important; }
+body.snh-amb-on .snh-bar > .snh-brands .snh-brand__face, body.snh-amb-on .snh-bar > :not(.snh-sheet-wrap) > .snh-brands .snh-brand__face { border-inline: 0 !important; background: none !important; }
+body.snh-amb-on .snh-bar > .snh-brands .snh-brand:hover .snh-brand__face { background: none !important; }
+body.snh-amb-on .snh-brands__nudge.is-prev { background: linear-gradient(90deg, #F6F4F1 40%, rgba(246, 244, 241, 0)); }
+body.snh-amb-on .snh-brands__nudge.is-next { background: linear-gradient(270deg, #F6F4F1 40%, rgba(246, 244, 241, 0)); }
+body.snh-amb-on :is(.pc, .card.pc, .art-tile) { box-shadow: 0 1px 2px rgba(23, 19, 15, .05); }

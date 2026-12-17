@@ -185,24 +185,9 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
           <div class="snh-brands__rail" data-snh-rail>
             {%- for fv in filter.values -%}
               {%- if fv.count == 0 and fv.active == false -%}{%- continue -%}{%- endif -%}
-              {%- liquid
-                assign bh = fv.label | handleize
-                # Round 13: the logo is looked up in Files on the server (no guessed URLs, so no 404s in the console):
-                # <brand>-logo.webp, else .png, else the brand collection's image, else the name as text
-                assign webp = bh | append: '-logo.webp'
-                assign png = bh | append: '-logo.png'
-                assign logo_src = ''
-                if images[webp] != blank
-                  assign logo_src = images[webp] | image_url: width: 240
-                elsif images[png] != blank
-                  assign logo_src = images[png] | image_url: width: 240
-                else
-                  assign bcol = collections[bh]
-                  if bcol.image != blank
-                    assign logo_src = bcol.image | image_url: width: 320
-                  endif
-                endif
-              -%}
+              {%- comment -%} Round 20: the trimmed, transparent theme logo first (no box behind it), then Files, then the brand collection's image {%- endcomment -%}
+              {%- capture logo_src -%}{% render 'snh-brand-logo-url', vendor: fv.label, width: 240 %}{%- endcapture -%}
+              {%- assign logo_src = logo_src | strip -%}
               <label class="snh-brand{% if fv.active %} is-on{% endif %}" data-snh-tag data-snh-label="{{ fv.label | downcase | escape }}">
                 <input class="snh-brand__input" type="checkbox" name="{{ fv.param_name }}" value="{{ fv.value }}" {% if fv.active %}checked{% endif %}>
                 <span class="snh-brand__face">
