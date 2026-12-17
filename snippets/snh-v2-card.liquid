@@ -196,7 +196,7 @@
 {%- assign r21 = true -%}
 {%- if r21 -%}
 {%- capture pc21_name -%}{% render 'snh-full-name', product: product %}{%- endcapture -%}
-<product-card class="pc21{% unless product.available %} pc21--out{% endunless %}{% if compact %} pc21--sm{% endif %}" handle="{{ product.handle }}">
+<product-card class="pc21{% unless product.available %} pc21--out{% endunless %}{% if compact %} pc21--sm{% endif %}" handle="{{ product.handle }}"{% if position %} style="--o: {{ position | times: 10 }}"{% endif %}>
   <a class="pc21__media" href="{{ product.url }}" aria-label="{{ title_full }}" tabindex="-1">
     {%- capture clean1 -%}{% render 'snh-clean-img', product: product, width: 'base' %}{%- endcapture -%}{%- assign clean1 = clean1 | strip -%}
     {%- if clean1 != blank -%}

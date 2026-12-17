@@ -72,3 +72,6 @@
 
 /* narrow phones (360): a five-digit price and the button keep clear of each other */
 @media (max-width: 379px) { .pc21__now { font-size: 15.5px; } .pc21__add { min-width: 52px; padding: 0 12px; } .pc21__foot { gap: 6px; } }
+
+/* guides inside a product grid keep their slot: the card carries its position like the old one did */
+.product-list > .pc21 { order: var(--o, 0); }
