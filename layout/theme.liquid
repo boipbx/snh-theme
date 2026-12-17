@@ -11,6 +11,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
 
 <html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}" class="snh-accent-{{ settings.snh_heading_accent | default: 'orange' }}">
   <head>
+{% include 'booster-seo' %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="{{ settings.header_background }}">
@@ -45,10 +46,10 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
         assign seo_d = shop.description | strip_html | strip
       endif
     -%}
-    <title>{{ seo_t }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% unless seo_t contains 'SNH' or seo_t contains shop.name %} | SNH{% endunless %}</title>
+    {% comment %}<title>{{ seo_t }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% unless seo_t contains 'SNH' or seo_t contains shop.name %} | SNH{% endunless %}</title>{% endcomment %}
 
     {%- if seo_d != blank -%}
-      <meta name="description" content="{{ seo_d | escape }}">
+      {% comment %}<meta name="description" content="{{ seo_d | escape }}">{% endcomment %}
     {%- endif -%}
 
     <link rel="canonical" href="{{ canonical_url }}">
