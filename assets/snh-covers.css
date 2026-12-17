@@ -18,3 +18,8 @@
 @media (prefers-reduced-motion: reduce) { .post__img img.snhcov { transition: none; } }
 .predictive-search-result > img.snhcov { height: auto; aspect-ratio: 1; border-radius: 8px; }
 .predictive-search-result > .snhcov-fb { display: none; }
+
+/* Round 16: article search results are a plain grid at every width (on phones they were inheriting the homepage's
+   sideways rail and pushed the page wider than the screen). */
+.srposts { grid-column: 1 / -1; width: 100%; box-sizing: border-box; grid-auto-flow: row !important; grid-auto-columns: auto !important; margin-inline: 0 !important; padding-inline: 0 !important; scroll-snap-type: none !important; }
+@media (max-width: 599px) { .srposts { grid-template-columns: minmax(0, 1fr) !important; } .srposts > * { width: 100% !important; max-width: none !important; justify-self: stretch; } }
