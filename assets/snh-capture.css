@@ -12,6 +12,7 @@
 .news__form .ecf { flex: 1 1 100%; width: 100%; min-width: 0; }
 .news > *, .news__form { min-width: 0; max-width: 100%; }
 .news__form .ecf__in { flex-basis: 0; }
+.ecf { grid-template-columns: minmax(0, 1fr); }
 
 .ecm { width: min(840px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: var(--white); color: var(--ink); box-shadow: 0 32px 80px rgba(12, 12, 13, .35); }
 .ecm::backdrop { background: rgba(12, 12, 13, .55); }
