@@ -97,6 +97,10 @@
   }
   function openFor(handle, from) {
     if (!dlg) build();
+    /* R21: opened from inside the cart drawer, the sheet lives inside the drawer element, so the drawer's focus trap
+       does not read taps in the sheet as "outside" and close the basket behind it. Elsewhere it sits on <body>. */
+    var host = (from && from.closest && from.closest('#cart-drawer')) || document.body;
+    if (dlg.parentNode !== host) { if (dlg.open) dlg.close(); host.appendChild(dlg); }
     state = { p: null, sel: [], qty: 1, plan: false, from: from };
     dlg.querySelector('[data-sqb-body]').innerHTML = '<p class="sqb__wait">Loading options…</p>';
     if (!dlg.open) dlg.showModal();
