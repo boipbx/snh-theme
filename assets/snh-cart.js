@@ -31,6 +31,23 @@
   function img(url, w) { if (!url) return ''; url = typeof url === 'string' ? url : (url.src || url.url || ''); url = url.replace(/^(https?:)?\/\/cdn\.shopify\.com\/s\/files\/\d+\/\d+\/\d+\/\d+\//, '/cdn/shop/'); return url + (url.indexOf('?') > -1 ? '&' : '?') + 'width=' + w; }
   function shortTitle(t, v) { if (!v) return t; var re = new RegExp('^' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '( NUTRITION)?\\s+', 'i'); return t.replace(re, '') || t; }
   function framed(u) { return /sportsnutritionhub|snh-frame/i.test(u || ''); }
+  /* R21: the one product card, compact (same classes as snippets/snh-v2-card → assets/snh-card21.css). Order: image,
+     name (brand bold), rating line (filled from /products/<h>?view=snh-clean only when the product has real reviews),
+     price, a labelled Add button. On when <html class="r21">. */
+  var R21 = document.documentElement.classList.contains('r21');
+  var BN = { 'raw': 'RAW Nutrition', 'science in sport': 'Science in Sport', 'sports nutrition hub (snh)': 'Sports Nutrition Hub', 'myprotein': 'Myprotein', 'healthspan elite': 'Healthspan Elite', 'vitabiotics': 'Vitabiotics', 'revive': 'Revive', 'surge': 'Surge', 'ryse': 'RYSE', 'redcon1': 'REDCON1', 'ehplabs': 'EHPlabs', 'phd': 'PhD', 'muscletech': 'MuscleTech' };
+  function bname(v) { return BN[String(v || '').toLowerCase().trim()] || v || ''; }
+  function card21(p, why, addAttr) {
+    var h = p.handle || String(p.url || '').split('/products/')[1] || '', multi = p.multi || (p.nv > 1);
+    var rest = shortTitle(p.title, p.vendor).replace(/^(sis|trace|snh)\s+/i, function (m) { var v = String(p.vendor || '').toLowerCase(); return /science in sport|trace minerals|sports nutrition hub/.test(v) ? '' : m; });
+    return '<li class="ssug ssug--r21"><div class="pc21 pc21--sm"><a class="pc21__media' + (framed(p.image) ? ' is-framedbox' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' +
+      (p.image ? '<img class="pc21__img' + (framed(p.image) ? ' is-framed' : '') + '" src="' + esc(img(p.image, 300)) + '" alt="" width="150" height="150" loading="lazy" data-clean-h="' + esc(h) + '" data-clean-v="' + (p.vid || '') + '" data-card21>' : '') + '</a>' +
+      '<div class="pc21__body"><p class="pc21__name"><a href="' + esc(p.url) + '">' + (p.vendor ? '<b>' + esc(bname(p.vendor)) + '</b> ' : '') + esc(rest) + '</a></p>' +
+      '<p class="pc21__meta" data-card21-meta>' + (why ? '<span class="pc21__opt pc21__why">' + esc(why) + '</span>' : '') + '</p>' +
+      '<div class="pc21__foot"><p class="pc21__price"><span class="pc21__now">' + rs(p.price) + '</span></p>' +
+      (multi ? '<button type="button" class="pc21__add" data-v2-pick="' + esc(h) + '" aria-haspopup="dialog" aria-label="Add ' + esc(p.title) + ': choose options">Add</button>'
+             : '<button type="button" class="pc21__add" ' + addAttr + '="' + p.vid + '" aria-label="Add ' + esc(p.title) + ' to basket, ' + rs(p.price) + '">Add</button>') + '</div></div></div></li>';
+  }
   function cents(p) { return typeof p === 'string' ? Math.round(parseFloat(p) * 100) : Number(p || 0); }
   function json(url) { return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   var icons = {
@@ -338,7 +355,8 @@
   function cleanOne(im) {
     var h = im.getAttribute('data-clean-h'), v = im.getAttribute('data-clean-v'); if (!h) return;
     (cleanMaps[h] = cleanMaps[h] || fetch(root + 'products/' + encodeURIComponent(h) + '?view=snh-clean').then(function (r) { return r.ok ? r.text() : '{}'; }).then(function (t) { try { return JSON.parse(t); } catch (e) { return {}; } }).catch(function () { return {}; }))
-      .then(function (m) { var u = (m.v && v && m.v[v]) || ''; if (!u) return; im.srcset = ''; im.src = img(u, 240); var w = im.parentNode; if (w) { w.classList.add('is-clean'); if (/clean-f-/.test(u)) w.classList.add('is-flat'); w.classList.remove('is-framed'); } });
+      .then(function (m) { if (im.hasAttribute('data-card21') && m.n > 0 && m.r > 0) { var c21 = im.closest('.pc21'), mt = c21 && c21.querySelector('[data-card21-meta]'); if (mt && !mt.querySelector('.pc21__rate')) mt.insertAdjacentHTML('afterbegin', '<span class="pc21__rate" aria-label="Rated ' + m.r + ' out of 5 from ' + m.n + ' reviews"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z" fill="currentColor"/></svg><b>' + m.r + '</b> (' + m.n + ')</span>'); }
+      var u = (m.v && v && m.v[v]) || ''; if (!u) return; im.srcset = ''; im.src = img(u, 240); im.classList.remove('is-framed'); var w = im.parentNode; if (w) { w.classList.add('is-clean'); if (/clean-f-/.test(u)) w.classList.add('is-flat'); w.classList.remove('is-framed'); } });
   }
   /* inside the closed basket drawer nothing is fetched; the swap runs when the drawer opens */
   function drawerOpen(d) { return !!(d.open || d.hasAttribute('open')); }
@@ -566,6 +584,7 @@
   };
   // compact carousel card: image, name, price, +
   Cart.prototype.card = function (p, why) {
+    if (R21) return card21(p, why, 'data-add');
     return '<li class="ssug"><a class="ssug__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 200)) + '" alt="" width="96" height="96" loading="lazy" data-clean-h="' + esc(p.handle || String(p.url || '').split('/products/')[1] || '') + '" data-clean-v="' + (p.vid || '') + '">' : '') + '</a>' +
       '<a class="ssug__t" href="' + esc(p.url) + '">' + esc(shortTitle(p.title, p.vendor)) + '</a>' +
       '<span class="ssug__f"><span class="ssug__p">' + rs(p.price) + (why ? '<i>' + esc(why) + '</i>' : '') + '</span>' +
@@ -901,6 +920,7 @@
      the seeds, recently viewed. Cards add in one tap (single variant) or open the quick-buy sheet. */
   function wcard(p) {
     var multi = p.multi || (p.nv > 1);
+    if (R21) return card21(p, p.why, 'data-v2-add');
     return '<li class="ssug"><a class="ssug__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 300)) + '" alt="" width="150" height="150" loading="lazy" data-clean-h="' + esc(p.handle || String(p.url || '').split('/products/')[1] || '') + '" data-clean-v="' + (p.vid || '') + '">' : '') + '</a>' +
       '<a class="ssug__t" href="' + esc(p.url) + '">' + esc(shortTitle(p.title, p.vendor)) + '</a>' +
       '<span class="ssug__f"><span class="ssug__p">' + rs(p.price) + (p.why ? '<i>' + esc(p.why) + '</i>' : '') + '</span>' +

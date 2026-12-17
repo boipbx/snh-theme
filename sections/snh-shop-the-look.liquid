@@ -48,6 +48,9 @@
           {%- capture retail -%}{% render 'snh-v2-retail', product: p %}{%- endcapture -%}
           {%- assign retail = retail | strip | plus: 0 -%}
           {%- assign pts_i = p.price | times: points_rate | divided_by: 10000.0 | round | times: 100 -%}
+          {%- if template.suffix contains 'r21' -%}
+          <li class="stl__card stl__card--r21{% unless p.available %} is-out{% endunless %}" id="{{ hid }}-c{{ forloop.index0 }}" data-stl-card="{{ forloop.index0 }}" data-earn="{{ pts_i | money_without_trailing_zeros }}">{%- render 'snh-v2-card', product: p, compact: true, sizes: '200px' -%}</li>
+          {%- else -%}
           <li class="stl__card{% unless p.available %} is-out{% endunless %}" id="{{ hid }}-c{{ forloop.index0 }}" data-stl-card="{{ forloop.index0 }}" data-earn="{{ pts_i | money_without_trailing_zeros }}">
             <a class="stl__pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
               {%- if cimg != blank -%}<img src="{{ cimg }}" alt="" width="240" height="240" loading="lazy" data-no-lift>
@@ -59,6 +62,7 @@
               {%- if p.available -%}{%- render 'snh-v2-stl-add', product: p, cls: 'stl__add', label: 'Add' -%}{%- else -%}<a class="stl__add stl__add--view" href="{{ p.url }}">View</a>{%- endif -%}
             </div>
           </li>
+          {%- endif -%}
         {%- endfor -%}
       </ul>
     </div>

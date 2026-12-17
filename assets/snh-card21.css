@@ -59,3 +59,10 @@
 .pc21--sm .pc21__add { height: 36px; min-width: 52px; padding: 0 13px; font-size: 13px; }
 .pc21--sm .pc21__add::after { inset: -6px; }
 @media (prefers-reduced-motion: reduce) { .pc21, .pc21__add { transition: none; } .pc21:hover { transform: none; } }
+/* hosts: basket / recommendation lists and Shop the look hand their box to the card */
+.ssug.ssug--r21 { display: block; padding: 0; border: 0; border-radius: 0; background: none; min-width: 0; }
+.ssug--r21 .pc21__why { color: #1E7A43; }
+.snh-cd .ssugs:has(.ssug--r21), .scp .ssugs:has(.ssug--r21) { gap: 10px; padding-bottom: 6px; }
+.ssugs:has(.ssug--r21) { padding-top: 2px; }
+.stl__card.stl__card--r21 { padding: 0; background: none; box-shadow: none; border-radius: 18px; }
+.stl__card--r21.is-on .pc21 { box-shadow: 0 0 0 1.5px #0E0E0E; }
