@@ -1109,3 +1109,5 @@ a.wk__nm:hover { color: var(--v-accent); text-decoration: underline; text-underl
 .avp__photo-b { display: grid; gap: 6px; justify-items: start; min-width: 0; }
 .qz__ic svg[fill="currentColor"] { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; }
 @media (min-width: 700px) { .pro__acts .v-btn { flex: none; } }
+.pro__id .app__tier { display: block; }
+.pro__id .app__tier .app__dot { display: inline-block; margin-right: 6px; vertical-align: 1px; }
