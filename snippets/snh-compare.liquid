@@ -98,15 +98,18 @@
         endfor
       endfor
       assign grp = ''
+      assign grp_h = ''
       if product.handle contains 'berberine' or product.handle contains 'glucose'
         assign grp = 'berberine,glucose'
+        assign grp_h = 'weight-management'
       elsif product.handle contains 'sleep-support'
         assign grp = 'sleep-support'
+        assign grp_h = 'sleep-health'
       endif
       if grp != ''
         assign grp_words = grp | split: ','
-        assign grp_col = collections['vitamins-wellness']
-        for p in grp_col.products limit: 120
+        assign grp_col = collections[grp_h]
+        for p in grp_col.products limit: 50
           if p.id == product.id or p.available == false or p.type != product.type
             continue
           endif
