@@ -64,3 +64,6 @@ body.snh-amb-on .snh-bar > .snh-brands .snh-brand:hover .snh-brand__face { backg
 body.snh-amb-on .snh-brands__nudge.is-prev { background: linear-gradient(90deg, #F6F4F1 40%, rgba(246, 244, 241, 0)); }
 body.snh-amb-on .snh-brands__nudge.is-next { background: linear-gradient(270deg, #F6F4F1 40%, rgba(246, 244, 241, 0)); }
 body.snh-amb-on :is(.pc, .card.pc, .art-tile) { box-shadow: 0 1px 2px rgba(23, 19, 15, .05); }
+
+/* Round 20: search results sit on the same plain canvas as the collection pages (no white panel behind the grid) */
+body.snh-amb-on .shopify-section--main-search, body.snh-amb-on .shopify-section--main-search :is(.container, .collection, .collection__results, .page-spacer, .srhead) { background: transparent !important; }
