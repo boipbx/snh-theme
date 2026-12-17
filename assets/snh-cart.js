@@ -94,7 +94,7 @@
     if (!cart.item_count) {
       this.body.innerHTML = '<div class="scd__empty"><p class="scd__empty-h">Your basket is empty</p><p>Add your favourites and they\'ll appear here instantly.</p>' +
         '<div class="scd__empty-cta"><a class="v-btn v-btn--accent" href="' + esc(c.shop) + '"><span>Start shopping</span></a><a class="v-btn v-btn--line" href="' + esc(c.plan) + '"><span>Build your plan</span></a></div></div>' +
-        '<section class="scd__block snh-reco" data-snh-reco="empty" data-limit="' + (this.mode === 'page' ? 4 : 3) + '" data-heading="Picked for you" hidden></section>' +
+        '<section class="scd__block snh-reco" data-snh-reco="empty" data-limit="' + (this.mode === 'page' ? 4 : 3) + '" data-heading="Picked for you"' + (this.mode === 'page' ? ' data-hold style="min-height:' + (R21 ? (innerWidth >= 1024 ? 302 : 276) : (innerWidth >= 1024 ? 248 : 223)) + 'px"' : ' hidden') + '></section>' +
         '<section class="scd__block" data-cart-picks></section>';
       this.foot.hidden = true;
       var eb = $('[data-cart-bar]', this.el); if (eb) { var cc0 = $('.scd__cc', eb); eb.innerHTML = ''; if (cc0) this.el.appendChild(cc0); } this.__pct = 0;
@@ -959,7 +959,7 @@
           el.dispatchEvent(new CustomEvent('snh-reco:render', { bubbles: true, detail: d }));
         });
       });
-    }).catch(function () {});
+    }).catch(function () {}).then(function () { if (el.hasAttribute('data-hold')) { el.removeAttribute('data-hold'); el.style.minHeight = ''; if (!el.firstChild) el.hidden = true; } });
   }
   function widgets() { $$('[data-snh-reco]').forEach(widget); }
 
