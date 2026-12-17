@@ -788,8 +788,9 @@
       if (past === on) return;
       on = past;
       if (on) {
-        var h = 0; $$(parts, bar).forEach(function (el) { if (el.offsetParent) h += el.getBoundingClientRect().height; });
-        form.classList.add('is-condensed'); form.style.marginBottom = h + 'px';
+        // Round 18: the bar keeps exactly the space it had (its own height + margin), so nothing below moves
+        var h0 = form.getBoundingClientRect().height, m0 = parseFloat(getComputedStyle(form).marginBottom) || 0;
+        form.classList.add('is-condensed'); form.style.marginBottom = (m0 + h0 - form.getBoundingClientRect().height) + 'px';
       } else { form.classList.remove('is-condensed', 'show-brands'); form.style.marginBottom = ''; var tg = form.querySelector('[data-snh-brandtog]'); if (tg) tg.setAttribute('aria-expanded', 'false'); }
     }
     // Round 14: "Brand" in the condensed bar (desktop) brings the logo rail back
@@ -802,21 +803,8 @@
     addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(sync); } }, { passive: true });
   })();
 
-  /* 14 Nov: phones/tablets — the slim "Filter & sort" bar hides while you scroll down the grid and slides back as soon
-     as you scroll up (never while the filter sheet is open). Desktop keeps its bar as is. */
-  (function () {
-    var form = document.querySelector('form.snh-bar-form'); if (!form) return;
-    var mq = matchMedia('(max-width: 999px)'), last = scrollY, tick = false;
-    function sync() {
-      tick = false;
-      var y = scrollY, d = y - last, top = form.parentNode ? form.parentNode.getBoundingClientRect().top + y : 0;
-      if (!mq.matches || document.body.classList.contains('snh-sheet-open') || y < top + 120) form.classList.remove('is-away');
-      else if (d > 8) form.classList.add('is-away');
-      else if (d < -6) form.classList.remove('is-away');
-      if (Math.abs(d) > 6 || y < top + 120) last = y;
-    }
-    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(sync); } }, { passive: true });
-  })();
+  /* Round 18: the phone "Filter & sort" bar no longer hides on scroll: it stays put under the header (it used to slide
+     up over the text above it while still in the page flow). */
 
   /* search: Collections tab (predictive search), next to the Products / Articles result pages */
   on('srtabs', function (nav) {

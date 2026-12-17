@@ -119,7 +119,141 @@
     {{ hd | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '600,900,1200,1600,2000,2400', alt: '' }}
   </picture>
 {%- endcapture -%}
-{%- if hd != blank -%}
+{%- comment -%}
+  Round 18 · one header per collection: a photo under an orange-tinted gradient, the name and the product count on it,
+  the description as one line with "Read more" under it. Photo, in order: a "Collection header" block for this
+  collection → this template's Header photo → the theme photo for the collection's topic (assets/snh-colhdr-*.webp).
+  "Header style: Banner artwork" brings back the old designed banner for this template.
+{%- endcomment -%}
+{%- liquid
+  assign use_art = false
+  if section.settings.header_style == 'artwork' and hd != blank
+    assign use_art = true
+  endif
+  assign ch_img = section.settings.header_image
+  assign ch_fx = section.settings.header_focal_x
+  assign ch_fy = section.settings.header_focal_y
+  for block in section.blocks
+    if block.type == 'collection_header' and block.settings.collection.handle == collection.handle and block.settings.image != blank
+      assign ch_img = block.settings.image
+      assign ch_fx = block.settings.focal_x
+      assign ch_fy = block.settings.focal_y
+      break
+    endif
+  endfor
+  assign h = collection.handle
+  assign ch_topic = 'default'
+  assign ch_focal = '65% 35%'
+  if h == 'healthspan-elite'
+    assign ch_topic = 'default'
+  elsif h contains 'sleep'
+    assign ch_topic = 'sleep'
+    assign ch_focal = '55% 55%'
+  elsif h contains 'electrolyte' or h contains 'hydration'
+    assign ch_topic = 'hydration'
+    assign ch_focal = '30% 35%'
+  elsif h contains 'energy' or h contains 'endurance' or h contains 'gel' or h contains 'carb' or h == 'sis'
+    assign ch_topic = 'endurance'
+    assign ch_focal = '75% 60%'
+  elsif h contains 'snack' or h contains 'bars' or h contains 'oats' or h contains 'treats'
+    assign ch_topic = 'snacks'
+    assign ch_focal = '50% 50%'
+  elsif h contains 'protein' or h contains 'whey' or h contains 'casein' or h contains 'gainer' or h contains 'amino' or h contains 'bcaa' or h contains 'glutamine'
+    assign ch_topic = 'protein'
+    assign ch_focal = '62% 45%'
+  elsif h contains 'pre-workout' or h contains 'stim' or h contains 'caffeine' or h contains 'train-perform'
+    assign ch_topic = 'training'
+    assign ch_focal = '72% 30%'
+  elsif h contains 'creatine' or h contains 'muscle' or h contains 'strength' or h contains 'testosterone' or h contains 'sulek'
+    assign ch_topic = 'strength'
+    assign ch_focal = '75% 50%'
+  elsif h contains 'fat' or h contains 'weight' or h contains 'berberine'
+    assign ch_topic = 'weight'
+    assign ch_focal = '62% 40%'
+  elsif h contains 'green' or h contains 'herb' or h contains 'gut' or h contains 'probiotic' or h contains 'ashwagandha' or h contains 'shilajit' or h contains 'liver' or h contains 'kidney' or h contains 'citrus'
+    assign ch_topic = 'greens'
+    assign ch_focal = '45% 50%'
+  elsif h contains 'beauty' or h contains 'skin' or h contains 'hair' or h contains 'women' or h contains 'collagen'
+    assign ch_topic = 'beauty'
+    assign ch_focal = '72% 30%'
+  elsif h contains 'accessor' or h contains 'straps' or h contains 'wraps'
+    assign ch_topic = 'gear'
+    assign ch_focal = '60% 60%'
+  elsif h contains 'vitamin' or h contains 'wellness' or h contains 'health' or h contains 'mineral' or h contains 'magnesium' or h contains 'zinc' or h contains 'iron' or h contains 'calcium' or h contains 'omega' or h contains 'joint'
+    assign ch_topic = 'wellness'
+    assign ch_focal = '35% 55%'
+  endif
+-%}
+{%- if use_art == false -%}
+  <style>
+    .colhd { padding: 12px 0 0; }
+    .colhd__card { position: relative; overflow: hidden; border-radius: 18px; height: 196px; background: #5a2410; isolation: isolate; }
+    .colhd__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .colhd__card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(28, 10, 3, .18) 0%, rgba(28, 10, 3, 0) 34%, rgba(46, 15, 3, .78) 100%),
+                  linear-gradient(95deg, rgba(110, 36, 6, .86) 0%, rgba(160, 56, 12, .58) 46%, rgba(191, 69, 18, .14) 100%); }
+    .colhd__in { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 18px 18px; color: #fff; }
+    .colhd__crumbs { display: flex; flex-wrap: wrap; gap: 6px; font: 500 12px/1.4 var(--sans, Inter, sans-serif); color: rgba(255, 255, 255, .82); }
+    .colhd__crumbs a { color: inherit; text-decoration: none; }
+    .colhd__crumbs a:hover { color: #fff; }
+    .colhd__title { margin: 0; font: 700 30px/1.08 var(--sans, Inter, sans-serif); letter-spacing: -.02em; color: #fff; text-wrap: balance; text-transform: none; }
+    .colhd__count { margin: 6px 0 0; font: 500 14px/1.4 var(--sans, Inter, sans-serif); color: rgba(255, 255, 255, .88); }
+    .colhd__desc { display: flex; align-items: baseline; gap: 10px; margin: 12px 2px 0; max-width: 760px; font: 400 15px/1.55 var(--sans, Inter, sans-serif); color: #4A4540; }
+    .colhd__line { flex: 1 1 auto; min-width: 0; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .colhd__more { flex: none; padding: 0; border: 0; background: none; font: 600 14px/1.55 var(--sans, Inter, sans-serif); color: #0E0E0E; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 24px; }
+    .colhd__more:focus-visible { outline: 2px solid #BF4512; outline-offset: 3px; border-radius: 4px; }
+    .colhd__full { flex: 1 1 auto; min-width: 0; }
+    .colhd__full > :first-child { margin-top: 0; }
+    .colhd__full > :last-child { margin-bottom: 0; }
+    .colhd__desc.is-open { display: block; }
+    .colhd__desc.is-open .colhd__more { margin-top: 8px; }
+    @media (min-width: 768px) {
+      .colhd { padding-top: 16px; }
+      .colhd__card { height: 240px; border-radius: 22px; }
+      .colhd__in { padding: 20px 28px 26px; }
+      .colhd__title { font-size: 40px; }
+      .colhd__count { font-size: 15px; }
+      .colhd__desc { margin-top: 16px; font-size: 16px; }
+    }
+    @media (min-width: 1200px) { .colhd__card { height: 280px; } .colhd__title { font-size: 46px; } }
+    /* the grid sits on the page background: no white panel behind it, cards keep their own white */
+    body.snh-amb-on .shopify-section--main-collection .collection__results { background: transparent !important; }
+  </style>
+  <section class="v2 colhd" data-template="{{ template.suffix | default: 'default' }}" data-colhd-topic="{{ ch_topic }}" aria-labelledby="colhero-{{ section.id }}">
+    <div class="v-wrap">
+      <div class="colhd__card">
+        {%- if ch_img != blank -%}
+          {%- assign ch_pos = 'object-position: ' | append: ch_fx | append: '% ' | append: ch_fy | append: '%' -%}
+          {{ ch_img | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 1320px) 1240px, 100vw', widths: '600,800,1200,1600,2400', alt: '', class: 'colhd__img', style: ch_pos }}
+        {%- else -%}
+          {%- assign f8 = 'snh-colhdr-' | append: ch_topic | append: '-800.webp' -%}
+          {%- assign f16 = 'snh-colhdr-' | append: ch_topic | append: '-1600.webp' -%}
+          <img class="colhd__img" src="{{ f16 | asset_url }}" srcset="{{ f8 | asset_url }} 800w, {{ f16 | asset_url }} 1600w" sizes="(min-width: 1320px) 1240px, 100vw" width="1600" height="1067" alt="" loading="eager" fetchpriority="high" decoding="async" style="object-position: {{ ch_focal }}">
+        {%- endif -%}
+        <div class="colhd__in">
+          <nav class="colhd__crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ routes.collections_url }}">Shop</a></nav>
+          <div>
+            <h1 class="colhd__title" id="colhero-{{ section.id }}">{{ hero_title | escape }}</h1>
+            <p class="colhd__count">{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
+          </div>
+        </div>
+      </div>
+      {%- if hero_desc != blank -%}
+        <div class="colhd__desc" data-colhd-desc>
+          <p class="colhd__line">{{ hero_desc | truncate: 260 | escape }}</p>
+          {%- if hero_desc.size > 70 -%}
+            <div class="colhd__full v-prose" hidden>{{ collection.description }}</div>
+            <button type="button" class="colhd__more" aria-expanded="false">Read more</button>
+          {%- endif -%}
+        </div>
+        <script>
+          (function () { var d = document.currentScript.previousElementSibling, b = d && d.querySelector('.colhd__more'); if (!b) return;
+            b.addEventListener('click', function () { var open = d.classList.toggle('is-open'); d.querySelector('.colhd__line').hidden = open; d.querySelector('.colhd__full').hidden = !open; b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Read less' : 'Read more'; }); })();
+        </script>
+      {%- endif -%}
+    </div>
+  </section>
+{%- elsif hd != blank -%}
   {%- comment -%} Round 13: full-bleed (100vw) image at its own aspect ratio (no crop, no max-height), the mobile
      image + ratio when set, title + count over a bottom gradient, the description under it. {%- endcomment -%}
   <section class="v2 colhero colhero--bleed{% if art %} colhero--art{% endif %}" data-template="{{ template.suffix | default: 'default' }}" aria-labelledby="colhero-{{ section.id }}">
@@ -447,8 +581,19 @@
   "name": "Collection page",
   "class": "shopify-section--main-collection",
   "tag": "section",
-  "max_blocks": 5,
+  "max_blocks": 50,
   "blocks": [
+    {
+      "type": "collection_header",
+      "name": "Collection header",
+      "settings": [
+        { "type": "paragraph", "content": "A header photo for one collection on this template. Without one, the theme picks a photo that fits the collection." },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Header photo", "info": "A wide photo, 2400 px or wider. No text in the image: the name and product count sit on it." },
+        { "type": "range", "id": "focal_x", "label": "Focal point, left to right", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+        { "type": "range", "id": "focal_y", "label": "Focal point, top to bottom", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 }
+      ]
+    },
     {
       "type": "promotion_image",
       "name": "Promotion image",
@@ -797,6 +942,11 @@
     }
   ],
   "settings": [
+    { "type": "header", "content": "Header" },
+    { "type": "select", "id": "header_style", "label": "Header style", "options": [ { "value": "photo", "label": "Photo with the name on it" }, { "value": "artwork", "label": "Banner artwork (the hero image below)" } ], "default": "photo" },
+    { "type": "image_picker", "id": "header_image", "label": "Header photo", "info": "For every collection on this template. Add a \"Collection header\" block to set one collection's photo. Empty = a theme photo that fits the collection." },
+    { "type": "range", "id": "header_focal_x", "label": "Focal point, left to right", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "range", "id": "header_focal_y", "label": "Focal point, top to bottom", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
     {
       "type": "checkbox",
       "id": "v2_hero_image",
