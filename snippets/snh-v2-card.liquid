@@ -193,7 +193,7 @@
   bottom-right ("Sold out" disabled when out of stock). Informed Sport mark sits bare on the panel. Same card on light and
   dark sections. Styles: assets/snh-card21.css. compact: true = the small version (same order). Gate: r21 (below).
 {%- endcomment -%}
-{%- assign r21 = false -%}{%- if template.suffix contains 'r21' -%}{%- assign r21 = true -%}{%- endif -%}
+{%- assign r21 = true -%}
 {%- if r21 -%}
 {%- capture pc21_name -%}{% render 'snh-full-name', product: product %}{%- endcapture -%}
 <product-card class="pc21{% unless product.available %} pc21--out{% endunless %}{% if compact %} pc21--sm{% endif %}" handle="{{ product.handle }}">

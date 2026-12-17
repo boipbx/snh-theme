@@ -48,7 +48,7 @@
           {%- capture retail -%}{% render 'snh-v2-retail', product: p %}{%- endcapture -%}
           {%- assign retail = retail | strip | plus: 0 -%}
           {%- assign pts_i = p.price | times: points_rate | divided_by: 10000.0 | round | times: 100 -%}
-          {%- if template.suffix contains 'r21' -%}
+          {%- if true -%}
           <li class="stl__card stl__card--r21{% unless p.available %} is-out{% endunless %}" id="{{ hid }}-c{{ forloop.index0 }}" data-stl-card="{{ forloop.index0 }}" data-earn="{{ pts_i | money_without_trailing_zeros }}">{%- render 'snh-v2-card', product: p, compact: true, sizes: '200px' -%}</li>
           {%- else -%}
           <li class="stl__card{% unless p.available %} is-out{% endunless %}" id="{{ hid }}-c{{ forloop.index0 }}" data-stl-card="{{ forloop.index0 }}" data-earn="{{ pts_i | money_without_trailing_zeros }}">
