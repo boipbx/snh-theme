@@ -191,7 +191,7 @@
     .colhd__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
     .colhd__card::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background: linear-gradient(180deg, rgba(28, 10, 3, .18) 0%, rgba(28, 10, 3, 0) 34%, rgba(46, 15, 3, .78) 100%),
-                  linear-gradient(95deg, rgba(110, 36, 6, .86) 0%, rgba(160, 56, 12, .58) 46%, rgba(191, 69, 18, .14) 100%); }
+                  linear-gradient(95deg, rgba(110, 36, 6, .8) 0%, rgba(160, 56, 12, .44) 46%, rgba(191, 69, 18, .06) 100%); }
     .colhd__in { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 18px 18px; color: #fff; }
     .colhd__crumbs { display: flex; flex-wrap: wrap; gap: 6px; font: 500 12px/1.4 var(--sans, Inter, sans-serif); color: rgba(255, 255, 255, .82); }
     .colhd__crumbs a { color: inherit; text-decoration: none; }
@@ -218,6 +218,7 @@
     @media (min-width: 1200px) { .colhd__card { height: 280px; } .colhd__title { font-size: 46px; } }
     /* the grid sits on the page background: no white panel behind it, cards keep their own white */
     body.snh-amb-on .shopify-section--main-collection .collection__results { background: transparent !important; }
+    @media (max-width: 999px) { body.snh-amb-on .snh-bar-form::before { background: rgba(255, 255, 255, .96); } }
   </style>
   <section class="v2 colhd" data-template="{{ template.suffix | default: 'default' }}" data-colhd-topic="{{ ch_topic }}" aria-labelledby="colhero-{{ section.id }}">
     <div class="v-wrap">

@@ -17,7 +17,7 @@
         "crumb": "Wholesale",
         "eyebrow": "",
         "heading": "Wholesale supplements for *gyms*, retailers and coaches",
-        "sub": "Authentic sports nutrition at trade prices, straight from the official SiS distributor in Sri Lanka. Bulk whey protein, creatine and more, delivered island-wide from our Colombo stores.",
+        "sub": "Authentic sports nutrition at trade prices, straight from the official SiS distributor in Sri Lanka.",
         "cta_label": "Apply for a wholesale account",
         "cta_link": "#biz-form",
         "show_wa": true,
@@ -45,7 +45,7 @@
         "item_3": {
           "type": "item",
           "settings": {
-            "icon": "star",
+            "icon": "bag",
             "text": "18+ brands"
           }
         },

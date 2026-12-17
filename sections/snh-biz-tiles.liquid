@@ -14,12 +14,25 @@
       {%- for b in section.blocks -%}
         {%- liquid
           assign c = b.settings.collection
-          assign img = b.settings.image | default: c.featured_image | default: c.products.first.featured_image
+          assign tp = c.products.first
+          for cp in c.products limit: 6
+            if cp.available
+              assign tp = cp
+              break
+            endif
+          endfor
           assign label = b.settings.label | default: c.title
         -%}
+        {%- capture cut -%}{%- if tp -%}{%- render 'snh-clean-img', product: tp, width: 600 -%}{%- endif -%}{%- endcapture -%}
+        {%- assign cut = cut | strip -%}
         <li {{ b.shopify_attributes }}>
-          <a class="biz-tile" href="{{ c.url | default: '#' }}">
-            <span class="biz-tile__img">{%- if img != blank -%}{{ img | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1024px) 20vw, 45vw', alt: '' }}{%- endif -%}</span>
+          <a class="biz-tile biz-tile--clean" href="{{ c.url | default: '#' }}">
+            <span class="biz-tile__img">
+              {%- if b.settings.image != blank -%}{{ b.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1200px) 18vw, 45vw', alt: '' }}
+              {%- elsif cut != blank -%}<img src="{{ cut }}" alt="" loading="lazy" decoding="async" width="600" height="600">
+              {%- elsif tp.featured_image -%}{{ tp.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300,450,600', sizes: '(min-width: 1200px) 18vw, 45vw', alt: '' }}
+              {%- endif -%}
+            </span>
             <span class="biz-tile__t">{{ label | escape }}</span>
             {%- if b.settings.text != blank -%}<span class="biz-tile__p">{{ b.settings.text | escape }}</span>{%- endif -%}
           </a>
@@ -36,6 +49,6 @@
     { "type": "richtext", "id": "intro", "label": "Intro" },
     { "type": "select", "id": "style", "label": "Background", "options": [ { "value": "white", "label": "White" }, { "value": "cream", "label": "Cream" } ], "default": "white" }
   ],
-  "blocks": [ { "type": "tile", "name": "Category", "settings": [ { "type": "collection", "id": "collection", "label": "Collection" }, { "type": "text", "id": "label", "label": "Label (defaults to the collection title)" }, { "type": "text", "id": "text", "label": "One line" }, { "type": "image_picker", "id": "image", "label": "Image (defaults to the collection image)" } ] } ],
+  "blocks": [ { "type": "tile", "name": "Category", "settings": [ { "type": "collection", "id": "collection", "label": "Collection" }, { "type": "text", "id": "label", "label": "Label (defaults to the collection title)" }, { "type": "text", "id": "text", "label": "One line" }, { "type": "image_picker", "id": "image", "label": "Image (optional)", "info": "A clean cut-out on a transparent background. Empty = the cut-out of the collection's first product in stock." } ] } ],
   "presets": [ { "name": "SNH business categories" } ] }
 {% endschema %}

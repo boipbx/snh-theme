@@ -1,9 +1,13 @@
 {%- comment -%} Round 17: trust strip under the business hero (icon + short claim per block). {%- endcomment -%}
 {{ 'snh-biz.css' | asset_url | stylesheet_tag }}
-<section class="v2 biz-trust" aria-label="{{ section.settings.label | escape }}">
-  <ul class="v-wrap biz-trust__in" role="list">
-    {%- for b in section.blocks -%}<li {{ b.shopify_attributes }}>{% render 'snh-v2-icon', name: b.settings.icon %}<span>{{ b.settings.text | escape }}</span></li>{%- endfor -%}
-  </ul>
+<section class="v2 biz-trust biz-trust--mq" aria-label="{{ section.settings.label | escape }}">
+  <div class="biz-trust__track">
+    {%- for i in (1..4) -%}
+      <ul class="biz-trust__set" role="list"{% if i > 1 %} aria-hidden="true"{% endif %}>
+        {%- for b in section.blocks -%}<li {% if i == 1 %}{{ b.shopify_attributes }}{% endif %}>{% render 'snh-v2-icon', name: b.settings.icon %}<span>{{ b.settings.text | escape }}</span></li>{%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
 </section>
 {% schema %}
 { "name": "SNH business trust strip", "tag": "div",
