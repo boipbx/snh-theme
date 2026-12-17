@@ -155,3 +155,4 @@
 .biz-copy:not(.biz-copy--img) .biz-copy__txt { max-width: 720px; }
 .biz-rte h3 { margin: 12px 0 0; font: 600 20px/1.3 var(--sans); color: var(--ink, #0E0E0E); }
 @media (max-width: 699px) { .biz-hero__h { font-size: 38px; } .biz-hero__sub { font-size: 17px; } .biz-hero__cta { width: 100%; } .biz-hero__cta .v-btn { flex: 1 1 auto; justify-content: center; } }
+.biz-tile--clean .biz-tile__img img { mix-blend-mode: multiply; }

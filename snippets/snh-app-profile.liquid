@@ -74,12 +74,16 @@
           {%- for c in colours -%}<button class="avp__c" type="button" role="radio" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" data-avatar-colour="{{ c }}" aria-label="{% if c == 'tier' %}{{ m[1] }} metal{% else %}{{ c | capitalize }}{% endif %}"><i data-av-c="{{ c }}"></i></button>{%- endfor -%}
         </div>
       </div>
-      {%- if s.avatar_upload and mock != true -%}
-        <div class="avp__g avp__up" data-avatar-upload>
-          <label class="v-btn v-btn--line v-btn--sm">{% render 'snh-v2-icon', name: 'plus' %}<span>Upload a photo</span><input class="v-sr" type="file" accept="image/jpeg,image/png,image/webp" data-avatar-file></label>
-          <p class="app__note" data-avatar-msg>JPG or PNG, up to 5 MB. Shown on your account only.</p>
+      <div class="avp__g avp__up" data-avatar-upload{% unless s.avatar_upload and mock != true %} data-avatar-soon{% endunless %}>
+        <p class="avp__h">Your photo</p>
+        <div class="avp__photo">
+          <span class="avp__prev" data-avatar-preview aria-hidden="true">{% render 'snh-v2-icon', name: 'user' %}</span>
+          <div class="avp__photo-b">
+            <label class="v-btn v-btn--line v-btn--sm">{% render 'snh-v2-icon', name: 'plus' %}<span>Choose a photo</span><input class="v-sr" type="file" accept="image/jpeg,image/png,image/webp" data-avatar-file></label>
+            <p class="app__note" data-avatar-msg>{% if s.avatar_upload and mock != true %}JPG or PNG, up to 5 MB. Shown on your account only.{% else %}Photo upload is coming soon. You can preview a photo here; it isn't saved yet.{% endif %}</p>
+          </div>
         </div>
-      {%- endif -%}
+      </div>
       <p class="app__note">Your avatar and colour are saved on this device.</p>
     </div>
   </section>

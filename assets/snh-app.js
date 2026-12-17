@@ -678,6 +678,10 @@
       var f = up.files && up.files[0], msg = app.querySelector('[data-avatar-msg]');
       if (!f) return;
       if (f.size > 5 * 1024 * 1024) { msg.textContent = 'That photo is over 5 MB. Try a smaller one.'; return; }
+      // Round 18: a local preview first; while the upload endpoint isn't connected (data-avatar-soon) nothing is sent
+      var pv = app.querySelector('[data-avatar-preview]');
+      if (pv && window.URL && URL.createObjectURL) { var im = new Image(); im.alt = ''; im.onload = function () { URL.revokeObjectURL(im.src); }; im.src = URL.createObjectURL(f); pv.innerHTML = ''; pv.appendChild(im); }
+      if (up.closest('[data-avatar-soon]')) { msg.textContent = "Looks good. Photo upload is coming soon, so this preview isn't saved yet."; return; }
       var fd = new FormData(); fd.append('avatar', f);
       msg.textContent = 'Uploading…';
       fetch('/apps/elite/avatar', { method: 'POST', body: fd, credentials: 'same-origin', headers: { Accept: 'application/json' } })
