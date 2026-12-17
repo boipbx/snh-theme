@@ -1,13 +1,17 @@
 {%- comment -%}SNH buying guides (prototype "Buying guides"): the latest articles with an image from the chosen blog.{%- endcomment -%}
 {%- assign hid = 'blog-' | append: section.id -%}
 {%- assign b = section.settings.blog | default: blogs.news -%}
-<section class="v2 v-section" aria-labelledby="{{ hid }}">
-  <div class="v-wrap">
-    {%- render 'snh-v2-head', s: section.settings, id: hid -%}
-    <div class="posts">
-      {%- assign shown = 0 -%}
+{%- comment -%} Round 20: "Only articles about" keeps the articles tagged with that word, or with it in the title;
+  when none match, the section stays out of the page. {%- endcomment -%}
+{%- assign want = section.settings.tag | downcase | strip -%}
+{%- assign shown = 0 -%}
+{%- capture cards -%}
       {%- for a in b.articles -%}
         {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+        {%- if want != blank -%}
+          {%- assign hay = a.tags | join: ' ' | append: ' ' | append: a.title | downcase -%}
+          {%- unless hay contains want -%}{%- continue -%}{%- endunless -%}
+        {%- endif -%}
         <a class="post" href="{{ a.url }}"><div class="post__img">{%- render 'snh-article-cover', a: a, sizes: '(max-width: 899px) 78vw, 33vw' -%}</div>
           {%- liquid
             assign words = a.content | strip_html | split: ' ' | size
@@ -17,9 +21,15 @@
           <h3 class="v-h2 post__title">{{ a.title | escape }}</h3><p class="post__meta">{{ mins }} min read{% if cat != blank %} · {{ cat | escape }}{% endif %}</p></a>
         {%- assign shown = shown | plus: 1 -%}
       {%- endfor -%}
-    </div>
+{%- endcapture -%}
+{%- if shown > 0 -%}
+<section class="v2 v-section" aria-labelledby="{{ hid }}">
+  <div class="v-wrap">
+    {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+    <div class="posts">{{ cards }}</div>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
@@ -27,6 +37,7 @@
   "class": "snh-sec",
   "settings": [
     { "type": "blog", "id": "blog", "label": "Blog", "info": "Defaults to the News blog." },
+    { "type": "text", "id": "tag", "label": "Only articles about", "info": "A blog tag or a word from the title, e.g. padel. Empty: the latest articles." },
     { "type": "range", "id": "limit", "label": "Articles", "min": 2, "max": 6, "step": 1, "default": 3 },
     { "type": "text", "id": "label", "label": "Card label", "default": "Buying guide" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Read our blog" },

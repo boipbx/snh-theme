@@ -71,7 +71,9 @@
             "promo_2_eyebrow": "",
             "promo_2_label": "The Sulek Stack by RAW",
             "promo_2_link": "/collections/the-sulek-stack",
-            "best_collection": "whey-protein"
+            "best_collection": "whey-protein",
+            "type_nested": "Whey protein | /collections/whey-protein\n> Isolate | /collections/isolate-protein\n> Clear | /collections/clear-protein\n> Vegan | /collections/vegan-protein\n> Concentrate | /collections/whey-concentrate\n> Blend | /collections/whey-protein-blend\n> Hydrolysed | /collections/hydrolysed-protein\nCasein | /collections/casein\nCreatine | /collections/creatine\n> Flavoured | /collections/flavored-creatine\n> Unflavoured | /collections/unflavored-creatine\n> Gummies | /collections/creatine-gummies\n> Capsules | /collections/creatine-capsules\nPre-workout | /collections/pre-workout-1\n> With caffeine | /collections/with-caffeine\n> No caffeine | /collections/without-caffeine\nAminos & BCAA | /collections/amino-bcaa\nFat burners | /collections/fat-burners-1\nProtein bars & snacks | /collections/protein-snacks\nAll categories | /collections",
+            "show_sports": true
           }
         },
         "mega_vitamins": {
@@ -95,7 +97,9 @@
             "promo_2_eyebrow": "",
             "promo_2_label": "Vitamins & well-being",
             "promo_2_link": "/collections/vitamins-minerals",
-            "best_collection": "vitamins-wellness"
+            "best_collection": "vitamins-wellness",
+            "type_nested": "Multivitamins | /collections/multivitamins\n> Men's | /collections/mens-multivitamins\n> Women's | /collections/women-s-multivitamins\nLetter vitamins | /collections/letter-vitamins\n> Vitamin B | /collections/vitamin-b\n> Vitamin C | /collections/vitamin-c\n> Vitamin D | /collections/vitamin-d\n> Vitamin K | /collections/vitamin-k\nMinerals | /collections/minerals\n> Magnesium | /collections/magnesium\n> Calcium | /collections/calcium\n> Zinc | /collections/zinc\nFish oil & omega | /collections/fish-oil-omega\nCollagen | /collections/collagen\nProbiotics | /collections/probiotics\nHerbs & natural | /collections/herbs-natural-solution\n> Ashwagandha | /collections/ashwagandha\n> Shilajit | /collections/shilajit\n> Citrus bergamot | /collections/citrus-bergamot\nOrgan support\n> Heart health | /collections/heart-health\n> Liver support | /collections/liver-support\n> Kidney support | /collections/kidney-support",
+            "show_sports": true
           }
         },
         "mega_sports": {
@@ -119,7 +123,9 @@
             "promo_2_eyebrow": "",
             "promo_2_label": "The all-new RYSE range",
             "promo_2_link": "/collections/ryse",
-            "best_collection": "energy-and-endurance"
+            "best_collection": "energy-and-endurance",
+            "type_nested": "Energy & endurance | /collections/energy-gels-and-endurance\n> Energy gels | /collections/energy-gels\n> Carb bars | /collections/carb-bars\nElectrolytes | /collections/hydration-recovery\nProtein bars | /collections/protein-bars\nBCAA & EAA | /collections/bcaa-eaa\nGlutamine | /collections/glutamine",
+            "show_sports": true
           }
         },
         "mega_accessories": {
@@ -373,6 +379,51 @@
             "label": "Earn [bronze]–[gold] back",
             "link": "/account/register"
           }
+        },
+        "sport_padel": {
+          "type": "sport",
+          "settings": {
+            "name": "Padel",
+            "line": "Hydration and energy for long rallies",
+            "asset": "snh-sport-padel-tile.webp",
+            "link": ""
+          }
+        },
+        "sport_rowing": {
+          "type": "sport",
+          "settings": {
+            "name": "Rowing",
+            "line": "Fuel for early starts and hard pieces",
+            "asset": "snh-sport-rowing-tile.webp",
+            "link": ""
+          }
+        },
+        "sport_pickleball": {
+          "type": "sport",
+          "settings": {
+            "name": "Pickleball",
+            "line": "",
+            "asset": "",
+            "link": ""
+          }
+        },
+        "sport_badminton": {
+          "type": "sport",
+          "settings": {
+            "name": "Badminton",
+            "line": "",
+            "asset": "",
+            "link": ""
+          }
+        },
+        "sport_rugby": {
+          "type": "sport",
+          "settings": {
+            "name": "Rugby",
+            "line": "",
+            "asset": "",
+            "link": ""
+          }
         }
       },
       "block_order": [
@@ -405,7 +456,12 @@
         "brand_centrum",
         "brand_redcon1",
         "mpromo_1",
-        "mpromo_2"
+        "mpromo_2",
+        "sport_padel",
+        "sport_rowing",
+        "sport_pickleball",
+        "sport_badminton",
+        "sport_rugby"
       ],
       "settings": {
         "logo": "shopify://shop_images/sn_o.png",

@@ -21,6 +21,12 @@
             slide shows. Stacked on screen, loading="lazy" didn't hold them back (~270 KB at page load on phones). {%- endcomment -%}
           {%- if on -%}{%- assign sa = 'srcset' -%}{%- assign ia = 'src' -%}{%- else -%}{%- assign sa = 'data-srcset' -%}{%- assign ia = 'data-src' -%}{%- endif -%}
           {%- if m != blank -%}<source media="(max-width: 767px)" {{ sa }}="{{ m | image_url: width: 800 }} 800w, {{ m | image_url: width: 1200 }} 1200w" sizes="100vw" width="{{ m.width }}" height="{{ m.height }}">{%- endif -%}
+          {%- comment -%} Round 20: shoot photos shipped with the theme (assets/) when no image is picked {%- endcomment -%}
+          {%- if d == blank and b.settings.asset_desktop != blank -%}
+            {%- assign ad = b.settings.asset_desktop -%}{%- assign ad2 = b.settings.asset_desktop_large | default: ad -%}{%- assign am = b.settings.asset_mobile -%}
+            {%- if am != blank -%}<source media="(max-width: 767px)" {{ sa }}="{{ am | asset_url }}">{%- endif -%}
+            <img {{ ia }}="{{ ad | asset_url }}" {{ sa }}="{{ ad | asset_url }} 1600w, {{ ad2 | asset_url }} 2400w" sizes="100vw" width="1600" height="900" alt="{{ alt | escape }}" style="--pos:{{ b.settings.pos }};--mpos:{{ b.settings.mpos }}" loading="{% if on %}eager{% else %}lazy{% endif %}"{% if on %} fetchpriority="high"{% endif %} decoding="async">
+          {%- endif -%}
           {%- if d != blank -%}
             <img {{ ia }}="{{ d | image_url: width: 1800 }}" {{ sa }}="{{ d | image_url: width: 1200 }} 1200w, {{ d | image_url: width: 1800 }} 1800w, {{ d | image_url: width: 2800 }} 2800w" sizes="100vw" width="{{ d.width }}" height="{{ d.height }}" alt="{{ alt | escape }}" style="--pos:{{ b.settings.pos }};--mpos:{{ b.settings.mpos }}" loading="{% if on %}eager{% else %}lazy{% endif %}"{% if on %} fetchpriority="high"{% endif %} decoding="async">
           {%- endif -%}
@@ -74,6 +80,9 @@
         { "type": "text", "id": "label", "label": "Slide name", "default": "Slide", "info": "Read out by screen readers and shown on the progress buttons." },
         { "type": "image_picker", "id": "image_desktop", "label": "Desktop image", "info": "Landscape, 2800px wide or more." },
         { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Portrait. Falls back to the desktop image." },
+        { "type": "text", "id": "asset_desktop", "label": "Desktop theme photo (1600 wide)", "info": "A shoot photo shipped with the theme (assets/). Used when no desktop image is picked." },
+        { "type": "text", "id": "asset_desktop_large", "label": "Desktop theme photo (2400 wide)" },
+        { "type": "text", "id": "asset_mobile", "label": "Mobile theme photo" },
         { "type": "text", "id": "pos", "label": "Desktop focal point", "default": "50% 50%", "info": "x% y%: which part of the photo stays in view." },
         { "type": "text", "id": "mpos", "label": "Mobile focal point", "default": "50% 30%" },
         { "type": "text", "id": "alt", "label": "Image description (banner slides)" },

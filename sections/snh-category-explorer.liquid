@@ -14,6 +14,8 @@
 {%- assign tab_total = 0 -%}
 {%- for b in section.blocks -%}{%- if b.type == 'tab' -%}{%- assign tab_total = tab_total | plus: 1 -%}{%- endif -%}{%- endfor -%}
 <section class="v2 v-section ce" id="ce-{{ section.id }}" aria-labelledby="{{ hid }}">
+  {%- comment -%} Round 20: /#categories jumps here (homepage hero button) {%- endcomment -%}
+  <span id="categories" class="ce-anchor" style="position:absolute;margin-top:-96px" aria-hidden="true"></span>
   <div class="v-wrap">
     {%- render 'snh-v2-head', s: section.settings, id: hid -%}
 

@@ -53,6 +53,8 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {%- endif -%}
 
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- comment -%} Round 20: a sport landing opened on a borrowed page address (?view=sport-…) and the hidden r20 test views stay out of search {%- endcomment -%}
+    {%- if template.suffix contains 'sport-' -%}{%- assign sport_h = template.suffix | remove_first: 'sport-' -%}{%- if page.handle != sport_h -%}<meta name="robots" content="noindex">{%- endif -%}{%- endif -%}
 
     {%- if settings.favicon -%}
       <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}">

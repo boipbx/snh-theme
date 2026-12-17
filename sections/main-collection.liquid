@@ -183,6 +183,23 @@
     assign ch_topic = 'wellness'
     assign ch_focal = '35% 55%'
   endif
+  comment
+    Round 20 image bank: SNH shoot photos (padel, rowing) take over the hydration, endurance and gear headers.
+    Hidden test view (?view=r20) only, until switched on.
+  endcomment
+  assign ch_file = ch_topic
+  if template.suffix == 'r20'
+    if ch_topic == 'hydration'
+      assign ch_file = 'hydration2'
+      assign ch_focal = '72% 40%'
+    elsif ch_topic == 'endurance'
+      assign ch_file = 'endurance2'
+      assign ch_focal = '55% 45%'
+    elsif ch_topic == 'gear'
+      assign ch_file = 'gear2'
+      assign ch_focal = '72% 55%'
+    endif
+  endif
 -%}
 {%- if use_art == false -%}
   <style>
@@ -227,8 +244,8 @@
           {%- assign ch_pos = 'object-position: ' | append: ch_fx | append: '% ' | append: ch_fy | append: '%' -%}
           {{ ch_img | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 1320px) 1240px, 100vw', widths: '600,800,1200,1600,2400', alt: '', class: 'colhd__img', style: ch_pos }}
         {%- else -%}
-          {%- assign f8 = 'snh-colhdr-' | append: ch_topic | append: '-800.webp' -%}
-          {%- assign f16 = 'snh-colhdr-' | append: ch_topic | append: '-1600.webp' -%}
+          {%- assign f8 = 'snh-colhdr-' | append: ch_file | append: '-800.webp' -%}
+          {%- assign f16 = 'snh-colhdr-' | append: ch_file | append: '-1600.webp' -%}
           <img class="colhd__img" src="{{ f16 | asset_url }}" srcset="{{ f8 | asset_url }} 800w, {{ f16 | asset_url }} 1600w" sizes="(min-width: 1320px) 1240px, 100vw" width="1600" height="1067" alt="" loading="eager" fetchpriority="high" decoding="async" style="object-position: {{ ch_focal }}">
         {%- endif -%}
         <div class="colhd__in">

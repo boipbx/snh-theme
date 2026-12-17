@@ -1,0 +1,19 @@
+{%- comment -%}
+  Link for a sport tile. link: a link picked in the editor wins. Otherwise the store page whose handle is the sport
+  name (Padel → /pages/padel) when it exists, else the fallback page; both open with the sport's landing template
+  (templates/page.sport-<handle>.json) through ?view=, so the landing shows even before a page is assigned to it.
+{%- endcomment -%}
+{%- liquid
+  assign sp_h = name | handleize
+  assign sp_view = 'sport-' | append: sp_h
+  if link != blank
+    echo link
+  elsif pages[sp_h].id
+    echo pages[sp_h].url
+    if pages[sp_h].template_suffix != sp_view
+      echo '?view=' | append: sp_view
+    endif
+  else
+    echo '/pages/' | append: fallback | append: '?view=' | append: sp_view
+  endif
+-%}

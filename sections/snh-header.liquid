@@ -11,12 +11,33 @@
     assign overlay = true
   endif
   assign brand_blocks = section.blocks | where: 'type', 'brand'
+  comment
+    Round 20: sport-first menus (Shop by sport instead of Top brands / Bestsellers, second level in Shop by type).
+    Shown only on the hidden test view (?view=r20) until switched on.
+  endcomment
+  assign r20 = false
+  if template.suffix == 'r20'
+    assign r20 = true
+  endif
+  assign sport_blocks = section.blocks | where: 'type', 'sport'
   assign logo = section.settings.logo
   assign logo_h = 24
   if logo != blank
     assign logo_h = section.settings.logo_width | divided_by: logo.aspect_ratio | round
   endif
 -%}
+
+{%- capture sport_rows -%}
+  {%- for sb in sport_blocks -%}
+    {%- if sb.settings.image != blank or sb.settings.asset != blank -%}
+      <li><a class="msp" href="{% render 'snh-sport-url', name: sb.settings.name, link: sb.settings.link, fallback: 'endurance-athletes' %}" {{ sb.shopify_attributes }}>
+        {%- if sb.settings.image != blank -%}{{ sb.settings.image | image_url: width: 240 | image_tag: width: 120, height: 120, loading: 'lazy', alt: '' }}
+        {%- else -%}<img src="{{ sb.settings.asset | asset_url }}" alt="" width="120" height="120" loading="lazy" decoding="async">{%- endif -%}
+        <span class="msp__t"><b>{{ sb.settings.name | escape }}</b>{% if sb.settings.line != blank %}<span>{{ sb.settings.line | escape }}</span>{% endif %}</span></a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign sport_rows = sport_rows | strip -%}
 
 {%- capture brand_keys -%}
   {%- for b in brand_blocks -%}{{ b.settings.name | downcase | strip }}::{{ forloop.index0 }}##{%- endfor -%}
@@ -159,6 +180,31 @@
       </div>
     </div>
 
+{%- if r20 -%}
+<style>
+  .mega__grid:has(.mz--sport) { grid-template-columns: max-content minmax(190px, max-content) minmax(250px, 300px) minmax(0, 1fr); }
+  .mz__list--nested { columns: auto !important; }
+  .mzg summary { display: flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; font: 600 13px/1.5 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--grey-1); transition: color var(--t) var(--ease); }
+  .mzg summary::-webkit-details-marker { display: none; }
+  .mzg summary svg { width: 14px; height: 14px; flex: none; transition: transform 200ms var(--ease); }
+  .mzg summary:hover, .mzg details[open] > summary { color: var(--v-accent); }
+  .mzg details[open] > summary svg { transform: rotate(180deg); }
+  .mzg summary:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px; border-radius: 2px; }
+  .mzg__sub { display: grid; gap: 8px; margin: 10px 0 6px; padding: 0 0 0 14px; list-style: none; border-left: 1px solid var(--line); }
+  .mz__list .mzg__sub a { font: 500 14px/1.5 var(--sans); letter-spacing: 0; text-transform: none; }
+  .msp__list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .msp { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; color: var(--ink); }
+  .msp img { width: 72px; height: 72px; border-radius: var(--v-radius); object-fit: cover; object-position: 50% 25%; background: var(--cream); }
+  .msp__t { display: grid; gap: 2px; min-width: 0; }
+  .msp__t b { font: 600 16px/1.3 var(--sans); letter-spacing: -.01em; transition: color var(--t) var(--ease); }
+  .msp__t span { font: 400 13px/1.4 var(--sans); color: var(--grey-1); }
+  .msp:hover .msp__t b, .msp:focus-visible .msp__t b { color: var(--v-accent); }
+  .msp__list--m { margin-bottom: 24px; }
+  .msp__list--m .msp { grid-template-columns: 64px minmax(0, 1fr); min-height: 64px; } .msp__list--m .msp img { width: 64px; height: 64px; }
+  .mm__list .mm__step { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; font: 500 16px/1.5 var(--sans); color: var(--ink); text-align: left; cursor: pointer; }
+  .mm__step svg { width: 18px; height: 18px; color: var(--grey-2); }
+</style>
+{%- endif -%}
   <header class="hdr{% if overlay %} hdr--overlay is-overlay{% endif %}">
     <div class="v-wrap hdr__in">
       <div class="hdr__start">
@@ -207,8 +253,16 @@
                 <ul class="mz__list">{% render 'snh-v2-links', menu: b.settings.need_menu, lines: b.settings.need_links %}</ul>
                 {%- if b.settings.need_all != blank -%}<a class="mz__all" href="{{ b.settings.need_all }}">View all</a>{%- endif -%}</div>
               <div class="mz"><p class="mz__h">{{ b.settings.type_title | escape }}</p>
+                {%- if r20 and b.settings.type_nested != blank -%}
+                  <ul class="mz__list mz__list--nested">{% render 'snh-v2-links-nested', lines: b.settings.type_nested, mode: 'desk', uid: b.id %}</ul>
+                {%- else -%}
                 <ul class="mz__list">{% render 'snh-v2-links', menu: b.settings.type_menu, lines: b.settings.type_links %}</ul>
+                {%- endif -%}
                 {%- if b.settings.type_all != blank -%}<a class="mz__all" href="{{ b.settings.type_all }}">View all</a>{%- endif -%}</div>
+              {%- if r20 and b.settings.show_sports and sport_rows != blank -%}
+              <div class="mz mz--sport"><p class="mz__h">Shop by sport</p>
+                <ul class="msp__list">{{ sport_rows }}</ul></div>
+              {%- else -%}
               <div class="mz"><p class="mz__h">Top brands</p>
                 <div class="mz__logos">
                   {%- assign names = b.settings.brands | split: ',' -%}
@@ -217,6 +271,7 @@
                   {%- endfor -%}
                 </div>
                 <a class="mz__all" href="{{ section.settings.brands_url }}">All brands</a></div>
+              {%- endif -%}
               <div class="mz mz--promo">
                 <div class="mz__promos">
                   {%- for i in (1..2) -%}
@@ -229,7 +284,9 @@
                     {%- endif -%}
                   {%- endfor -%}
                 </div>
-                {%- if b.settings.best_collection != blank -%}
+                {%- assign mega_best = true -%}
+                {%- if r20 and b.settings.show_sports and sport_rows != blank -%}{%- assign mega_best = false -%}{%- endif -%}
+                {%- if b.settings.best_collection != blank and mega_best -%}
                   <p class="mz__h">Bestsellers</p>
                   {%- render 'snh-v2-minis', collection: b.settings.best_collection, limit: 3 -%}
                 {%- endif -%}
@@ -349,7 +406,18 @@
               <div class="mm__scroll">
                 <div class="mm__tabs" role="tablist"><button role="tab" type="button" aria-selected="true" data-tab="0">{{ b.settings.need_title | escape }}</button><button role="tab" type="button" aria-selected="false" data-tab="1">{{ b.settings.type_title | escape }}</button></div>
                 <ul class="mm__list" data-pane="0">{% render 'snh-v2-links', menu: b.settings.need_menu, lines: b.settings.need_links %}{% if b.settings.need_all != blank %}<li><a class="mm__all" href="{{ b.settings.need_all }}">View all</a></li>{% endif %}</ul>
+                {%- assign m_sport = false -%}
+                {%- if r20 and b.settings.show_sports and sport_rows != blank -%}{%- assign m_sport = true -%}{%- endif -%}
+                {%- if r20 and b.settings.type_nested != blank -%}
+                  {%- assign m_uid = 'mmt-' | append: b.id -%}
+                  <ul class="mm__list" data-pane="1" hidden>{% render 'snh-v2-links-nested', lines: b.settings.type_nested, mode: 'list', uid: m_uid %}{% if b.settings.type_all != blank %}<li><a class="mm__all" href="{{ b.settings.type_all }}">View all</a></li>{% endif %}</ul>
+                {%- else -%}
                 <ul class="mm__list" data-pane="1" hidden>{% render 'snh-v2-links', menu: b.settings.type_menu, lines: b.settings.type_links %}{% if b.settings.type_all != blank %}<li><a class="mm__all" href="{{ b.settings.type_all }}">View all</a></li>{% endif %}</ul>
+                {%- endif -%}
+                {%- if m_sport -%}
+                  <p class="mz__h">Shop by sport</p>
+                  <ul class="msp__list msp__list--m">{{ sport_rows }}</ul>
+                {%- else -%}
                 <p class="mz__h">Top brands</p>
                 <div class="mz__logos mz__logos--m">
                   {%- assign names = b.settings.brands | split: ',' -%}
@@ -360,6 +428,7 @@
                 {%- if b.settings.best_collection != blank -%}
                   <p class="mz__h">Bestsellers</p>
                   {%- render 'snh-v2-minis', collection: b.settings.best_collection, limit: 3, class: 'minis--list' -%}
+                {%- endif -%}
                 {%- endif -%}
                 <div class="mmenu__promos">
                   {%- for i in (1..2) -%}
@@ -374,6 +443,7 @@
                 </div>
               </div>
             </div>
+          {%- if r20 and b.settings.type_nested != blank -%}{%- assign m_uid = 'mmt-' | append: b.id -%}{% render 'snh-v2-links-nested', lines: b.settings.type_nested, mode: 'levels', uid: m_uid %}{%- endif -%}
           {%- when 'brands' -%}
             <div class="mm__level" id="mm-{{ b.id }}" aria-label="{{ b.settings.label | escape }}" inert>
               <div class="mm__head"><button class="mm__back" type="button">{% render 'snh-v2-icon', name: 'back' %}<span>Back</span></button><p>{{ b.settings.label | escape }} A–Z</p></div>
@@ -467,6 +537,8 @@
         { "type": "text", "id": "type_title", "label": "Heading", "default": "Shop by type" },
         { "type": "link_list", "id": "type_menu", "label": "Menu" },
         { "type": "textarea", "id": "type_links", "label": "Fallback links", "info": "One per line: Label | /collections/handle" },
+        { "type": "textarea", "id": "type_nested", "label": "Links with a second level", "info": "Used in place of the menu and the lines above when filled. One per line: Label | /collections/handle. Start a line with > to put it under the line above it." },
+        { "type": "checkbox", "id": "show_sports", "label": "Show Shop by sport", "default": false, "info": "Replaces Top brands and Bestsellers in this menu with the Sport blocks that have a photo." },
         { "type": "url", "id": "type_all", "label": "View all link" },
         { "type": "header", "content": "Zone 3 · top brands" },
         { "type": "text", "id": "brands", "label": "Brand names", "info": "Comma separated, matching the names of the Brand blocks." },
@@ -531,6 +603,18 @@
         { "type": "text", "id": "logo_file", "label": "Logo theme file", "info": "Optional: a logo shipped in assets/, e.g. snh-brand-bsn.svg." },
         { "type": "checkbox", "id": "dark", "label": "Logo on a dark square", "default": false, "info": "Tick for a light logo drawn on a black or coloured square (SiS, RYSE, Myprotein): it is shown as a dark mark on the white tile." },
         { "type": "url", "id": "url", "label": "Link" }
+      ]
+    },
+    {
+      "type": "sport",
+      "name": "Sport",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "name", "label": "Sport", "default": "Padel" },
+        { "type": "text", "id": "line", "label": "One line" },
+        { "type": "image_picker", "id": "image", "label": "Athlete photo", "info": "Without a photo this sport stays hidden from customers." },
+        { "type": "text", "id": "asset", "label": "Theme photo", "info": "A shoot photo shipped with the theme, e.g. snh-sport-padel-tile.webp. Used when no photo is picked." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Leave empty to open the sport's own landing page." }
       ]
     },
     {

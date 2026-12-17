@@ -1,0 +1,66 @@
+{%- comment -%}
+  SNH sport landing: the athlete. One photo beside a heading, the athlete's name (optional) and a few lines.
+  Photo: picked image, else the theme file. With no photo the section stays out of the page.
+{%- endcomment -%}
+{%- liquid
+  assign has = false
+  if section.settings.image != blank or section.settings.asset != blank
+    assign has = true
+  endif
+  assign pos = 'object-position: ' | append: section.settings.focal_x | append: '% ' | append: section.settings.focal_y | append: '%'
+-%}
+{%- if has -%}
+<section class="v2 v-section spa" aria-labelledby="spa-{{ section.id }}">
+  <div class="v-wrap spa__in{% if section.settings.flip %} spa__in--flip{% endif %}">
+    <div class="spa__img">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', alt: section.settings.name, sizes: '(max-width: 899px) 100vw, 560px', widths: '500,800,1000,1400', style: pos }}
+      {%- else -%}
+        <img src="{{ section.settings.asset | asset_url }}" alt="{{ section.settings.name | escape }}" width="1000" height="990" loading="lazy" decoding="async" style="{{ pos }}">
+      {%- endif -%}
+    </div>
+    <div class="spa__text">
+      <h2 class="v-h1" id="spa-{{ section.id }}">{% render 'snh-v2-heading', text: section.settings.heading %}</h2>
+      {%- if section.settings.name != blank -%}<p class="spa__name">{{ section.settings.name | escape }}{% if section.settings.role != blank %}<span>{{ section.settings.role | escape }}</span>{% endif %}</p>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="spa__p">{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- if section.settings.cta != blank and section.settings.link != blank -%}<a class="v-link" href="{{ section.settings.link }}">{{ section.settings.cta | escape }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+<style>
+  .spa__in { display: grid; gap: 24px; align-items: center; }
+  .spa__img { border-radius: var(--v-radius, 8px); overflow: hidden; aspect-ratio: 1 / 1; background: #EDEAE4; }
+  .spa__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .spa__text { display: grid; gap: 12px; justify-items: start; }
+  .spa__text .v-h1 { margin: 0; }
+  .spa__name { margin: 0; font: 600 17px/1.4 var(--sans, Inter, sans-serif); color: var(--ink, #0E0E0E); }
+  .spa__name span { margin-left: 10px; font-weight: 400; color: var(--grey-1, #6E6E6E); }
+  .spa__p { margin: 0; font: 400 17px/1.6 var(--sans, Inter, sans-serif); color: var(--grey-1, #6E6E6E); max-width: 46ch; }
+  @media (min-width: 900px) {
+    .spa__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
+    .spa__in--flip .spa__img { order: 2; }
+    .spa__img { aspect-ratio: 5 / 4; }
+  }
+</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SNH sport athlete",
+  "class": "snh-sec",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "On court with *SNH*" },
+    { "type": "text", "id": "name", "label": "Athlete name" },
+    { "type": "text", "id": "role", "label": "Line after the name", "info": "e.g. club or title." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "cta", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "asset", "label": "Theme photo", "info": "A shoot photo shipped with the theme. Used when no photo is picked." },
+    { "type": "range", "id": "focal_x", "label": "Focal point: across", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+    { "type": "range", "id": "focal_y", "label": "Focal point: down", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 30 },
+    { "type": "checkbox", "id": "flip", "label": "Photo on the right", "default": false }
+  ],
+  "presets": [{ "name": "SNH sport athlete" }]
+}
+{% endschema %}

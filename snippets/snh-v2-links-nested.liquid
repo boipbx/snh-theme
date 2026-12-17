@@ -1,0 +1,60 @@
+{%- comment -%}
+  Mega-menu "Shop by type" with a second level. lines: one "Label | /url" per line; a line that starts with ">" is a
+  child of the line above it ("> Isolate | /collections/isolate-protein"). A parent may have no url (a plain group).
+  mode: 'desk' = list rows, parents open in place (details); 'list' = phone rows, parents are buttons that step into
+  their own level; 'levels' = those phone levels. uid: unique id prefix for the levels.
+{%- endcomment -%}
+{%- liquid
+  assign rows = lines | newline_to_br | split: '<br />'
+  assign open = false
+  assign gi = 0
+-%}
+{%- for row in rows -%}
+  {%- liquid
+    assign r = row | strip
+    assign first = r | slice: 0, 1
+    assign is_child = false
+    if first == '>'
+      assign is_child = true
+      assign r = r | remove_first: '>' | strip
+    endif
+    assign parts = r | split: '|'
+    assign label = parts[0] | strip
+    assign href = parts[1] | strip
+    assign nxt = rows[forloop.index] | strip | slice: 0, 1
+    assign has_kids = false
+    if is_child == false and nxt == '>'
+      assign has_kids = true
+    endif
+  -%}
+  {%- if label == blank -%}{%- continue -%}{%- endif -%}
+  {%- if is_child -%}
+    {%- if open -%}
+      {%- if mode == 'desk' -%}<li><a href="{{ href | default: '#' }}">{{ label | escape }}</a></li>
+      {%- elsif mode == 'levels' -%}<li><a href="{{ href | default: '#' }}">{{ label | escape }}</a></li>{%- endif -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- if open -%}
+      {%- if mode == 'desk' -%}</ul></details></li>{%- elsif mode == 'levels' -%}</ul></div></div>{%- endif -%}
+      {%- assign open = false -%}
+    {%- endif -%}
+    {%- if has_kids -%}
+      {%- assign gi = gi | plus: 1 -%}
+      {%- assign open = true -%}
+      {%- if mode == 'desk' -%}
+        <li class="mzg"><details name="mzg-{{ uid }}"><summary>{{ label | escape }}{% render 'snh-v2-icon', name: 'chev' %}</summary><ul class="mzg__sub">
+          {%- if href != blank -%}<li><a href="{{ href }}">All {{ label | downcase | escape }}</a></li>{%- endif -%}
+      {%- elsif mode == 'list' -%}
+        <li><button class="mm__step" type="button" data-level="{{ uid }}-g{{ gi }}">{{ label | escape }}{% render 'snh-v2-icon', name: 'next' %}</button></li>
+      {%- elsif mode == 'levels' -%}
+        <div class="mm__level" id="{{ uid }}-g{{ gi }}" aria-label="{{ label | escape }}" inert>
+          <div class="mm__head"><button class="mm__back" type="button">{% render 'snh-v2-icon', name: 'back' %}<span>Back</span></button><p>{{ label | escape }}</p></div>
+          <div class="mm__scroll"><ul class="mm__list">
+            {%- if href != blank -%}<li><a href="{{ href }}">All {{ label | downcase | escape }}</a></li>{%- endif -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- if mode == 'desk' or mode == 'list' -%}<li><a href="{{ href | default: '#' }}">{{ label | escape }}</a></li>{%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if open -%}{%- if mode == 'desk' -%}</ul></details></li>{%- elsif mode == 'levels' -%}</ul></div></div>{%- endif -%}{%- endif -%}

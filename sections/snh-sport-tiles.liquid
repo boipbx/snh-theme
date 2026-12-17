@@ -1,0 +1,101 @@
+{%- comment -%}
+  SNH "Shop by sport": one photo tile per sport (athlete photo, sport name, one line). Blocks = sports: add, remove,
+  reorder in the editor. Photo = the picked image, else the theme file named in "Theme photo" (shoot photos shipped in
+  assets/). A sport with no photo is not shown to customers (the editor shows a note instead); with no sport to show,
+  the whole section stays out of the page.
+{%- endcomment -%}
+{%- assign hid = 'spt-' | append: section.id -%}
+{%- assign shown = 0 -%}
+{%- capture tiles -%}
+  {%- for b in section.blocks -%}
+    {%- liquid
+      assign has = false
+      if b.settings.image != blank or b.settings.asset != blank
+        assign has = true
+      endif
+      assign pos = 'object-position: ' | append: b.settings.focal_x | append: '% ' | append: b.settings.focal_y | append: '%'
+    -%}
+    {%- if has -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li><a class="spt__tile" href="{% render 'snh-sport-url', name: b.settings.name, link: b.settings.link, fallback: section.settings.fallback_page %}" {{ b.shopify_attributes }}>
+        {%- if b.settings.image != blank -%}
+          {{ b.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', sizes: '(max-width: 749px) 46vw, (max-width: 1199px) 46vw, 600px', widths: '400,600,900,1200', style: pos }}
+        {%- else -%}
+          <img src="{{ b.settings.asset | asset_url }}" alt="" width="900" height="1120" loading="lazy" decoding="async" style="{{ pos }}">
+        {%- endif -%}
+        <span class="spt__body"><span class="spt__name">{{ b.settings.name | escape }}</span>
+          {%- if b.settings.line != blank -%}<span class="spt__line">{{ b.settings.line | escape }}</span>{%- endif -%}</span>
+        <span class="spt__go" aria-hidden="true">{% render 'snh-v2-icon', name: 'arrow' %}</span>
+      </a></li>
+    {%- elsif request.design_mode -%}
+      <li><div class="spt__tile spt__tile--todo" {{ b.shopify_attributes }}><span class="spt__body"><span class="spt__name">{{ b.settings.name | escape }}</span><span class="spt__line">Hidden from customers until a photo is set.</span></span></div></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 or request.design_mode -%}
+<section class="v2 v-section spt"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %} aria-labelledby="{{ hid }}">
+  <div class="v-wrap">
+    {%- render 'snh-v2-head', s: section.settings, id: hid -%}
+    <ul class="spt__grid spt__grid--{% if shown > 3 %}4{% elsif shown == 3 %}3{% else %}2{% endif %}">{{ tiles }}</ul>
+  </div>
+</section>
+<style>
+  .spt { scroll-margin-top: 96px; }
+  .spt__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .spt__grid > li { min-width: 0; }
+  .spt__tile { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--v-radius, 16px); overflow: hidden; background: #1B1B1B; color: #fff; isolation: isolate; }
+  .spt__tile img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms cubic-bezier(.2, .7, .2, 1); }
+  .spt__tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10, 10, 10, .74) 0%, rgba(10, 10, 10, .18) 42%, rgba(10, 10, 10, 0) 62%); }
+  .spt__body { position: absolute; left: 16px; right: 16px; bottom: 16px; display: grid; gap: 2px; }
+  .spt__name { font: 600 22px/1.15 var(--sans, Inter, sans-serif); letter-spacing: -.02em; }
+  .spt__line { font: 400 14px/1.4 var(--sans, Inter, sans-serif); color: rgba(255, 255, 255, .86); max-width: 34ch; }
+  .spt__go { display: none; }
+  .spt__tile--todo { background: #EDEAE4; color: #0E0E0E; } .spt__tile--todo::after { display: none; } .spt__tile--todo .spt__line { color: #6E6E6E; }
+  .spt__tile:focus-visible { outline: 2px solid var(--v-accent, #BF4512); outline-offset: 3px; }
+  @media (min-width: 750px) {
+    .spt__grid { gap: 20px; }
+    .spt__body { left: 28px; right: 84px; bottom: 26px; gap: 6px; }
+    .spt__name { font-size: 34px; } .spt__line { font-size: 16px; }
+    .spt__go { position: absolute; right: 24px; bottom: 24px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #0E0E0E; transition: transform 300ms cubic-bezier(.2, .7, .2, 1); }
+    .spt__go svg { width: 20px; height: 20px; }
+    .spt__grid--2 .spt__tile { aspect-ratio: 1 / 1; }
+    .spt__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .spt__grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .spt__grid--3 .spt__name, .spt__grid--4 .spt__name { font-size: 26px; }
+    .spt__grid--3 .spt__go, .spt__grid--4 .spt__go { display: none; } .spt__grid--3 .spt__body, .spt__grid--4 .spt__body { right: 24px; left: 24px; }
+  }
+  @media (min-width: 1200px) { .spt__grid--2 .spt__tile { aspect-ratio: 5 / 4; } }
+  @media (hover: hover) { .spt__tile:hover img { transform: scale(1.035); } .spt__tile:hover .spt__go { transform: translateX(3px); } }
+  @media (prefers-reduced-motion: reduce) { .spt__tile img, .spt__go { transition: none; } }
+</style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SNH shop by sport",
+  "class": "snh-sec",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by *sport*", "info": "Wrap a word in *asterisks* to set it in the accent style." },
+    { "type": "text", "id": "lead", "label": "Lead line" },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "select", "id": "link_style", "label": "Link style", "options": [{ "value": "link", "label": "Underlined link" }, { "value": "button", "label": "Ink button" }], "default": "link" },
+    { "type": "text", "id": "anchor", "label": "Anchor", "default": "sports", "info": "Links to /#sports jump here." },
+    { "type": "text", "id": "fallback_page", "label": "Page used while a sport has no page of its own", "default": "endurance-athletes", "info": "Page handle. A sport named Padel opens /pages/padel when that page exists." }
+  ],
+  "blocks": [
+    { "type": "sport", "name": "Sport", "settings": [
+      { "type": "text", "id": "name", "label": "Sport", "default": "Padel" },
+      { "type": "text", "id": "line", "label": "One line" },
+      { "type": "image_picker", "id": "image", "label": "Athlete photo", "info": "Portrait works best. Without a photo this sport stays hidden from customers." },
+      { "type": "text", "id": "asset", "label": "Theme photo", "info": "A shoot photo shipped with the theme, e.g. snh-sport-padel-tile.webp. Used when no photo is picked above." },
+      { "type": "range", "id": "focal_x", "label": "Focal point: across", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50 },
+      { "type": "range", "id": "focal_y", "label": "Focal point: down", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 30 },
+      { "type": "url", "id": "link", "label": "Link", "info": "Leave empty to open the sport's own landing page." }
+    ] }
+  ],
+  "presets": [{ "name": "SNH shop by sport", "blocks": [{ "type": "sport" }] }]
+}
+{% endschema %}
