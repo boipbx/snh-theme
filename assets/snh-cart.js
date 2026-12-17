@@ -911,6 +911,13 @@
       d.addEventListener('dialog:before-show', function () { var c = d.querySelector('[data-cart-root]'); if (c) make(c); });
       d.addEventListener('dialog:after-show', function () { var c = d.querySelector('[data-cart-root]'); if (c) make(c).refresh(); if (toast) toast.classList.remove('is-on'); });
       d.addEventListener('dialog:after-hide', function () { var c = d.querySelector('[data-cart-root]'); if (c && c.__cart) showToast(c.__cart.cart); });
+      // R21: on a phone the back button closes the open basket instead of leaving the page
+      if (window.history && history.pushState) {
+        var hOn = false, hPop = false;
+        d.addEventListener('dialog:after-show', function (e) { if (e.target !== d || hOn || !window.matchMedia('(max-width: 699px)').matches) return; try { history.pushState({ snhBasket: 1 }, ''); hOn = true; } catch (x) {} });
+        d.addEventListener('dialog:after-hide', function (e) { if (e.target !== d || !hOn) return; hOn = false; if (hPop) { hPop = false; return; } try { if (history.state && history.state.snhBasket) history.back(); } catch (x) {} });
+        window.addEventListener('popstate', function () { if (hOn && (d.open || d.hasAttribute('open'))) { hPop = true; d.hide(); } });
+      }
     }
   }
   /* ---------- Round 14: the recommendation widget, the same engine outside the cart ----------
