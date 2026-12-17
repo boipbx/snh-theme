@@ -1126,7 +1126,7 @@ default>muscle-strength|Muscle & strength,fat-loss|Fat loss,energy-endurance|Ene
       /* back button returns to the previous filter state */
       if (!window.__snhPop) {
         window.__snhPop = true;
-        window.addEventListener('popstate', function () { window.location.reload(); });
+        window.addEventListener('popstate', function () { /* R21: the basket's own back step is not a filter change */ var bd = document.getElementById('cart-drawer'); if ((window.__snhBasketPop && Date.now() - window.__snhBasketPop < 2000) || (bd && (bd.open || bd.hasAttribute('open')) && window.matchMedia('(max-width: 699px)').matches)) return; window.location.reload(); });
       }
 
       /* 1 Dec (MEGA item 5): on touch screens the tap on Clear / a chip blurs a typed price field first, and its change

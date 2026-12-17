@@ -915,8 +915,8 @@
       if (window.history && history.pushState) {
         var hOn = false, hPop = false;
         d.addEventListener('dialog:after-show', function (e) { if (e.target !== d || hOn || !window.matchMedia('(max-width: 699px)').matches) return; try { history.pushState({ snhBasket: 1 }, ''); hOn = true; } catch (x) {} });
-        d.addEventListener('dialog:after-hide', function (e) { if (e.target !== d || !hOn) return; hOn = false; if (hPop) { hPop = false; return; } try { if (history.state && history.state.snhBasket) history.back(); } catch (x) {} });
-        window.addEventListener('popstate', function () { if (hOn && (d.open || d.hasAttribute('open'))) { hPop = true; d.hide(); } });
+        d.addEventListener('dialog:after-hide', function (e) { if (e.target !== d || !hOn) return; hOn = false; if (hPop) { hPop = false; return; } try { if (history.state && history.state.snhBasket) { window.__snhBasketPop = Date.now(); history.back(); } } catch (x) {} });
+        window.addEventListener('popstate', function () { if (hOn && (d.open || d.hasAttribute('open'))) { window.__snhBasketPop = Date.now(); hPop = true; d.hide(); } });
       }
     }
   }
