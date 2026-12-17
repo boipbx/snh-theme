@@ -23,7 +23,7 @@
 .pc21__rate b { font-weight: 600; color: #0E0E0E; }
 .pc21__rate + .pc21__opt::before { content: "·"; margin-right: 6px; }
 .pc21__opt { overflow: hidden; text-overflow: ellipsis; }
-.pc21__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; min-height: 54px; }
+.pc21__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 10px; min-height: 54px; }
 .pc21__price { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; margin: 0; font-variant-numeric: tabular-nums; }
 .pc21__was, .pc21__from { font: 400 12px/1.2 Inter, system-ui, sans-serif; color: #6E6E6E; }
 .pc21__now { font: 700 18px/1.15 Inter, system-ui, sans-serif; letter-spacing: -.02em; color: #0E0E0E; white-space: nowrap; }
@@ -69,3 +69,6 @@
 .pc21--out .pc21__now { font-size: 14px; font-weight: 600; }
 .pc21--sm.pc21--out .pc21__now { font-size: 13px; }
 .pc21__rate + .pc21__why { display: none; }
+
+/* narrow phones (360): a five-digit price and the button keep clear of each other */
+@media (max-width: 379px) { .pc21__now { font-size: 15.5px; } .pc21__add { min-width: 52px; padding: 0 12px; } .pc21__foot { gap: 6px; } }
