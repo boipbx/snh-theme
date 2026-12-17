@@ -564,4 +564,5 @@
 .sup__save { white-space: nowrap; }
 
 /* R21: the basket page holds its height while the basket loads (no layout shift) */
+.scp__grid { min-height: 664px; }
 @media (min-width: 1024px) { .scp__grid { min-height: 630px; } }
