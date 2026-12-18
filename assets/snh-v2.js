@@ -45,6 +45,7 @@
   function miniName(p) {
     var t = tidy(p.title, p.vendor), v = String(p.vendor || '');
     if (!document.documentElement.classList.contains('r22') || !v) return esc(t);
+    if (window.SNHCart && SNHCart.nameHtml) return SNHCart.nameHtml(p.title, p.vendor);
     var rest = t.slice(0, v.length).toLowerCase() === v.toLowerCase() ? t.slice(v.length).replace(/^\s+/, '') : t;
     return '<b>' + esc(v) + '</b> ' + esc(rest);
   }

@@ -95,3 +95,5 @@ html.r22 .pc21.pc21 .pc21__price { flex: 0 1 auto; }
 .r22 .qz__buy .v-btn, .r22 .low__i > .v-btn { min-height: 40px; height: 40px; min-width: 56px; padding: 0 14px; border-radius: 999px; background: #0E0E0E; color: #fff; font: 600 13.5px/1 Inter, system-ui, sans-serif; box-shadow: none; }
 .r22 .qz__buy .v-btn--line { background: #fff; color: #0E0E0E; border: 1px solid #0E0E0E; }
 .r22 .qz__buy .v-btn:disabled, .r22 .low__i > .v-btn:disabled { border: 1px solid #D9D9D6; background: #F4F4F2; color: #55554F; }
+.bn__s { display: none; }
+@media (max-width: 479px) { .pc21 .bn--fold .bn__l { display: none; } .pc21 .bn--fold .bn__s { display: inline; } }

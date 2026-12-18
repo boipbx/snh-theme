@@ -37,6 +37,13 @@
   var R21 = document.documentElement.classList.contains('r21');
   var BN = { 'raw': 'RAW Nutrition', 'science in sport': 'Science in Sport', 'sports nutrition hub (snh)': 'Sports Nutrition Hub', 'myprotein': 'Myprotein', 'healthspan elite': 'Healthspan Elite', 'vitabiotics': 'Vitabiotics', 'revive': 'Revive', 'surge': 'Surge', 'ryse': 'RYSE', 'redcon1': 'REDCON1', 'ehplabs': 'EHPlabs', 'phd': 'PhD', 'muscletech': 'MuscleTech' };
   function bname(v) { return BN[String(v || '').toLowerCase().trim()] || v || ''; }
+  /* Round 22 Part 5: one way to write a product name everywhere a script builds it (search panel, menus): the proper
+     brand name in bold, then the product name with the brand it already starts with removed. */
+  function nameHtml(title, vendor) {
+    var b = bname(vendor), t = String(title || ''), v = String(vendor || ''), c = [v, b, v + ' nutrition', b.split(' ')[0], /science in sport/i.test(v) ? 'sis' : '', /trace minerals/i.test(v) ? 'trace' : '', /sports nutrition hub/i.test(v) ? 'snh' : ''];
+    for (var n = 0; n < 2; n++) { var best = ''; c.forEach(function (x) { x = String(x).toLowerCase().trim(); if (x.length >= 2 && t.toLowerCase().indexOf(x + ' ') === 0 && x.length > best.length) best = x; }); if (!best) break; t = t.slice(best.length).replace(/^\s+/, ''); }
+    return (b ? '<b>' + esc(b) + '</b> ' : '') + esc(t);
+  }
   function card21(p, why, addAttr) {
     var h = p.handle || String(p.url || '').split('/products/')[1] || '', multi = p.multi || (p.nv > 1);
     var rest = shortTitle(p.title, p.vendor).replace(/^(sis|trace|snh)\s+/i, function (m) { var v = String(p.vendor || '').toLowerCase(); return /science in sport|trace minerals|sports nutrition hub/.test(v) ? '' : m; });
@@ -998,7 +1005,7 @@
   }
   function widgets() { $$('[data-snh-reco]').forEach(widget); }
 
-  window.SNHCart = { offersFor: offersFor, bundleMatch: bundleMatch, bundleBase: bBase, loadBundles: loadBundles, refresh: refreshAll, open: openDrawer, carts: carts, decide: decide, widget: widget, norm: norm };
+  window.SNHCart = { nameHtml: nameHtml, bname: bname, offersFor: offersFor, bundleMatch: bundleMatch, bundleBase: bBase, loadBundles: loadBundles, refresh: refreshAll, open: openDrawer, carts: carts, decide: decide, widget: widget, norm: norm };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   // the widgets wait for idle time (they fetch a few collection lists)
   var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); };

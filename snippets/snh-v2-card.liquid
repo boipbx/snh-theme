@@ -196,6 +196,12 @@
 {%- assign r21 = true -%}
 {%- if r21 -%}
 {%- capture pc21_name -%}{% render 'snh-full-name', product: product %}{%- endcapture -%}
+{%- comment -%} Round 22 Part 5: a bundle's brand is "Sports Nutrition Hub". On two-up phone cards a long bundle name would be cut
+   off behind it, so there the brand folds to "SNH" (the full name stays in the link title for screen readers). {%- endcomment -%}
+{%- if template.suffix contains 'r22' and pc21_name contains '<b class="bn">Sports Nutrition Hub</b>' -%}
+  {%- assign pc21_rest = pc21_name | split: '</b>' | last | strip -%}
+  {%- if pc21_rest.size > 20 -%}{%- assign pc21_name = pc21_name | replace: '<b class="bn">Sports Nutrition Hub</b>', '<b class="bn bn--fold"><span class="bn__l">Sports Nutrition Hub</span><span class="bn__s">SNH</span></b>' -%}{%- endif -%}
+{%- endif -%}
 <product-card class="pc21{% unless product.available %} pc21--out{% endunless %}{% if compact %} pc21--sm{% endif %}" handle="{{ product.handle }}"{% if position %} style="--o: {{ position | times: 10 }}"{% endif %}>
   <a class="pc21__media" href="{{ product.url }}" aria-label="{{ title_full }}" tabindex="-1">
     {%- capture clean1 -%}{% render 'snh-clean-img', product: product, width: 'base' %}{%- endcapture -%}{%- assign clean1 = clean1 | strip -%}
