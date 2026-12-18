@@ -47,7 +47,7 @@ html.r23 .stl .stl__card--r21.is-on .pc21 { box-shadow: 0 0 0 1.5px #0E0E0E, 0 1
 /* ---------- Part 3: the basket on phones. A panel from the right, min(88vw, 420px) wide, so a strip of the dimmed
    page (44px or more) always shows on the left and closes the basket when tapped. ---------- */
 @media (max-width: 749px) {
-  html.r23 .snh-cd.drawer { --drawer-content-max-height: none; width: min(88vw, 420px); max-width: none; height: 100%; height: 100dvh; top: 0; bottom: auto; padding: 0; }
+  html.r23 .snh-cd.drawer { --drawer-content-max-height: none; width: min(88vw, 420px, calc(100vw - 44px)); max-width: none; height: 100%; height: 100dvh; top: 0; bottom: auto; padding: 0; }
   html.r23 .snh-cd.drawer::part(content) { height: 100%; max-height: none; border-radius: 0; box-shadow: -18px 0 40px -18px rgba(12, 12, 13, .35); }
   html.r23 .snh-cd .scd { touch-action: pan-y; grid-template-columns: minmax(0, 1fr); }
   html.r23 .snh-cd .scd > * { min-width: 0; }
