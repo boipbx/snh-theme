@@ -174,8 +174,9 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   Cart.prototype.freeBar = function (pct, unlocked, gap) {
     var pb = $('[data-cart-bar]', this.el); if (!pb) return;
-    var box = $('.sfree', pb);
+    var box = $('.sfree', pb), fresh23 = false;
     if (!box) {
+      fresh23 = R23() && this.mode === 'page';
       pb.innerHTML = '<div class="sfree" role="status" aria-live="polite"><p class="sfree__t"></p><div class="sfree__bar"><i class="sfree__fill" style="width:0%"></i><span class="sfree__tip" style="left:0%"></span></div></div>';
       box = $('.sfree', pb);
     }
@@ -186,7 +187,10 @@
     $('.sfree__t', box).innerHTML = unlocked ? '<span class="sfree__ok">' + CHECK + '</span><b>Free delivery unlocked</b>' : '<span><b>' + rsUp(gap) + '</b> away from free delivery</span>';
     var tip = $('.sfree__tip', box), fill = $('.sfree__fill', box);
     tip.innerHTML = unlocked ? CHECK : TRUCK;
-    requestAnimationFrame(function () { fill.style.width = pct + '%'; tip.style.left = pct + '%'; });
+    /* Round 23: on the basket page the bar is drawn at its value on the first paint (a marker sliding in on load counted
+       as page movement); later changes still animate */
+    if (fresh23) { fill.style.transition = tip.style.transition = 'none'; fill.style.width = pct + '%'; tip.style.left = pct + '%'; setTimeout(function () { fill.style.transition = tip.style.transition = ''; }, 80); }
+    else requestAnimationFrame(function () { fill.style.width = pct + '%'; tip.style.left = pct + '%'; });
     if (unlocked && !was) {
       var first = false; try { first = !sessionStorage.getItem('snh_free_sheen'); sessionStorage.setItem('snh_free_sheen', '1'); } catch (e) {}
       if (first && !reduce) { box.classList.remove('is-sheen'); void box.offsetWidth; box.classList.add('is-sheen'); setTimeout(function () { box.classList.remove('is-sheen'); }, 1600); }
