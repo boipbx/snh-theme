@@ -97,3 +97,4 @@ html.r22 .pc21.pc21 .pc21__price { flex: 0 1 auto; }
 .r22 .qz__buy .v-btn:disabled, .r22 .low__i > .v-btn:disabled { border: 1px solid #D9D9D6; background: #F4F4F2; color: #55554F; }
 .bn__s { display: none; }
 @media (max-width: 479px) { .pc21 .bn--fold .bn__l { display: none; } .pc21 .bn--fold .bn__s { display: inline; } }
+.colab__t--solo { font-size: clamp(20px, 2.2vw, 24px); letter-spacing: -.02em; }

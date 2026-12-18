@@ -13,10 +13,31 @@
     assign ab_brand = true
   endif
   assign ab_open = true
+  comment
+    The heading names the brand properly: a title typed in capitals ("RAW", "APPLIED NUTRITION") goes through the
+    brand-name list, and anything it does not know is written with a capital on each word.
+  endcomment
+  assign ab_title = collection.title
+  assign ab_up = collection.title | upcase
+  if ab_up == collection.title
+    capture ab_bn
+      render 'snh-brand-name', vendor: collection.title
+    endcapture
+    assign ab_title = ab_bn | strip
+    if ab_title == collection.title or ab_title == blank
+      assign ab_words = collection.title | downcase | split: ' '
+      assign ab_title = ''
+      for ab_w in ab_words
+        assign ab_c = ab_w | capitalize
+        assign ab_title = ab_title | append: ab_c | append: ' '
+      endfor
+      assign ab_title = ab_title | strip
+    endif
+  endif
 -%}
 <section class="v2 colab" aria-labelledby="colab-h">
   <div class="v-wrap colab__in">
-    <h2 class="colab__h" id="colab-h">About {{ title | escape }}</h2>
+    {%- if ab_parts.size > 1 -%}<h2 class="colab__h" id="colab-h">About {{ ab_title | escape }}</h2>{%- endif -%}
     <div class="colab__acc">
       {%- for part in ab_parts -%}
         {%- if forloop.first -%}
@@ -31,7 +52,7 @@
         {%- assign ab_text = ab_body | strip_html | strip -%}
         {%- if ab_text == blank -%}{%- continue -%}{%- endif -%}
         <details class="colab__p"{% if ab_open %} open{% endif %}>
-          <summary class="colab__s"><h3 class="colab__t">{{ ab_label }}</h3><svg class="colab__ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <summary class="colab__s">{% if ab_parts.size == 1 %}<h2 class="colab__t colab__t--solo" id="colab-h">About {{ ab_title | escape }}</h2>{% else %}<h3 class="colab__t">{{ ab_label }}</h3>{% endif %}<svg class="colab__ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="colab__b v-prose">{{ ab_body | replace: '<h3', '<h4' | replace: '</h3>', '</h4>' }}</div>
         </details>
         {%- assign ab_open = false -%}
