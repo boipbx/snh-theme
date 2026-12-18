@@ -561,7 +561,7 @@
       var ro = e.target.closest('[data-reorder-open]');
       if (ro) openReorder(ro.getAttribute('data-reorder-open'));
     });
-    window.addEventListener('popstate', function () { var v = location.hash.slice(1); if (VIEWS.indexOf(v) > -1) show(v, { scroll: true }); });
+    window.addEventListener('popstate', function () { if (document.querySelector('dialog.wkv[open]') || (window.__snhWkvPop && Date.now() - window.__snhWkvPop < 900)) return; var v = location.hash.slice(1); if (VIEWS.indexOf(v) > -1) show(v, { scroll: true }); });
 
     /* redeem: ask → confirm → the customer form */
     var ask = app.querySelector('[data-redeem-ask]'), conf = app.querySelector('[data-redeem-confirm]');
@@ -896,7 +896,20 @@
   function wkDemos() { var el = document.querySelector('[data-wk-demos]'); if (!el) return []; if (!el.__d) { try { el.__d = JSON.parse(el.textContent).filter(function (x) { return x && x.name; }); } catch (e) { el.__d = []; } } return el.__d; }
   function wkDemo(name) { var n = String(name).toLowerCase(), best = null; wkDemos().forEach(function (d) { var k = String(d.name).toLowerCase().trim(); if (k && n.indexOf(k) > -1 && (!best || k.length > best.name.length)) best = d; }); return best; }
   function wkHow(name) { var d = wkDemo(name); return d && d.url ? d.url : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(name + ' exercise form'); }
+  /* Round 22 Part 3: one checked demonstration video per exercise (snippets/snh-wk-demos.liquid, data-wk-videos:
+     { "exercise name": [youtubeId, stillUrl] }). The still is a frame of that video, hosted with the theme, so
+     nothing is requested from YouTube until the member taps a row. Rows with no video (walks, runs, intervals,
+     warm-ups) get a plain timer tile of the same shape. No drawn figures. */
+  var R22 = document.documentElement.classList.contains('r22');
+  function wkVids() { var el = document.querySelector('[data-wk-videos]'); if (!el) return {}; if (!el.__d) { try { el.__d = JSON.parse(el.textContent); } catch (e) { el.__d = {}; } } return el.__d; }
+  function wkVid(name) { var v = wkVids()[String(name).toLowerCase().trim()]; return v && v[0] ? { id: v[0], img: v[1] } : null; }
+  var WK_TIMER = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5V6"/></svg>';
   function wkVisual(name) {
+    if (R22) {
+      var v = wkVid(name);
+      if (v) return '<span class="wk__th"><img src="' + esc(v.img) + '" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="wk__play" aria-hidden="true"></span></span>';
+      return '<span class="wk__th wk__th--none" aria-hidden="true">' + WK_TIMER + '</span>';
+    }
     var d = wkDemo(name);
     if (d && d.video) return '<span class="wk__pic wk__pic--media"><video src="' + esc(d.video) + '" muted loop playsinline autoplay preload="none"' + (d.img ? ' poster="' + esc(d.img) + '"' : '') + ' aria-hidden="true"></video></span>';
     if (d && d.img) return '<span class="wk__pic wk__pic--media"><img src="' + esc(d.img) + '" alt="" loading="lazy" width="96" height="96"></span>';
@@ -937,6 +950,11 @@
     var tick = function (n, where) { if (!st) return ''; var on = st.log.indexOf(n) > -1; return '<label class="wk__tick' + (where ? ' wk__tick--' + where : '') + '"><input type="checkbox" data-wk-done="' + n + '"' + (on ? ' checked' : '') + '><span>' + (on ? 'Done' : 'Mark done') + '</span></label>'; };
     var ex = function (x, lock) {
       var name = esc(x[0]);
+      if (R22) {
+        var v = lock ? null : wkVid(x[0]), sr = '<span class="wk__sr"><b>' + esc(x[1]) + '</b>' + (x[2] && x[2] !== '—' ? '<span>rest ' + esc(x[2]) + '</span>' : '') + '</span>';
+        var inner = wkVisual(x[0]) + '<span class="wk__en"><span class="wk__nm">' + name + '</span>' + sr + (v ? '<span class="wk__how" aria-hidden="true">Watch how</span>' : '') + '</span>';
+        return v ? '<button type="button" class="wk__row" data-wk-vid="' + esc(v.id) + '" data-wk-name="' + name + '" data-wk-sr="' + esc(x[1] + (x[2] && x[2] !== '—' ? ' · rest ' + x[2] : '')) + '">' + inner + '<span class="v-sr"> (watch the demonstration)</span></button>' : '<span class="wk__row wk__row--plain">' + inner + '</span>';
+      }
       return wkVisual(x[0]) + '<span class="wk__en">' + (lock ? '<span class="wk__nm">' + name + '</span>' : '<a class="wk__nm" href="' + esc(wkHow(x[0])) + '" target="_blank" rel="noopener">' + name + '<span class="v-sr"> (watch how, opens in a new tab)</span></a>') +
         '<span class="wk__sr"><b>' + esc(x[1]) + '</b>' + (x[2] && x[2] !== '—' ? '<span>rest ' + esc(x[2]) + '</span>' : '') + (lock ? '' : '<a class="wk__how" href="' + esc(wkHow(x[0])) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">▶ Watch how</a>') + '</span></span>';
     };
@@ -956,7 +974,7 @@
       return '<section class="wk__day' + (lock ? ' is-locked' : '') + '"' + (lock ? ' aria-hidden="true"' : '') + '><header class="wk__dh"><span class="wk__dn">Day ' + (n + 1) + ' · ' + esc(day.d) + '</span><b class="wk__df">' + esc(day.f) + '</b>' + (lock ? '' : tick(n, 'card')) + '</header>' +
         '<ol class="wk__list" role="list">' + day.x.map(function (x) { return '<li class="wk__ex">' + ex(x, lock) + '</li>'; }).join('') + '</ol>' + (lock ? '<span class="wk__lk wk__lk--card">Locked: unlock below</span>' : '') + '</section>';
     }).join('') + '</div>';
-    el.innerHTML = '<div class="wk__head"><p class="eyebrow">Your free workout plan · by SNH</p><h3 class="wk__h">' + esc(p.t) + '</h3><p class="wk__s">' + esc(p.s) + '</p>' +
+    el.innerHTML = '<div class="wk__head">' + (R22 ? '' : '<p class="eyebrow">Your free workout plan · by SNH</p>') + '<h3 class="wk__h">' + esc(p.t) + '</h3><p class="wk__s">' + esc(p.s) + '</p>' +
       '<p class="wk__meta"><span>' + p.w.length + ' days a week</span><span>' + (p.level === 'beginner' ? 'Beginner' : 'Intermediate') + '</span><span>Tap an exercise to watch how</span></p></div>' +
       (st ? wkTrackerHtml(st) : '') + table + cards +
       (notes.length && !opts.preview && !opts.compact ? '<ul class="wk__notes" role="list">' + notes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
@@ -991,6 +1009,43 @@
     if (o.list && o.consent) jobs.push(fetch(base + 'subscriptions/?company_id=' + encodeURIComponent(co), { method: 'POST', keepalive: true, headers: H, body: JSON.stringify({ data: { type: 'subscription', attributes: { custom_source: 'Workout plan quiz', profile: { data: { type: 'profile', attributes: prof } } }, relationships: { list: { data: { type: 'list', id: o.list } } } } }) }));
     return Promise.all(jobs.map(function (j) { return j.catch(function () {}); }));
   }
+  /* Round 22 Part 3b: "Watch how" opens the demonstration in a sheet on the page (bottom sheet on phones, centred
+     dialog on desktop). The privacy-friendly player is only created on tap and removed on close. Close button,
+     Escape, a tap outside and the phone back button all close it and leave the member where they were. */
+  var wkv = null, wkvFrom = null;
+  function wkvBuild() {
+    if (wkv) return wkv;
+    wkv = document.createElement('dialog'); wkv.className = 'wkv'; wkv.setAttribute('aria-labelledby', 'wkv-t');
+    wkv.innerHTML = '<div class="wkv__in"><header class="wkv__hd"><h2 class="wkv__t" id="wkv-t"></h2><button type="button" class="wkv__x" data-wkv-close aria-label="Close video"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>' +
+      '<div class="wkv__fr" data-wkv-frame></div><p class="wkv__sr" data-wkv-sr></p><p class="wkv__cr">Demonstration by OPEX Fitness. <a data-wkv-yt href="#" target="_blank" rel="noopener">Open on YouTube<span class="v-sr"> (opens in a new tab)</span></a></p></div>';
+    document.body.appendChild(wkv);
+    wkv.addEventListener('click', function (e) { if (e.target === wkv || e.target.closest('[data-wkv-close]')) wkv.close(); });
+    wkv.addEventListener('close', function () {
+      wkv.querySelector('[data-wkv-frame]').innerHTML = '';
+      var de = document.documentElement; de.classList.remove('wkv-open'); de.style.removeProperty('--wkv-sb');
+      if (history.state && history.state.snhWkv) { window.__snhWkvPop = Date.now(); history.back(); }
+      if (wkvFrom && document.contains(wkvFrom)) { try { wkvFrom.focus({ preventScroll: true }); } catch (e) {} }
+      wkvFrom = null;
+    });
+    window.addEventListener('popstate', function () { if (wkv.open) { window.__snhWkvPop = Date.now(); wkv.close(); } });
+    return wkv;
+  }
+  function wkvOpen(btn) {
+    var id = btn.getAttribute('data-wk-vid'); if (!/^[\w-]{11}$/.test(id)) return;
+    var d = wkvBuild(), fr = d.querySelector('[data-wkv-frame]'), img = btn.querySelector('img');
+    wkvFrom = btn;
+    d.querySelector('.wkv__t').textContent = btn.getAttribute('data-wk-name') || 'Exercise';
+    d.querySelector('[data-wkv-sr]').textContent = btn.getAttribute('data-wk-sr') || '';
+    d.querySelector('[data-wkv-yt]').href = 'https://www.youtube.com/watch?v=' + id;
+    fr.style.backgroundImage = img ? 'url("' + img.currentSrc.replace(/"/g, '%22') + '")' : '';
+    fr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&playsinline=1&rel=0" title="' + esc(btn.getAttribute('data-wk-name') || 'Exercise') + ': demonstration video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    var de = document.documentElement; de.style.setProperty('--wkv-sb', (window.innerWidth - de.clientWidth) + 'px'); de.classList.add('wkv-open');
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    try { history.pushState({ snhWkv: 1 }, ''); } catch (e) {}
+    var x = d.querySelector('[data-wkv-close]'); if (x) x.focus({ preventScroll: true });
+  }
+  if (R22) document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-wk-vid]'); if (b) { e.preventDefault(); wkvOpen(b); } });
+
   window.SNHPlans = { pick: planFor, byId: planById, render: renderPlan, klaviyo: wkKlaviyo, tags: tagsFor, stats: wkStats, kind: wkKind };
   window.snhQuizInit = function (q) { return quizInit(q, null); };
 

@@ -1,0 +1,155 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "snh-app-mock",
+      "blocks": {
+        "promo_ryse": {
+          "type": "promo",
+          "settings": {
+            "title": "The new *RYSE* range has landed",
+            "text": "Loaded protein, pre-workout and more, now in store and online.",
+            "cta": "Shop RYSE",
+            "link": "/collections/ryse",
+            "collection": "ryse",
+            "start": "",
+            "end": "2026-12-31",
+            "tiers": "",
+            "goals": "",
+            "sports": "",
+            "diets": "",
+            "bought": "",
+            "priority": 4
+          }
+        },
+        "promo_vegan": {
+          "type": "promo",
+          "settings": {
+            "title": "Plant protein, *properly* good",
+            "text": "Vegan protein picks that mix smooth and hit your target.",
+            "cta": "Shop plant protein",
+            "link": "/collections/vegan-protein",
+            "collection": "vegan-protein",
+            "start": "",
+            "end": "",
+            "tiers": "",
+            "goals": "",
+            "sports": "",
+            "diets": "vegan, lactose-free",
+            "bought": "",
+            "priority": 6
+          }
+        },
+        "promo_match": {
+          "type": "promo",
+          "settings": {
+            "title": "Fuel for *match day*",
+            "text": "Gels and electrolytes for back-to-back games in the heat.",
+            "cta": "Shop match-day fuel",
+            "link": "/collections/hydration-recovery",
+            "collection": "electrolytes",
+            "start": "",
+            "end": "",
+            "tiers": "",
+            "goals": "sport-specific, endurance",
+            "sports": "cricket, padel, football, rugby, running",
+            "diets": "",
+            "bought": "",
+            "priority": 5
+          }
+        },
+        "promo_creatine": {
+          "type": "promo",
+          "settings": {
+            "title": "Stack your *creatine*",
+            "text": "You already take creatine. Whey alongside it covers your recovery.",
+            "cta": "Shop whey",
+            "link": "/collections/whey-protein",
+            "collection": "whey-protein",
+            "start": "",
+            "end": "",
+            "tiers": "",
+            "goals": "build-muscle",
+            "sports": "",
+            "diets": "none, vegetarian",
+            "bought": "creatine",
+            "priority": 5
+          }
+        },
+        "promo_dec": {
+          "type": "promo",
+          "settings": {
+            "title": "Train through *December*",
+            "text": "Keep the streak going over the holidays: everything for home and gym sessions.",
+            "cta": "Shop training",
+            "link": "/collections/train-perform",
+            "collection": "train-perform",
+            "start": "2026-12-01",
+            "end": "2026-12-31",
+            "tiers": "",
+            "goals": "",
+            "sports": "",
+            "diets": "",
+            "bought": "",
+            "priority": 7
+          }
+        },
+        "promo_gold": {
+          "type": "promo",
+          "settings": {
+            "title": "First look at *new drops*",
+            "text": "As a Gold member you see new arrivals first.",
+            "cta": "See what's new",
+            "link": "/collections/new-arrivals",
+            "collection": "new-arrivals",
+            "start": "",
+            "end": "",
+            "tiers": "gold",
+            "goals": "",
+            "sports": "",
+            "diets": "",
+            "bought": "",
+            "priority": 6
+          }
+        }
+      },
+      "block_order": [
+        "promo_ryse",
+        "promo_vegan",
+        "promo_match",
+        "promo_creatine",
+        "promo_dec",
+        "promo_gold"
+      ],
+      "settings": {
+        "view": "app",
+        "label": "Active Bronze · shipped order on its way, bundle match, 1,840 points, goal set",
+        "first_name": "Ishara",
+        "last_name": "Jayawardena",
+        "email": "ishara@example.com",
+        "phone": "+94771234567",
+        "bday": "",
+        "joined": "2026-03-02",
+        "tier": "Bronze",
+        "points": "1840",
+        "spend": "42600",
+        "tags": "goal:build-muscle, freq:4x, sport:gym",
+        "marketing": true,
+        "address": "Ishara Jayawardena<br>12 Temple Road<br>Nugegoda<br>Sri Lanka<br>+94 77 123 4567",
+        "addresses": 1,
+        "orders": "#18531|2|paid|fulfilled|0|applied-nutrition-creatine-monohydrate:1,applied-nutrition-critical-whey-2kg:1|https://www.koombiyodelivery.lk/Track/track_id|1|Koombiyo Delivery|KD 4471 2209\n#18466|12|paid|fulfilled|0|applied-nutrition-critical-whey-2kg:1,applied-nutrition-creatine-monohydrate:1|\n#18302|70|paid|fulfilled|0|ryse-loaded-protein-2lb:1|\n#18110|80|paid|fulfilled|0|ryse-loaded-pre-workout:1|"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

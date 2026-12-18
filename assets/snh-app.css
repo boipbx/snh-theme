@@ -1113,3 +1113,45 @@ a.wk__nm:hover { color: var(--v-accent); text-decoration: underline; text-underl
 .pro__id .app__tier .app__dot { display: inline-block; margin-right: 6px; vertical-align: 1px; }
 .wk.wk--account { grid-template-columns: minmax(0, 1fr); }
 .wk--account .wk--track, .wk--account .wk--track > * { min-width: 0; max-width: 100%; }
+
+/* ---------- Round 22 Part 3: workout plan rows with a video still, and the in-page video sheet ---------- */
+.r22 .wk__ex { display: block; }
+.r22 .wk__row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; min-height: 54px; margin: 0; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
+.r22 button.wk__row { cursor: pointer; touch-action: manipulation; }
+.r22 button.wk__row:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 4px; }
+.r22 .wk__th { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #ECEAE6; color: #8A8178; overflow: hidden; }
+.r22 .wk__th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.r22 .wk__play { position: absolute; left: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%; background: rgba(12, 12, 13, .78); }
+.r22 .wk__play::after { content: ""; position: absolute; left: 8.5px; top: 6px; border-style: solid; border-width: 5px 0 5px 7.5px; border-color: transparent transparent transparent #fff; }
+.r22 .wk__nm { font-size: 15px; }
+.r22 .wk__how { justify-self: start; font: 600 13px/1.35 var(--sans); color: #BF4512; }
+@media (hover: hover) { .r22 button.wk__row:hover .wk__nm { color: var(--v-accent); } .r22 button.wk__row:hover .wk__how { text-decoration: underline; text-underline-offset: 2px; } }
+.r22 .wk__list .wk__ex { padding: 12px 0; }
+.r22 .wk__wt .wk__row { grid-template-columns: minmax(0, 1fr); gap: 8px; align-items: start; }
+.r22 .wk__wt .wk__how { flex-basis: auto; }
+@media (max-width: 380px) { .r22 .wk__row { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; } }
+
+html.wkv-open { overflow: hidden; padding-right: var(--wkv-sb, 0px); }
+.wkv { width: min(720px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 20px; background: var(--white, #fff); color: var(--ink, #0C0C0D); box-shadow: 0 24px 60px rgba(10, 10, 10, .32); overflow: auto; overscroll-behavior: contain; }
+.wkv::backdrop { background: rgba(12, 12, 13, .62); }
+.wkv__in { display: grid; gap: 12px; padding: 16px; }
+.wkv__hd { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: 12px; }
+.wkv__t { margin: 0; font: 600 20px/1.2 var(--sans); letter-spacing: -.01em; text-wrap: balance; }
+.wkv__x { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #F2F2F2; color: var(--ink, #0C0C0D); cursor: pointer; }
+.wkv__x:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 2px; }
+.wkv__fr { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; background: #17110D center / cover no-repeat; overflow: hidden; }
+.wkv__fr iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.wkv__sr { margin: 0; font: 600 16px/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+.wkv__sr:empty { display: none; }
+.wkv__cr { margin: 0; font-size: 13px; line-height: 1.5; color: var(--grey-2, #6B6B6B); }
+.wkv__cr a { color: inherit; text-underline-offset: 2px; }
+@media (max-width: 699px) {
+  .wkv { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 20px 20px 0 0; }
+  .wkv__in { padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wkv[open] { animation: wkv-in .32s cubic-bezier(.16, 1, .3, 1); }
+  .wkv[open]::backdrop { animation: wkv-fade .24s ease-out; }
+  @keyframes wkv-in { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes wkv-fade { from { opacity: 0; } }
+}

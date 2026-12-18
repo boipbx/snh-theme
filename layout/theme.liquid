@@ -9,7 +9,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
 
 <!doctype html>
 
-<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}" class="snh-accent-{{ settings.snh_heading_accent | default: 'orange' }} r21">
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}" class="snh-accent-{{ settings.snh_heading_accent | default: 'orange' }} r21{% if template.suffix contains 'r22' %} r22{% endif %}">
   <head>
 {% include 'booster-seo' %}
     <meta charset="utf-8">
@@ -56,6 +56,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {%- comment -%} Round 20: a sport landing opened on a borrowed page address (?view=sport-…) and the hidden r20 test views stay out of search {%- endcomment -%}
     {%- if template.suffix contains 'sport-' -%}{%- assign sport_h = template.suffix | remove_first: 'sport-' -%}{%- if page.handle != sport_h -%}<meta name="robots" content="noindex">{%- endif -%}{%- endif -%}
 
+    {%- if template.suffix contains 'r22' -%}<meta name="robots" content="noindex">{%- endif -%}
     {%- if settings.favicon -%}
       <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}">
       <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">
@@ -138,6 +139,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {{- 'snh-v2-ship.css' | asset_url | stylesheet_tag: preload: true -}}
     {%- comment -%} Round 21: the one product card {%- endcomment -%}
     {{- 'snh-card21.css' | asset_url | stylesheet_tag -}}
+    {%- if template.suffix contains 'r22' -%}{{- 'snh-r22.css' | asset_url | stylesheet_tag -}}{%- endif -%}
     {%- comment -%} 30 Nov (urgent): the warm base + orange ambience only on collection pages (incl. Bundle offers) and search
       results; every other template is plain white. body class tpl-<template> keeps it from leaking. {%- endcomment -%}
     {%- assign snh_amb = false -%}{%- if template.name == 'collection' or template.name == 'search' -%}{%- assign snh_amb = true -%}{%- endif -%}

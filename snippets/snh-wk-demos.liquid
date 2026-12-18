@@ -19,3 +19,92 @@
     {"name": {{ b.settings.name | json }}, "img": {% if b.settings.image %}{{ b.settings.image | image_url: width: 240 | json }}{% else %}""{% endif %}, "video": {% if b.settings.video %}{{ b.settings.video.sources.first.url | json }}{% else %}{{ b.settings.video_url | default: '' | json }}{% endif %}, "url": {{ b.settings.url | default: '' | json }}}
   {%- endfor -%}
 ]</script>
+
+{%- comment -%}
+  Round 22 Part 3: one verified demonstration video per plan exercise, all from the OPEX Fitness "Exercise Library"
+  on YouTube (docs/golive/round22/exercise-videos.md has the checked table). Format: plan exercise name | YouTube id |
+  still file (assets/snh-ex-<slug>.webp, a frame of that same video). assets/snh-app.js (wkVid) matches the exact
+  plan name; rows with no entry (walks, runs, intervals, warm-ups, stretching sessions) show no video.
+{%- endcomment -%}
+{%- capture wk_vids -%}
+Arnold press|hHmFzFaSn7U|standing-arnold-dumbbell-press
+Back squat|j-KDHkRMer0|back-squat
+Band or cable row|j7ABJGauUEk|banded-row
+Barbell bench press|ejI1Nlsul9k|barbell-bench-press
+Bench press|ejI1Nlsul9k|barbell-bench-press
+Barbell curl|arUUE_4-boQ|barbell-curl
+Barbell row|9Gf-Ourup_k|bent-over-barbell-row
+Battle ropes|4aT3IyKOo5M|battling-ropes
+Biceps curl + triceps pushdown|l1tXK8CzxB4|dumbbell-curl
+Bird dog|FWjz8ozyVq8|2-point-bird-dog
+Box step-up|Zp7RG4jFScw|dumbbell-step-up
+Step-up|Zp7RG4jFScw|dumbbell-step-up
+Bulgarian split squat|3fxmRoIE_fk|rear-foot-elevated-split-squat
+Cable crunch|W_dwbtaLup0|cable-crunch
+Cable fly|jtkaC-mq1Xk|cable-fly
+Cable row|4ZbqM_gcgAI|seated-cable-row
+Seated cable row|4ZbqM_gcgAI|seated-cable-row
+Calf raise|LnWEIjIls-M|standing-calf-raise
+Standing calf raise|LnWEIjIls-M|standing-calf-raise
+Single-leg calf raise|a6YrB_aULZY|single-leg-standing-calf-raise
+Chest-supported row|0-DXJiceG-0|chest-supported-incline-dumbbell-row
+Copenhagen plank|tKb76R21AfM|copenhagen-plank
+Dead bug|-VykQ1HD0Vw|alternating-dead-bug
+Deadlift|TN3DHmd1Fe8|conventional-deadlift
+Dips|_YAwqEDgURk|strict-dip
+Dumbbell Romanian deadlift|6USOovx8pYI|dumbbell-romanian-deadlift
+Dumbbell bench press|ZaDlbm8E8Tg|dumbbell-bench-press
+Dumbbell row|aVH_cG4UISc|bent-over-dumbbell-row
+One-arm dumbbell row|_LJQDmOcTbE|single-arm-bent-over-dumbbell-row
+Dumbbell shoulder press|OM23fjJB3-0|standing-dumbbell-press
+Seated dumbbell shoulder press|RgkzQ008m3I|seated-dumbbell-press
+Dumbbell thruster|sLIswEpOHng|dumbbell-thruster
+EZ-bar curl|-gSM-kqNlUw|ez-bar-curl
+Face pull|5ZC4LagfDQ4|cable-rope-face-pull
+Farmer's carry|vW81EITekU0|farmers-carry
+Front squat|ddJklKFk2yg|front-squat
+Glute bridge|szgXdRA2R6Y|glute-bridge
+Goblet squat|pEGfGwp6IEA|goblet-squat
+Hammer curl|RIEMoYL_h1Y|dumbbell-hammer-curl
+Hanging knee raise|ACnl_apRkqU|hanging-knee-tuck
+Hip mobility|2mY_PkJ4Hl4|hip-cars
+Hip thrust|wnbD-5d8tJM|barbell-hip-thrust
+Incline barbell press|PZ7waXzAzZc|incline-barbell-bench-press
+Incline bench press|PZ7waXzAzZc|incline-barbell-bench-press
+Incline dumbbell press|jMQA3XtJSgo|incline-dumbbell-bench-press
+Kettlebell swing|8C56NDNZ1i4|russian-kettlebell-swing
+Lat pulldown|ShqtJk37UPM|cable-lat-pulldown
+Lateral raise|8aUc9snLOxU|dumbbell-lateral-raise
+Leg curl|ceG0f6ntNcw|seated-hamstring-curl-machine
+Leg extension|s1JfTvyWdTs|leg-extension-machine
+Leg press|B8KqmwdomoU|leg-press-machine-press
+Overhead press|I7ND5OficOo|strict-press
+Overhead triceps extension|a9oPnZReIRE|dumbbell-overhead-tricep-extension
+Pallof press|syYBcVbEAFk|cable-standing-pallof-press
+Plank|ao5nY7lb088|forearm-plank
+Pull-up|jgFel4wZl3I|strict-pull-up
+Pull-up or lat pulldown|jgFel4wZl3I|strict-pull-up
+Push-up|Ql8PKKsDE70|push-up
+Push-up (knees if needed)|Ql8PKKsDE70|push-up
+Wall or incline push-up|E--Ls5QtFqI|incline-push-up-on-bench
+Rear-delt fly|MMgl5ZtN278|seated-rear-delt-raise
+Renegade row|gi1EwrDbgJo|renegade-row
+Reverse lunge|riVwQa0N-SU|reverse-lunge
+Romanian deadlift|bT5OOBgY4bc|romanian-deadlift
+Side plank|tbWPBOgju9g|side-plank
+Single-leg Romanian deadlift|plcU3-k6fao|single-leg-romanian-deadlift
+Sit-to-stand (box squat)|ktMbRDQ_7fc|box-squat
+Sled push or hill sprints|rB4LFuZM_i8|sled-push
+Trap-bar deadlift|FYx76NSijfU|trap-bar-deadlift
+Triceps pushdown|y6EdXBdL75A|rope-cable-tricep-pushdown
+Triceps pushdown + hammer curl|y6EdXBdL75A|rope-cable-tricep-pushdown
+Walking lunge|6wZoPedlpok|walking-lunge
+{%- endcapture -%}
+{%- assign wk_vid_rows = wk_vids | strip | newline_to_br | split: '<br />' -%}
+<script type="application/json" data-wk-videos>{
+  {%- for row in wk_vid_rows -%}
+    {%- assign c = row | strip | split: '|' -%}
+    {%- assign wk_file = 'snh-ex-' | append: c[2] | append: '.webp' -%}
+    {{ c[0] | downcase | json }}: [{{ c[1] | json }}, {{ wk_file | asset_url | json }}]{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+}</script>
