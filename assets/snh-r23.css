@@ -133,3 +133,13 @@ html.r23 [data-cart-bar]:has(> .swin.is-on) > :not(.swin) { visibility: hidden; 
 html.r23 .stl__card .pc21__add:disabled { min-width: 0; padding: 0 10px; font-size: 12.5px; }
 
 /* Round 23 live */
+
+/* Round 23 live */
+
+/* basket page up to 1023px: the delivery bar and the fixed summary hold their space from the first paint, so nothing
+   moves when the basket is drawn (data-sv = the basket has a saving, which adds one row to the summary) */
+html.r23 .scp__main:has(.scd__skel) > [data-cart-bar]:empty { min-height: 70px; }
+@media (max-width: 1023px) {
+  html.r23 .scp__card:empty:not([hidden]) { min-height: 234px; }
+  html.r23 .scp__card[data-sv]:empty:not([hidden]) { min-height: 265px; }
+}

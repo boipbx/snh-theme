@@ -84,7 +84,8 @@
       </div>
       <aside class="scp__side" aria-label="Order summary">
         <div class="scp__sticky">
-          <div class="scp__card" data-cart-foot{% if cart.item_count == 0 %} hidden{% endif %}></div>
+          {%- assign r23_sv = cart.total_discount -%}{%- for item in cart.items -%}{%- if item.variant.compare_at_price > item.final_price -%}{%- assign r23_sv = 1 -%}{%- endif -%}{%- endfor -%}
+          <div class="scp__card" data-cart-foot{% if r23_sv > 0 %} data-sv{% endif %}{% if cart.item_count == 0 %} hidden{% endif %}></div>
           {%- comment -%} 26 Nov: the SNH Elite box is one compact line under the summary (rendered by assets/snh-cart.js:
             "Sign in to earn N points" for guests, points + tier progress for members). No plan quiz in the basket. {%- endcomment -%}
         </div>
