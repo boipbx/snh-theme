@@ -5,7 +5,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-activate-my-account-b84f8c.png"
+    "clear": true,
+    "file": "snh-v2-b1-activate-my-account-285da4.png"
   },
   {
     "kind": "button",
@@ -13,7 +14,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-back-to-my-basket-26b74b.png"
+    "clear": true,
+    "file": "snh-v2-b1-back-to-my-basket-c35b18.png"
   },
   {
     "kind": "button",
@@ -21,7 +23,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-choose-a-new-password-5507c1.png"
+    "clear": true,
+    "file": "snh-v2-b1-choose-a-new-password-341969.png"
   },
   {
     "kind": "button",
@@ -29,7 +32,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-complete-my-order-4a6661.png"
+    "clear": true,
+    "file": "snh-v2-b1-complete-my-order-7b6c76.png"
   },
   {
     "kind": "button",
@@ -37,7 +41,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-create-my-free-account-1dfbf1.png"
+    "clear": true,
+    "file": "snh-v2-b1-create-my-free-account-c54c47.png"
   },
   {
     "kind": "button",
@@ -45,7 +50,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-find-my-stack-7f4d29.png"
+    "clear": true,
+    "file": "snh-v2-b1-find-my-stack-6a79f6.png"
   },
   {
     "kind": "button",
@@ -53,7 +59,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-finish-my-order-c6a905.png"
+    "clear": true,
+    "file": "snh-v2-b1-finish-my-order-0a41ec.png"
   },
   {
     "kind": "button",
@@ -61,7 +68,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-get-directions-6c3a11.png"
+    "clear": true,
+    "file": "snh-v2-b1-get-directions-bd1e8a.png"
   },
   {
     "kind": "button",
@@ -69,7 +77,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-get-it-now-744d19.png"
+    "clear": true,
+    "file": "snh-v2-b1-get-it-now-7280ac.png"
   },
   {
     "kind": "button",
@@ -77,7 +86,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-go-to-my-account-7ab9b1.png"
+    "clear": true,
+    "file": "snh-v2-b1-go-to-my-account-b9dce0.png"
   },
   {
     "kind": "button",
@@ -85,7 +95,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-keep-me-subscribed-7fc93e.png"
+    "clear": true,
+    "file": "snh-v2-b1-keep-me-subscribed-cc420c.png"
   },
   {
     "kind": "button",
@@ -93,7 +104,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-open-my-full-plan-48396c.png"
+    "clear": true,
+    "file": "snh-v2-b1-open-my-full-plan-b649c4.png"
   },
   {
     "kind": "button",
@@ -101,7 +113,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-open-my-plan-e6b6a8.png"
+    "clear": true,
+    "file": "snh-v2-b1-open-my-plan-e70d00.png"
   },
   {
     "kind": "button",
@@ -109,7 +122,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-pay-now-226a27.png"
+    "clear": true,
+    "file": "snh-v2-b1-pay-now-a79d35.png"
   },
   {
     "kind": "button",
@@ -117,7 +131,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-redeem-my-points-22bf4a.png"
+    "clear": true,
+    "file": "snh-v2-b1-redeem-my-points-01ad41.png"
   },
   {
     "kind": "button",
@@ -125,7 +140,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-reorder-now-a5a309.png"
+    "clear": true,
+    "file": "snh-v2-b1-reorder-now-e1ebcb.png"
   },
   {
     "kind": "button",
@@ -133,7 +149,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-return-to-checkout-5d63e1.png"
+    "clear": true,
+    "file": "snh-v2-b1-return-to-checkout-08ef61.png"
   },
   {
     "kind": "button",
@@ -141,7 +158,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-see-my-benefits-8bc36e.png"
+    "clear": true,
+    "file": "snh-v2-b1-see-my-benefits-80b843.png"
   },
   {
     "kind": "button",
@@ -149,7 +167,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-see-my-points-37180f.png"
+    "clear": true,
+    "file": "snh-v2-b1-see-my-points-edad3a.png"
   },
   {
     "kind": "button",
@@ -157,7 +176,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-see-what-is-new-1250a7.png"
+    "clear": true,
+    "file": "snh-v2-b1-see-what-is-new-8197bc.png"
   },
   {
     "kind": "button",
@@ -165,7 +185,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-shop-now-a63313.png"
+    "clear": true,
+    "file": "snh-v2-b1-shop-now-a90243.png"
   },
   {
     "kind": "button",
@@ -173,7 +194,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-shop-sis-649852.png"
+    "clear": true,
+    "file": "snh-v2-b1-shop-sis-12674b.png"
   },
   {
     "kind": "button",
@@ -181,7 +203,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-shop-the-launch-846afd.png"
+    "clear": true,
+    "file": "snh-v2-b1-shop-the-launch-42aafe.png"
   },
   {
     "kind": "button",
@@ -189,7 +212,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-shop-the-new-price-847f13.png"
+    "clear": true,
+    "file": "snh-v2-b1-shop-the-new-price-8c01fd.png"
   },
   {
     "kind": "button",
@@ -197,7 +221,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-shop-the-range-cce7b4.png"
+    "clear": true,
+    "file": "snh-v2-b1-shop-the-range-19afed.png"
   },
   {
     "kind": "button",
@@ -205,7 +230,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-shop-with-my-code-adab71.png"
+    "clear": true,
+    "file": "snh-v2-b1-shop-with-my-code-432cbf.png"
   },
   {
     "kind": "button",
@@ -213,7 +239,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-shop-with-my-reward-776e24.png"
+    "clear": true,
+    "file": "snh-v2-b1-shop-with-my-reward-689500.png"
   },
   {
     "kind": "button",
@@ -221,7 +248,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-start-shopping-1f7919.png"
+    "clear": true,
+    "file": "snh-v2-b1-start-shopping-acf95b.png"
   },
   {
     "kind": "button",
@@ -229,7 +257,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-track-my-parcel-5c0f8b.png"
+    "clear": true,
+    "file": "snh-v2-b1-track-my-parcel-01023c.png"
   },
   {
     "kind": "button",
@@ -237,7 +266,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-treat-myself-331d26.png"
+    "clear": true,
+    "file": "snh-v2-b1-treat-myself-d2fe3f.png"
   },
   {
     "kind": "button",
@@ -245,7 +275,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-use-my-code-db4d80.png"
+    "clear": true,
+    "file": "snh-v2-b1-use-my-code-4b88dd.png"
   },
   {
     "kind": "button",
@@ -253,7 +284,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-use-my-points-cf3aae.png"
+    "clear": true,
+    "file": "snh-v2-b1-use-my-points-e720af.png"
   },
   {
     "kind": "button",
@@ -261,7 +293,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-view-gift-card-dc34b3.png"
+    "clear": true,
+    "file": "snh-v2-b1-view-gift-card-633449.png"
   },
   {
     "kind": "button",
@@ -269,7 +302,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-view-my-order-86ba9c.png"
+    "clear": true,
+    "file": "snh-v2-b1-view-my-order-4cf4ae.png"
   },
   {
     "kind": "button",
@@ -277,7 +311,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-view-my-rewards-3dfb2b.png"
+    "clear": true,
+    "file": "snh-v2-b1-view-my-rewards-f27e29.png"
   },
   {
     "kind": "button",
@@ -285,7 +320,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-view-product-498350.png"
+    "clear": true,
+    "file": "snh-v2-b1-view-product-faeb44.png"
   },
   {
     "kind": "button",
@@ -293,7 +329,8 @@
     "style": "primary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn-write-a-review-e82d7a.png"
+    "clear": true,
+    "file": "snh-v2-b1-write-a-review-10f62c.png"
   },
   {
     "kind": "button",
@@ -301,7 +338,8 @@
     "style": "secondary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn2-browse-the-range-abca3f.png"
+    "clear": true,
+    "file": "snh-v2-b2-browse-the-range-0aa30f.png"
   },
   {
     "kind": "button",
@@ -309,7 +347,8 @@
     "style": "secondary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn2-go-to-my-account-402382.png"
+    "clear": true,
+    "file": "snh-v2-b2-go-to-my-account-a6ad94.png"
   },
   {
     "kind": "button",
@@ -317,7 +356,8 @@
     "style": "secondary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn2-read-our-guides-bd35f2.png"
+    "clear": true,
+    "file": "snh-v2-b2-read-our-guides-0763cb.png"
   },
   {
     "kind": "button",
@@ -325,7 +365,8 @@
     "style": "secondary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn2-see-the-bundle-dcb8e4.png"
+    "clear": true,
+    "file": "snh-v2-b2-see-the-bundle-a4a1fc.png"
   },
   {
     "kind": "button",
@@ -333,7 +374,8 @@
     "style": "secondary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn2-shop-again-d39811.png"
+    "clear": true,
+    "file": "snh-v2-b2-shop-again-37f240.png"
   },
   {
     "kind": "button",
@@ -341,13 +383,40 @@
     "style": "secondary",
     "w": 552,
     "h": 84,
-    "file": "snh-v2-btn2-write-a-review-0de6d1.png"
+    "clear": true,
+    "file": "snh-v2-b2-write-a-review-411fe0.png"
   },
   {
-    "kind": "tiers",
-    "w": 552,
-    "h": 312,
-    "file": "snh-v2-elite-tiers-2.jpg"
+    "kind": "corner",
+    "pos": "bl",
+    "w": 24,
+    "h": 24,
+    "clear": true,
+    "file": "snh-v2-corner-bl.png"
+  },
+  {
+    "kind": "corner",
+    "pos": "br",
+    "w": 24,
+    "h": 24,
+    "clear": true,
+    "file": "snh-v2-corner-br.png"
+  },
+  {
+    "kind": "corner",
+    "pos": "tl",
+    "w": 24,
+    "h": 24,
+    "clear": true,
+    "file": "snh-v2-corner-tl.png"
+  },
+  {
+    "kind": "corner",
+    "pos": "tr",
+    "w": 24,
+    "h": 24,
+    "clear": true,
+    "file": "snh-v2-corner-tr.png"
   },
   {
     "kind": "headline",
@@ -755,7 +824,8 @@
     "pos": "50% 12%",
     "w": 552,
     "h": 300,
-    "file": "snh-v2-photo-cricket-b2c0f5.jpg"
+    "square": true,
+    "file": "snh-v2-pic-cricket-b2c0f5.jpg"
   },
   {
     "kind": "photo",
@@ -763,7 +833,8 @@
     "pos": "50% 40%",
     "w": 552,
     "h": 300,
-    "file": "snh-v2-photo-inside-87eb6c.jpg"
+    "square": true,
+    "file": "snh-v2-pic-inside-87eb6c.jpg"
   },
   {
     "kind": "photo",
@@ -771,7 +842,8 @@
     "pos": "50% 50%",
     "w": 552,
     "h": 300,
-    "file": "snh-v2-photo-instore-44986e.jpg"
+    "square": true,
+    "file": "snh-v2-pic-instore-44986e.jpg"
   },
   {
     "kind": "photo",
@@ -779,6 +851,28 @@
     "pos": "50% 22%",
     "w": 552,
     "h": 300,
-    "file": "snh-v2-photo-running-0a8cfc.jpg"
+    "square": true,
+    "file": "snh-v2-pic-running-0a8cfc.jpg"
+  },
+  {
+    "kind": "tier",
+    "tier": "bronze",
+    "w": 552,
+    "h": 96,
+    "file": "snh-v2-tier-bronze.jpg"
+  },
+  {
+    "kind": "tier",
+    "tier": "gold",
+    "w": 552,
+    "h": 96,
+    "file": "snh-v2-tier-gold.jpg"
+  },
+  {
+    "kind": "tier",
+    "tier": "silver",
+    "w": 552,
+    "h": 96,
+    "file": "snh-v2-tier-silver.jpg"
   }
 ]
