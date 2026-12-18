@@ -66,13 +66,13 @@ rules out, so v2 matches the live file. To restore the intended behaviour later:
 
 ## The look
 
-**D11 · Tokens.** Page `#0E0E0E` edge to edge; panels `#171717`, 16px corners; dividers `#262626` (1px cells, not
+**D11 · Tokens. (replaced by D32–D36)** Page `#0E0E0E` edge to edge; panels `#171717`, 16px corners; dividers `#262626` (1px cells, not
 borders, because Gmail's dark mode inverts border colours); orange `#E8551E`; headlines white; lead line white bold
 18px; body grey `#B8B2A9` 16px (9.2:1 on the page); footer grey `#8C867D` (5.4:1); product panels `#F4F1EC`. Inter with
 Helvetica and Arial fallbacks (no web font link: Gmail ignores it, Apple Mail has Inter-like system fonts, Outlook
 gets Arial through an `mso` rule). Text left-aligned except the logo and footer, centred.
 
-**D12 · Structure of every email.** Orange SNH logo centred (the hosted `sn_o.png`), no header bar, no line, no nav
+**D12 · Structure of every email. (replaced by D32–D36)** Orange SNH logo centred (the hosted `sn_o.png`), no header bar, no line, no nav
 links (v1's "Shop · SNH Elite · Account" header links are gone). Then the hero: the photo panel (24px corners, black
 and white, fading into the page at the bottom), the headline (one or two words orange), a white bold lead line, grey
 body. Then the email's own content, the main button, the closing blocks the v1 email had (trust line, stores,
@@ -101,7 +101,7 @@ whatever the store's money format is (Settings → General → Store currency �
 `Rs {{ item.ItemPrice|floatformat:0 }}` prints "Rs 31999" without a thousands comma. Changing either means a new or
 changed tag, so it is listed for the user, not done. (Klaviyo part replaced by D30.)
 
-**D17 · Buttons.** Hosted images, each wrapped in its link: a full-width pill 552 × 84 (orange, white bold label and
+**D17 · Buttons. (replaced by D32–D36)** Hosted images, each wrapped in its link: a full-width pill 552 × 84 (orange, white bold label and
 an arrow), a white pill with dark text as the second button (used where v1 had its dark second-style button: shop
 again, write a review, read our guides, see the bundle, browse the range, go to my account). The label is 31px in the
 image, about 19px bold on a 375 phone, which is WCAG "large text", so white on `#E8551E` (3.65:1) passes AA there; the
@@ -111,7 +111,7 @@ pill is 51px tall on a phone (tap target ≥ 44px). Text links are white and und
 grey line, 1px `#262626` dividers. Used only where the content is a sequence or a short list of rules: welcome-2,
 quiz-checkin, wholesale-autoreply, the four how-to emails.
 
-**D19 · SNH Elite card and tier rows.** Cards are `#171717` panels. The tier rows (Bronze 3% / Silver 7% from
+**D19 · SNH Elite card and tier rows. (replaced by D32–D36)** Cards are `#171717` panels. The tier rows (Bronze 3% / Silver 7% from
 Rs 198,000 a year / Gold 10% from Rs 300,000 a year) are one static image with the bronze, silver and gold gradients;
 the numbers match `config/settings_schema.json` (snh_rate_*, snh_silver_threshold 198000, snh_gold_threshold 300000,
 snh_redeem_from 2500, snh_point_value 1, snh_welcome_points 500). The member card is live text (name, points, value,
@@ -124,7 +124,7 @@ next to "or 3 × Rs X with".
 
 ## Staying black everywhere
 
-**D21 · The technique.**
+**D21 · The technique. (replaced by D32–D36)**
 1. `<meta name="color-scheme" content="dark">` and `<meta name="supported-color-schemes" content="dark">`, plus
    `:root { color-scheme: dark; supported-color-schemes: dark; }`. Apple Mail and iOS Mail then leave the colours as
    they are, and clients that respect the declaration (and Chromium's forced dark) do not darken it again.
@@ -154,12 +154,12 @@ next to "or 3 × Rs X with".
 6. Outlook.com / Outlook apps dark mode: `[data-ogsc] .tw/.tg/.td/.to` and `[data-ogsb] .bgk` rules pin the text
    colours and the page black.
 
-**D22 · Live headlines.** Four headlines carry a variable and stay live text in the same style (50px, 34px on
+**D22 · Live headlines. (replaced by D32–D36)** Four headlines carry a variable and stay live text in the same style (50px, 34px on
 phones): quiz-plan (`{{ event.plan_title }}`), popup-code (the prize), elite-close-tier (the next tier) and
 elite-birthday (the birthday %). Their orange words are static text ("your first order", "So close", "your
 birthday"); quiz-plan is all white because the plan title is the whole headline.
 
-**D23 · What was tested, and what could not be.** Every email at 375 and 600 in Chromium light mode, in Chromium dark
+**D23 · What was tested, and what could not be. (replaced by D32–D36)** Every email at 375 and 600 in Chromium light mode, in Chromium dark
 mode with forced dark on, and in a Gmail dark-mode simulation at 375 (`shots.js`, see the preview page): the
 simulation wraps the body the way Gmail does and inverts the lightness of every colour that is not a background
 image, including the `<style>` rules, then the page is screenshotted. All 59 stay black with light text in all three.
@@ -237,3 +237,80 @@ the PNGs as JPEG or WebP depending on the client's Accept header; the PNGs have 
 The preview pages now load the hosted files too, and `shots.js` lists any image that did not load. The ready-to-paste
 copies are in `dist-ready/` (`node ready.js`, which refuses to run while CHECK.md reports a problem or any template
 points at a placeholder). The `klaviyo/` push scripts were still not run.
+
+## Live text after a real-device test (third pass)
+
+**D32 · Two zones, from a real Gmail-on-iPhone test.** The user tested a 14-line colour sheet in the Gmail app on an
+iPhone. Dark mode inverts the lightness of all live text, and of every background that is not locked with a
+background-image gradient. So white text on a locked black cell went near-black and disappeared. The blend-mode fix
+(D21) did nothing, and plain white text on plain #0E0E0E flipped to dark on white. #111111 text on a plain #F4F1EC
+cell came out as white on #2B2725, which reads well. Orange and images did not change, and light mode changed
+nothing. Live text can't be kept readable on black in that app, so every email now has two zones:
+- **Hero**: logo, photo and headline, all images, on locked black (#0E0E0E: bgcolor + background-color + gradient).
+  It holds no live text.
+- **Paper**: every piece of live text, written as a normal light email with bgcolor and background-color only. It
+  has no gradient, blend mode or `[data-ogsc]` rule.
+  - Zone #FFFFFF, cards #F4F1EC, dividers #E3DCD0.
+  - Text: #111111 main, #4A4640 secondary.
+  - Key figures (order total, points earned, Elite points, step numbers) in orange #E8551E, bold and large.
+  - Links #111111, underlined.
+- **Locked inside the paper zone**: product image panels, the packshot panel and the Koko chip stay locked #F4F1EC,
+  because they hold images and must stay light. The Elite tier swatch and the orange progress fill are locked too;
+  no text sits on any of them.
+
+`paint()` in build.js locks only cells marked `data-lock` and paints the rest plain. `npm run check` parses every
+email and fails if any live text has a locked cell as its nearest painted ancestor. The blend-mode CSS, the
+`[data-ogsc]` / `[data-ogsb]` rules, the color-scheme metas and the `:root` rule are gone. The preheader is the
+sentence alone: the `&#847;&zwnj;&nbsp;` filler showed as trailing spaces in the iPhone notification.
+
+**D33 · Paper-zone type and the 7:1 rule.**
+- Sizes: greeting 18px bold; body 15–16px; product line 15px bold (the brand as stored, then the name); price 16px
+  bold; total 20px bold orange.
+- Spacing: about 16px between the lines of a card and 24px between cards.
+- Nothing is under 13px (the legal line went from 12 to 13), and the check fails on anything smaller.
+- Contrast is measured in light mode and in the Gmail simulation. Every non-orange piece of text reaches 7:1
+  (CONTRAST.md).
+- Two departures from the brief, both forced by the 7:1 rule:
+  1. **Small text** was asked as #6B665E. That colour measures 5.7:1 on white and 5.0:1 on the card, so small text
+     uses #4A4640 (9.7:1 / 8.6:1, and about 7.6:1 in the simulation) and is set apart by size only. A tone between
+     the two would fall under 7:1 in the dark simulation.
+  2. **Orange** #E8551E can't reach 7:1 on any background: about 3.7:1 on white and 5.7:1 on pure black. It is the
+     accent the brief asked for, so it stays on key figures only, always large and bold (20–40px). The audit lists
+     each orange piece with its ratio and fails one that is under 18.66px bold. To make every figure 7:1, set those
+     figures to #111111 in `lib/modules.js` (`ox`).
+
+**D34 · The join.** The paper zone opens with 24px rounded corners cut into the black, and closes the same way at the
+bottom. Each corner is a 24 × 24 image (72px at 3x): black #0E0E0E outside the curve, transparent inside. It sits on
+a plain paper cell. In light mode white shows through the curve, and in Gmail's dark mode the darkened paper does.
+The black part matches the locked hero exactly and the transparent part matches the paper exactly, so there is no
+seam or line in either mode. The corners stay 24px at every width, because the middle of the strip is a plain
+paper cell, not an image. The images have `alt=""` and `role="presentation"`, because they are decorative; check.js
+accepts an empty alt only on those.
+
+**D35 · Images that moved to the paper zone.** Buttons, photo cards and the tier rows were drawn on black, which
+would show as black boxes on the light zone, so they are drawn again under new names:
+- Buttons: 43 PNG pills on a transparent background. Primary is orange with a white label. Secondary is #F4F1EC
+  with a 2px #111111 edge and a #111111 label, which shows on white and on the darkened paper; a white pill would
+  vanish on white.
+- Photo cards: 4 JPEGs with square corners. The email rounds them with CSS (Outlook desktop shows them square).
+- Tier rows: 3 JPEGs, one per tier (rounded by CSS, 12px apart).
+- Corners: 4 PNGs.
+
+That is 54 new files to host, listed in HOSTING.md (written by `npm run check`) and in `dist-ready/HOSTING.md`. The
+48 earlier buttons, photos and tier files that are no longer used stay in `assets-v2/` (add-only).
+`assets-v2/hosted.json` lists the 110 files confirmed hosted. The check fails if one of those stops answering 200, and
+lists files not in it as "to host" instead of failing. Previews load the local copy of any file not in that list.
+
+**D36 · The Gmail iOS dark simulation.** `shots.js` mode `gsim` applies the measured rule in Chromium:
+- Text: lightness inverted on every element, including text on locked cells.
+- Backgrounds: changed only where there is no background-image. Light ones go to L = 0.13 + (1 − L) × 0.5 with
+  saturation × 0.28, which turns #F4F1EC into the measured #2B2725 and white into #212121. Dark ones invert (as
+  measured for plain #0E0E0E).
+- Unchanged: images, orange #E8551E, and locked cells.
+
+Only #F4F1EC was measured directly, so the shade for white is an estimate. The contrast audit is in CONTRAST.md and
+`preview/contrast.json`:
+- What it measures: every element with its own visible text, in light and in the simulation at 375px, against the
+  nearest painted background.
+- Renders: all 59 emails at 375 and 600 in light and in the simulation, plus Chromium forced-dark at 375.
+- Not done: no real phone was used here; the user's own iPhone test is the reference.

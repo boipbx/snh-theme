@@ -1,8 +1,7 @@
 Subject: Order {{ order_name }} confirmed
 Preheader: We're packing it now. Here's everything you ordered.
 
-We're packing it now. Here's everything you
-ordered.                                        
+We're packing it now. Here's everything you ordered.
 
 https://www.sportsnutritionhub.lk/
 
@@ -50,9 +49,10 @@ Discount
 Total
 {{ total_price | money }}
 
-+{{ snh_pts }} SNH Elite points on this order ({{ snh_rate }}% back as a {{
-snh_tier | capitalize }} member). They show in your account once the order is
-paid.
++{{ snh_pts }} SNH Elite points
+
+Earned on this order ({{ snh_rate }}% back as a {{ snh_tier | capitalize }}
+member). They show in your account once the order is paid.
 
 {%- assign snh_gw = transactions.first.gateway | default: gateway | downcase
 -%}{% if snh_gw contains 'koko' %}

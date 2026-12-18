@@ -1,8 +1,7 @@
 Subject: You're close to {{ person|lookup:'next_tier'|default:'your next tier' }}
 Preheader: A little more this year unlocks a higher earn rate.
 
-A little more this year unlocks a higher earn
-rate.                                        
+A little more this year unlocks a higher earn rate.
 
 https://www.sportsnutritionhub.lk/
 
@@ -22,8 +21,11 @@ Worth Rs {{ person|lookup:'points_value_rs'|default:'0' }}
 {% if person|lookup:'next_tier' %}Rs {{ person|lookup:'rs_to_next_tier' }} to
 {{ person|lookup:'next_tier' }}{% else %}Top tier{% endif %}
 
-SNH Elite tiers. Bronze: 3% back in points on every order. Silver: 7% back,
-from Rs 198,000 a year. Gold: 10% back, from Rs 300,000 a year.
+Bronze: 3% back in points on every order, for every member.
+
+Silver: 7% back, from Rs 198,000 a year.
+
+Gold: 10% back, from Rs 300,000 a year.
 
 Shop now [https://www.sportsnutritionhub.lk/collections/all]
 

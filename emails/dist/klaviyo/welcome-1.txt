@@ -1,8 +1,7 @@
 Subject: Welcome to SNH, {{ first_name|default:"there" }}
 Preheader: Authentic supplements, same-day Colombo delivery and points on every order.
 
-Authentic supplements, same-day Colombo delivery and points on every
-order.                                        
+Authentic supplements, same-day Colombo delivery and points on every order.
 
 https://www.sportsnutritionhub.lk/
 

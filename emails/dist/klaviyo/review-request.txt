@@ -1,8 +1,7 @@
 Subject: How did it go, {{ first_name|default:"there" }}?
 Preheader: Your review helps other athletes choose.
 
-Your review helps other athletes
-choose.                                        
+Your review helps other athletes choose.
 
 https://www.sportsnutritionhub.lk/
 

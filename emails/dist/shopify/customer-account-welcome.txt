@@ -1,8 +1,7 @@
 Subject: You're in. Welcome to SNH Elite
 Preheader: Earn 3–10% back on every order, redeem from 2,500 points.
 
-Earn 3–10% back on every order, redeem from 2,500
-points.                                        
+Earn 3–10% back on every order, redeem from 2,500 points.
 
 https://www.sportsnutritionhub.lk/
 
@@ -12,8 +11,11 @@ Thanks for joining, {{ customer.first_name | default: 'there' }}.
 
 Your account is live: every order now earns points you can trade for cash off.
 
-SNH Elite tiers. Bronze: 3% back in points on every order. Silver: 7% back,
-from Rs 198,000 a year. Gold: 10% back, from Rs 300,000 a year.
+Bronze: 3% back in points on every order, for every member.
+
+Silver: 7% back, from Rs 198,000 a year.
+
+Gold: 10% back, from Rs 300,000 a year.
 
 1 point = Rs 1. Redeem from 2,500 points.
 

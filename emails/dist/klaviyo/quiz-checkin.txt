@@ -1,8 +1,7 @@
 Subject: How's week 1 going, {{ first_name|default:'there' }}?
 Preheader: Small adjustments that make the plan work.
 
-Small adjustments that make the plan
-work.                                        
+Small adjustments that make the plan work.
 
 https://www.sportsnutritionhub.lk/
 

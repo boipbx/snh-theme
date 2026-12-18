@@ -1,8 +1,7 @@
 Subject: Running low, {{ first_name|default:"there" }}?
 Preheader: It's been about four weeks since your last order.
 
-It's been about four weeks since your last
-order.                                        
+It's been about four weeks since your last order.
 
 https://www.sportsnutritionhub.lk/
 

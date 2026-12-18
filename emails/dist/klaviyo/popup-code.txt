@@ -1,8 +1,7 @@
 Subject: Your {{ person|lookup:"popup_prize"|default:"5%" }} off code is inside
 Preheader: One use per customer. Valid for 7 days.
 
-One use per customer. Valid for 7
-days.                                        
+One use per customer. Valid for 7 days.
 
 https://www.sportsnutritionhub.lk/
 

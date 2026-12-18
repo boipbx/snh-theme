@@ -1,8 +1,7 @@
 Subject: Happy birthday, {{ first_name|default:"there" }}! A gift inside
 Preheader: A birthday discount from us, valid all month.
 
-A birthday discount from us, valid all
-month.                                        
+A birthday discount from us, valid all month.
 
 https://www.sportsnutritionhub.lk/
 

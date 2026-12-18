@@ -1,8 +1,7 @@
 Subject: Your order {{ order_name }} is on its way
 Preheader: Track your parcel any time with the button inside.
 
-Track your parcel any time with the button
-inside.                                        
+Track your parcel any time with the button inside.
 
 https://www.sportsnutritionhub.lk/
 
@@ -16,6 +15,7 @@ fulfillment.tracking_company }}{% endif %}. Most deliveries outside Colombo
 arrive in 1–3 working days.
 
 Tracking number
+
 {{ fulfillment.tracking_number }}
 
 Track my parcel [{% if fulfillment.tracking_url != blank %}{{

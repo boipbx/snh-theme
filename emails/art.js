@@ -23,9 +23,10 @@ const arrow = (col) => `<svg width="30" height="30" viewBox="0 0 24 24" fill="no
 
 async function html(s) {
   const base = `<style>html,body{margin:0;padding:0;background:${C.bg};}#a{position:relative;}</style>`;
+  const clear = `<style>html,body{margin:0;padding:0;background:transparent;}</style>`;
   if (s.kind === 'hero' || s.kind === 'photo') {
     const src = await source(s.src); const fade = s.kind === 'hero';
-    const r = s.kind === 'hero' ? 24 : 16;
+    const r = s.kind === 'hero' ? 24 : s.square ? 0 : 16;
     return `${base}<div id="a" style="width:${s.w}px;height:${s.h}px;border-radius:${r}px;overflow:hidden;background:#1a1a1a;">
       <img src="${src}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${s.pos};transform:scale(${s.zoom || 1});transform-origin:${s.pos};filter:grayscale(1) contrast(1.12) brightness(0.92);">
       ${fade ? `<div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(14,14,14,0) 0%, rgba(14,14,14,0) 42%, rgba(14,14,14,0.55) 70%, rgba(14,14,14,0.92) 90%, #0E0E0E 100%);"></div>` : ''}</div>`;
@@ -35,8 +36,20 @@ async function html(s) {
     return `${base}<div id="a" style="width:${s.w}px;font-family:${FONT};font-weight:800;font-size:50px;line-height:1.04;letter-spacing:-1.2px;color:${C.white};text-wrap:balance;padding:2px 0 6px;">${t}</div>`;
   }
   if (s.kind === 'button') {
-    const [bg, ink] = s.style === 'primary' ? [C.orange, C.white] : [C.white, C.ink];
-    return `${base}<div id="a" style="width:${s.w}px;height:${s.h}px;border-radius:${s.h / 2}px;background:${bg};display:flex;align-items:center;justify-content:center;gap:14px;font-family:${FONT};font-weight:700;font-size:31px;letter-spacing:-0.3px;color:${ink};">${esc(s.label)}${arrow(ink)}</div>`;
+    // clear: transparent around the pill (paper zone). secondary: light fill with a 2px ink edge
+    const [bg, ink, edge] = s.style === 'primary' ? [C.orange, C.white, ''] : s.clear ? ['#F4F1EC', '#111111', 'border:2px solid #111111;'] : [C.white, C.ink, ''];
+    return `${s.clear ? clear : base}<div id="a" style="box-sizing:border-box;${edge}width:${s.w}px;height:${s.h}px;border-radius:${s.h / 2}px;background:${bg};display:flex;align-items:center;justify-content:center;gap:14px;font-family:${FONT};font-weight:700;font-size:31px;letter-spacing:-0.3px;color:${ink};">${esc(s.label)}${arrow(ink)}</div>`;
+  }
+  if (s.kind === 'corner') {
+    // black outside a 24px curve, transparent inside: a 48 × 48 rounded box whose shadow paints the outside black
+    const at = { tl: '0px 0px', tr: '-24px 0px', bl: '0px -24px', br: '-24px -24px' }[s.pos].split(' ');
+    return `${clear}<div id="a" style="position:relative;width:24px;height:24px;overflow:hidden;"><div style="position:absolute;left:${at[0]};top:${at[1]};width:48px;height:48px;border-radius:24px;box-shadow:0 0 0 40px ${C.bg};"></div></div>`;
+  }
+  if (s.kind === 'tier') {
+    const t = TIERS.find((x) => x.name.toLowerCase() === s.tier);
+    return `${base}<div id="a" style="width:${s.w}px;height:${s.h}px;background:linear-gradient(120deg,${t.a},${t.z});display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:${t.ink};box-sizing:border-box;font-family:${FONT};">
+      <div><div style="font-size:30px;font-weight:800;letter-spacing:-0.5px;line-height:1.1;">${t.name}</div><div style="font-size:21px;font-weight:600;margin-top:4px;line-height:1.2;">${t.line}</div></div>
+      <div style="text-align:right;white-space:nowrap;"><span style="font-size:44px;font-weight:800;letter-spacing:-1.5px;">${t.rate}</span> <span style="font-size:21px;font-weight:700;">back</span></div></div>`;
   }
   if (s.kind === 'tiers') {
     return `${base}<div id="a" style="width:${s.w}px;display:flex;flex-direction:column;gap:12px;font-family:${FONT};">${TIERS.map((t) => `<div style="height:96px;border-radius:16px;background:linear-gradient(120deg,${t.a},${t.z});display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:${t.ink};box-sizing:border-box;">
@@ -58,7 +71,7 @@ async function html(s) {
     await p.evaluate(() => document.fonts.ready);
     const el = await p.$('#a');
     const jpg = /\.jpg$/.test(s.file);
-    await el.screenshot({ path: f, type: jpg ? 'jpeg' : 'png', ...(jpg ? { quality: 78 } : {}), omitBackground: false });
+    await el.screenshot({ path: f, type: jpg ? 'jpeg' : 'png', ...(jpg ? { quality: 78 } : {}), omitBackground: !!s.clear });
     n++;
   }
   await b.close();

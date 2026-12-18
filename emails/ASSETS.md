@@ -21,56 +21,59 @@ Absolute https URLs on Shopify's CDN. `files/…` are Shopify Files (Content →
 | pGel | https://cdn.shopify.com/s/files/1/0258/9625/5550/files/GoIsotonicEnergyGelsbyScienceInSportfromSportsNutritionHub_7.png?width=400 | 12 emails |
 | pShaker | https://cdn.shopify.com/s/files/1/0258/9625/5550/files/ShakerBottle750ml-OrangebySNHfromSportsNutritionHub.png?width=400 | 2 emails |
 
-## v2 images (110 files in `emails/assets-v2/`, hosted)
+## v2 images (116 files in `emails/assets-v2/`, hosted)
 
 Made for the black design at 3x by `npm run art` (Playwright) from the real SNH photos above, and hosted in Shopify Files with the same names. The templates load them from `https://www.sportsnutritionhub.lk/cdn/shop/files/<file name>`; `npm run check` requests every one (CHECK.md).
 
 | file | what | size | used in |
 |---|---|---|---|
-| snh-v2-btn-activate-my-account-b84f8c.png | primary button: Activate my account | 32 KB | customer-account-invite |
-| snh-v2-btn-back-to-my-basket-26b74b.png | primary button: Back to my basket | 31 KB | cart-1 |
-| snh-v2-btn-choose-a-new-password-5507c1.png | primary button: Choose a new password | 38 KB | customer-password-reset |
-| snh-v2-btn-complete-my-order-4a6661.png | primary button: Complete my order | 31 KB | cart-2, checkout-2 |
-| snh-v2-btn-create-my-free-account-1dfbf1.png | primary button: Create my free account | 33 KB | quiz-save-plan |
-| snh-v2-btn-find-my-stack-7f4d29.png | primary button: Find my stack | 25 KB | welcome-3, winback-2 |
-| snh-v2-btn-finish-my-order-c6a905.png | primary button: Finish my order | 25 KB | cart-3 |
-| snh-v2-btn-get-directions-6c3a11.png | primary button: Get directions | 27 KB | campaign-store |
-| snh-v2-btn-get-it-now-744d19.png | primary button: Get it now | 23 KB | back-in-stock |
-| snh-v2-btn-go-to-my-account-7ab9b1.png | primary button: Go to my account | 28 KB | customer-account-welcome |
-| snh-v2-btn-keep-me-subscribed-7fc93e.png | primary button: Keep me subscribed | 32 KB | sunset |
-| snh-v2-btn-open-my-full-plan-48396c.png | primary button: Open my full plan | 27 KB | quiz-plan |
-| snh-v2-btn-open-my-plan-e6b6a8.png | primary button: Open my plan | 25 KB | quiz-checkin |
-| snh-v2-btn-pay-now-226a27.png | primary button: Pay now | 22 KB | draft-order-invoice |
-| snh-v2-btn-redeem-my-points-22bf4a.png | primary button: Redeem my points | 30 KB | elite-reward-ready |
-| snh-v2-btn-reorder-now-a5a309.png | primary button: Reorder now | 23 KB | replenishment |
-| snh-v2-btn-return-to-checkout-5d63e1.png | primary button: Return to checkout | 29 KB | checkout-1 |
-| snh-v2-btn-see-my-benefits-8bc36e.png | primary button: See my benefits | 27 KB | elite-upgrade-silver, elite-upgrade-gold |
-| snh-v2-btn-see-my-points-37180f.png | primary button: See my points | 28 KB | welcome-2, post-thanks |
-| snh-v2-btn-see-what-is-new-1250a7.png | primary button: See what is new | 29 KB | winback-1 |
-| snh-v2-btn-shop-now-a63313.png | primary button: Shop now | 22 KB | elite-close-tier |
-| snh-v2-btn-shop-sis-649852.png | primary button: Shop SiS | 22 KB | campaign-brand |
-| snh-v2-btn-shop-the-launch-846afd.png | primary button: Shop the launch | 27 KB | campaign-launch |
-| snh-v2-btn-shop-the-new-price-847f13.png | primary button: Shop the new price | 30 KB | price-drop |
-| snh-v2-btn-shop-the-range-cce7b4.png | primary button: Shop the range | 28 KB | browse-2 |
-| snh-v2-btn-shop-with-my-code-adab71.png | primary button: Shop with my code | 31 KB | popup-code |
-| snh-v2-btn-shop-with-my-reward-776e24.png | primary button: Shop with my reward | 32 KB | elite-redeemed |
-| snh-v2-btn-start-shopping-1f7919.png | primary button: Start shopping | 28 KB | welcome-1 |
-| snh-v2-btn-track-my-parcel-5c0f8b.png | primary button: Track my parcel | 26 KB | shipping-confirmation, out-for-delivery |
-| snh-v2-btn-treat-myself-331d26.png | primary button: Treat myself | 24 KB | elite-birthday |
-| snh-v2-btn-use-my-code-db4d80.png | primary button: Use my code | 26 KB | popup-expiring |
-| snh-v2-btn-use-my-points-cf3aae.png | primary button: Use my points | 25 KB | elite-expiring |
-| snh-v2-btn-view-gift-card-dc34b3.png | primary button: View gift card | 28 KB | gift-card |
-| snh-v2-btn-view-my-order-86ba9c.png | primary button: View my order | 27 KB | order-confirmation, order-edited, payment-reminder |
-| snh-v2-btn-view-my-rewards-3dfb2b.png | primary button: View my rewards | 31 KB | elite-statement |
-| snh-v2-btn-view-product-498350.png | primary button: View product | 26 KB | browse-1 |
-| snh-v2-btn-write-a-review-e82d7a.png | primary button: Write a review | 26 KB | review-request |
-| snh-v2-btn2-browse-the-range-abca3f.png | secondary button: Browse the range | 30 KB | wholesale-autoreply |
-| snh-v2-btn2-go-to-my-account-402382.png | secondary button: Go to my account | 28 KB | referral-notify |
-| snh-v2-btn2-read-our-guides-bd35f2.png | secondary button: Read our guides | 28 KB | howto-protein, howto-creatine, howto-preworkout, howto-hydration |
-| snh-v2-btn2-see-the-bundle-dcb8e4.png | secondary button: See the bundle | 24 KB | cart-3, cross-sell, campaign-sale |
-| snh-v2-btn2-shop-again-d39811.png | secondary button: Shop again | 24 KB | order-cancelled |
-| snh-v2-btn2-write-a-review-0de6d1.png | secondary button: Write a review | 25 KB | delivered |
-| snh-v2-elite-tiers-2.jpg | SNH Elite tier rows | 79 KB | customer-account-welcome, elite-close-tier |
+| snh-v2-b1-activate-my-account-285da4.png | primary button: Activate my account | 35 KB | customer-account-invite |
+| snh-v2-b1-back-to-my-basket-c35b18.png | primary button: Back to my basket | 35 KB | cart-1 |
+| snh-v2-b1-choose-a-new-password-341969.png | primary button: Choose a new password | 42 KB | customer-password-reset |
+| snh-v2-b1-complete-my-order-7b6c76.png | primary button: Complete my order | 34 KB | cart-2, checkout-2 |
+| snh-v2-b1-create-my-free-account-c54c47.png | primary button: Create my free account | 37 KB | quiz-save-plan |
+| snh-v2-b1-find-my-stack-6a79f6.png | primary button: Find my stack | 29 KB | welcome-3, winback-2 |
+| snh-v2-b1-finish-my-order-0a41ec.png | primary button: Finish my order | 29 KB | cart-3 |
+| snh-v2-b1-get-directions-bd1e8a.png | primary button: Get directions | 31 KB | campaign-store |
+| snh-v2-b1-get-it-now-7280ac.png | primary button: Get it now | 26 KB | back-in-stock |
+| snh-v2-b1-go-to-my-account-b9dce0.png | primary button: Go to my account | 32 KB | customer-account-welcome |
+| snh-v2-b1-keep-me-subscribed-cc420c.png | primary button: Keep me subscribed | 36 KB | sunset |
+| snh-v2-b1-open-my-full-plan-b649c4.png | primary button: Open my full plan | 30 KB | quiz-plan |
+| snh-v2-b1-open-my-plan-e70d00.png | primary button: Open my plan | 28 KB | quiz-checkin |
+| snh-v2-b1-pay-now-a79d35.png | primary button: Pay now | 25 KB | draft-order-invoice |
+| snh-v2-b1-redeem-my-points-01ad41.png | primary button: Redeem my points | 34 KB | elite-reward-ready |
+| snh-v2-b1-reorder-now-e1ebcb.png | primary button: Reorder now | 26 KB | replenishment |
+| snh-v2-b1-return-to-checkout-08ef61.png | primary button: Return to checkout | 32 KB | checkout-1 |
+| snh-v2-b1-see-my-benefits-80b843.png | primary button: See my benefits | 31 KB | elite-upgrade-silver, elite-upgrade-gold |
+| snh-v2-b1-see-my-points-edad3a.png | primary button: See my points | 31 KB | welcome-2, post-thanks |
+| snh-v2-b1-see-what-is-new-8197bc.png | primary button: See what is new | 33 KB | winback-1 |
+| snh-v2-b1-shop-now-a90243.png | primary button: Shop now | 25 KB | elite-close-tier |
+| snh-v2-b1-shop-sis-12674b.png | primary button: Shop SiS | 25 KB | campaign-brand |
+| snh-v2-b1-shop-the-launch-42aafe.png | primary button: Shop the launch | 30 KB | campaign-launch |
+| snh-v2-b1-shop-the-new-price-8c01fd.png | primary button: Shop the new price | 33 KB | price-drop |
+| snh-v2-b1-shop-the-range-19afed.png | primary button: Shop the range | 31 KB | browse-2 |
+| snh-v2-b1-shop-with-my-code-432cbf.png | primary button: Shop with my code | 35 KB | popup-code |
+| snh-v2-b1-shop-with-my-reward-689500.png | primary button: Shop with my reward | 36 KB | elite-redeemed |
+| snh-v2-b1-start-shopping-acf95b.png | primary button: Start shopping | 31 KB | welcome-1 |
+| snh-v2-b1-track-my-parcel-01023c.png | primary button: Track my parcel | 29 KB | shipping-confirmation, out-for-delivery |
+| snh-v2-b1-treat-myself-d2fe3f.png | primary button: Treat myself | 28 KB | elite-birthday |
+| snh-v2-b1-use-my-code-4b88dd.png | primary button: Use my code | 30 KB | popup-expiring |
+| snh-v2-b1-use-my-points-e720af.png | primary button: Use my points | 29 KB | elite-expiring |
+| snh-v2-b1-view-gift-card-633449.png | primary button: View gift card | 31 KB | gift-card |
+| snh-v2-b1-view-my-order-4cf4ae.png | primary button: View my order | 30 KB | order-confirmation, order-edited, payment-reminder |
+| snh-v2-b1-view-my-rewards-f27e29.png | primary button: View my rewards | 34 KB | elite-statement |
+| snh-v2-b1-view-product-faeb44.png | primary button: View product | 30 KB | browse-1 |
+| snh-v2-b1-write-a-review-10f62c.png | primary button: Write a review | 30 KB | review-request |
+| snh-v2-b2-browse-the-range-0aa30f.png | secondary button: Browse the range | 40 KB | wholesale-autoreply |
+| snh-v2-b2-go-to-my-account-a6ad94.png | secondary button: Go to my account | 38 KB | referral-notify |
+| snh-v2-b2-read-our-guides-0763cb.png | secondary button: Read our guides | 39 KB | howto-protein, howto-creatine, howto-preworkout, howto-hydration |
+| snh-v2-b2-see-the-bundle-a4a1fc.png | secondary button: See the bundle | 34 KB | cart-3, cross-sell, campaign-sale |
+| snh-v2-b2-shop-again-37f240.png | secondary button: Shop again | 34 KB | order-cancelled |
+| snh-v2-b2-write-a-review-411fe0.png | secondary button: Write a review | 36 KB | delivered |
+| snh-v2-corner-bl.png | SNH Elite tier rows | 1 KB | customer-account-invite, customer-account-welcome, customer-password-reset, order-confirmation, order-edited, order-cancelled, refund, shipping-confirmation, out-for-delivery, delivered, local-delivery, ready-for-pickup, payment-reminder, draft-order-invoice, gift-card, welcome-1, welcome-2, welcome-3, quiz-plan, quiz-checkin, quiz-save-plan, popup-code, popup-expiring, cart-1, cart-2, cart-3, checkout-1, checkout-2, browse-1, browse-2, back-in-stock, price-drop, post-thanks, howto-protein, howto-creatine, howto-preworkout, howto-hydration, review-request, replenishment, cross-sell, elite-statement, elite-upgrade-silver, elite-upgrade-gold, elite-close-tier, elite-reward-ready, elite-redeemed, elite-expiring, elite-birthday, winback-1, winback-2, sunset, wholesale-autoreply, franchise-autoreply, referral-notify, campaign-launch, campaign-brand, campaign-sale, campaign-newsletter, campaign-store |
+| snh-v2-corner-br.png | SNH Elite tier rows | 1 KB | customer-account-invite, customer-account-welcome, customer-password-reset, order-confirmation, order-edited, order-cancelled, refund, shipping-confirmation, out-for-delivery, delivered, local-delivery, ready-for-pickup, payment-reminder, draft-order-invoice, gift-card, welcome-1, welcome-2, welcome-3, quiz-plan, quiz-checkin, quiz-save-plan, popup-code, popup-expiring, cart-1, cart-2, cart-3, checkout-1, checkout-2, browse-1, browse-2, back-in-stock, price-drop, post-thanks, howto-protein, howto-creatine, howto-preworkout, howto-hydration, review-request, replenishment, cross-sell, elite-statement, elite-upgrade-silver, elite-upgrade-gold, elite-close-tier, elite-reward-ready, elite-redeemed, elite-expiring, elite-birthday, winback-1, winback-2, sunset, wholesale-autoreply, franchise-autoreply, referral-notify, campaign-launch, campaign-brand, campaign-sale, campaign-newsletter, campaign-store |
+| snh-v2-corner-tl.png | SNH Elite tier rows | 1 KB | customer-account-invite, customer-account-welcome, customer-password-reset, order-confirmation, order-edited, order-cancelled, refund, shipping-confirmation, out-for-delivery, delivered, local-delivery, ready-for-pickup, payment-reminder, draft-order-invoice, gift-card, welcome-1, welcome-2, welcome-3, quiz-plan, quiz-checkin, quiz-save-plan, popup-code, popup-expiring, cart-1, cart-2, cart-3, checkout-1, checkout-2, browse-1, browse-2, back-in-stock, price-drop, post-thanks, howto-protein, howto-creatine, howto-preworkout, howto-hydration, review-request, replenishment, cross-sell, elite-statement, elite-upgrade-silver, elite-upgrade-gold, elite-close-tier, elite-reward-ready, elite-redeemed, elite-expiring, elite-birthday, winback-1, winback-2, sunset, wholesale-autoreply, franchise-autoreply, referral-notify, campaign-launch, campaign-brand, campaign-sale, campaign-newsletter, campaign-store |
+| snh-v2-corner-tr.png | SNH Elite tier rows | 1 KB | customer-account-invite, customer-account-welcome, customer-password-reset, order-confirmation, order-edited, order-cancelled, refund, shipping-confirmation, out-for-delivery, delivered, local-delivery, ready-for-pickup, payment-reminder, draft-order-invoice, gift-card, welcome-1, welcome-2, welcome-3, quiz-plan, quiz-checkin, quiz-save-plan, popup-code, popup-expiring, cart-1, cart-2, cart-3, checkout-1, checkout-2, browse-1, browse-2, back-in-stock, price-drop, post-thanks, howto-protein, howto-creatine, howto-preworkout, howto-hydration, review-request, replenishment, cross-sell, elite-statement, elite-upgrade-silver, elite-upgrade-gold, elite-close-tier, elite-reward-ready, elite-redeemed, elite-expiring, elite-birthday, winback-1, winback-2, sunset, wholesale-autoreply, franchise-autoreply, referral-notify, campaign-launch, campaign-brand, campaign-sale, campaign-newsletter, campaign-store |
 | snh-v2-h-a-gift-to-fuel-you-c93521.png | headline: A gift to fuel you | 24 KB | gift-card |
 | snh-v2-h-arriving-today-d739e4.png | headline: Arriving today | 26 KB | out-for-delivery |
 | snh-v2-h-better-together-e11521.png | headline: Better together | 27 KB | browse-2 |
@@ -133,7 +136,10 @@ Made for the black design at 3x by `npm run art` (Playwright) from the real SNH 
 | snh-v2-hero-store-inside.jpg | hero photo (store-inside), from khizerinsid.webp | 141 KB | checkout-2, wholesale-autoreply |
 | snh-v2-hero-store-instore.jpg | hero photo (store-instore), from instore.webp | 195 KB | campaign-launch |
 | snh-v2-hero-store-nugegoda.jpg | hero photo (store-nugegoda), from snhnuge.webp | 145 KB | ready-for-pickup, franchise-autoreply, campaign-store |
-| snh-v2-photo-cricket-b2c0f5.jpg | photo card, from cricket.jpg | 77 KB | campaign-newsletter |
-| snh-v2-photo-inside-87eb6c.jpg | photo card, from khizerinsid.webp | 163 KB | cross-sell |
-| snh-v2-photo-instore-44986e.jpg | photo card, from instore.webp | 201 KB | campaign-newsletter |
-| snh-v2-photo-running-0a8cfc.jpg | photo card, from running.jpg | 95 KB | campaign-newsletter |
+| snh-v2-pic-cricket-b2c0f5.jpg | photo card, from cricket.jpg | 77 KB | campaign-newsletter |
+| snh-v2-pic-inside-87eb6c.jpg | photo card, from khizerinsid.webp | 163 KB | cross-sell |
+| snh-v2-pic-instore-44986e.jpg | photo card, from instore.webp | 201 KB | campaign-newsletter |
+| snh-v2-pic-running-0a8cfc.jpg | photo card, from running.jpg | 94 KB | campaign-newsletter |
+| snh-v2-tier-bronze.jpg | SNH Elite tier rows | 21 KB | customer-account-welcome, elite-close-tier |
+| snh-v2-tier-gold.jpg | SNH Elite tier rows | 26 KB | customer-account-welcome, elite-close-tier |
+| snh-v2-tier-silver.jpg | SNH Elite tier rows | 23 KB | customer-account-welcome, elite-close-tier |

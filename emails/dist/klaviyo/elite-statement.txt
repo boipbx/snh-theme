@@ -1,8 +1,7 @@
 Subject: Your SNH Elite statement: {{ person|lookup:"loyalty_points"|default:"0" }} points
 Preheader: Your balance, your tier and how close your next reward is.
 
-Your balance, your tier and how close your next reward
-is.                                        
+Your balance, your tier and how close your next reward is.
 
 https://www.sportsnutritionhub.lk/
 

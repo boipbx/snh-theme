@@ -1,8 +1,7 @@
 Subject: We miss you, {{ first_name|default:"there" }}
 Preheader: Your SNH Elite points are waiting, and there's new stock.
 
-Your SNH Elite points are waiting, and there's new
-stock.                                        
+Your SNH Elite points are waiting, and there's new stock.
 
 https://www.sportsnutritionhub.lk/
 

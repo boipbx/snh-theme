@@ -1,8 +1,7 @@
 Subject: Your SNH gift card: {{ gift_card.initial_value | money }}
 Preheader: Spend it online or in any SNH store.
 
-Spend it online or in any SNH
-store.                                        
+Spend it online or in any SNH store.
 
 https://www.sportsnutritionhub.lk/
 

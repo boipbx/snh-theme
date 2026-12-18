@@ -29,21 +29,26 @@ function tagger(platform, preview) {
   };
 }
 
-// every table, cell and the body gets a colour three ways (bgcolor, background-color, background-image gradient);
-// the page black where the element does not set its own colour
+// Painting by zone (DECISIONS-V2.md D32). A table / cell marked data-lock gets its colour three ways (bgcolor,
+// background-color, background-image gradient), which Gmail's dark mode leaves alone: the black hero and the light
+// panels that hold images. Any other colour is set with bgcolor + background-color only, so Gmail darkens it with
+// its text (the paper zone). A table / cell without a colour takes its parent's colour and lock.
 function paint(html) {
-  html = html.replace(/<strong>/g, `<strong style="color:${C.white};font-weight:700;">`);
-  const stack = [C.bg];
+  html = html.replace(/<strong>/g, `<strong style="color:${C.ink};font-weight:700;">`);
+  const stack = [[C.bg, true]];
   return html.replace(/<(\/?)(table|td|body)\b([^>]*)>/g, (m, close, tag, attrs) => {
     if (close) { if (tag !== 'body') stack.pop(); return m; }
-    let col = (attrs.match(/\sbgcolor="([^"]+)"/) || [])[1];
-    if (!col) { col = stack[stack.length - 1]; attrs += ` bgcolor="${col}"`; }
-    if (tag !== 'body') stack.push(col);
+    let col = (attrs.match(/\sbgcolor="([^"]+)"/) || [])[1], locked;
+    if (/\sdata-lock\b/.test(attrs)) { locked = true; attrs = attrs.replace(/\sdata-lock\b/, ''); }
+    else if (col) locked = false;
+    if (tag === 'body') { col = C.bg; locked = true; attrs = attrs.replace(/\sbgcolor="[^"]*"/, '') + ` bgcolor="${col}"`; }
+    if (!col) { [col, locked] = stack[stack.length - 1]; attrs += ` bgcolor="${col}"`; }
+    if (tag !== 'body') stack.push([col, locked]);
     const sm = attrs.match(/\sstyle="([^"]*)"/);
     let st = sm ? sm[1] : '';
-    if (!/background-image/.test(st)) st = `background-color:${col};background-image:linear-gradient(${col},${col});` + st.replace(/background(-color)?:[^;]+;?/g, '');
+    if (locked) { if (!/background-image/.test(st)) st = `background-color:${col};background-image:linear-gradient(${col},${col});` + st.replace(/background(-color)?:[^;]+;?/g, ''); }
+    else st = `background-color:${col};` + st.replace(/background(-color|-image)?:[^;]+;?/g, '');
     attrs = sm ? attrs.replace(sm[0], ` style="${st}"`) : attrs + ` style="${st}"`;
-    if (tag !== 'body' && !/class="/.test(attrs) && col === C.bg) attrs = ' class="bgk"' + attrs;
     return `<${tag}${attrs}>`;
   });
 }
@@ -55,11 +60,11 @@ function doc(e, t) {
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 ${M.head(t, e)}
 <body class="body" style="margin:0;padding:0;word-spacing:normal;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
-<div style="display:none;font-size:1px;color:${C.bg};line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">${pre}${'&#847;&zwnj;&nbsp;'.repeat(40)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-<tr><td align="center" style="padding:0;">
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">${pre}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" data-lock>
+<tr><td align="center" bgcolor="${C.bg}" data-lock style="padding:0;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td><![endif]-->
-<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" align="center" style="width:600px;max-width:600px;margin:0 auto;">
+<table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="${C.bg}" data-lock style="width:600px;max-width:600px;margin:0 auto;">
 ${M.logo()}
 ${rows}
 </table>
@@ -75,8 +80,8 @@ ${rows}
 function plain(e, html) {
   const h = html.replace(/<head>[\s\S]*?<\/head>/, '')
     .replace(/<img class="art[^"]*" src="[^"]*snh-v2-h-[^"]*"[^>]*alt="([^"]*)"[^>]*>/g, '<h1>$1</h1>')
-    .replace(/<img class="art[^"]*" src="[^"]*snh-v2-btn[^"]*"[^>]*alt="([^"]*)"[^>]*>/g, '$1')
-    .replace(/<img class="art[^"]*" src="[^"]*snh-v2-elite-tiers[^"]*"[^>]*alt="([^"]*)"[^>]*>/g, '<p>$1</p>');
+    .replace(/<img class="art[^"]*" src="[^"]*snh-v2-b[12]-[^"]*"[^>]*alt="([^"]*)"[^>]*>/g, '$1')
+    .replace(/<img class="art[^"]*" src="[^"]*snh-v2-tier-[^"]*"[^>]*alt="([^"]*)"[^>]*>/g, '<p>$1</p>');
   const txt = convert(h, { wordwrap: 78, selectors: [{ selector: 'img', format: 'skip' }, { selector: 'h1', options: { uppercase: false } }, { selector: 'a', options: { hideLinkHrefIfSameAsText: true } }, { selector: 'table', format: 'block' }, { selector: 'tr', format: 'block' }, { selector: 'td', format: 'inline' }] })
     .replace(/[\u034F\u200C]/g, '').replace(/^[ \t\u00A0]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
   return `Subject: ${e.subject}\nPreheader: ${e.preheader}\n\n${txt}\n`;

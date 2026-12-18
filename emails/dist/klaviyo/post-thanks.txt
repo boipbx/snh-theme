@@ -1,8 +1,7 @@
 Subject: Thank you, {{ first_name|default:"there" }}. You just earned points
 Preheader: Here is what your order earned in SNH Elite points.
 
-Here is what your order earned in SNH Elite
-points.                                        
+Here is what your order earned in SNH Elite points.
 
 https://www.sportsnutritionhub.lk/
 

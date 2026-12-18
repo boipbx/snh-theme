@@ -28,7 +28,11 @@ for (const p of ['shopify', 'klaviyo']) {
   });
 }
 const head = '| # | file | subject line | preview text | where it goes | size |\n|---|---|---|---|---|---|';
+const hostingMd = fs.existsSync(path.join(__dirname, 'HOSTING.md')) ? fs.readFileSync(path.join(__dirname, 'HOSTING.md'), 'utf8') : '';
+const toHost = (hostingMd.match(/^- `/gm) || []).length;
+if (toHost) fs.writeFileSync(path.join(OUT, 'HOSTING.md'), hostingMd);
 const md = ['# SNH emails v2: ready to paste', '',
+  ...(toHost ? [`> **Not ready to paste yet: host ${toHost} new images first.** The templates use ${toHost} new files (the transparent buttons, the corner pieces that join the black hero to the light zone, the tier rows and the photo cards) that are not on the store's Files yet. The list is in \`HOSTING.md\` next to this file. Upload them with the same names, run \`npm run check\` until it reports nothing to host, then paste.`, ''] : []),
   `${man.length} templates: ${by.shopify.length} Shopify notifications and ${by.klaviyo.length} Klaviyo emails, copied byte for byte from \`emails/dist/\` by \`node ready.js\` after a clean \`npm run check\` (see \`emails/CHECK.md\`). Every image is on the store's own address (\`https://www.sportsnutritionhub.lk/cdn/shop/files/…\`).`, '',
   'How to paste:', '',
   '- **Shopify**: open the notification under Settings → Notifications, choose Edit code, replace the email body (HTML) with the whole file, and set the subject to the subject line below (Liquid included, as written). Use Preview, then Save.',
@@ -37,4 +41,4 @@ const md = ['# SNH emails v2: ready to paste', '',
   'Do not use the old `klaviyo/` push scripts to upload these; paste by hand.', '',
   `## Shopify (${by.shopify.length})`, '', head, ...rows.shopify, '', `## Klaviyo (${by.klaviyo.length})`, '', head, ...rows.klaviyo, ''].join('\n');
 fs.writeFileSync(path.join(OUT, 'INDEX.md'), md);
-console.log(`dist-ready: ${by.shopify.length} Shopify + ${by.klaviyo.length} Klaviyo + INDEX.md`);
+console.log(`dist-ready: ${by.shopify.length} Shopify + ${by.klaviyo.length} Klaviyo + INDEX.md${toHost ? ` (+ HOSTING.md: ${toHost} images to host first)` : ''}`);
