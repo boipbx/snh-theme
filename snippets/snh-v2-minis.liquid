@@ -12,7 +12,7 @@
         {%- elsif p.featured_image -%}
           {{- p.featured_image | image_url: width: 480 | image_tag: width: 240, height: 240, loading: 'lazy', alt: '', widths: '240,360,480', sizes: '(max-width: 749px) 40vw, 200px', data-v2-lift: '' -}}
         {%- else -%}<span class="mini__ph"></span>{%- endif -%}
-        <span class="mini__t">{% render 'snh-v2-title', product: p %}</span>
+        <span class="mini__t">{% if template.suffix contains 'r22' %}<b>{% render 'snh-brand-name', vendor: p.vendor %}</b> {% render 'snh-v2-title', product: p, short: true %}{% else %}{% render 'snh-v2-title', product: p %}{% endif %}</span>
         {%- comment -%} 11 Nov: was-price + saving made visible (same retail rule as the product cards) {%- endcomment -%}
         {%- capture m_retail -%}{% render 'snh-v2-retail', product: p %}{%- endcapture -%}{%- assign m_retail = m_retail | strip | plus: 0 -%}
         <span class="mini__p">{{ p.price | money_without_trailing_zeros }}{% if m_retail > p.price %} <s>{{ m_retail | money_without_trailing_zeros }}</s> <b class="mini__save">Save {{ m_retail | minus: p.price | money_without_trailing_zeros }}</b>{% endif %}</span>

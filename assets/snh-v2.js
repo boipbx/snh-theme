@@ -41,6 +41,13 @@
     var vu = vendor.toUpperCase();
     return title.slice(0, vu.length) === vu ? vendor + title.slice(vu.length) : title;
   }
+  /* Round 22 Part 5: mini rows name products like the card does (brand bold, name lighter) */
+  function miniName(p) {
+    var t = tidy(p.title, p.vendor), v = String(p.vendor || '');
+    if (!document.documentElement.classList.contains('r22') || !v) return esc(t);
+    var rest = t.slice(0, v.length).toLowerCase() === v.toLowerCase() ? t.slice(v.length).replace(/^\s+/, '') : t;
+    return '<b>' + esc(v) + '</b> ' + esc(rest);
+  }
   function sized(url, w) { if (!url) return ''; return url + (url.indexOf('?') > -1 ? '&' : '?') + 'width=' + w; }
   V2.rs = rs;
 
@@ -483,7 +490,7 @@
           var im = p.featured_image && p.featured_image.url || p.image;
           /* clean storefront pack shot when one exists for this exact main image (snippets/snh-clean-img) */
           return '<li><a class="mini" href="' + esc(p.url) + '">' + (im ? '<img src="' + esc(sized(im, 240)) + '" alt="" width="64" height="64" data-card-h="' + esc(p.handle) + '">' : '<span class="mini__ph"></span>') +
-            '<span class="mini__t">' + esc(tidy(p.title, p.vendor)) + '</span><span class="mini__p">' + rs(Number(p.price)) + '</span></a></li>';
+            '<span class="mini__t">' + miniName(p) + '</span><span class="mini__p">' + rs(Number(p.price)) + '</span></a></li>';
         };
         srch.querySelector('[data-r="p"]').innerHTML = P.length ? P.map(row).join('') : '<li class="srch__nil">No products match “' + esc(q) + '”.</li>';
         if (window.SNHCardSwap) SNHCardSwap(srch);

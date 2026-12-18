@@ -244,7 +244,7 @@
             var nameHtml = solo ? esc(what) : '<b>Sports Nutrition Hub</b> ' + esc(bshort) + ' bundle';
             var label = o.quick ? 'Choose options, save ' + rs(o.save) : solo ? 'Add and save ' + rs(o.save) : 'Switch and save ' + rs(o.save);
             var note = o.quick ? 'Pick your options in the bundle' : solo ? 'Makes this a ' + bshort + ' bundle' : 'Same items at the bundle price';
-            r22.innerHTML = '<div class="sup__p"><a class="sup__img" href="' + esc(purl) + '" tabindex="-1" aria-hidden="true">' + (pimg ? '<img src="' + esc(img(pimg, 240)) + '" alt="" width="80" height="80" loading="eager" decoding="async">' : '') + '</a>' +
+            r22.innerHTML = '<div class="sup__p"><a class="sup__img" href="' + esc(purl) + '" tabindex="-1" aria-hidden="true">' + (pimg ? '<img' + (framed(pimg) ? ' class="is-framed"' : '') + ' src="' + esc(img(pimg, 240)) + '" alt="" width="80" height="80" loading="eager" decoding="async">' : '') + '</a>' +
               '<div class="sup__n"><p class="sup__name"><a href="' + esc(purl) + '" aria-label="' + esc(full) + '" title="' + esc(full) + '" data-sup-name>' + nameHtml + '</a></p><p class="sup__save">Save ' + rs(o.save) + '</p></div></div>' +
               (o.quick ? '<button type="button" class="sup__go" data-v2-pick="' + esc(o.handle) + '" aria-haspopup="dialog">' + label + '</button>'
                        : '<button type="button" class="sup__go" data-upsell="' + o.vid + '" data-upsell-cover="' + esc(o.covered.map(function (c) { return c[0] + ':' + c[1]; }).join(',')) + '" aria-label="' + esc(label + ': switches you to the ' + o.title) + '">' + label + '</button>') +
@@ -265,6 +265,9 @@
           li.appendChild(row);
         });
         self.__upsell = offers;
+        /* Round 22 Part 5: remember whether this basket gets an offer, so the basket page can hold its space from the first paint */
+        try { sessionStorage.setItem('snh_up', JSON.stringify({ k: cart.items.map(function (i) { return i.key; }).join(','), n: $$('.sup', self.el).length })); } catch (e) {}
+        if (self.mode === 'page' && self.el && self.el.style.minHeight) self.el.style.minHeight = '';
         return offers;
       });
     }).catch(function () { return []; });

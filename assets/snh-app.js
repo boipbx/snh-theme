@@ -421,10 +421,11 @@
     var bits = [lab('goal'), lab('freq'), lab('sport')].filter(Boolean);
     q.querySelector('[data-qz-res-sum]').textContent = (bits.length ? bits.join(' · ') + '. ' : '') + (lab('diet') && a.diet !== 'none' ? lab('diet') + ' friendly. ' : '');
     var ol = q.querySelector('[data-qz-stack]'), mockQ = q.hasAttribute('data-mock');
+    var R22q = document.documentElement.classList.contains('r22');
     ol.innerHTML = stack.map(function (s, n) {
       var p = s.p;
       return '<li class="qz__item" style="--n:' + n + '"><span class="oimg' + (p.f ? ' is-framed' : '') + '"><img src="' + esc(p.i) + '" alt="" width="88" height="88"></span>' +
-        '<div class="qz__it"><p class="qz__brand">' + esc(p.b) + '</p><a class="qz__name" href="' + esc(p.u) + '">' + esc(p.t.replace(p.b, '').trim() || p.t) + '</a><p class="qz__why">' + esc(s.why) + '</p></div>' +
+        '<div class="qz__it">' + (R22q ? '<a class="qz__name" href="' + esc(p.u) + '"><b>' + esc(p.b) + '</b> ' + esc(p.t.replace(p.b, '').trim() || p.t) + '</a>' : '<p class="qz__brand">' + esc(p.b) + '</p><a class="qz__name" href="' + esc(p.u) + '">' + esc(p.t.replace(p.b, '').trim() || p.t) + '</a>') + '<p class="qz__why">' + esc(s.why) + '</p></div>' +
         '<div class="qz__buy"><b>' + rs(p.p / 100) + '</b>' + (p.v ? '<button class="v-btn v-btn--ink v-btn--sm" type="button" data-app-reorder="' + p.v + ':1"' + (mockQ ? ' disabled' : '') + '><span>Add</span></button>' : '<a class="v-btn v-btn--line v-btn--sm" href="' + esc(p.u) + '"><span>Choose</span></a>') + '</div></li>';
     }).join('') || '<li class="app__muted">We couldn’t find products in stock for these answers right now. Try a different diet.</li>';
     // a bundle that holds 2+ of the stack (its description names them)
