@@ -1,0 +1,41 @@
+{%- comment -%}
+  Round 22 Part 4: the collection description, whole and unchanged, below the product grid as an accordion.
+  The store's text is split on its own <h2> sub-headings, one panel each (the part before the first sub-heading is
+  the first panel). Every word stays in the page HTML whether a panel is open or closed (native <details>), with
+  real headings: section h2 → panel h3 → the description's own h3s become h4. A description with no sub-headings is
+  one "About" panel. Nothing is loaded by script and the collection description in the store is not edited.
+  Accepts: collection, title
+{%- endcomment -%}
+{%- liquid
+  assign ab_parts = collection.description | split: '<h2'
+  assign ab_brand = false
+  if collection.description contains 'Why buy'
+    assign ab_brand = true
+  endif
+  assign ab_open = true
+-%}
+<section class="v2 colab" aria-labelledby="colab-h">
+  <div class="v-wrap colab__in">
+    <h2 class="colab__h" id="colab-h">About {{ title | escape }}</h2>
+    <div class="colab__acc">
+      {%- for part in ab_parts -%}
+        {%- if forloop.first -%}
+          {%- assign ab_body = part -%}
+          {%- if ab_parts.size == 1 -%}{%- assign ab_label = 'About' -%}{%- elsif ab_brand -%}{%- assign ab_label = 'About the brand' -%}{%- else -%}{%- assign ab_label = 'Overview' -%}{%- endif -%}
+        {%- else -%}
+          {%- assign ab_head = part | split: '</h2>' | first -%}
+          {%- assign ab_attr = ab_head | split: '>' | first -%}
+          {%- assign ab_label = ab_head | remove_first: ab_attr | remove_first: '>' | strip_html | strip -%}
+          {%- assign ab_body = part | remove_first: ab_head | remove_first: '</h2>' -%}
+        {%- endif -%}
+        {%- assign ab_text = ab_body | strip_html | strip -%}
+        {%- if ab_text == blank -%}{%- continue -%}{%- endif -%}
+        <details class="colab__p"{% if ab_open %} open{% endif %}>
+          <summary class="colab__s"><h3 class="colab__t">{{ ab_label }}</h3><svg class="colab__ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="colab__b v-prose">{{ ab_body | replace: '<h3', '<h4' | replace: '</h3>', '</h4>' }}</div>
+        </details>
+        {%- assign ab_open = false -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>

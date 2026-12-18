@@ -68,6 +68,20 @@
 {%- endcomment -%}
 {%- liquid
   assign hero_desc = collection.description | strip_html | strip
+  comment
+    Round 22 Part 4: above the grid only two short lines from the start of the description (its first paragraph,
+    clamped by CSS); the whole description is printed below the grid as an accordion (snippets/snh-collection-about).
+  endcomment
+  assign r22 = false
+  if template.suffix contains 'r22'
+    assign r22 = true
+  endif
+  assign cd_p = collection.description | split: '</p>' | first | split: '<p' | last
+  assign cd_attr = cd_p | split: '>' | first
+  assign cd_line = cd_p | remove_first: cd_attr | remove_first: '>' | strip_html | strip
+  if cd_line == blank
+    assign cd_line = hero_desc
+  endif
   assign hero_title = collection.title
   assign up = collection.title | upcase
   if up == collection.title
@@ -108,7 +122,9 @@
 {%- capture hero_copy -%}
   <h1 class="colhero__title" id="colhero-{{ section.id }}">{{ hero_title | escape }}</h1>
   <p class="colhero__count">{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
-  {%- if hero_desc != blank -%}
+  {%- if hero_desc != blank and r22 -%}
+    <p class="colline">{{ cd_line | truncate: 240 | escape }}</p>
+  {%- elsif hero_desc != blank -%}
     <div class="colhero__desc" data-v2="clamp"><div class="colhero__text v-prose">{{ collection.description }}</div>{%- if hero_desc.size > 220 -%}<button type="button" class="colhero__more" aria-expanded="false">Read more</button>{%- endif -%}</div>
   {%- endif -%}
 {%- endcapture -%}
@@ -249,7 +265,9 @@
           </div>
         </div>
       </div>
-      {%- if hero_desc != blank -%}
+      {%- if hero_desc != blank and r22 -%}
+        <p class="colline colline--hd">{{ cd_line | truncate: 240 | escape }}</p>
+      {%- elsif hero_desc != blank -%}
         <div class="colhd__desc" data-colhd-desc>
           <p class="colhd__line">{{ hero_desc | truncate: 260 | escape }}</p>
           {%- if hero_desc.size > 70 -%}
@@ -282,7 +300,9 @@
     </div>
     {%- comment -%} artwork banners carry their own lettering: our title sits under them instead of on top {%- endcomment -%}
     {%- if art -%}<div class="v-wrap colhero__head">{{ hero_head }}<a class="colhero__jump" href="#facet-form">Shop {{ collection.products_count }} products <span aria-hidden="true">↓</span></a></div>{%- endif -%}
-    {%- if hero_desc != blank -%}
+    {%- if hero_desc != blank and r22 -%}
+      <div class="v-wrap colhero__below"><p class="colline">{{ cd_line | truncate: 240 | escape }}</p></div>
+    {%- elsif hero_desc != blank -%}
       <div class="v-wrap colhero__below"><div class="colhero__desc" data-v2="clamp"><div class="colhero__text v-prose">{{ collection.description }}</div>{%- if hero_desc.size > 220 -%}<button type="button" class="colhero__more" aria-expanded="false">Read more</button>{%- endif -%}</div></div>
     {%- endif -%}
   </section>
@@ -586,6 +606,7 @@
     {%- endpaginate -%}
   {%- endif -%}
 </div>
+{%- if r22 and hero_desc.size > 90 -%}{%- render 'snh-collection-about', collection: collection, title: hero_title -%}{%- endif -%}
 
 {% schema %}
 {

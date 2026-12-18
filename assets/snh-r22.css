@@ -1,1 +1,34 @@
 /* Round 22: final polish. Loaded behind ?view=r22 while it is built, then for everyone. */
+
+/* ---------- Part 4: collection text. Two lines above the grid, the full text as an accordion below it ---------- */
+.colline { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; max-width: 68ch; margin: 12px 0 0; font: 400 16px/1.5 var(--sans); color: var(--grey-1, #4A4A4A); }
+.colline--hd { margin-top: 14px; }
+.colab { padding: clamp(32px, 5vw, 56px) 0; border-top: 1px solid var(--line, #E7E5E1); background: var(--white, #fff); }
+.colab__in { display: grid; gap: 16px; max-width: 880px; }
+.colab__h { margin: 0; font: 600 clamp(22px, 2.6vw, 30px)/1.15 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.colab__acc { display: grid; border-top: 1px solid var(--line, #E7E5E1); }
+.colab__p { border-bottom: 1px solid var(--line, #E7E5E1); }
+.colab__s { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: 16px; min-height: 56px; padding: 12px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.colab__s::-webkit-details-marker { display: none; }
+.colab__s:focus-visible { outline: 2px solid var(--v-accent, #D2581E); outline-offset: 2px; border-radius: 6px; }
+.colab__t { margin: 0; font: 600 17px/1.3 var(--sans); letter-spacing: -.01em; }
+.colab__ic { color: var(--grey-2, #6B6B6B); transition: transform .24s cubic-bezier(.16, 1, .3, 1); }
+.colab__p[open] .colab__ic { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .colab__ic { transition: none; } }
+@media (hover: hover) { .colab__s:hover .colab__t { color: var(--v-accent, #D2581E); } }
+.colab__b { max-width: 72ch; padding: 0 0 20px; font-size: 16px; line-height: 1.6; color: var(--grey-1, #4A4A4A); overflow-wrap: anywhere; }
+.colab__b > :first-child { margin-top: 0; }
+.colab__b > :last-child { margin-bottom: 0; }
+.colab__b p { margin: 0 0 12px; }
+.colab__b h4 { margin: 18px 0 6px; font: 600 16px/1.35 var(--sans); color: var(--ink, #0C0C0D); }
+.colab__b ul { display: grid; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.colab__b li { position: relative; padding-left: 18px; }
+.colab__b li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--v-accent, #D2581E); }
+.colab__b a { color: var(--ink, #0C0C0D); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(12, 12, 13, .3); text-underline-offset: 3px; }
+@media (hover: hover) { .colab__b a:hover { color: var(--v-accent, #D2581E); text-decoration-color: currentColor; } }
+/* store addresses: one neat row each, the phone number a full tap target */
+.colab__b li:has(> a[href^="tel:"]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px 14px; border: 1px solid var(--line, #E7E5E1); border-radius: 12px; }
+.colab__b li:has(> a[href^="tel:"])::before { content: none; }
+.colab__b li:has(> a[href^="tel:"]) > strong { grid-column: 1 / -1; color: var(--ink, #0C0C0D); }
+.colab__b a[href^="tel:"] { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .colab__b li:has(> a[href^="tel:"]) { grid-template-columns: minmax(0, 1fr); } }
