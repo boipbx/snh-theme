@@ -131,3 +131,5 @@ html.r23 .scp .swin { inset: -6px -8px; }
 html.r23 [data-cart-bar]:has(> .swin.is-on) > :not(.swin) { visibility: hidden; }
 /* Shop the look: the Sold out pill never touches the price in the narrow card */
 html.r23 .stl__card .pc21__add:disabled { min-width: 0; padding: 0 10px; font-size: 12.5px; }
+
+/* Round 23 live */
