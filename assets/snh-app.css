@@ -1157,9 +1157,9 @@ html.wkv-open { overflow: hidden; padding-right: var(--wkv-sb, 0px); }
 }
 
 /* Round 22 Part 3d: the floating badge at the bottom right (a separate app, 56px wide) must never sit on a button.
-   Member pages end with room to scroll the last link clear of the badge and the tab bar, and the quiz "Next" /
-   "Save" button keeps out of the badge's lane on phones. */
-@media (max-width: 1023px) { .r22 .app { padding-bottom: calc(164px + env(safe-area-inset-bottom)); } }
+   The footer follows every member page, so the last plan row always scrolls clear of the badge and the tab bar;
+   the quiz "Next" / "Save" button keeps out of the badge's lane on phones, and plan rows are tappable across
+   their whole width, so the badge can never block one. */
 @media (max-width: 699px) {
   .r22 .quiz__nav [data-quiz-next], .r22 .quiz__nav [data-quiz-save] { margin-right: 26px; }
   .r22 .quiz { padding-bottom: 8px; }
