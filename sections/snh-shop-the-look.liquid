@@ -22,7 +22,7 @@
   endif
 -%}
 <section class="v2 v-section v-section--cream stl stl--{{ section.settings.marker_style }}" aria-labelledby="{{ hid }}" data-stl
-  style="--stl-fx:{{ section.settings.focal_x }}%;--stl-fy:{{ section.settings.focal_y }}%;--stl-ar:{{ section.settings.ratio_desktop }};--stl-ar-m:{{ section.settings.ratio_mobile }};--stl-dot:{{ section.settings.marker_size }}px">
+  style="--stl-fx:{{ section.settings.focal_x }}%;--stl-fy:{{ section.settings.focal_y }}%;--stl-ar:{{ section.settings.ratio_desktop }};{% if img %}--stl-nat:{{ img.aspect_ratio | default: 1 }};{% endif %}--stl-ar-m:{{ section.settings.ratio_mobile }};--stl-dot:{{ section.settings.marker_size }}px">
   <div class="v-wrap">
     {%- render 'snh-v2-head', s: section.settings, id: hid -%}
     <div class="stl__grid">
@@ -137,6 +137,8 @@
       }
       sec.addEventListener('click', function (e) { var d = e.target.closest('[data-stl-dot]'); if (d) set(d.getAttribute('data-stl-dot'), true); });
       ['mouseover', 'focusin'].forEach(function (t) { row.addEventListener(t, function (e) { var c = e.target.closest('[data-stl-card]'); if (c) set(c.getAttribute('data-stl-card'), false); }); });
+      /* R23: pointing at a dot lights its card (no scroll) */
+      sec.addEventListener('mouseover', function (e) { if (!document.documentElement.classList.contains('r23')) return; var d = e.target.closest('[data-stl-dot]'); if (d) set(d.getAttribute('data-stl-dot'), false); });
     })(document.currentScript.closest('section'));
   </script>
   {%- for b in section.blocks -%}

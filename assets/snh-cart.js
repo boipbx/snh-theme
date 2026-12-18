@@ -35,6 +35,30 @@
      name (brand bold), rating line (filled from /products/<h>?view=snh-clean only when the product has real reviews),
      price, a labelled Add button. On when <html class="r21">. */
   var R21 = document.documentElement.classList.contains('r21');
+  /* Round 23: read when used (the class is on <html> from the first byte) */
+  function R23() { return document.documentElement.classList.contains('r23'); }
+  var prodSync = {};   // handle → product.js once it has loaded (for a bundle line's own picture, without a flash)
+  var OK23 = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function isBundle(it) { return /bundle/i.test(it.product_type || ''); }
+  function fileKey(u) { return String(u || '').split('?')[0].split('/').pop().replace(/_\d+x\d*(?=\.)/, ''); }
+  /* a bundle's own picture: its featured image, unless that is only one of its variants' / components' pack shots
+     (then the two pack shots are shown side by side) */
+  function bundlePic(p) {
+    if (!p) return null;
+    var feat = typeof p.featured_image === 'string' ? p.featured_image : (p.featured_image && p.featured_image.src) || '';
+    var own = feat && !(p.variants || []).some(function (v) { return v.featured_image && fileKey(v.featured_image.src) === fileKey(feat); });
+    var M = window.SNHBundleMap, comps = [];
+    if (M && M.b[p.id]) { var bv = M.b[p.id][2][0]; (bv ? bv[1] : []).forEach(function (c) { var m = M.c[c[0]]; if (m && m[3]) comps.push(m[3]); }); }
+    if (own && comps.some(function (c) { return fileKey(c) === fileKey(feat); })) own = false;
+    if (own) return { one: feat };
+    if (comps.length >= 2) return { pair: comps.slice(0, 2) };
+    return feat ? { one: feat } : null;
+  }
+  function bundlePicHtml(pic) {
+    if (!pic) return '';
+    if (pic.one) return '<img src="' + esc(img(pic.one, 240)) + '" alt="" width="88" height="88" loading="eager" decoding="async">';
+    return pic.pair.map(function (u) { return '<img src="' + esc(img(u, 160)) + '" alt="" width="40" height="40" loading="eager" decoding="async">'; }).join('');
+  }
   var BN = { 'raw': 'RAW Nutrition', 'science in sport': 'Science in Sport', 'sports nutrition hub (snh)': 'Sports Nutrition Hub', 'myprotein': 'Myprotein', 'healthspan elite': 'Healthspan Elite', 'vitabiotics': 'Vitabiotics', 'revive': 'Revive', 'surge': 'Surge', 'ryse': 'RYSE', 'redcon1': 'REDCON1', 'ehplabs': 'EHPlabs', 'phd': 'PhD', 'muscletech': 'MuscleTech' };
   function bname(v) { return BN[String(v || '').toLowerCase().trim()] || v || ''; }
   /* Round 22 Part 5: one way to write a product name everywhere a script builds it (search panel, menus): the proper
@@ -105,7 +129,7 @@
         '<section class="scd__block" data-cart-picks></section>';
       this.foot.hidden = true;
       var eb = $('[data-cart-bar]', this.el); if (eb) { var cc0 = $('.scd__cc', eb); eb.innerHTML = ''; if (cc0) this.el.appendChild(cc0); } this.__pct = 0;
-      this.el.removeAttribute('data-cart-decision');
+      this.el.removeAttribute('data-cart-decision'); this.__unl = false; this.__pts = null;
       if (this.mode === 'page') this.pageExtras(cart);
       this.picks(cart);
       // Round 14: the shared engine for the empty basket; the bestseller picks stay as the fallback
@@ -126,6 +150,9 @@
     var lines = '<ul class="slines" role="list">' + cart.items.map(function (it, i) { return self.line(it, i + 1); }).join('') + '</ul>';
     this.body.innerHTML = lines + '<section class="scd__block" data-cart-sugg hidden></section>';
     this.freeBar(pct, unlocked, gap);
+    var won = R23() && this.win(cart);
+    if (R23() && !won && this.__unl === false && unlocked && this.visible()) this.celebrate('<b>Free delivery unlocked</b>', 'Free delivery unlocked', 3600, false);
+    this.__unl = unlocked;
     this.summary(cart, disc);
     this.enrich(cart);
     this.__lastCart = cart;
@@ -251,11 +278,18 @@
             var nameHtml = solo ? esc(what) : '<b>Sports Nutrition Hub</b> ' + esc(bshort) + ' bundle';
             var label = o.quick ? 'Choose options, save ' + rs(o.save) : solo ? 'Add and save ' + rs(o.save) : 'Switch and save ' + rs(o.save);
             var note = o.quick ? 'Pick your options in the bundle' : solo ? 'Makes it the ' + bshort + ' bundle' : 'Same items at the bundle price'; // R22: 'the X bundle' reads right before any bundle name
+            /* Round 23: the points the order earns once the bundle is in (the store's own rate; same sum as the totals) */
+            var noteHtml = esc(note);
+            if (R23() && !o.quick && o.price) {
+              var after = cart.total_price + o.price; o.covered.forEach(function (c) { var ln = cart.items.filter(function (x) { return x.variant_id === c[0]; })[0]; if (ln) after -= Math.round(ln.final_line_price / ln.quantity) * c[1]; });
+              var np = self.points(after);
+              noteHtml += ' · ' + (self.cfg.member ? 'earn ' : 'sign in to earn ') + '<b>' + np.toLocaleString('en-US') + ' points</b>';
+            }
             r22.innerHTML = '<div class="sup__p"><a class="sup__img" href="' + esc(purl) + '" tabindex="-1" aria-hidden="true">' + (pimg ? '<img' + (framed(pimg) ? ' class="is-framed"' : '') + ' src="' + esc(img(pimg, 240)) + '" alt="" width="80" height="80" loading="eager" decoding="async">' : '') + '</a>' +
               '<div class="sup__n"><p class="sup__name"><a href="' + esc(purl) + '" aria-label="' + esc(full) + '" title="' + esc(full) + '" data-sup-name>' + nameHtml + '</a></p><p class="sup__save">Save ' + rs(o.save) + '</p></div></div>' +
               (o.quick ? '<button type="button" class="sup__go" data-v2-pick="' + esc(o.handle) + '" aria-haspopup="dialog">' + label + '</button>'
-                       : '<button type="button" class="sup__go" data-upsell="' + o.vid + '" data-upsell-cover="' + esc(o.covered.map(function (c) { return c[0] + ':' + c[1]; }).join(',')) + '" aria-label="' + esc(label + ': switches you to the ' + o.title) + '">' + label + '</button>') +
-              '<p class="sup__note">' + esc(note) + '</p>';
+                       : '<button type="button" class="sup__go" data-upsell="' + o.vid + '" data-upsell-cover="' + esc(o.covered.map(function (c) { return c[0] + ':' + c[1]; }).join(',')) + '" data-upsell-save="' + o.save + '" aria-label="' + esc(label + ': switches you to the ' + o.title) + '">' + label + '</button>') +
+              '<p class="sup__note">' + noteHtml + '</p>';
             (li.closest('.sline') || li).appendChild(r22);
             // brand bold + short name, like the product card (the map only carries the short title)
             if (solo && m0 && m0[2]) self.product(m0[2]).then(function (pp) { var n = r22.querySelector('[data-sup-name]'); if (!n || !pp || !pp.vendor) return;
@@ -290,7 +324,11 @@
       // 2. lower each covered component line by its quantity, one line at a time (keys from the cart we rendered)
       var steps = cover.map(function (c) { var it = cart.items.filter(function (x) { return x.variant_id === c[0]; })[0]; return it ? { key: it.key, q: Math.max(0, it.quantity - c[1]) } : null; }).filter(Boolean);
       return steps.reduce(function (p, st) { return p.then(function () { return post('cart/change.js', { id: st.key, quantity: st.q }); }); }, Promise.resolve());
-    }).then(function () { return json(root + 'cart.js'); }).then(function (c) { broadcast(c, null); })
+    }).then(function () { return json(root + 'cart.js'); }).then(function (c) {
+      var sv = +btn.getAttribute('data-upsell-save') || 0;
+      if (R23() && sv > 0) window.__snhWin = { vid: vid, save: sv, t: Date.now(), seen: [] };   // played once, by the baskets on screen
+      broadcast(c, null);
+    })
       .catch(function () { btn.removeAttribute('aria-busy'); btn.textContent = 'Try again'; refreshAll(false); });
   };
 
@@ -368,12 +406,19 @@
     if (/bundle/i.test(it.product_type || '') && tags.indexOf('Bundle saving') < 0) tags.push('Bundle');
     var variant = it.variant_title && it.variant_title !== 'Default Title' ? it.variant_title : '';
     var was = it.original_line_price > it.final_line_price ? it.original_line_price : 0;
+    /* Round 23: a bundle line shows the bundle's own picture (never one variant's pack shot) and holds one quiet
+       line for "You saved Rs X" */
+    var b23 = R23() && isBundle(it), pic23 = b23 ? bundlePic(prodSync[it.handle]) : null;
+    var imgHtml = b23
+      ? '<a class="sline__img is-bundle' + (pic23 && pic23.pair ? ' is-pair' : '') + '" href="' + esc(it.url) + '" tabindex="-1" data-bundle-pic>' + bundlePicHtml(pic23) + '</a>'
+      : '<a class="sline__img' + (framed(it.image) ? ' is-framed' : '') + '" href="' + esc(it.url) + '" tabindex="-1">' + (it.image ? '<img src="' + esc(img(it.image, 200)) + '" alt="" width="88" height="88" loading="lazy" data-clean-h="' + esc(it.handle) + '" data-clean-v="' + it.variant_id + '">' : '') + '</a>';
+    var saved23 = b23 ? '<p class="sline__saved" data-saved>' + (it.__cmp && it.__cmp > it.final_line_price ? OK23 + 'You saved ' + rs(it.__cmp - it.final_line_price) : '') + '</p>' : '';
     return '<li class="sline" data-line="' + n + '" data-key="' + esc(it.key) + '" data-handle="' + esc(it.handle) + '" data-vid="' + it.variant_id + '">' +
-      '<a class="sline__img' + (framed(it.image) ? ' is-framed' : '') + '" href="' + esc(it.url) + '" tabindex="-1">' + (it.image ? '<img src="' + esc(img(it.image, 200)) + '" alt="" width="88" height="88" loading="lazy" data-clean-h="' + esc(it.handle) + '" data-clean-v="' + it.variant_id + '">' : '') + '</a>' +
+      imgHtml +
       '<div class="sline__b">' +
         '<a class="sline__t" href="' + esc(it.url) + '">' + esc(shortTitle(it.product_title, it.vendor)) + '</a>' +
         (variant ? '<p class="sline__v">' + esc(variant) + '</p>' : '') +
-        (sub ? '<p class="sline__sub">' + icons.bolt + esc(sub) + '</p>' : '') +
+        (sub ? '<p class="sline__sub">' + icons.bolt + esc(sub) + '</p>' : '') + saved23 +
 
         '<div class="sline__row">' +
           '<div class="sqty" role="group" aria-label="Quantity of ' + esc(it.product_title) + '"><button type="button" data-qty="' + (it.quantity - 1) + '" aria-label="One fewer">−</button><span aria-live="polite">' + it.quantity + '</span><button type="button" data-qty="' + (it.quantity + 1) + '" aria-label="One more">+</button></div>' +
@@ -414,7 +459,9 @@
         var v = (p.variants || []).filter(function (x) { return x.id === it.variant_id; })[0];
         var cmp = v && cents(v.compare_at_price);
         var li = $('.sline[data-key="' + (window.CSS && CSS.escape ? CSS.escape(it.key) : it.key) + '"]', self.el);
+        if (li && R23() && isBundle(it)) { var bp = $('[data-bundle-pic]', li); if (bp && !bp.firstChild) { var pc = bundlePic(p); bp.classList.toggle('is-pair', !!(pc && pc.pair)); bp.innerHTML = bundlePicHtml(pc); } }
         if (!li || !cmp || cmp * it.quantity <= it.final_line_price) return;
+        var sv = R23() && $('[data-saved]', li); if (sv && !sv.firstChild) sv.innerHTML = OK23 + 'You saved ' + rs(cmp * it.quantity - it.final_line_price);
         var s = $('[data-was]', li);
         if (s && !s.textContent) s.textContent = rs(cmp * it.quantity);
         it.__cmp = cmp * it.quantity;
@@ -423,7 +470,7 @@
     });
   };
   Cart.prototype.product = function (handle) {
-    if (!productCache[handle]) productCache[handle] = json(root + 'products/' + encodeURIComponent(handle) + '.js');
+    if (!productCache[handle]) { productCache[handle] = json(root + 'products/' + encodeURIComponent(handle) + '.js'); productCache[handle].then(function (p) { prodSync[handle] = p; }).catch(function () {}); }
     return productCache[handle];
   };
 
@@ -434,7 +481,7 @@
     cart.items.forEach(function (it) { var base = Math.max(it.__cmp || 0, it.original_line_price || 0); lineSave += Math.max(0, base - it.final_line_price); });
     var cartSave = (cart.cart_level_discount_applications || []).reduce(function (s, d) { return s + Number(d.total_allocated_amount || 0); }, 0);
     var save = lineSave + cartSave;
-    var pts = Math.floor(cart.total_price / 100 * (c.member ? c.rate : c.baseRate) / 100);
+    var pts = this.points(cart.total_price);
     var gap = c.threshold - cart.total_price, free = gap <= 0 || gap <= c.tolerance;
     var tier = '';
     if (this.mode === 'page' && c.member) {
@@ -446,16 +493,90 @@
     // payment icons, and a small points line ("Sign in to earn X points" / "Earn X points"). Nothing else.
     var bsave = 0; cart.items.forEach(function (it) { if (/bundle/i.test(it.product_type || '') && it.__cmp) bsave += Math.max(0, it.__cmp - it.final_line_price); });
     var allSave = Math.max(save, bsave);
-    var ptsLine = '<p class="sft__pts">' + (c.member ? 'Earn <b>' + pts.toLocaleString('en-US') + ' points</b> on this order' : '<a href="' + esc(c.login) + '" data-account-open>Sign in</a> to earn <b>' + pts.toLocaleString('en-US') + ' points</b>') + '</p>';
+    var ptsLine = '<p class="sft__pts">' + (c.member ? 'Earn <b><span data-tw="pts">' + pts.toLocaleString('en-US') + '</span> points</b> on this order' : '<a href="' + esc(c.login) + '" data-account-open>Sign in</a> to earn <b><span data-tw="pts">' + pts.toLocaleString('en-US') + '</span> points</b>') + '</p>';
+    /* Round 23: the points figure counts to its new value when the basket changes (never on the first paint) */
+    if (R23() && this.__pts != null && this.__pts !== pts) this.tween('pts', this.__pts, pts, 520, function (n) { return Math.round(n).toLocaleString('en-US'); });
+    this.__pts = pts;
     this.foot.innerHTML =
       (allSave > 0 ? '<p class="sft__save"><span>Savings</span><b>−' + rs(allSave) + '</b></p>' : '') +
-      '<div class="sft__tot"><span>Total</span><b>' + rs(cart.total_price) + '</b></div>' +
+      '<div class="sft__tot"><span>Total</span><b data-tw="total">' + rs(cart.total_price) + '</b></div>' +
       '<p class="sft__del">' + (free ? 'Free delivery' : 'Delivery calculated at checkout') + ' · taxes included</p>' +
       '<form action="' + esc(c.cartUrl) + '" method="post" class="ssum__go"><button type="submit" name="checkout" class="scheck">' + icons.lock + '<span>Secure checkout</span></button></form>' +
       '<p class="sft__koko"><span>or 3 × <b>' + rs(Math.ceil(cart.total_price / 3)) + '</b> with</span>' + (window.SNH && SNH.kokoImg ? SNH.kokoImg(15) : 'Koko') + '</p>' +
       this.payRow() + ptsLine;
     void tier;
+    this.twPaint();
   };
+  /* ---------- Round 23: points, number tweens, and the "win" moment ---------- */
+  // the store's points sum, in one place: whole points on the order total at the member's tier rate (guests: the base rate)
+  Cart.prototype.points = function (totalCents) { var c = this.cfg; return Math.floor(totalCents / 100 * (c.member ? c.rate : c.baseRate) / 100); };
+  Cart.prototype.visible = function () { var d = drawerEl(); return this.mode === 'page' || !!(d && d.contains(this.el) && drawerOpen(d)); };
+  // a figure that counts from one value to another; the footer is re-drawn often, so each frame finds its element again
+  Cart.prototype.tween = function (key, from, to, dur, fmt) {
+    if (reduce || !this.visible()) return;
+    var self = this; this.__tw = this.__tw || {};
+    this.__tw[key] = { from: from, to: to, t0: performance.now(), dur: dur, fmt: fmt };
+    if (this.__twOn) return; this.__twOn = true;
+    (function f() { var live = self.twPaint(); if (live) requestAnimationFrame(f); else self.__twOn = false; })();
+  };
+  Cart.prototype.twPaint = function () {
+    var tw = this.__tw, live = false, now = performance.now(), self = this; if (!tw) return false;
+    Object.keys(tw).forEach(function (k) { var t = tw[k], x = Math.min(1, (now - t.t0) / t.dur), e = 1 - Math.pow(1 - x, 3), n = $('[data-tw="' + k + '"]', self.foot);
+      if (n) n.textContent = t.fmt(t.from + (t.to - t.from) * e);
+      if (x >= 1) delete tw[k]; else live = true; });
+    return live;
+  };
+  /* the confirmation lies over the delivery bar (which is already there, so nothing is pushed down), is announced
+     to screen readers, and clears itself. html: the visible lines; say: the plain sentence that is announced. */
+  Cart.prototype.celebrate = function (html, say, ms, burst) {
+    var pb = $('[data-cart-bar]', this.el); if (!pb) return;
+    var w = $('.swin', pb); if (!w) { w = document.createElement('div'); w.className = 'swin'; w.setAttribute('role', 'status'); w.setAttribute('aria-live', 'polite'); pb.appendChild(w); }
+    w.innerHTML = '<span class="swin__ic" aria-hidden="true">' + OK23 + '</span><p class="swin__t" aria-label="' + esc(say) + '">' + html + '</p>';
+    void w.offsetWidth; w.classList.add('is-on');
+    clearTimeout(w.__t); w.__t = setTimeout(function () { w.classList.remove('is-on'); setTimeout(function () { if (!w.classList.contains('is-on')) w.innerHTML = ''; }, 320); }, ms);
+    if (burst && !reduce) confetti23(this, w);
+  };
+  // the bundle saving, once per add: the new line slides in, the confirmation shows for 5 s, the total counts down
+  Cart.prototype.win = function (cart) {
+    var w = window.__snhWin; if (!w || Date.now() - w.t > 10000 || w.seen.indexOf(this) >= 0) return false;
+    var li = $('.sline[data-vid="' + w.vid + '"]', this.el); if (!li) return false;
+    w.seen.push(this);
+    if (!this.visible()) return false;
+    li.classList.add('is-new'); setTimeout(function () { li.classList.remove('is-new'); }, 600);
+    var c = this.cfg, pts = this.points(cart.total_price).toLocaleString('en-US');
+    var line2 = c.member ? 'Earning <b>' + pts + ' points</b> on this order' : '<a href="' + esc(c.login) + '" data-account-open>Sign in</a> to earn <b>' + pts + ' points</b>';
+    this.celebrate('<b>You saved ' + rs(w.save) + '</b><span>' + line2 + '</span>', 'You saved ' + rs(w.save) + (c.member ? ', earning ' + pts + ' points on this order' : '. Sign in to earn ' + pts + ' points'), 5000, true);
+    this.tween('total', cart.total_price + w.save, cart.total_price, 900, function (n) { return rs(Math.round(n / 100) * 100); });
+    return true;
+  };
+  /* a short burst (1.2 s) in the site's orange, green and white, drawn on one small canvas above the totals: it never
+     lies over the checkout button. No library. */
+  function confetti23(cartObj, from) {
+    var host = cartObj.mode === 'page' ? cartObj.el.querySelector('.scp__main') : cartObj.el; if (!host || !host.getBoundingClientRect) return;
+    var hr = host.getBoundingClientRect(), fr = from.getBoundingClientRect(), foot = cartObj.mode === 'page' ? null : cartObj.foot;
+    var W = Math.round(hr.width), H = Math.round(Math.min(foot ? foot.getBoundingClientRect().top - hr.top : hr.height, 560)); if (W < 40 || H < 80) return;
+    var cv = document.createElement('canvas'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.className = 'swin-fx'; cv.setAttribute('aria-hidden', 'true'); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    host.appendChild(cv);
+    var c = cv.getContext('2d'); if (!c) { cv.remove(); return; }
+    c.scale(dpr, dpr);
+    var cols = ['#D2581E', '#F28C55', '#1E7A43', '#5CC98A', '#FFFFFF'], P = [], oy = fr.top - hr.top + fr.height / 2;
+    for (var i = 0; i < 56; i++) { var a = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = 3 + Math.random() * 5.5; P.push({ x: W * (.12 + Math.random() * .76), y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, s: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .5, c: cols[i % cols.length] }); }
+    var t0 = performance.now(), last = t0;
+    (function f(t) {
+      var k = (t - t0) / 1200, dt = Math.min(2.5, (t - last) / 16.7); last = t;
+      c.clearRect(0, 0, W, H);
+      if (k >= 1 || !cv.isConnected) { cv.remove(); return; }
+      c.globalAlpha = k < .65 ? 1 : Math.max(0, (1 - k) / .35);
+      P.forEach(function (p) {
+        p.vy += .22 * dt; p.vx *= Math.pow(.985, dt); p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+        c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.c; c.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .66);
+        if (p.c === '#FFFFFF') { c.strokeStyle = 'rgba(30,122,67,.5)'; c.lineWidth = .8; c.strokeRect(-p.s / 2, -p.s / 3, p.s, p.s * .66); }
+        c.restore();
+      });
+      requestAnimationFrame(f);
+    })(t0);
+  }
   Cart.prototype.payRow = function () {
     if (this.__pay == null) { var t = $('[data-cart-pay]', this.el); this.__pay = t ? t.innerHTML : ''; }
     return this.__pay;
@@ -593,6 +714,7 @@
       ups.forEach(function (o) { (o.missing || []).forEach(function (c) { var m = M && M.c[c[0]]; if (m) { hide[m[0]] = 1; if (window.SNHReco) hideCat[SNHReco.detect({ title: m[1] })] = 1; } }); });
       delete hideCat[''];
       if (run !== self.suggRun) return;
+      self.__picked = [];
       var cards, head;
       if (window.SNHReco && SNHReco.rules && pool.bars) {
         var d = SNHReco.rules(cart, pool, Object.assign({}, self.cfg, { aov: (self.reco || {}).aov, aovWindow: (self.reco || {}).aovWindow }), self.reco, self.mode);
@@ -612,13 +734,26 @@
         head = '<span>' + (d.rule === 'close' ? 'Close the gap' : 'Goes with your order') + '</span>';
       }
       if (!cards.length) { box.hidden = true; box.innerHTML = ''; return; }
-      box.innerHTML = '<p class="scd__bh">' + head + '</p><ul class="ssugs ssugs--two" role="list">' + cards.join('') + '</ul>';
+      var one23 = R23() && cards.length === 1 && self.__picked && self.__picked.length === 1;
+      if (one23) cards = [row23(self.__picked[0][0], self.__picked[0][1])];
+      box.innerHTML = '<p class="scd__bh">' + head + '</p><ul class="ssugs ' + (one23 ? 'ssugs--one' : 'ssugs--two') + '" role="list">' + cards.join('') + '</ul>';
       box.hidden = false; cleanSwap(box);
       self.emit('suggest', d);
     });
   };
   // compact carousel card: image, name, price, +
+  /* Round 23: a lone recommendation is a compact row in the card family (image, brand + name, the reason, price, Add) */
+  function row23(p, why) {
+    var h = p.handle || String(p.url || '').split('/products/')[1] || '', multi = p.multi || (p.nv > 1);
+    return '<li class="ssug ssug--row"><a class="srow__img" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' +
+      (p.image ? '<img' + (framed(p.image) ? ' class="is-framed"' : '') + ' src="' + esc(img(p.image, 200)) + '" alt="" width="72" height="72" loading="lazy" data-clean-h="' + esc(h) + '" data-clean-v="' + (p.vid || '') + '">' : '') + '</a>' +
+      '<div class="srow__b"><p class="srow__name"><a href="' + esc(p.url) + '" title="' + esc(p.title) + '">' + nameHtml(p.title, p.vendor).replace('<b>Sports Nutrition Hub</b>', '<b>SNH</b>') + '</a></p><p class="srow__why">' + esc(why || '') + '</p></div>' +
+      '<div class="srow__f"><span class="srow__price">' + rs(p.price) + '</span>' +
+      (multi ? '<button type="button" class="pc21__add" data-v2-pick="' + esc(h) + '" aria-haspopup="dialog" aria-label="Add ' + esc(p.title) + ': choose options">Add</button>'
+             : '<button type="button" class="pc21__add" data-add="' + p.vid + '" aria-label="Add ' + esc(p.title) + ' to basket, ' + rs(p.price) + '">Add</button>') + '</div></li>';
+  }
   Cart.prototype.card = function (p, why) {
+    if (this.__picked) this.__picked.push([p, why]);
     if (R21) return card21(p, why, 'data-add');
     return '<li class="ssug"><a class="ssug__img' + (framed(p.image) ? ' is-framed' : '') + '" href="' + esc(p.url) + '" tabindex="-1" aria-label="' + esc(p.title) + '">' + (p.image ? '<img src="' + esc(img(p.image, 200)) + '" alt="" width="96" height="96" loading="lazy" data-clean-h="' + esc(p.handle || String(p.url || '').split('/products/')[1] || '') + '" data-clean-v="' + (p.vid || '') + '">' : '') + '</a>' +
       '<a class="ssug__t" href="' + esc(p.url) + '">' + esc(shortTitle(p.title, p.vendor)) + '</a>' +
@@ -928,6 +1063,56 @@
     toast.classList.add('is-on');
     clearTimeout(toast.__t); toast.__t = setTimeout(function () { toast.classList.remove('is-on'); }, 6000);
   }
+  /* Round 23: the basket is a panel from the right at every width (on phones the theme used a bottom sheet), moved
+     with transform and opacity only: 320ms, one ease. On touch screens a swipe to the right closes it. The theme's own
+     show / hide still run everything else (focus trap, scroll lock, events). Reduced motion keeps the theme's fade. */
+  function drawer23(d) {
+    var EASE = 'cubic-bezier(.32, .72, 0, 1)', DUR = 320;
+    var part = function (n) { return d.shadowRoot && d.shadowRoot.querySelector('[part="' + n + '"]'); };
+    try { Object.defineProperty(d, 'openFrom', { configurable: true, get: function () { return 'right'; } }); } catch (e) {}
+    var noMotion = reduce || (window.themeVariables && themeVariables.settings && themeVariables.settings.reduceDrawerAnimation) || !Element.prototype.animate;
+    if (!noMotion && typeof d._showTransition === 'function') {
+      d._showTransition = function (animate) {
+        this._setInitialPosition();
+        var c = part('content'), o = part('overlay'), x = part('outside-close-button'), dur = animate === false ? 0 : DUR, self = this;
+        if (!c || !o) return Promise.resolve();
+        this.style.opacity = '1'; this.style.visibility = 'visible'; c.style.clipPath = 'none'; c.style.transform = ''; if (x) x.style.opacity = '1';
+        [].forEach.call(c.children, function (k) { k.style.opacity = ''; });
+        var a = c.animate([{ transform: 'translateX(100%)' }, { transform: 'translateX(0)' }], { duration: dur, easing: EASE });
+        var b = o.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur, easing: 'ease-out' });
+        return Promise.all([a.finished, b.finished]).catch(function () {}).then(function () { self.classList.add('show-close-cursor'); });
+      };
+      d._hideTransition = function () {
+        var c = part('content'), o = part('overlay'), self = this;
+        if (!c || !o) { this.style.visibility = 'hidden'; return Promise.resolve(); }
+        var from = c.style.transform || 'translateX(0)';
+        var a = c.animate([{ transform: from }, { transform: 'translateX(100%)' }], { duration: DUR * .85, easing: EASE, fill: 'forwards' });
+        var b = o.animate([{ opacity: getComputedStyle(o).opacity }, { opacity: 0 }], { duration: DUR * .85, easing: 'ease-out', fill: 'forwards' });
+        return Promise.all([a.finished, b.finished]).catch(function () {}).then(function () {
+          self.style.visibility = 'hidden'; self.style.opacity = '0'; c.style.transform = ''; o.style.opacity = ''; a.cancel(); b.cancel(); self.classList.remove('show-close-cursor');
+        });
+      };
+    }
+    // swipe to the right closes (touch only; a mostly-vertical move scrolls as usual; rows that scroll sideways keep their swipe)
+    var sx = 0, sy = 0, dx = 0, drag = 0, t0 = 0;
+    var sideScroller = function (n) { for (; n && n !== d; n = n.parentElement) { if (n.scrollWidth > n.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true; } return false; };
+    d.addEventListener('touchstart', function (e) { drag = 0; if (e.touches.length !== 1 || !drawerOpen(d) || sideScroller(e.target)) { drag = -1; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; t0 = Date.now(); }, { passive: true });
+    d.addEventListener('touchmove', function (e) {
+      if (drag < 0) return; var c = part('content'), o = part('overlay'); if (!c) return;
+      var x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
+      if (!drag) { if (Math.abs(x) < 10 && Math.abs(y) < 10) return; if (x > 0 && Math.abs(x) > Math.abs(y) * 1.4) drag = 1; else { drag = -1; return; } }
+      dx = Math.max(0, x); c.style.transform = 'translateX(' + dx + 'px)'; if (o) o.style.opacity = String(Math.max(.2, 1 - dx / (c.offsetWidth || 320)));
+    }, { passive: true });
+    var end = function () {
+      if (drag !== 1) { drag = 0; return; } drag = 0;
+      var c = part('content'), o = part('overlay'); if (!c) return;
+      var fast = dx / Math.max(1, Date.now() - t0) > .5;
+      if (dx > 90 || (fast && dx > 30)) { if (noMotion) { c.style.transform = ''; if (o) o.style.opacity = ''; } d.hide(); return; }
+      if (noMotion) { c.style.transform = ''; if (o) o.style.opacity = ''; return; }
+      var back = c.animate([{ transform: 'translateX(' + dx + 'px)' }, { transform: 'translateX(0)' }], { duration: 200, easing: EASE }); c.style.transform = ''; if (o) o.style.opacity = ''; void back;
+    };
+    d.addEventListener('touchend', end, { passive: true }); d.addEventListener('touchcancel', end, { passive: true });
+  }
   function init() {
     var d = drawerEl();
     var make = function (el) { if (!el.__cart) { el.__cart = new Cart(el); carts.push(el.__cart); } return el.__cart; };
@@ -941,6 +1126,7 @@
         if (document.readyState === 'complete') idleRun(); else window.addEventListener('load', idleRun, { once: true });
       } else make(el);
     });
+    if (d && R23() && !d.__r23) { d.__r23 = true; drawer23(d); }
     if (d && !d.__snhWatch) {
       d.__snhWatch = true;
       d.addEventListener('dialog:before-show', function () { var c = d.querySelector('[data-cart-root]'); if (c) make(c); });
@@ -949,7 +1135,7 @@
       // R21: on a phone the back button closes the open basket instead of leaving the page
       if (window.history && history.pushState) {
         var hOn = false, hPop = false;
-        d.addEventListener('dialog:after-show', function (e) { if (e.target !== d || hOn || !window.matchMedia('(max-width: 699px)').matches) return; try { history.pushState({ snhBasket: 1 }, ''); hOn = true; } catch (x) {} });
+        d.addEventListener('dialog:after-show', function (e) { if (e.target !== d || hOn || !window.matchMedia(R23() ? '(max-width: 749px)' : '(max-width: 699px)').matches) return; try { history.pushState({ snhBasket: 1 }, ''); hOn = true; } catch (x) {} });
         d.addEventListener('dialog:after-hide', function (e) { if (e.target !== d || !hOn) return; hOn = false; if (hPop) { hPop = false; return; } try { if (history.state && history.state.snhBasket) { window.__snhBasketPop = Date.now(); history.back(); } } catch (x) {} });
         window.addEventListener('popstate', function () { if (hOn && (d.open || d.hasAttribute('open'))) { window.__snhBasketPop = Date.now(); hPop = true; d.hide(); } });
       }

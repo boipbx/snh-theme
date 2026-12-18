@@ -1,0 +1,127 @@
+/* ROUND 23. Everything here is scoped to html.r23 (the hidden ?view=r23 pages until switch-on).
+   Part 1 brands block on phones · Part 2 Shop the look columns · Part 3 phone basket panel · Part 4 the bundle saving moment. */
+
+/* ---------- Part 1: homepage brands block, phones only (up to 749px). Heading left, count right on the same row with
+   their bottoms lined up, then the two logo rows, then the "All brands" link. 750px and up is untouched. ---------- */
+@media (max-width: 749px) {
+  html.r23 .mqd.mqd .mqd__in { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 26px; align-items: end; }
+  html.r23 .mqd.mqd .mqd__head { display: contents; }
+  html.r23 .shopify-section > .mqd.mqd .mqd__title { grid-column: 1; grid-row: 1; max-width: none; margin: 0; }
+  html.r23 .shopify-section > .mqd.mqd .mqd__count--fig { grid-column: 2; grid-row: 1; align-self: end; justify-content: flex-end; margin: 0 0 .12em; gap: 6px; white-space: nowrap; font-size: 14px; }
+  html.r23 .shopify-section > .mqd.mqd .mqd__count--fig b { font-size: 40px; line-height: .78; }
+  html.r23 .mqd.mqd .mqd__rows { grid-column: 1 / -1; grid-row: 2; }
+  html.r23 .shopify-section > .mqd.mqd .mqd__link { grid-column: 1 / -1; grid-row: 3; justify-self: start; position: relative; margin: 2px 0 0; }
+  html.r23 .mqd.mqd .mqd__link::after { content: ""; position: absolute; inset: -12px -10px; }
+}
+
+/* ---------- Part 2: Shop the look. Two columns that cannot overlap: the photo panel keeps the photo's own shape (the
+   whole photo shows), the cards column is exactly as tall as the photo, and the standard card's image panel takes up
+   the slack. The first column is 50% + 118px so that, with a square photo, each card's image panel is close to square.
+   990 to 1099: the same layout with a 56% photo (cards stay above their phone width). Under 990: photo, then one
+   scrolling row. ---------- */
+@media (min-width: 900px) and (max-width: 989px) {
+  html.r23 .stl .stl__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  html.r23 .stl .stl__frame { aspect-ratio: var(--stl-nat, var(--stl-ar-m, 1)); }
+  html.r23 .stl .stl__dot { left: var(--mx); top: var(--my); }
+  html.r23 .stl .stl__row { display: flex; gap: 12px; margin: 0 calc(var(--gutter, 20px) * -1); padding: 2px var(--gutter, 20px) 6px; overflow-x: auto; }
+  html.r23 .stl .stl__card { flex: 0 0 220px; }
+}
+@media (min-width: 990px) {
+  html.r23 .stl .stl__grid { grid-template-columns: minmax(0, calc(50% + 118px)) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+  html.r23 .stl .stl__frame { aspect-ratio: var(--stl-nat, var(--stl-ar, 1)); width: 100%; height: auto; align-self: start; border-radius: 24px; }
+  html.r23 .stl .stl__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 16px; height: 0; min-height: 100%; margin: 0; padding: 0; overflow: visible; }
+  html.r23 .stl .stl__card { min-width: 0; min-height: 0; }
+  html.r23 .stl .stl__card .pc21 { height: 100%; }
+  html.r23 .stl .stl__card .pc21__media { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+  html.r23 .stl .stl__card .pc21__body { flex: none; }
+}
+@media (min-width: 990px) and (max-width: 1099px) {
+  html.r23 .stl .stl__grid { grid-template-columns: minmax(0, 56%) minmax(0, 1fr); }
+  html.r23 .stl .stl__row { gap: 12px; }
+}
+/* the card for the active marker: a 1.5px ink edge and a soft lift, same box as the others so nothing moves */
+html.r23 .stl .stl__card--r21 .pc21 { transition: box-shadow 200ms cubic-bezier(.23, 1, .32, 1), transform 200ms cubic-bezier(.23, 1, .32, 1); }
+html.r23 .stl .stl__card--r21.is-on .pc21 { box-shadow: 0 0 0 1.5px #0E0E0E, 0 12px 26px -14px rgba(14, 14, 14, .28); }
+@media (prefers-reduced-motion: reduce) { html.r23 .stl .stl__card--r21 .pc21 { transition: none; } }
+
+/* ---------- Part 3: the basket on phones. A panel from the right, min(88vw, 420px) wide, so a strip of the dimmed
+   page (44px or more) always shows on the left and closes the basket when tapped. ---------- */
+@media (max-width: 749px) {
+  html.r23 .snh-cd.drawer { --drawer-content-max-height: none; width: min(88vw, 420px); max-width: none; height: 100%; height: 100dvh; top: 0; bottom: auto; padding: 0; }
+  html.r23 .snh-cd.drawer::part(content) { height: 100%; max-height: none; border-radius: 0; box-shadow: -18px 0 40px -18px rgba(12, 12, 13, .35); }
+  html.r23 .snh-cd .scd { touch-action: pan-y; grid-template-columns: minmax(0, 1fr); }
+  html.r23 .snh-cd .scd > * { min-width: 0; }
+  html.r23 .snh-cd .scd__bar .scd__cc { align-items: flex-start; white-space: normal; }
+  html.r23 .snh-cd .scd__bar .scd__cc span { white-space: normal; overflow: visible; }
+  html.r23 .snh-cd .scd__bar .scd__cc svg { margin-top: 2px; }
+  html.r23 .snh-cd .scd__head { padding: 0 16px; }
+  html.r23 .snh-cd .scd__title { font-size: 18px; white-space: nowrap; }
+  html.r23 .snh-cd .scd__view { white-space: nowrap; font-size: 13.5px; }
+  html.r23 .snh-cd .scd__bar { padding-inline: 16px; }
+  html.r23 .snh-cd .scd__body { padding: 14px 16px 20px; }
+  html.r23 .snh-cd .scd__foot { padding-inline: 16px; }
+  html.r23 .snh-cd .spay { flex-wrap: wrap; gap: 3px; row-gap: 4px; justify-content: center; }
+  html.r23 .snh-cd .spay__card { width: 28px; height: 18px; }
+  html.r23 .snh-cd .spay__cod { gap: 3px; padding-inline: 4px; font-size: 10.5px; }
+  html.r23 .snh-cd .spay__cod svg { width: 12px; height: 12px; }
+}
+html.r23 .snh-cd.drawer::part(content) { will-change: transform; }
+
+/* one recommendation = one compact row (image, name, reason, price + Add), not a lone tall card */
+html.r23 .ssugs.ssugs--one { display: block; grid-template-columns: none; padding: 0; margin: 0; overflow: visible; }
+html.r23 .ssug.ssug--row { display: grid; grid-template-rows: auto; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border: 0; border-radius: 16px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(14, 14, 14, .07), 0 1px 2px rgba(14, 14, 14, .04), 0 6px 18px -8px rgba(14, 14, 14, .10); }
+html.r23 .srow__img { position: relative; display: block; width: 72px; height: 72px; border-radius: 10px; background: #F4F4F2; overflow: hidden; }
+html.r23 .srow__img img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 8%; object-fit: contain; mix-blend-mode: multiply; }
+html.r23 .srow__img img.is-framed { padding: 0; transform: scale(1.02); clip-path: inset(9% 6% 6% 6%); mix-blend-mode: normal; }
+html.r23 .srow__b { display: grid; gap: 3px; min-width: 0; }
+html.r23 .srow__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; font: 400 13.5px/1.3 Inter, system-ui, sans-serif; color: #3A3A3A; }
+html.r23 .srow__name a { color: inherit; text-decoration: none; }
+html.r23 .srow__name b { font-weight: 700; color: #0E0E0E; }
+html.r23 .srow__why { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; font: 400 12px/1.35 Inter, system-ui, sans-serif; color: #1E7A43; }
+html.r23 .srow__why:empty { display: none; }
+html.r23 .srow__f { display: grid; justify-items: end; gap: 6px; }
+html.r23 .srow__price { font: 700 15.5px/1.15 Inter, system-ui, sans-serif; letter-spacing: -.02em; color: #0E0E0E; font-variant-numeric: tabular-nums; white-space: nowrap; }
+html.r23 .ssug--row .pc21__add { height: 36px; min-width: 56px; padding: 0 14px; font-size: 13.5px; }
+
+/* ---------- Part 4: the bundle saving ---------- */
+/* a) only the saving button is green (the green of the "Free delivery unlocked" bar); white text is 5.4:1 on it */
+html.r23 .sup--r22 .sup__go { background: #1E7A43; transition: background-color 160ms ease-out, transform 140ms ease-out; }
+@media (hover: hover) { html.r23 .sup--r22 .sup__go:hover { background: #1A6B3B; } }
+html.r23 .sup--r22 .sup__go:active { background: #175E34; transform: scale(.98); }
+html.r23 .sup--r22 .sup__go:focus-visible { outline: 2px solid #0E0E0E; outline-offset: 2px; }
+/* b) a bundle line shows the bundle's own picture, on the same panel and at the same size as every other line */
+html.r23 .sline__img.is-bundle img { transform: none; padding: 4%; object-fit: contain; mix-blend-mode: multiply; }
+html.r23 .sline__img.is-bundle.is-pair { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2%; padding: 6%; }
+html.r23 .sline__img.is-bundle.is-pair img { position: static; width: 100%; height: auto; max-height: 100%; padding: 0; }
+/* the quiet permanent line on a bundle item; its height is held from the first paint */
+html.r23 .sline__saved { display: flex; align-items: center; gap: 4px; min-height: 18px; margin: 2px 0 0; font: 600 12.5px/18px var(--sans); color: #1E7A43; font-variant-numeric: tabular-nums; }
+html.r23 .sline__saved svg { width: 13px; height: 13px; flex: none; }
+/* c) the moment: the confirmation lies over the delivery bar (so no space is added or removed), the new line slides
+   in, a short burst of confetti stays above the totals */
+html.r23 [data-cart-bar] { position: relative; }
+html.r23 .swin { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: #EAF6EE; color: #14532D; opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity 260ms cubic-bezier(.23, 1, .32, 1), transform 260ms cubic-bezier(.23, 1, .32, 1); }
+html.r23 .scp .swin { padding: 0 14px; border-radius: 12px; }
+html.r23 .swin.is-on { opacity: 1; transform: none; }
+html.r23 .swin__ic { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #1E7A43; color: #fff; }
+html.r23 .swin__ic svg { width: 17px; height: 17px; }
+html.r23 .swin.is-on .swin__ic { animation: swin-pop 420ms cubic-bezier(.23, 1, .32, 1) both; }
+html.r23 .swin__t { display: grid; gap: 1px; min-width: 0; }
+html.r23 .swin__t b { font: 700 15.5px/1.25 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+html.r23 .swin__t span { font: 400 12.5px/1.3 var(--sans); color: #1F6B40; }
+html.r23 .swin__t a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; pointer-events: auto; }
+@keyframes swin-pop { 0% { transform: scale(.9); opacity: 0; } 100% { transform: none; opacity: 1; } }
+html.r23 .sline.is-new { animation: sline-in 360ms cubic-bezier(.23, 1, .32, 1) both; }
+@keyframes sline-in { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: none; } }
+html.r23 .swin-fx { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; }
+html.r23 .snh-cd .scd, html.r23 .scp__main { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  html.r23 .swin { transition: none; transform: none; } html.r23 .swin.is-on .swin__ic, html.r23 .sline.is-new { animation: none; } html.r23 .sup--r22 .sup__go { transition: none; }
+}
+
+/* narrow panel: two recommendation cards — price on its own line, Add full width, so they never touch */
+@media (max-width: 749px) {
+  html.r23 .snh-cd .ssugs--two .pc21__foot { flex-direction: column; align-items: stretch; gap: 8px; }
+  html.r23 .snh-cd .ssugs--two .pc21__add { width: 100%; height: 38px; }
+}
