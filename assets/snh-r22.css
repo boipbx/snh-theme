@@ -103,3 +103,5 @@ html.r22 .pc21.pc21 .pc21__price { flex: 0 1 auto; }
    line leaving the header for the delivery bar, and the summary bar's real height (234px) replacing a 260px guess. */
 html.r22 .scp__head > .scp__cc { display: none; }
 @media (max-width: 1023px) { html.r22 .scp:has([data-cart-foot]:not([hidden])) { padding-bottom: calc(var(--scp-foot-h, 234px) + 16px); } }
+/* while the basket loads, the held space no longer stretches the delivery bar (it was 178px tall, then snapped to 70) */
+html.r22 .scp__main, html.r22 .scp__main > [data-cart-bar], html.r22 .scp__grid { align-content: start; }
