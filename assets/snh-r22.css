@@ -98,3 +98,8 @@ html.r22 .pc21.pc21 .pc21__price { flex: 0 1 auto; }
 .bn__s { display: none; }
 @media (max-width: 479px) { .pc21 .bn--fold .bn__l { display: none; } .pc21 .bn--fold .bn__s { display: inline; } }
 .colab__t--solo { font-size: clamp(20px, 2.2vw, 24px); letter-spacing: -.02em; }
+
+/* Part 5: basket page, first view on phones. Two late moves pushed the page below up by 56px: the click & collect
+   line leaving the header for the delivery bar, and the summary bar's real height (234px) replacing a 260px guess. */
+html.r22 .scp__head > .scp__cc { display: none; }
+@media (max-width: 1023px) { html.r22 .scp:has([data-cart-foot]:not([hidden])) { padding-bottom: calc(var(--scp-foot-h, 234px) + 16px); } }
