@@ -72,10 +72,7 @@
     Round 22 Part 4: above the grid only two short lines from the start of the description (its first paragraph,
     clamped by CSS); the whole description is printed below the grid as an accordion (snippets/snh-collection-about).
   endcomment
-  assign r22 = false
-  if template.suffix contains 'r22'
-    assign r22 = true
-  endif
+  assign r22 = true
   assign cd_p = collection.description | split: '</p>' | first | split: '<p' | last
   assign cd_attr = cd_p | split: '>' | first
   assign cd_line = cd_p | remove_first: cd_attr | remove_first: '>' | strip_html | strip

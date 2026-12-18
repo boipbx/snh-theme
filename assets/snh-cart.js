@@ -250,7 +250,7 @@
             var full = solo && m0 ? String(m0[1]) + (more > 0 ? ' and ' + more + ' more' : '') : String(o.title);
             var nameHtml = solo ? esc(what) : '<b>Sports Nutrition Hub</b> ' + esc(bshort) + ' bundle';
             var label = o.quick ? 'Choose options, save ' + rs(o.save) : solo ? 'Add and save ' + rs(o.save) : 'Switch and save ' + rs(o.save);
-            var note = o.quick ? 'Pick your options in the bundle' : solo ? 'Makes it the ' + bshort + ' bundle' : 'Same items at the bundle price';
+            var note = o.quick ? 'Pick your options in the bundle' : solo ? 'Makes it the ' + bshort + ' bundle' : 'Same items at the bundle price'; // R22: 'the X bundle' reads right before any bundle name
             r22.innerHTML = '<div class="sup__p"><a class="sup__img" href="' + esc(purl) + '" tabindex="-1" aria-hidden="true">' + (pimg ? '<img' + (framed(pimg) ? ' class="is-framed"' : '') + ' src="' + esc(img(pimg, 240)) + '" alt="" width="80" height="80" loading="eager" decoding="async">' : '') + '</a>' +
               '<div class="sup__n"><p class="sup__name"><a href="' + esc(purl) + '" aria-label="' + esc(full) + '" title="' + esc(full) + '" data-sup-name>' + nameHtml + '</a></p><p class="sup__save">Save ' + rs(o.save) + '</p></div></div>' +
               (o.quick ? '<button type="button" class="sup__go" data-v2-pick="' + esc(o.handle) + '" aria-haspopup="dialog">' + label + '</button>'
