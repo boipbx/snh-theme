@@ -79,6 +79,7 @@
       (multi ? '<button type="button" class="pc21__add" data-v2-pick="' + esc(h) + '" aria-haspopup="dialog" aria-label="Add ' + esc(p.title) + ': choose options">Add</button>'
              : '<button type="button" class="pc21__add" ' + addAttr + '="' + p.vid + '" aria-label="Add ' + esc(p.title) + ' to basket, ' + rs(p.price) + '">Add</button>') + '</div></div></div></li>';
   }
+  var cmpSync = {};
   function cents(p) { return typeof p === 'string' ? Math.round(parseFloat(p) * 100) : Number(p || 0); }
   function json(url) { return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   var icons = {
@@ -121,6 +122,9 @@
   Cart.prototype.render = function (cart) {
     var self = this, c = this.cfg;
     this.cart = cart;
+    /* Round 23: compare-at prices known at page load (cfg.cmp, from Liquid) or from an earlier product fetch are applied
+       before the first paint, so the crossed-out price and the Savings row never arrive late and move the page */
+    if (R23()) { var cm23 = c.cmp || {}; cart.items.forEach(function (it) { var u = cmpSync[it.variant_id] || cm23[it.variant_id]; if (u && !it.__cmp && u * it.quantity > it.final_line_price) it.__cmp = u * it.quantity; }); }
     $$('[data-cart-count]', this.el.closest('section, x-drawer') || this.el).forEach(function (n) { n.textContent = cart.item_count; });
     if (!cart.item_count) {
       this.body.innerHTML = '<div class="scd__empty"><p class="scd__empty-h">Your basket is empty</p><p>Add your favourites and they\'ll appear here instantly.</p>' +
@@ -406,6 +410,7 @@
     if (/bundle/i.test(it.product_type || '') && tags.indexOf('Bundle saving') < 0) tags.push('Bundle');
     var variant = it.variant_title && it.variant_title !== 'Default Title' ? it.variant_title : '';
     var was = it.original_line_price > it.final_line_price ? it.original_line_price : 0;
+    if (R23() && it.__cmp > it.final_line_price && it.__cmp > was) was = it.__cmp;
     /* Round 23: a bundle line shows the bundle's own picture (never one variant's pack shot) and holds one quiet
        line for "You saved Rs X" */
     var b23 = R23() && isBundle(it), pic23 = b23 ? bundlePic(prodSync[it.handle]) : null;
@@ -458,6 +463,7 @@
       self.product(it.handle).then(function (p) {
         var v = (p.variants || []).filter(function (x) { return x.id === it.variant_id; })[0];
         var cmp = v && cents(v.compare_at_price);
+        if (cmp) cmpSync[it.variant_id] = cmp;
         var li = $('.sline[data-key="' + (window.CSS && CSS.escape ? CSS.escape(it.key) : it.key) + '"]', self.el);
         if (li && R23() && isBundle(it)) { var bp = $('[data-bundle-pic]', li); if (bp && !bp.firstChild) { var pc = bundlePic(p); bp.classList.toggle('is-pair', !!(pc && pc.pair)); bp.innerHTML = bundlePicHtml(pc); } }
         if (!li || !cmp || cmp * it.quantity <= it.final_line_price) return;
