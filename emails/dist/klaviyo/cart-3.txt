@@ -19,14 +19,29 @@ Here's your basket, and a bundle that saves more.
 [{{ item.ProductURL }}]
 Qty {{ item.Quantity }}
 
-Rs {{ item.ItemPrice|floatformat:0 }}
-or 3 × Rs {{ item.ItemPrice|divide:3|floatformat:0 }} with 
+Rs {% if item.ItemPrice|floatformat:0|length > 6 %}{{
+item.ItemPrice|floatformat:0|slice:':-6' }},{{
+item.ItemPrice|floatformat:0|slice:'-6:-3' }},{{
+item.ItemPrice|floatformat:0|slice:'-3:' }}{% elif
+item.ItemPrice|floatformat:0|length > 3 %}{{
+item.ItemPrice|floatformat:0|slice:':-3' }},{{
+item.ItemPrice|floatformat:0|slice:'-3:' }}{% else %}{{
+item.ItemPrice|floatformat:0 }}{% endif %}
+or 3 × Rs {% if item.ItemPrice|divide:3|floatformat:0|length > 6 %}{{
+item.ItemPrice|divide:3|floatformat:0|slice:':-6' }},{{
+item.ItemPrice|divide:3|floatformat:0|slice:'-6:-3' }},{{
+item.ItemPrice|divide:3|floatformat:0|slice:'-3:' }}{% elif
+item.ItemPrice|divide:3|floatformat:0|length > 3 %}{{
+item.ItemPrice|divide:3|floatformat:0|slice:':-3' }},{{
+item.ItemPrice|divide:3|floatformat:0|slice:'-3:' }}{% else %}{{
+item.ItemPrice|divide:3|floatformat:0 }}{% endif %} with 
 
 {% endfor %}
 
 Finish my order [{{
 event.CheckoutURL|default:'https://www.sportsnutritionhub.lk/cart' }}]
 
+{% if person|lookup:'bundle_url' %}
 {{ person|lookup:'bundle_title'|default:'Build Muscle Stack' }}
 
 Whey, creatine and a shaker together, for less than buying them separately.
@@ -36,6 +51,8 @@ Rs {{ person|lookup:'bundle_price'|default:'' }}
 See the bundle [{{
 person|lookup:'bundle_url'|default:'https://www.sportsnutritionhub.lk/collections/bundle-offers'
 }}]
+
+{% endif %}
 
 Sports Nutrition Hub  ·  Sri Lanka
 

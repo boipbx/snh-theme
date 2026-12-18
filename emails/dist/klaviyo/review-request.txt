@@ -19,7 +19,14 @@ A quick rating helps other athletes choose, and it takes 30 seconds.
 [{{ item.ProductURL }}]
 Qty {{ item.Quantity }}
 
-Rs {{ item.ItemPrice|floatformat:0 }}
+Rs {% if item.ItemPrice|floatformat:0|length > 6 %}{{
+item.ItemPrice|floatformat:0|slice:':-6' }},{{
+item.ItemPrice|floatformat:0|slice:'-6:-3' }},{{
+item.ItemPrice|floatformat:0|slice:'-3:' }}{% elif
+item.ItemPrice|floatformat:0|length > 3 %}{{
+item.ItemPrice|floatformat:0|slice:':-3' }},{{
+item.ItemPrice|floatformat:0|slice:'-3:' }}{% else %}{{
+item.ItemPrice|floatformat:0 }}{% endif %}
 
 {% endfor %}
 

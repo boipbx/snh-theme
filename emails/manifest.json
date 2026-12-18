@@ -17,8 +17,9 @@
     "paste": "Settings → Notifications → Customer notifications → Customer account invite",
     "html": "emails/dist/shopify/customer-account-invite.html",
     "text": "emails/dist/shopify/customer-account-invite.txt",
-    "bytes": 15644,
-    "tags": 2
+    "bytes": 15701,
+    "tags": 2,
+    "price_blocks": 0
   },
   {
     "id": "customer-account-welcome",
@@ -37,8 +38,9 @@
     "paste": "Settings → Notifications → Customer notifications → Customer account welcome",
     "html": "emails/dist/shopify/customer-account-welcome.html",
     "text": "emails/dist/shopify/customer-account-welcome.txt",
-    "bytes": 25402,
-    "tags": 2
+    "bytes": 25478,
+    "tags": 2,
+    "price_blocks": 0
   },
   {
     "id": "customer-password-reset",
@@ -57,8 +59,9 @@
     "paste": "Settings → Notifications → Customer notifications → Customer password reset",
     "html": "emails/dist/shopify/customer-password-reset.html",
     "text": "emails/dist/shopify/customer-password-reset.txt",
-    "bytes": 11216,
-    "tags": 2
+    "bytes": 11273,
+    "tags": 2,
+    "price_blocks": 0
   },
   {
     "id": "order-confirmation",
@@ -86,8 +89,9 @@
     "paste": "Settings → Notifications → Customer notifications → Order confirmation",
     "html": "emails/dist/shopify/order-confirmation.html",
     "text": "emails/dist/shopify/order-confirmation.txt",
-    "bytes": 30593,
-    "tags": 44
+    "bytes": 30650,
+    "tags": 44,
+    "price_blocks": 0
   },
   {
     "id": "order-edited",
@@ -109,8 +113,9 @@
     "paste": "Settings → Notifications → Customer notifications → Order edited",
     "html": "emails/dist/shopify/order-edited.html",
     "text": "emails/dist/shopify/order-edited.txt",
-    "bytes": 21038,
-    "tags": 22
+    "bytes": 21095,
+    "tags": 22,
+    "price_blocks": 0
   },
   {
     "id": "order-cancelled",
@@ -132,8 +137,9 @@
     "paste": "Settings → Notifications → Customer notifications → Order cancelled",
     "html": "emails/dist/shopify/order-cancelled.html",
     "text": "emails/dist/shopify/order-cancelled.txt",
-    "bytes": 15028,
-    "tags": 16
+    "bytes": 15085,
+    "tags": 16,
+    "price_blocks": 0
   },
   {
     "id": "refund",
@@ -154,8 +160,9 @@
     "paste": "Settings → Notifications → Customer notifications → Refund notification",
     "html": "emails/dist/shopify/refund.html",
     "text": "emails/dist/shopify/refund.txt",
-    "bytes": 13792,
-    "tags": 11
+    "bytes": 13830,
+    "tags": 11,
+    "price_blocks": 0
   },
   {
     "id": "shipping-confirmation",
@@ -179,8 +186,9 @@
     "paste": "Settings → Notifications → Customer notifications → Shipping confirmation",
     "html": "emails/dist/shopify/shipping-confirmation.html",
     "text": "emails/dist/shopify/shipping-confirmation.txt",
-    "bytes": 20399,
-    "tags": 25
+    "bytes": 20456,
+    "tags": 25,
+    "price_blocks": 0
   },
   {
     "id": "out-for-delivery",
@@ -201,8 +209,9 @@
     "paste": "Settings → Notifications → Customer notifications → Shipping out for delivery",
     "html": "emails/dist/shopify/out-for-delivery.html",
     "text": "emails/dist/shopify/out-for-delivery.txt",
-    "bytes": 12154,
-    "tags": 14
+    "bytes": 12211,
+    "tags": 14,
+    "price_blocks": 0
   },
   {
     "id": "delivered",
@@ -222,8 +231,9 @@
     "paste": "Settings → Notifications → Customer notifications → Shipping delivered",
     "html": "emails/dist/shopify/delivered.html",
     "text": "emails/dist/shopify/delivered.txt",
-    "bytes": 16354,
-    "tags": 3
+    "bytes": 16411,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "local-delivery",
@@ -244,8 +254,9 @@
     "paste": "Settings → Notifications → Customer notifications → Local order out for delivery",
     "html": "emails/dist/shopify/local-delivery.html",
     "text": "emails/dist/shopify/local-delivery.txt",
-    "bytes": 11812,
-    "tags": 10
+    "bytes": 11850,
+    "tags": 10,
+    "price_blocks": 0
   },
   {
     "id": "ready-for-pickup",
@@ -267,8 +278,9 @@
     "paste": "Settings → Notifications → Customer notifications → Ready for local pickup",
     "html": "emails/dist/shopify/ready-for-pickup.html",
     "text": "emails/dist/shopify/ready-for-pickup.txt",
-    "bytes": 18128,
-    "tags": 16
+    "bytes": 18166,
+    "tags": 16,
+    "price_blocks": 0
   },
   {
     "id": "payment-reminder",
@@ -289,8 +301,9 @@
     "paste": "Settings → Notifications → Customer notifications → Payment reminder",
     "html": "emails/dist/shopify/payment-reminder.html",
     "text": "emails/dist/shopify/payment-reminder.txt",
-    "bytes": 12172,
-    "tags": 4
+    "bytes": 12229,
+    "tags": 4,
+    "price_blocks": 0
   },
   {
     "id": "draft-order-invoice",
@@ -312,8 +325,9 @@
     "paste": "Settings → Notifications → Customer notifications → Draft order invoice",
     "html": "emails/dist/shopify/draft-order-invoice.html",
     "text": "emails/dist/shopify/draft-order-invoice.txt",
-    "bytes": 21026,
-    "tags": 22
+    "bytes": 21083,
+    "tags": 22,
+    "price_blocks": 0
   },
   {
     "id": "gift-card",
@@ -335,8 +349,9 @@
     "paste": "Settings → Notifications → Customer notifications → Gift card created",
     "html": "emails/dist/shopify/gift-card.html",
     "text": "emails/dist/shopify/gift-card.txt",
-    "bytes": 15980,
-    "tags": 7
+    "bytes": 16037,
+    "tags": 7,
+    "price_blocks": 0
   },
   {
     "id": "welcome-1",
@@ -355,8 +370,9 @@
     "paste": "Klaviyo → Flows → Welcome series → Email 1",
     "html": "emails/dist/klaviyo/welcome-1.html",
     "text": "emails/dist/klaviyo/welcome-1.txt",
-    "bytes": 25427,
-    "tags": 4
+    "bytes": 25484,
+    "tags": 4,
+    "price_blocks": 0
   },
   {
     "id": "welcome-2",
@@ -380,8 +396,9 @@
     "paste": "Klaviyo → Flows → Welcome series → Email 2",
     "html": "emails/dist/klaviyo/welcome-2.html",
     "text": "emails/dist/klaviyo/welcome-2.txt",
-    "bytes": 24605,
-    "tags": 14
+    "bytes": 24662,
+    "tags": 14,
+    "price_blocks": 0
   },
   {
     "id": "welcome-3",
@@ -399,8 +416,9 @@
     "paste": "Klaviyo → Flows → Welcome series → Email 3",
     "html": "emails/dist/klaviyo/welcome-3.html",
     "text": "emails/dist/klaviyo/welcome-3.txt",
-    "bytes": 27161,
-    "tags": 3
+    "bytes": 27218,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "quiz-plan",
@@ -426,8 +444,9 @@
     "paste": "Klaviyo → Flows → Quiz plan → Email 1",
     "html": "emails/dist/klaviyo/quiz-plan.html",
     "text": "emails/dist/klaviyo/quiz-plan.txt",
-    "bytes": 26515,
-    "tags": 17
+    "bytes": 26553,
+    "tags": 17,
+    "price_blocks": 0
   },
   {
     "id": "quiz-checkin",
@@ -448,8 +467,9 @@
     "paste": "Klaviyo → Flows → Quiz plan → Email 2",
     "html": "emails/dist/klaviyo/quiz-checkin.html",
     "text": "emails/dist/klaviyo/quiz-checkin.txt",
-    "bytes": 20868,
-    "tags": 5
+    "bytes": 20925,
+    "tags": 5,
+    "price_blocks": 0
   },
   {
     "id": "quiz-save-plan",
@@ -469,8 +489,9 @@
     "paste": "Klaviyo → Flows → Quiz plan → Email 3 (conditional split: no account)",
     "html": "emails/dist/klaviyo/quiz-save-plan.html",
     "text": "emails/dist/klaviyo/quiz-save-plan.txt",
-    "bytes": 11413,
-    "tags": 4
+    "bytes": 11470,
+    "tags": 4,
+    "price_blocks": 0
   },
   {
     "id": "popup-code",
@@ -490,8 +511,9 @@
     "paste": "Klaviyo → Flows → Popup code → Email 1",
     "html": "emails/dist/klaviyo/popup-code.html",
     "text": "emails/dist/klaviyo/popup-code.txt",
-    "bytes": 25611,
-    "tags": 5
+    "bytes": 25649,
+    "tags": 5,
+    "price_blocks": 0
   },
   {
     "id": "popup-expiring",
@@ -511,8 +533,9 @@
     "paste": "Klaviyo → Flows → Popup code → Email 2 (filter: Placed Order zero times since starting)",
     "html": "emails/dist/klaviyo/popup-expiring.html",
     "text": "emails/dist/klaviyo/popup-expiring.txt",
-    "bytes": 19688,
-    "tags": 4
+    "bytes": 19745,
+    "tags": 4,
+    "price_blocks": 0
   },
   {
     "id": "cart-1",
@@ -531,8 +554,9 @@
     "paste": "Klaviyo → Flows → Abandoned cart → Email 1",
     "html": "emails/dist/klaviyo/cart-1.html",
     "text": "emails/dist/klaviyo/cart-1.txt",
-    "bytes": 19074,
-    "tags": 12
+    "bytes": 19902,
+    "tags": 12,
+    "price_blocks": 2
   },
   {
     "id": "cart-2",
@@ -551,8 +575,9 @@
     "paste": "Klaviyo → Flows → Abandoned cart → Email 2",
     "html": "emails/dist/klaviyo/cart-2.html",
     "text": "emails/dist/klaviyo/cart-2.txt",
-    "bytes": 14731,
-    "tags": 12
+    "bytes": 15559,
+    "tags": 12,
+    "price_blocks": 2
   },
   {
     "id": "cart-3",
@@ -572,8 +597,9 @@
     "paste": "Klaviyo → Flows → Abandoned cart → Email 3 (conditional block: show the bundle if an item has one)",
     "html": "emails/dist/klaviyo/cart-3.html",
     "text": "emails/dist/klaviyo/cart-3.txt",
-    "bytes": 16332,
-    "tags": 15
+    "bytes": 17227,
+    "tags": 17,
+    "price_blocks": 2
   },
   {
     "id": "checkout-1",
@@ -593,8 +619,9 @@
     "paste": "Klaviyo → Flows → Abandoned checkout → Email 1",
     "html": "emails/dist/klaviyo/checkout-1.html",
     "text": "emails/dist/klaviyo/checkout-1.txt",
-    "bytes": 16392,
-    "tags": 14
+    "bytes": 17637,
+    "tags": 14,
+    "price_blocks": 3
   },
   {
     "id": "checkout-2",
@@ -613,8 +640,9 @@
     "paste": "Klaviyo → Flows → Abandoned checkout → Email 2",
     "html": "emails/dist/klaviyo/checkout-2.html",
     "text": "emails/dist/klaviyo/checkout-2.txt",
-    "bytes": 15028,
-    "tags": 13
+    "bytes": 15870,
+    "tags": 13,
+    "price_blocks": 2
   },
   {
     "id": "browse-1",
@@ -635,8 +663,9 @@
     "paste": "Klaviyo → Flows → Browse abandonment → Email 1",
     "html": "emails/dist/klaviyo/browse-1.html",
     "text": "emails/dist/klaviyo/browse-1.txt",
-    "bytes": 14269,
-    "tags": 8
+    "bytes": 15055,
+    "tags": 8,
+    "price_blocks": 2
   },
   {
     "id": "browse-2",
@@ -656,8 +685,9 @@
     "paste": "Klaviyo → Flows → Browse abandonment → Email 2",
     "html": "emails/dist/klaviyo/browse-2.html",
     "text": "emails/dist/klaviyo/browse-2.txt",
-    "bytes": 22303,
-    "tags": 8
+    "bytes": 23089,
+    "tags": 8,
+    "price_blocks": 2
   },
   {
     "id": "back-in-stock",
@@ -678,8 +708,9 @@
     "paste": "Klaviyo → Flows → Back in stock → Email",
     "html": "emails/dist/klaviyo/back-in-stock.html",
     "text": "emails/dist/klaviyo/back-in-stock.txt",
-    "bytes": 13793,
-    "tags": 8
+    "bytes": 14579,
+    "tags": 8,
+    "price_blocks": 2
   },
   {
     "id": "price-drop",
@@ -701,8 +732,9 @@
     "paste": "Klaviyo → Flows → Price drop → Email",
     "html": "emails/dist/klaviyo/price-drop.html",
     "text": "emails/dist/klaviyo/price-drop.txt",
-    "bytes": 13539,
-    "tags": 8
+    "bytes": 14658,
+    "tags": 8,
+    "price_blocks": 3
   },
   {
     "id": "post-thanks",
@@ -725,8 +757,9 @@
     "paste": "Klaviyo → Flows → Post-purchase → Email 1",
     "html": "emails/dist/klaviyo/post-thanks.html",
     "text": "emails/dist/klaviyo/post-thanks.txt",
-    "bytes": 17470,
-    "tags": 22
+    "bytes": 17881,
+    "tags": 22,
+    "price_blocks": 1
   },
   {
     "id": "howto-protein",
@@ -744,8 +777,9 @@
     "paste": "Klaviyo → Flows → Post-purchase → How to use (protein branch)",
     "html": "emails/dist/klaviyo/howto-protein.html",
     "text": "emails/dist/klaviyo/howto-protein.txt",
-    "bytes": 17703,
-    "tags": 3
+    "bytes": 17760,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "howto-creatine",
@@ -763,8 +797,9 @@
     "paste": "Klaviyo → Flows → Post-purchase → How to use (creatine branch)",
     "html": "emails/dist/klaviyo/howto-creatine.html",
     "text": "emails/dist/klaviyo/howto-creatine.txt",
-    "bytes": 17625,
-    "tags": 3
+    "bytes": 17682,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "howto-preworkout",
@@ -782,8 +817,9 @@
     "paste": "Klaviyo → Flows → Post-purchase → How to use (pre-workout branch)",
     "html": "emails/dist/klaviyo/howto-preworkout.html",
     "text": "emails/dist/klaviyo/howto-preworkout.txt",
-    "bytes": 17635,
-    "tags": 3
+    "bytes": 17692,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "howto-hydration",
@@ -801,8 +837,9 @@
     "paste": "Klaviyo → Flows → Post-purchase → How to use (hydration (SiS) branch)",
     "html": "emails/dist/klaviyo/howto-hydration.html",
     "text": "emails/dist/klaviyo/howto-hydration.txt",
-    "bytes": 17665,
-    "tags": 3
+    "bytes": 17722,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "review-request",
@@ -822,8 +859,9 @@
     "paste": "Klaviyo → Flows → Post-purchase → Review request",
     "html": "emails/dist/klaviyo/review-request.html",
     "text": "emails/dist/klaviyo/review-request.txt",
-    "bytes": 13492,
-    "tags": 15
+    "bytes": 13903,
+    "tags": 15,
+    "price_blocks": 1
   },
   {
     "id": "replenishment",
@@ -842,8 +880,9 @@
     "paste": "Klaviyo → Flows → Replenishment → Email",
     "html": "emails/dist/klaviyo/replenishment.html",
     "text": "emails/dist/klaviyo/replenishment.txt",
-    "bytes": 13335,
-    "tags": 7
+    "bytes": 13392,
+    "tags": 7,
+    "price_blocks": 0
   },
   {
     "id": "cross-sell",
@@ -862,8 +901,9 @@
     "paste": "Klaviyo → Flows → Post-purchase → Cross-sell",
     "html": "emails/dist/klaviyo/cross-sell.html",
     "text": "emails/dist/klaviyo/cross-sell.txt",
-    "bytes": 12370,
-    "tags": 9
+    "bytes": 12446,
+    "tags": 9,
+    "price_blocks": 0
   },
   {
     "id": "elite-statement",
@@ -888,8 +928,9 @@
     "paste": "Klaviyo → Flows → Elite statement (or a recurring campaign to the segment)",
     "html": "emails/dist/klaviyo/elite-statement.html",
     "text": "emails/dist/klaviyo/elite-statement.txt",
-    "bytes": 14995,
-    "tags": 17
+    "bytes": 15052,
+    "tags": 17,
+    "price_blocks": 0
   },
   {
     "id": "elite-upgrade-silver",
@@ -911,8 +952,9 @@
     "paste": "Klaviyo → Flows → Elite tier upgrade → silver branch",
     "html": "emails/dist/klaviyo/elite-upgrade-silver.html",
     "text": "emails/dist/klaviyo/elite-upgrade-silver.txt",
-    "bytes": 14536,
-    "tags": 9
+    "bytes": 14593,
+    "tags": 9,
+    "price_blocks": 0
   },
   {
     "id": "elite-upgrade-gold",
@@ -934,8 +976,9 @@
     "paste": "Klaviyo → Flows → Elite tier upgrade → gold branch",
     "html": "emails/dist/klaviyo/elite-upgrade-gold.html",
     "text": "emails/dist/klaviyo/elite-upgrade-gold.txt",
-    "bytes": 14521,
-    "tags": 8
+    "bytes": 14578,
+    "tags": 8,
+    "price_blocks": 0
   },
   {
     "id": "elite-close-tier",
@@ -956,8 +999,9 @@
     "paste": "Klaviyo → Flows → Elite close to tier → Email",
     "html": "emails/dist/klaviyo/elite-close-tier.html",
     "text": "emails/dist/klaviyo/elite-close-tier.txt",
-    "bytes": 15055,
-    "tags": 16
+    "bytes": 15112,
+    "tags": 16,
+    "price_blocks": 0
   },
   {
     "id": "elite-reward-ready",
@@ -978,8 +1022,9 @@
     "paste": "Klaviyo → Flows → Elite reward ready → Email",
     "html": "emails/dist/klaviyo/elite-reward-ready.html",
     "text": "emails/dist/klaviyo/elite-reward-ready.txt",
-    "bytes": 14827,
-    "tags": 16
+    "bytes": 14884,
+    "tags": 16,
+    "price_blocks": 0
   },
   {
     "id": "elite-redeemed",
@@ -1001,8 +1046,9 @@
     "paste": "Klaviyo → Flows → Elite redeem confirmation → Email",
     "html": "emails/dist/klaviyo/elite-redeemed.html",
     "text": "emails/dist/klaviyo/elite-redeemed.txt",
-    "bytes": 11901,
-    "tags": 9
+    "bytes": 11958,
+    "tags": 9,
+    "price_blocks": 0
   },
   {
     "id": "elite-expiring",
@@ -1023,8 +1069,9 @@
     "paste": "Klaviyo → Flows → Elite points expiring → Email",
     "html": "emails/dist/klaviyo/elite-expiring.html",
     "text": "emails/dist/klaviyo/elite-expiring.txt",
-    "bytes": 14728,
-    "tags": 17
+    "bytes": 14785,
+    "tags": 17,
+    "price_blocks": 0
   },
   {
     "id": "elite-birthday",
@@ -1045,8 +1092,9 @@
     "paste": "Klaviyo → Flows → Elite birthday → Email",
     "html": "emails/dist/klaviyo/elite-birthday.html",
     "text": "emails/dist/klaviyo/elite-birthday.txt",
-    "bytes": 11927,
-    "tags": 6
+    "bytes": 11965,
+    "tags": 6,
+    "price_blocks": 0
   },
   {
     "id": "winback-1",
@@ -1067,8 +1115,9 @@
     "paste": "Klaviyo → Flows → Win-back → Email 1",
     "html": "emails/dist/klaviyo/winback-1.html",
     "text": "emails/dist/klaviyo/winback-1.txt",
-    "bytes": 19633,
-    "tags": 5
+    "bytes": 19690,
+    "tags": 5,
+    "price_blocks": 0
   },
   {
     "id": "winback-2",
@@ -1086,8 +1135,9 @@
     "paste": "Klaviyo → Flows → Win-back → Email 2 (add a discount here if you want one)",
     "html": "emails/dist/klaviyo/winback-2.html",
     "text": "emails/dist/klaviyo/winback-2.txt",
-    "bytes": 20032,
-    "tags": 3
+    "bytes": 20089,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "sunset",
@@ -1106,8 +1156,9 @@
     "paste": "Klaviyo → Flows → Sunset → Email",
     "html": "emails/dist/klaviyo/sunset.html",
     "text": "emails/dist/klaviyo/sunset.txt",
-    "bytes": 11189,
-    "tags": 4
+    "bytes": 11246,
+    "tags": 4,
+    "price_blocks": 0
   },
   {
     "id": "wholesale-autoreply",
@@ -1126,8 +1177,9 @@
     "paste": "Klaviyo → Flows → Wholesale enquiry → Email",
     "html": "emails/dist/klaviyo/wholesale-autoreply.html",
     "text": "emails/dist/klaviyo/wholesale-autoreply.txt",
-    "bytes": 16733,
-    "tags": 6
+    "bytes": 16790,
+    "tags": 6,
+    "price_blocks": 0
   },
   {
     "id": "franchise-autoreply",
@@ -1146,8 +1198,9 @@
     "paste": "Klaviyo → Flows → Franchise enquiry → Email",
     "html": "emails/dist/klaviyo/franchise-autoreply.html",
     "text": "emails/dist/klaviyo/franchise-autoreply.txt",
-    "bytes": 14615,
-    "tags": 6
+    "bytes": 14653,
+    "tags": 6,
+    "price_blocks": 0
   },
   {
     "id": "referral-notify",
@@ -1166,8 +1219,9 @@
     "paste": "Klaviyo → Flows → Referral notify → Email",
     "html": "emails/dist/klaviyo/referral-notify.html",
     "text": "emails/dist/klaviyo/referral-notify.txt",
-    "bytes": 10768,
-    "tags": 3
+    "bytes": 10825,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "campaign-launch",
@@ -1186,8 +1240,9 @@
     "paste": "Klaviyo → Campaigns → Create → Email → Template: SNH · New launch",
     "html": "emails/dist/klaviyo/campaign-launch.html",
     "text": "emails/dist/klaviyo/campaign-launch.txt",
-    "bytes": 19957,
-    "tags": 3
+    "bytes": 20014,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "campaign-brand",
@@ -1206,8 +1261,9 @@
     "paste": "Klaviyo → Campaigns → Create → Email → Template: SNH · Brand of the month",
     "html": "emails/dist/klaviyo/campaign-brand.html",
     "text": "emails/dist/klaviyo/campaign-brand.txt",
-    "bytes": 14652,
-    "tags": 3
+    "bytes": 14709,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "campaign-sale",
@@ -1226,8 +1282,9 @@
     "paste": "Klaviyo → Campaigns → Create → Email → Template: SNH · Sale",
     "html": "emails/dist/klaviyo/campaign-sale.html",
     "text": "emails/dist/klaviyo/campaign-sale.txt",
-    "bytes": 18159,
-    "tags": 3
+    "bytes": 18216,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "campaign-newsletter",
@@ -1246,8 +1303,9 @@
     "paste": "Klaviyo → Campaigns → Create → Email → Template: SNH · Newsletter",
     "html": "emails/dist/klaviyo/campaign-newsletter.html",
     "text": "emails/dist/klaviyo/campaign-newsletter.txt",
-    "bytes": 14935,
-    "tags": 3
+    "bytes": 15030,
+    "tags": 3,
+    "price_blocks": 0
   },
   {
     "id": "campaign-store",
@@ -1266,7 +1324,8 @@
     "paste": "Klaviyo → Campaigns → Create → Email → Template: SNH · Store event",
     "html": "emails/dist/klaviyo/campaign-store.html",
     "text": "emails/dist/klaviyo/campaign-store.txt",
-    "bytes": 14324,
-    "tags": 3
+    "bytes": 14381,
+    "tags": 3,
+    "price_blocks": 0
   }
 ]

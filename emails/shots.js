@@ -42,6 +42,9 @@ async function run(browser, mode, widths) {
       await p.goto('file://' + f, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {});
       if (mode === 'gmail') await p.evaluate(gmailSim);
       await p.waitForTimeout(100);
+      // every image must have loaded (hosted v2 images, logo, products): a broken one is listed at the end
+      const broken = await p.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).map((i) => i.getAttribute('src')));
+      shots++; broken.forEach((u) => brokenAll.add(`${m.id}: ${u}`));
       fs.mkdirSync(path.join(OUT, m.platform), { recursive: true });
       await p.screenshot({ path: path.join(OUT, m.platform, `${m.id}-${w}-${mode}.jpg`), fullPage: true, type: 'jpeg', quality: 72 });
     }
@@ -49,6 +52,7 @@ async function run(browser, mode, widths) {
   }
 }
 
+let shots = 0; const brokenAll = new Set();
 (async () => {
   const plain = await chromium.launch();
   await run(plain, 'light', [375, 600]);
@@ -57,5 +61,5 @@ async function run(browser, mode, widths) {
   const forced = await chromium.launch({ args: ['--force-dark-mode', '--enable-features=WebContentsForceDark'] });
   await run(forced, 'dark', [375, 600]);
   await forced.close();
-  console.log('shots done:', set);
+  console.log('shots done:', set, shots, 'screenshots,', brokenAll.size ? brokenAll.size + ' broken images:\n  ' + [...brokenAll].join('\n  ') : 'every image loaded');
 })();

@@ -57,7 +57,7 @@ Liquid is case-sensitive, so the live emails print "ORDER " with no number. v2 n
 ("Order #18452 is confirmed"), so it uses the working lowercase variable. The gate treats a case-only difference as
 the same variable and lists it in its own column of VARIABLES.md; it is not a new variable.
 
-**D10 · cart-3 keeps its live behaviour.** v1's source wrapped the bundle block of `cart-3` in
+**D10 · cart-3 keeps its live behaviour (replaced by D29).** v1's source wrapped the bundle block of `cart-3` in
 `{% if person|lookup:'bundle_url' %} … {% endif %}`, but MJML dropped those two tags, so the live template shows the
 bundle to everyone (with the default "Build Muscle Stack" and the bundle-offers link; the price reads "Rs " when the
 profile has no `bundle_price`). Adding the condition back would be a new condition in a live flow, which the brief
@@ -99,7 +99,7 @@ title as one string: splitting brand from name would need a new variable (`line.
 **D16 · Prices.** Fixed prices read "Rs 8,499". Prices from the platforms keep v1's tags: Shopify's `| money` prints
 whatever the store's money format is (Settings → General → Store currency → Change formatting), and Klaviyo's
 `Rs {{ item.ItemPrice|floatformat:0 }}` prints "Rs 31999" without a thousands comma. Changing either means a new or
-changed tag, so it is listed for the user, not done.
+changed tag, so it is listed for the user, not done. (Klaviyo part replaced by D30.)
 
 **D17 · Buttons.** Hosted images, each wrapped in its link: a full-width pill 552 × 84 (orange, white bold label and
 an arrow), a white pill with dark text as the second button (used where v1 had its dark second-style button: shop
@@ -186,7 +186,7 @@ domain that can never resolve), set in one place, `V2_BASE` in `lib/assets.js`. 
 Shopify Files with the same names, set `V2_BASE` to the Files folder and rebuild (or replace the token in `dist/` in
 one pass). ASSETS.md lists every file, what it shows and which emails use it. Nothing was uploaded.
 
-**D26 · Do not paste yet.** Until the images are hosted the v2 templates show alt text where the photos, headlines
+**D26 · Do not paste yet (replaced by D31).** Until the images are hosted the v2 templates show alt text where the photos, headlines
 and buttons go. `klaviyo/templates.js` and `klaviyo/golive.js` read `dist/` and push to Klaviyo: they were not run and
 not changed, and must not be run on this branch until the images are hosted.
 
@@ -202,3 +202,38 @@ storefront only (read-only, the same as opening the page).
 
 **D28 · Screenshots as JPEG.** 590 full-length screenshots (before and after × 375 / 600 × light / dark, plus the
 Gmail simulation at 375) are JPEG at quality 72 to keep the repo near 36 MB for them; v1's PNG shots stayed.
+
+## Hosting and finishing (second pass)
+
+**D29 · cart-3: the bundle condition is back.** At the user's request `{% if person|lookup:'bundle_url' %}` and
+`{% endif %}` wrap the bundle rows of `cart-3` again (in `lib/catalog.js`, outside the table rows, so the HTML stays
+valid with the block on or off). The bundle now shows only when the profile has a `bundle_url`. The two tags are
+listed in `lib/expected.js` as expected changes against v1: the gate and `npm run check` require them to be present
+exactly and fail on any other difference. VARIABLES.md shows them in an "expected change" column. In Klaviyo no
+extra conditional block is needed: the condition is in the HTML.
+
+**D30 · Klaviyo prices with a thousands comma.** Checked first in Klaviyo's own docs: the filter glossary
+(developers.klaviyo.com, glossary of variable filters) documents `floatformat` only for decimal places, documents
+`slice` (Python slicing) and `length`, and shows a filter inside an `{% if %}` condition in its if example
+(`person|lookup:'Loyalty Points' >= 150`). It does not document a thousands separator: not `intcomma`, not
+`floatformat:"0g"` (Django's grouping option, reported to work only in a community thread, and it follows the
+server locale), and `{% with %}` is only named in a list. So `lib/price.js` writes each `Rs {{ X|floatformat:0 }}` as
+`{% if X|floatformat:0|length > 6 %}…{% elif X|floatformat:0|length > 3 %}{{ …|slice:':-3' }},{{ …|slice:'-3:' }}{% else %}…{% endif %}`,
+using only documented filters. Tested in Django 6.1 with every block taken from `dist/`: 8499 → 8,499;
+31999.0 → 31,999; "40498.00" → 40,498; 1234567 → 1,234,567; 999 → 999; empty → empty; divide:3 values round as
+before. 23 price blocks in 11 Klaviyo emails. The gate collapses each block back to `{{ X|floatformat:0 }}` before
+comparing with v1, so the price variables are still checked; `npm run check` fails if a Klaviyo price is left
+without the comma. Not tested inside Klaviyo (no login allowed): preview one email in Klaviyo before going live.
+Left alone on purpose: profile values printed as they are (`points_value_rs`, `rs_to_next_tier`, `bundle_price`,
+`event.value_rs`), because they may already be text such as "2,180" and `floatformat` would print that as nothing;
+and the points figure in post-thanks (not a price). Shopify keeps `| money`.
+
+**D31 · Images hosted.** The user uploaded the 110 files to Shopify Files with their original names. `V2_BASE` is
+now `https://www.sportsnutritionhub.lk/cdn/shop/files/` (the store domain, as given). `npm run check` requests every
+one: 110/110 answer 200 with no redirect and serve the same width × height as the file in `assets-v2/`. A one-off
+pixel comparison of all 110 (not in the repo, Python + Pillow) found each hosted image closest to its own local file
+(largest mean difference 0.84 / 255, JPEG noise; the closest pair of different files differs by 1.87). Shopify serves
+the PNGs as JPEG or WebP depending on the client's Accept header; the PNGs have no transparency, so nothing changes.
+The preview pages now load the hosted files too, and `shots.js` lists any image that did not load. The ready-to-paste
+copies are in `dist-ready/` (`node ready.js`, which refuses to run while CHECK.md reports a problem or any template
+points at a placeholder). The `klaviyo/` push scripts were still not run.

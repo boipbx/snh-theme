@@ -9,6 +9,8 @@
 const fs = require('fs'), path = require('path');
 const { convert } = require('html-to-text');
 const M = require('./lib/modules');
+const EXPECTED = require('./lib/expected');
+const PRICE = require('./lib/price');
 const ART = require('./lib/art');
 const E = require('./lib/catalog');
 const { C } = M;
@@ -88,7 +90,8 @@ for (const e of E) {
   for (const preview of [false, true]) {
     ART.setPreview(preview);
     const t = tagger(e.platform, preview);
-    const html = doc(e, t);
+    // Klaviyo prices get a thousands comma (lib/price.js); the gate compares the collapsed form with v1
+    const html = e.platform === 'klaviyo' && !preview ? PRICE.expand(doc(e, t)) : doc(e, t);
     if (preview) {
       mk(path.join(ROOT, 'preview/html', e.platform));
       fs.writeFileSync(path.join(ROOT, 'preview/html', e.platform, e.id + '.html'), html);
@@ -100,7 +103,7 @@ for (const e of E) {
     // variable gate against v1
     const oldFile = path.join(ROOT, 'v1/dist', e.platform, e.id + '.html');
     const oldTags = fs.existsSync(oldFile) ? tagsOf(fs.readFileSync(oldFile, 'utf8')) : null;
-    const newTags = tagsOf(html);
+    const newTags = tagsOf(PRICE.collapse(html));
     let missing = oldTags ? [...oldTags].filter((x) => !newTags.has(x)) : ['(no v1 file)'];
     let added = oldTags ? [...newTags].filter((x) => !oldTags.has(x)) : [];
     // v1 upper-cased its eyebrow line, which turned {{ order_name }} into {{ ORDER_NAME }} (prints nothing: Liquid is
@@ -109,8 +112,14 @@ for (const e of E) {
     missing = missing.filter((x) => !caseFixed.includes(x));
     const lowerOld = new Set([...oldTags || []].map((x) => x.toLowerCase()));
     added = added.filter((x) => !(caseFixed.some((c) => c.toLowerCase() === x) || (x === x.toLowerCase() && lowerOld.has(x) && [...oldTags].some((o) => o !== x && o.toLowerCase() === x))));
-    gate.push({ id: e.id, platform: e.platform, count: newTags.size, missing, added, caseFixed });
-    manifest.push({ id: e.id, platform: e.platform, group: e.group, name: e.name, trigger: e.trigger, timing: e.timing, subject: e.subject, alt_subject: e.alt, preheader: e.preheader, vars: e.vars, paste: e.paste, html: `emails/dist/${e.platform}/${e.id}.html`, text: `emails/dist/${e.platform}/${e.id}.txt`, bytes: Buffer.byteLength(html), tags: newTags.size });
+    // intended changes (lib/expected.js): they must be present exactly, and then do not fail the gate
+    const exp = EXPECTED[e.id] || { added: [], missing: [] };
+    const expectedOk = exp.added.every((x) => added.includes(x)) && exp.missing.every((x) => missing.includes(x));
+    const expected = expectedOk ? [...exp.added.map((x) => '+ ' + x), ...exp.missing.map((x) => '- ' + x)] : [];
+    if (expectedOk) { added = added.filter((x) => !exp.added.includes(x)); missing = missing.filter((x) => !exp.missing.includes(x)); }
+    else { added = [...added, ...exp.added.filter((x) => !added.includes(x)).map((x) => '(expected, not found) ' + x)]; }
+    gate.push({ id: e.id, platform: e.platform, count: newTags.size, missing, added, caseFixed, expected });
+    manifest.push({ id: e.id, platform: e.platform, group: e.group, name: e.name, trigger: e.trigger, timing: e.timing, subject: e.subject, alt_subject: e.alt, preheader: e.preheader, vars: e.vars, paste: e.paste, html: `emails/dist/${e.platform}/${e.id}.html`, text: `emails/dist/${e.platform}/${e.id}.txt`, bytes: Buffer.byteLength(html), tags: newTags.size, price_blocks: PRICE.count(html) });
   }
 }
 fs.writeFileSync(path.join(ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2));
@@ -121,11 +130,13 @@ const fmt = (a, strong) => (a.length ? (strong ? '**' : '') + a.map((x) => '`' +
 const bad = gate.filter((g) => g.missing.length || g.added.length);
 const md = ['# Variable diff: v2 against v1', '', 'Every Liquid / Klaviyo tag (`{{ … }}` and `{% … %}`, whitespace collapsed) in each new `dist/` file compared with the same file in `v1/dist/` (the templates on the `emails` branch). Written by `node build.js`; the build fails if any row is not clean.', '',
   `${gate.length} emails · ${bad.length ? `**${bad.length} with differences**` : 'all clean: no tag missing, no tag new'}`, '', 'Case fixes: v1 printed `{{ ORDER_NAME }}` / `{{ NAME }}` (its eyebrow line was upper-cased in the build, and Liquid is case-sensitive, so these print nothing in the live templates). v2 uses the same variable in its working case. Listed in the last column; they do not fail the gate.', '',
-  '| platform | id | distinct tags | missing | new | case fixed |', '|---|---|---|---|---|---|',
-  ...gate.map((g) => `| ${g.platform} | ${g.id} | ${g.count} | ${fmt(g.missing, true)} | ${fmt(g.added, true)} | ${fmt(g.caseFixed)} |`)].join('\n');
+  'Klaviyo prices: each `Rs {{ X|floatformat:0 }}` is written out as a block that adds the thousands comma (`lib/price.js`). The gate turns each block back into `{{ X|floatformat:0 }}` before comparing, so the same price variables as in v1 are checked; a block that is not exactly the expected form stays as new tags and fails the gate.', '',
+  'Expected changes: listed in `lib/expected.js` with the reason (cart-3: the `{% if person|lookup:\'bundle_url\' %}` condition around the bundle block, which v1 lost in its MJML build, is put back). They must be present exactly; they do not fail the gate.', '',
+  '| platform | id | distinct tags | missing | new | case fixed | expected change |', '|---|---|---|---|---|---|---|',
+  ...gate.map((g) => `| ${g.platform} | ${g.id} | ${g.count} | ${fmt(g.missing, true)} | ${fmt(g.added, true)} | ${fmt(g.caseFixed)} | ${g.expected.length ? g.expected.map((x) => '`' + x.replace(/\|/g, '\\|') + '`').join('<br>') : 'none'} |`)].join('\n');
 fs.writeFileSync(path.join(ROOT, 'VARIABLES.md'), md + '\n');
 
 const by = manifest.reduce((a, m) => ((a[m.platform] = (a[m.platform] || 0) + 1), a), {});
 console.log(`built ${manifest.length} emails`, JSON.stringify(by), 'max KB', (Math.max(...manifest.map((m) => m.bytes)) / 1024).toFixed(1), '· images', ART.specs.size);
 if (bad.length) { console.log(`VARIABLE GATE FAILED: ${bad.length} email(s)`); bad.forEach((g) => console.log(' ', g.id, 'missing:', g.missing.join(' | '), 'new:', g.added.join(' | '))); process.exit(1); }
-console.log('variable gate: clean (59/59 match v1)');
+console.log(`variable gate: clean (${gate.length}/${gate.length} match v1; expected changes: ${gate.filter((g) => g.expected.length).map((g) => g.id).join(', ') || 'none'})`);

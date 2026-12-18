@@ -16,8 +16,22 @@ Popular flavours go quickly.
 {{ event.ProductName }}
 [{{ event.URL }}]
 
-Rs {{ event.Price|floatformat:0 }}
-or 3 × Rs {{ event.Price|divide:3|floatformat:0 }} with 
+Rs {% if event.Price|floatformat:0|length > 6 %}{{
+event.Price|floatformat:0|slice:':-6' }},{{
+event.Price|floatformat:0|slice:'-6:-3' }},{{
+event.Price|floatformat:0|slice:'-3:' }}{% elif
+event.Price|floatformat:0|length > 3 %}{{
+event.Price|floatformat:0|slice:':-3' }},{{
+event.Price|floatformat:0|slice:'-3:' }}{% else %}{{ event.Price|floatformat:0
+}}{% endif %}
+or 3 × Rs {% if event.Price|divide:3|floatformat:0|length > 6 %}{{
+event.Price|divide:3|floatformat:0|slice:':-6' }},{{
+event.Price|divide:3|floatformat:0|slice:'-6:-3' }},{{
+event.Price|divide:3|floatformat:0|slice:'-3:' }}{% elif
+event.Price|divide:3|floatformat:0|length > 3 %}{{
+event.Price|divide:3|floatformat:0|slice:':-3' }},{{
+event.Price|divide:3|floatformat:0|slice:'-3:' }}{% else %}{{
+event.Price|divide:3|floatformat:0 }}{% endif %} with 
 
 Get it now [{{ event.URL }}]
 

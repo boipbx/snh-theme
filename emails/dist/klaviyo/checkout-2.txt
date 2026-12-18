@@ -21,8 +21,22 @@ Our team answers on WhatsApp every day from 10am to 7pm.
 {{ item.variant_title|default:"" }}
 Qty {{ item.quantity }}
 
-Rs {{ item.line_price|floatformat:0 }}
-or 3 × Rs {{ item.line_price|divide:3|floatformat:0 }} with 
+Rs {% if item.line_price|floatformat:0|length > 6 %}{{
+item.line_price|floatformat:0|slice:':-6' }},{{
+item.line_price|floatformat:0|slice:'-6:-3' }},{{
+item.line_price|floatformat:0|slice:'-3:' }}{% elif
+item.line_price|floatformat:0|length > 3 %}{{
+item.line_price|floatformat:0|slice:':-3' }},{{
+item.line_price|floatformat:0|slice:'-3:' }}{% else %}{{
+item.line_price|floatformat:0 }}{% endif %}
+or 3 × Rs {% if item.line_price|divide:3|floatformat:0|length > 6 %}{{
+item.line_price|divide:3|floatformat:0|slice:':-6' }},{{
+item.line_price|divide:3|floatformat:0|slice:'-6:-3' }},{{
+item.line_price|divide:3|floatformat:0|slice:'-3:' }}{% elif
+item.line_price|divide:3|floatformat:0|length > 3 %}{{
+item.line_price|divide:3|floatformat:0|slice:':-3' }},{{
+item.line_price|divide:3|floatformat:0|slice:'-3:' }}{% else %}{{
+item.line_price|divide:3|floatformat:0 }}{% endif %} with 
 
 {% endfor %}
 

@@ -21,8 +21,22 @@ arrive the same day.
 [{{ item.ProductURL }}]
 Qty {{ item.Quantity }}
 
-Rs {{ item.ItemPrice|floatformat:0 }}
-or 3 × Rs {{ item.ItemPrice|divide:3|floatformat:0 }} with 
+Rs {% if item.ItemPrice|floatformat:0|length > 6 %}{{
+item.ItemPrice|floatformat:0|slice:':-6' }},{{
+item.ItemPrice|floatformat:0|slice:'-6:-3' }},{{
+item.ItemPrice|floatformat:0|slice:'-3:' }}{% elif
+item.ItemPrice|floatformat:0|length > 3 %}{{
+item.ItemPrice|floatformat:0|slice:':-3' }},{{
+item.ItemPrice|floatformat:0|slice:'-3:' }}{% else %}{{
+item.ItemPrice|floatformat:0 }}{% endif %}
+or 3 × Rs {% if item.ItemPrice|divide:3|floatformat:0|length > 6 %}{{
+item.ItemPrice|divide:3|floatformat:0|slice:':-6' }},{{
+item.ItemPrice|divide:3|floatformat:0|slice:'-6:-3' }},{{
+item.ItemPrice|divide:3|floatformat:0|slice:'-3:' }}{% elif
+item.ItemPrice|divide:3|floatformat:0|length > 3 %}{{
+item.ItemPrice|divide:3|floatformat:0|slice:':-3' }},{{
+item.ItemPrice|divide:3|floatformat:0|slice:'-3:' }}{% else %}{{
+item.ItemPrice|divide:3|floatformat:0 }}{% endif %} with 
 
 {% endfor %}
 

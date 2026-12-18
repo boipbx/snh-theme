@@ -31,7 +31,14 @@ Worth Rs {{ person|lookup:'points_value_rs'|default:'0' }}
 [{{ item.ProductURL }}]
 Qty {{ item.Quantity }}
 
-Rs {{ item.ItemPrice|floatformat:0 }}
+Rs {% if item.ItemPrice|floatformat:0|length > 6 %}{{
+item.ItemPrice|floatformat:0|slice:':-6' }},{{
+item.ItemPrice|floatformat:0|slice:'-6:-3' }},{{
+item.ItemPrice|floatformat:0|slice:'-3:' }}{% elif
+item.ItemPrice|floatformat:0|length > 3 %}{{
+item.ItemPrice|floatformat:0|slice:':-3' }},{{
+item.ItemPrice|floatformat:0|slice:'-3:' }}{% else %}{{
+item.ItemPrice|floatformat:0 }}{% endif %}
 
 {% endfor %}
 

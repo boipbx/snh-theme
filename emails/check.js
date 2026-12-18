@@ -9,6 +9,9 @@
 const fs = require('fs'), path = require('path'), https = require('https');
 const man = require('./manifest.json');
 const A = require('./lib/assets');
+const EXPECTED = require('./lib/expected');
+const PRICE = require('./lib/price');
+const HOSTED = !/\.invalid\//.test(A.V2_BASE);
 const offline = process.argv.includes('--offline');
 const LIMIT = 95 * 1024;
 const ALLOW = [/^https:\/\/www\.sportsnutritionhub\.lk(\/|$)/, /^https:\/\/wa\.me\//, /^https:\/\/www\.(instagram|facebook|tiktok)\.com\//, /^https:\/\/maps\.google\.com\//, /^tel:\+94\d+$/, /^#$/];
@@ -16,6 +19,19 @@ const req = (u, method) => new Promise((res) => { const r = https.request(u, { m
 // final status after up to 4 redirects; a redirect is reported as "301 → /path → 200"
 const status = async (u) => { const hops = []; let url = u; for (let i = 0; i < 5; i++) { let [s, loc] = await req(url, 'HEAD'); if (s !== 200 && !(s >= 300 && s < 400)) [s, loc] = await req(url, 'GET'); if (s >= 300 && s < 400 && loc) { hops.push(`${s} → ${loc.replace(/^https:\/\/www\.sportsnutritionhub\.lk/, '')}`); url = new URL(loc, url).href; continue; } return hops.length ? Object.assign(new Number(s), { via: hops.join(' → ') }) : s; } return 0; };
 const ok = (s) => Number(s) === 200;
+// GET a whole body (for image dimensions); width x height from a PNG, JPEG or WebP header
+const get = (u) => new Promise((res) => { https.get(u, { timeout: 30000, headers: { 'user-agent': 'snh-email-check' } }, (x) => { const c = []; x.on('data', (d) => c.push(d)); x.on('end', () => res(Buffer.concat(c))); }).on('error', () => res(Buffer.alloc(0))); });
+const dims = (b) => {
+  if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.length > 30 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+    const k = b.toString('ascii', 12, 16);
+    if (k === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (k === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (k === 'VP8L') { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+  }
+  if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) { let i = 2; while (i + 9 < b.length) { if (b[i] !== 0xff) { i++; continue; } const t = b[i + 1], len = b.readUInt16BE(i + 2); if (t >= 0xc0 && t <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(t)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + len; } }
+  return null;
+};
 const show = (s) => (s.via ? `${s.via} → ${Number(s)}` : String(s));
 const tagsOf = (html) => new Set((html.match(/\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}/g) || []).map((s) => s.replace(/\s+/g, ' ').trim()));
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}\u{FE0F}]/u;
@@ -30,12 +46,17 @@ const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}\u{FE0F}]
     const v1 = path.join(__dirname, 'v1/dist', m.platform, m.id + '.html');
     if (!fs.existsSync(v1)) p.push('no v1 file to diff');
     else {
-      const o = tagsOf(fs.readFileSync(v1, 'utf8')), n = tagsOf(html);
+      const o = tagsOf(fs.readFileSync(v1, 'utf8')), n = tagsOf(PRICE.collapse(html));
       const lo = new Set([...o].map((x) => x.toLowerCase())), ln = new Set([...n].map((x) => x.toLowerCase()));
-      const miss = [...o].filter((x) => !n.has(x) && !ln.has(x.toLowerCase())), add = [...n].filter((x) => !o.has(x) && !lo.has(x.toLowerCase()));
+      const exp = EXPECTED[m.id] || { added: [], missing: [] };
+      exp.added.filter((x) => !n.has(x) || o.has(x)).forEach((x) => p.push('expected new tag not found: ' + x));
+      exp.missing.filter((x) => n.has(x) || !o.has(x)).forEach((x) => p.push('expected removed tag still there: ' + x));
+      const miss = [...o].filter((x) => !n.has(x) && !ln.has(x.toLowerCase()) && !exp.missing.includes(x)), add = [...n].filter((x) => !o.has(x) && !lo.has(x.toLowerCase()) && !exp.added.includes(x));
       if (miss.length) p.push('variable missing: ' + miss.join(' '));
       if (add.length) p.push('variable new: ' + add.join(' '));
     }
+    if (m.platform === 'shopify' && PRICE.count(html)) p.push('Klaviyo price block in a Shopify template');
+    if (m.platform === 'klaviyo' && /Rs \{\{[^{}]*floatformat:0 \}\}/.test(html)) p.push('Klaviyo price without the thousands comma');
     if (m.bytes > LIMIT) p.push(`size ${(m.bytes / 1024).toFixed(1)} KB`);
     for (const [, tag] of html.matchAll(/<img\b([^>]*)>/g)) {
       const src = (tag.match(/src="([^"]*)"/) || [])[1] || ''; const alt = (tag.match(/alt="([^"]*)"/) || [null, null])[1];
@@ -71,22 +92,38 @@ const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}\u{FE0F}]
   // hosted images
   const imgRows = [];
   for (const [u, n] of imgs) { const s = offline ? 'not checked' : await status(u); imgRows.push(`| ${ok(s) && !s.via ? 'OK 200' : '**' + show(s) + '**'} | ${n} | ${u} |`); if (!offline && (!ok(s) || s.via)) problems.push(['image', [u + ' → ' + s]]); }
-  // placeholders: the file must exist in assets-v2/
-  const holdRows = [];
-  for (const [f, ids] of [...holders].sort()) { const ok = fs.existsSync(path.join(__dirname, 'assets-v2', f)); const kb = ok ? (fs.statSync(path.join(__dirname, 'assets-v2', f)).size / 1024).toFixed(0) + ' KB' : '-'; holdRows.push(`| ${ok ? 'file OK' : '**missing**'} | ${f} | ${kb} | ${ids.size} | ${[...ids].join(', ')} |`); if (!ok) problems.push(['placeholder', [f + ' missing in assets-v2/']]); }
+  // v2 images: the file must exist in assets-v2/; once hosted (V2_BASE is a real address) every URL must answer 200
+  // without a redirect, and the image served must have the same width x height as the file in assets-v2/
+  const holdRows = []; let hostedOk = 0;
+  for (const [f, ids] of [...holders].sort()) {
+    const file = path.join(__dirname, 'assets-v2', f), there = fs.existsSync(file);
+    const kb = there ? (fs.statSync(file).size / 1024).toFixed(0) + ' KB' : '-';
+    if (!there) problems.push(['v2 image', [f + ' missing in assets-v2/']]);
+    let res = 'file OK';
+    if (HOSTED && !offline) {
+      const s = await status(A.V2_BASE + f);
+      if (!ok(s) || s.via) { res = '**' + show(s) + '**'; problems.push(['v2 image', [f + ' → ' + show(s)]]); }
+      else {
+        const [want, got] = [there ? dims(fs.readFileSync(file)) : null, dims(await get(A.V2_BASE + f))];
+        if (want && got && want.join('x') === got.join('x')) { res = `OK 200 · ${got.join('x')}`; hostedOk++; }
+        else { res = `**200 but ${got ? got.join('x') : 'unreadable'} (file ${want ? want.join('x') : '-'})**`; problems.push(['v2 image', [f + ' served at a different size']]); }
+      }
+    } else if (HOSTED) res = 'not checked';
+    holdRows.push(`| ${res} | ${f} | ${kb} | ${ids.size} | ${[...ids].join(', ')} |`);
+  }
   // store links
   const linkRows = [];
   for (const [u, ids] of [...links].sort()) { const s = offline ? 'not checked' : await status(u); linkRows.push(`| ${ok(s) ? (s.via ? 'OK (' + show(s) + ')' : 'OK 200') : '**' + show(s) + '**'} | ${u} | ${ids.size} |`); if (!offline && !ok(s)) problems.push(['link', [u + ' → ' + s]]); }
   const md = ['# Email checks (v2)', '', `Run: ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC${offline ? ' (offline: URLs not requested)' : ''}`, '',
-    `${man.length} emails · ${imgs.size} hosted image URLs · ${holders.size} v2 images waiting to be hosted (placeholder URLs) · ${links.size} store links · ${problems.length ? '**' + problems.length + ' problem(s)**' : 'no problems'}`, '',
-    'What each email is checked for: variable diff against v1 clean, size under 95 KB, alt text on every image, links allowed, exactly one `{% unsubscribe %}` in each Klaviyo email and none in Shopify notifications, no tags of the other platform, `color-scheme: dark` meta, body and every table / cell painted (bgcolor + background-image), no italic serif, no emoji, a preheader, a plain-text version.', '',
+    `${man.length} emails · ${imgs.size} hosted image URLs · ${HOSTED ? `${offline ? 'v2 images not requested' : hostedOk + '/' + holders.size + ' v2 images hosted and answering 200 at the right size'}` : holders.size + ' v2 images waiting to be hosted (placeholder URLs)'} · ${links.size} store links · ${problems.length ? '**' + problems.length + ' problem(s)**' : 'no problems'}`, '',
+    'What each email is checked for: variable diff against v1 clean (apart from the expected changes in `lib/expected.js`), size under 95 KB, alt text on every image, links allowed, exactly one `{% unsubscribe %}` in each Klaviyo email and none in Shopify notifications, no tags of the other platform, `color-scheme: dark` meta, body and every table / cell painted (bgcolor + background-image), no italic serif, no emoji, a preheader, a plain-text version.', '',
     '## Emails', '', '| platform | id | size | tables + cells painted | unsubscribe tags | result |', '|---|---|---|---|---|---|', ...rows, '',
     '## Hosted image URLs (HEAD / GET)', '', '| status | used | url |', '|---|---|---|', ...imgRows, '',
-    `## v2 images waiting to be hosted (${holders.size})`, '', `In the templates as \`${A.V2_BASE}<file>\`. Upload each file in \`emails/assets-v2/\` to Shopify Files with the same name, then set \`V2_BASE\` in \`lib/assets.js\` to \`${A.F}\` and rebuild (or replace the token in \`dist/\` in one pass).`, '', '| file | name | size | emails | used in |', '|---|---|---|---|---|', ...holdRows, '',
+    HOSTED ? `## v2 images (${holders.size}), hosted at \`${A.V2_BASE}\`` : `## v2 images waiting to be hosted (${holders.size})`, '', HOSTED ? 'Each URL requested (HEAD, then GET), no redirect allowed, and the image served must have the same width x height as the file in `emails/assets-v2/`. Shopify serves the PNGs as JPEG or WebP depending on the client; the files have no transparency, so they look the same.' : `In the templates as \`${A.V2_BASE}<file>\`. Upload each file in \`emails/assets-v2/\` to Shopify Files with the same name, then set \`V2_BASE\` in \`lib/assets.js\` and rebuild.`, '', '| file | name | size | emails | used in |', '|---|---|---|---|---|', ...holdRows, '',
     '## Store links (HEAD / GET on the public storefront)', '', '| status | url | emails |', '|---|---|---|', ...linkRows, '',
     'Not checked automatically: links built from platform variables (order status, tracking, checkout, product URLs from events), wa.me / Instagram / Facebook / TikTok (they refuse automated requests), and how each mail client renders (see DECISIONS-V2.md).'].join('\n');
   fs.writeFileSync(path.join(__dirname, 'CHECK.md'), md + '\n');
-  console.log(`${man.length} emails, ${imgs.size} hosted images, ${holders.size} placeholders, ${links.size} store links, problems: ${problems.length}`);
+  console.log(`${man.length} emails, ${imgs.size} other hosted images, ${HOSTED ? 'v2 images ' + hostedOk + '/' + holders.size + ' OK' : holders.size + ' placeholders'}, ${links.size} store links, problems: ${problems.length}`);
   problems.slice(0, 20).forEach((x) => console.log(' ', x[0], x[1].slice(0, 3).join(' | ')));
   process.exitCode = problems.length ? 1 : 0;
 })();

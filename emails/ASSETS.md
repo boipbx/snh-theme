@@ -21,9 +21,9 @@ Absolute https URLs on Shopify's CDN. `files/…` are Shopify Files (Content →
 | pGel | https://cdn.shopify.com/s/files/1/0258/9625/5550/files/GoIsotonicEnergyGelsbyScienceInSportfromSportsNutritionHub_7.png?width=400 | 12 emails |
 | pShaker | https://cdn.shopify.com/s/files/1/0258/9625/5550/files/ShakerBottle750ml-OrangebySNHfromSportsNutritionHub.png?width=400 | 2 emails |
 
-## v2 images to host (110 files in `emails/assets-v2/`)
+## v2 images (110 files in `emails/assets-v2/`, hosted)
 
-Made for the black design at 3x by `npm run art` (Playwright) from the real SNH photos above; nothing is uploaded. The templates point at the placeholder `https://snh-v2-assets.invalid/<file name>`. To go live: upload every file to Shopify Files (Content → Files) with exactly this name, check that Shopify kept the name (it adds a suffix when a name exists), then set `V2_BASE` in `lib/assets.js` to `https://cdn.shopify.com/s/files/1/0258/9625/5550/files/` and run the build, or replace `https://snh-v2-assets.invalid/` with that folder URL in every `dist/` file in one pass. Until then the templates must not be pasted into Shopify or Klaviyo.
+Made for the black design at 3x by `npm run art` (Playwright) from the real SNH photos above, and hosted in Shopify Files with the same names. The templates load them from `https://www.sportsnutritionhub.lk/cdn/shop/files/<file name>`; `npm run check` requests every one (CHECK.md).
 
 | file | what | size | used in |
 |---|---|---|---|

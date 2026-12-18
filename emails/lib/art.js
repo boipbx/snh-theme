@@ -24,7 +24,9 @@ const HEROES = {
 const specs = new Map();
 let preview = false;
 const setPreview = (p) => { preview = p; };
-const url = (file) => (preview ? `../../../assets-v2/${file}` : A.V2_BASE + file);
+// previews load the hosted files once V2_BASE is a real address (the local copies in assets-v2/ only before that)
+const HOSTED = !/\.invalid\//.test(A.V2_BASE);
+const url = (file) => (preview && !HOSTED ? `../../../assets-v2/${file}` : A.V2_BASE + file);
 const slug = (s) => String(s).toLowerCase().replace(/\*/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 const hash = (o) => crypto.createHash('sha1').update(JSON.stringify(o)).digest('hex').slice(0, 6);
 function reg(spec, file) { specs.set(file, { ...spec, file }); return { file, src: url(file) }; }
