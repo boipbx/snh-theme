@@ -125,3 +125,9 @@ html.r23 .snh-cd .scd, html.r23 .scp__main { position: relative; }
   html.r23 .snh-cd .ssugs--two .pc21__foot { flex-direction: column; align-items: stretch; gap: 8px; }
   html.r23 .snh-cd .ssugs--two .pc21__add { width: 100%; height: 38px; }
 }
+
+/* the confirmation fully covers the delivery bar while it shows (the truck marker pokes past the bar's edge) */
+html.r23 .scp .swin { inset: -6px -8px; }
+html.r23 [data-cart-bar]:has(> .swin.is-on) > :not(.swin) { visibility: hidden; }
+/* Shop the look: the Sold out pill never touches the price in the narrow card */
+html.r23 .stl__card .pc21__add:disabled { min-width: 0; padding: 0 10px; font-size: 12.5px; }
