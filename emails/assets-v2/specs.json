@@ -1,0 +1,784 @@
+[
+  {
+    "kind": "button",
+    "label": "Activate my account",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-activate-my-account-b84f8c.png"
+  },
+  {
+    "kind": "button",
+    "label": "Back to my basket",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-back-to-my-basket-26b74b.png"
+  },
+  {
+    "kind": "button",
+    "label": "Choose a new password",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-choose-a-new-password-5507c1.png"
+  },
+  {
+    "kind": "button",
+    "label": "Complete my order",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-complete-my-order-4a6661.png"
+  },
+  {
+    "kind": "button",
+    "label": "Create my free account",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-create-my-free-account-1dfbf1.png"
+  },
+  {
+    "kind": "button",
+    "label": "Find my stack",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-find-my-stack-7f4d29.png"
+  },
+  {
+    "kind": "button",
+    "label": "Finish my order",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-finish-my-order-c6a905.png"
+  },
+  {
+    "kind": "button",
+    "label": "Get directions",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-get-directions-6c3a11.png"
+  },
+  {
+    "kind": "button",
+    "label": "Get it now",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-get-it-now-744d19.png"
+  },
+  {
+    "kind": "button",
+    "label": "Go to my account",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-go-to-my-account-7ab9b1.png"
+  },
+  {
+    "kind": "button",
+    "label": "Keep me subscribed",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-keep-me-subscribed-7fc93e.png"
+  },
+  {
+    "kind": "button",
+    "label": "Open my full plan",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-open-my-full-plan-48396c.png"
+  },
+  {
+    "kind": "button",
+    "label": "Open my plan",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-open-my-plan-e6b6a8.png"
+  },
+  {
+    "kind": "button",
+    "label": "Pay now",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-pay-now-226a27.png"
+  },
+  {
+    "kind": "button",
+    "label": "Redeem my points",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-redeem-my-points-22bf4a.png"
+  },
+  {
+    "kind": "button",
+    "label": "Reorder now",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-reorder-now-a5a309.png"
+  },
+  {
+    "kind": "button",
+    "label": "Return to checkout",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-return-to-checkout-5d63e1.png"
+  },
+  {
+    "kind": "button",
+    "label": "See my benefits",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-see-my-benefits-8bc36e.png"
+  },
+  {
+    "kind": "button",
+    "label": "See my points",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-see-my-points-37180f.png"
+  },
+  {
+    "kind": "button",
+    "label": "See what is new",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-see-what-is-new-1250a7.png"
+  },
+  {
+    "kind": "button",
+    "label": "Shop now",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-shop-now-a63313.png"
+  },
+  {
+    "kind": "button",
+    "label": "Shop SiS",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-shop-sis-649852.png"
+  },
+  {
+    "kind": "button",
+    "label": "Shop the launch",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-shop-the-launch-846afd.png"
+  },
+  {
+    "kind": "button",
+    "label": "Shop the new price",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-shop-the-new-price-847f13.png"
+  },
+  {
+    "kind": "button",
+    "label": "Shop the range",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-shop-the-range-cce7b4.png"
+  },
+  {
+    "kind": "button",
+    "label": "Shop with my code",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-shop-with-my-code-adab71.png"
+  },
+  {
+    "kind": "button",
+    "label": "Shop with my reward",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-shop-with-my-reward-776e24.png"
+  },
+  {
+    "kind": "button",
+    "label": "Start shopping",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-start-shopping-1f7919.png"
+  },
+  {
+    "kind": "button",
+    "label": "Track my parcel",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-track-my-parcel-5c0f8b.png"
+  },
+  {
+    "kind": "button",
+    "label": "Treat myself",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-treat-myself-331d26.png"
+  },
+  {
+    "kind": "button",
+    "label": "Use my code",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-use-my-code-db4d80.png"
+  },
+  {
+    "kind": "button",
+    "label": "Use my points",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-use-my-points-cf3aae.png"
+  },
+  {
+    "kind": "button",
+    "label": "View gift card",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-view-gift-card-dc34b3.png"
+  },
+  {
+    "kind": "button",
+    "label": "View my order",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-view-my-order-86ba9c.png"
+  },
+  {
+    "kind": "button",
+    "label": "View my rewards",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-view-my-rewards-3dfb2b.png"
+  },
+  {
+    "kind": "button",
+    "label": "View product",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-view-product-498350.png"
+  },
+  {
+    "kind": "button",
+    "label": "Write a review",
+    "style": "primary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn-write-a-review-e82d7a.png"
+  },
+  {
+    "kind": "button",
+    "label": "Browse the range",
+    "style": "secondary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn2-browse-the-range-abca3f.png"
+  },
+  {
+    "kind": "button",
+    "label": "Go to my account",
+    "style": "secondary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn2-go-to-my-account-402382.png"
+  },
+  {
+    "kind": "button",
+    "label": "Read our guides",
+    "style": "secondary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn2-read-our-guides-bd35f2.png"
+  },
+  {
+    "kind": "button",
+    "label": "See the bundle",
+    "style": "secondary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn2-see-the-bundle-dcb8e4.png"
+  },
+  {
+    "kind": "button",
+    "label": "Shop again",
+    "style": "secondary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn2-shop-again-d39811.png"
+  },
+  {
+    "kind": "button",
+    "label": "Write a review",
+    "style": "secondary",
+    "w": 552,
+    "h": 84,
+    "file": "snh-v2-btn2-write-a-review-0de6d1.png"
+  },
+  {
+    "kind": "tiers",
+    "w": 552,
+    "h": 312,
+    "file": "snh-v2-elite-tiers-2.jpg"
+  },
+  {
+    "kind": "headline",
+    "text": "A gift to *fuel* you",
+    "w": 500,
+    "file": "snh-v2-h-a-gift-to-fuel-you-c93521.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Arriving *today*",
+    "w": 500,
+    "file": "snh-v2-h-arriving-today-d739e4.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Better *together*",
+    "w": 500,
+    "file": "snh-v2-h-better-together-e11521.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Bundle *week*",
+    "w": 500,
+    "file": "snh-v2-h-bundle-week-9ba873.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Creatine, the *simple* way",
+    "w": 500,
+    "file": "snh-v2-h-creatine-the-simple-way-92d385.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Don't lose *your plan*",
+    "w": 500,
+    "file": "snh-v2-h-don-t-lose-your-plan-b9221a.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Fuel and *hydrate* like a pro",
+    "w": 500,
+    "file": "snh-v2-h-fuel-and-hydrate-like-a-pro-5310d1.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Get the most from your *protein*",
+    "w": 500,
+    "file": "snh-v2-h-get-the-most-from-your-protein-38f467.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Here is *your reward*",
+    "w": 500,
+    "file": "snh-v2-h-here-is-your-reward-a2bfe6.png"
+  },
+  {
+    "kind": "headline",
+    "text": "How did it *go*?",
+    "w": 500,
+    "file": "snh-v2-h-how-did-it-go-6141c3.png"
+  },
+  {
+    "kind": "headline",
+    "text": "It just got *cheaper*",
+    "w": 500,
+    "file": "snh-v2-h-it-just-got-cheaper-907e64.png"
+  },
+  {
+    "kind": "headline",
+    "text": "It's *back*",
+    "w": 500,
+    "file": "snh-v2-h-it-s-back-e0810c.png"
+  },
+  {
+    "kind": "headline",
+    "text": "It's *on its way*",
+    "w": 500,
+    "file": "snh-v2-h-it-s-on-its-way-70714d.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Last call on *your basket*",
+    "w": 500,
+    "file": "snh-v2-h-last-call-on-your-basket-37662d.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Let us talk about *your store*",
+    "w": 500,
+    "file": "snh-v2-h-let-us-talk-about-your-store-51ea30.png"
+  },
+  {
+    "kind": "headline",
+    "text": "On its way *today*",
+    "w": 500,
+    "file": "snh-v2-h-on-its-way-today-06d48f.png"
+  },
+  {
+    "kind": "headline",
+    "text": "One step *left*",
+    "w": 500,
+    "file": "snh-v2-h-one-step-left-5b0d13.png"
+  },
+  {
+    "kind": "headline",
+    "text": "One step to *ship it*",
+    "w": 500,
+    "file": "snh-v2-h-one-step-to-ship-it-472e6c.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Pay in *3* with Koko",
+    "w": 500,
+    "file": "snh-v2-h-pay-in-3-with-koko-49a92e.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Points on *every* order",
+    "w": 500,
+    "file": "snh-v2-h-points-on-every-order-a860d7.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Questions? *Ask us*",
+    "w": 500,
+    "file": "snh-v2-h-questions-ask-us-0e9535.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Ready to *collect*",
+    "w": 500,
+    "file": "snh-v2-h-ready-to-collect-d22d0d.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Ready to *go again*?",
+    "w": 500,
+    "file": "snh-v2-h-ready-to-go-again-3ae945.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Reset your *password*",
+    "w": 500,
+    "file": "snh-v2-h-reset-your-password-e92ca9.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Running *low*?",
+    "w": 500,
+    "file": "snh-v2-h-running-low-d81ba7.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Save with a *bundle*",
+    "w": 500,
+    "file": "snh-v2-h-save-with-a-bundle-2cd7d6.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Science in *Sport*",
+    "w": 500,
+    "file": "snh-v2-h-science-in-sport-b39f7b.png"
+  },
+  {
+    "kind": "headline",
+    "text": "See you *Saturday*",
+    "w": 500,
+    "file": "snh-v2-h-see-you-saturday-29f456.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Still *interested*?",
+    "w": 500,
+    "file": "snh-v2-h-still-interested-09d9ae.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Still *thinking* it over?",
+    "w": 500,
+    "file": "snh-v2-h-still-thinking-it-over-25c51e.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Still *want* our emails?",
+    "w": 500,
+    "file": "snh-v2-h-still-want-our-emails-59659f.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Thank you, *order confirmed*",
+    "w": 500,
+    "file": "snh-v2-h-thank-you-order-confirmed-54cde8.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Thanks for your *enquiry*",
+    "w": 500,
+    "file": "snh-v2-h-thanks-for-your-enquiry-ed8de8.png"
+  },
+  {
+    "kind": "headline",
+    "text": "The all-new *RYSE* range",
+    "w": 500,
+    "file": "snh-v2-h-the-all-new-ryse-range-5e7d14.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Three days *in*",
+    "w": 500,
+    "file": "snh-v2-h-three-days-in-8c684e.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Train *smarter*",
+    "w": 500,
+    "file": "snh-v2-h-train-smarter-c044cb.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Use your *pre-workout* right",
+    "w": 500,
+    "file": "snh-v2-h-use-your-pre-workout-right-df8f69.png"
+  },
+  {
+    "kind": "headline",
+    "text": "We *miss* you",
+    "w": 500,
+    "file": "snh-v2-h-we-miss-you-7343cb.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Welcome to *Gold*",
+    "w": 500,
+    "file": "snh-v2-h-welcome-to-gold-f47559.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Welcome to *Silver*",
+    "w": 500,
+    "file": "snh-v2-h-welcome-to-silver-1bd7a0.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Welcome to *SNH*",
+    "w": 500,
+    "file": "snh-v2-h-welcome-to-snh-943836.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Welcome to *SNH Elite*",
+    "w": 500,
+    "file": "snh-v2-h-welcome-to-snh-elite-d14180.png"
+  },
+  {
+    "kind": "headline",
+    "text": "What athletes *reorder*",
+    "w": 500,
+    "file": "snh-v2-h-what-athletes-reorder-22e2ac.png"
+  },
+  {
+    "kind": "headline",
+    "text": "You just *earned* points",
+    "w": 500,
+    "file": "snh-v2-h-you-just-earned-points-9e3a5f.png"
+  },
+  {
+    "kind": "headline",
+    "text": "You're *on the list*",
+    "w": 500,
+    "file": "snh-v2-h-you-re-on-the-list-729215.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Your account is *ready*",
+    "w": 500,
+    "file": "snh-v2-h-your-account-is-ready-f35599.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Your code ends in *48 hours*",
+    "w": 500,
+    "file": "snh-v2-h-your-code-ends-in-48-hours-f90f85.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Your order is *cancelled*",
+    "w": 500,
+    "file": "snh-v2-h-your-order-is-cancelled-6443e8.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Your order is *here*",
+    "w": 500,
+    "file": "snh-v2-h-your-order-is-here-751ca6.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Your order is *ready to pay*",
+    "w": 500,
+    "file": "snh-v2-h-your-order-is-ready-to-pay-dd0632.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Your order was *updated*",
+    "w": 500,
+    "file": "snh-v2-h-your-order-was-updated-9cfbf2.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Your points *expire soon*",
+    "w": 500,
+    "file": "snh-v2-h-your-points-expire-soon-a3d143.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Your *points* this month",
+    "w": 500,
+    "file": "snh-v2-h-your-points-this-month-2c350e.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Your refund is *on its way*",
+    "w": 500,
+    "file": "snh-v2-h-your-refund-is-on-its-way-68d181.png"
+  },
+  {
+    "kind": "headline",
+    "text": "Your reward is *ready*",
+    "w": 500,
+    "file": "snh-v2-h-your-reward-is-ready-7cec90.png"
+  },
+  {
+    "kind": "hero",
+    "key": "cricket-close",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/cricket.jpg?width=2400",
+    "pos": "62% 12%",
+    "zoom": 1.45,
+    "w": 552,
+    "h": 460,
+    "file": "snh-v2-hero-cricket-close.jpg"
+  },
+  {
+    "kind": "hero",
+    "key": "cricket",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/cricket.jpg?width=2400",
+    "pos": "50% 18%",
+    "zoom": 1,
+    "w": 552,
+    "h": 460,
+    "file": "snh-v2-hero-cricket.jpg"
+  },
+  {
+    "kind": "hero",
+    "key": "running-close",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/running.jpg?width=2400",
+    "pos": "48% 22%",
+    "zoom": 1.4,
+    "w": 552,
+    "h": 460,
+    "file": "snh-v2-hero-running-close.jpg"
+  },
+  {
+    "kind": "hero",
+    "key": "running",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/running.jpg?width=2400",
+    "pos": "50% 30%",
+    "zoom": 1,
+    "w": 552,
+    "h": 460,
+    "file": "snh-v2-hero-running.jpg"
+  },
+  {
+    "kind": "hero",
+    "key": "store-inside",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/khizerinsid.webp?width=2400&format=pjpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "w": 552,
+    "h": 460,
+    "file": "snh-v2-hero-store-inside.jpg"
+  },
+  {
+    "kind": "hero",
+    "key": "store-instore",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/instore.webp?width=2400&format=pjpg",
+    "pos": "50% 50%",
+    "zoom": 1,
+    "w": 552,
+    "h": 460,
+    "file": "snh-v2-hero-store-instore.jpg"
+  },
+  {
+    "kind": "hero",
+    "key": "store-nugegoda",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/snhnuge.webp?width=2400&format=pjpg",
+    "pos": "40% 50%",
+    "zoom": 1,
+    "w": 552,
+    "h": 460,
+    "file": "snh-v2-hero-store-nugegoda.jpg"
+  },
+  {
+    "kind": "photo",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/cricket.jpg?width=2400",
+    "pos": "50% 12%",
+    "w": 552,
+    "h": 300,
+    "file": "snh-v2-photo-cricket-b2c0f5.jpg"
+  },
+  {
+    "kind": "photo",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/khizerinsid.webp?width=2400&format=pjpg",
+    "pos": "50% 40%",
+    "w": 552,
+    "h": 300,
+    "file": "snh-v2-photo-inside-87eb6c.jpg"
+  },
+  {
+    "kind": "photo",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/instore.webp?width=2400&format=pjpg",
+    "pos": "50% 50%",
+    "w": 552,
+    "h": 300,
+    "file": "snh-v2-photo-instore-44986e.jpg"
+  },
+  {
+    "kind": "photo",
+    "src": "https://cdn.shopify.com/s/files/1/0258/9625/5550/files/running.jpg?width=2400",
+    "pos": "50% 22%",
+    "w": 552,
+    "h": 300,
+    "file": "snh-v2-photo-running-0a8cfc.jpg"
+  }
+]
