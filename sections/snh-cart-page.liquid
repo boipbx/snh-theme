@@ -72,7 +72,7 @@
     <div class="scp__grid" data-cart-root data-mode="page">
     {%- comment -%} Round 22 Part 5: when this same basket showed a bundle offer a moment ago (drawer or an earlier view), its
        space is held from the first paint so the page below does not move when the offer is drawn {%- endcomment -%}
-    <script>(function () { try { if (!document.documentElement.classList.contains('r22')) return; var u = JSON.parse(sessionStorage.getItem('snh_up') || 'null'), g = document.currentScript.parentElement; if (u && u.n > 0 && u.k === {{ cart.items | map: 'key' | join: ',' | json }} && innerWidth < 1024) g.style.minHeight = (664 + u.n * 196) + 'px'; } catch (e) {} })();</script>
+    <script>(function () { try { if (!document.documentElement.classList.contains('r22')) return; var u = JSON.parse(sessionStorage.getItem('snh_up') || 'null'), g = document.currentScript.parentElement; if (u && u.n > 0 && u.k === {{ cart.items | map: 'key' | join: ',' | json }} && innerWidth < 1024) g.style.minHeight = (664 + u.n * 110) + 'px'; } catch (e) {} })();</script>
       {%- render 'snh-cart-cfg', threshold: s.free_shipping_threshold, tolerance: s.free_delivery_tolerance, addons: s.addons.handle, bestsellers: s.bestsellers.handle, rating: s.rating, page: true, picks_products: s.picks_products, show_sugg: s.show_gap_picks -%}
       <div class="scp__main">
         <div data-cart-bar></div>
