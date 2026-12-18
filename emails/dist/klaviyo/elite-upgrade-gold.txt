@@ -1,42 +1,37 @@
 Subject: You're Gold now, {{ first_name|default:"there" }}
 Preheader: 10% back on every order, our top tier.
 
-10% back on every order, our top tier.
+10% back on every order, our top
+tier.                                        
 
 https://www.sportsnutritionhub.lk/
 
-Shop [https://www.sportsnutritionhub.lk/collections/all]  ·  SNH Elite
-[https://www.sportsnutritionhub.lk/pages/snh-elite]  ·  Account
-[https://www.sportsnutritionhub.lk/account]
-
-TIER UPGRADE
-
 Welcome to Gold
 
-{{ first_name|default:'there' }}, you've reached SNH Elite Gold. From today
-every order earns 10% back in points, plus a 15% birthday reward.
+{{ first_name|default:'there' }}, you've reached SNH Elite Gold.
 
-SNH Elite GOLD
+From today every order earns 10% back in points, plus a 15% birthday reward.
 
-MEMBER
-
+SNH Elite Gold
 {{ first_name|default:'' }} {{ last_name|default:'' }}
 
-{{ person|lookup:'loyalty_points'|default:'0' }} POINTS  · Rs {{
-person|lookup:'points_value_rs'|default:'0' }}
+{{ person|lookup:'loyalty_points'|default:'0' }} points
 
-  
+Worth Rs {{ person|lookup:'points_value_rs'|default:'0' }}
 
 Top tier · 10% back
 
 See my benefits [https://www.sportsnutritionhub.lk/pages/snh-elite]
 
-Instagram [https://www.instagram.com/sportsnutritionhub.lk/]  ·  Facebook
-[https://www.facebook.com/sportsnutritionhub.lk/]  ·  TikTok
-[https://www.tiktok.com/@sportsnutritionhub.lk]  ·  WhatsApp
-[https://wa.me/94779773359]
+Sports Nutrition Hub  ·  Sri Lanka
 
-Sports Nutrition Hub (Pvt) Ltd · 133A Kawdana Road, Dehiwala, Sri Lanka ·
-sportsnutritionhub.lk [https://www.sportsnutritionhub.lk/]
-You're receiving this because you signed up at sportsnutritionhub.lk. {%
-unsubscribe 'Unsubscribe' %} · {% manage_preferences 'Manage preferences' %}
+Instagram [https://www.instagram.com/sportsnutritionhub.lk/]   Facebook
+[https://www.facebook.com/sportsnutritionhub.lk/]   TikTok
+[https://www.tiktok.com/@sportsnutritionhub.lk]   WhatsApp
+[https://wa.me/94779773359]   sportsnutritionhub.lk
+[https://www.sportsnutritionhub.lk/]
+
+Sports Nutrition Hub (Pvt) Ltd, 133A Kawdana Road, Dehiwala, Sri Lanka
+You're receiving this because you signed up at sportsnutritionhub.lk.
+{% unsubscribe 'Unsubscribe' %}  ·  {% manage_preferences 'Manage preferences'
+%}
