@@ -24,6 +24,14 @@
       </div>
     {%- endfor -%}
   </div>
+  {%- comment -%} Round 22 Part 1: the second tab's photos start loading as the section comes near the screen, so they are
+     already there when the tab is tapped (a lazy image inside a hidden panel would only start on the tap). {%- endcomment -%}
+  <script>
+    (function () { var s = document.currentScript.parentElement; if (!document.documentElement.classList.contains('r22')) return;
+      var go = function () { s.querySelectorAll('.gtiles[hidden] img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); };
+      if (!('IntersectionObserver' in window)) { go(); return; }
+      var io = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '800px 0px' }); io.observe(s); })();
+  </script>
 </section>
 
 {% schema %}
