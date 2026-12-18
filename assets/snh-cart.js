@@ -231,6 +231,31 @@
           var li = $('.sline[data-key="' + (window.CSS && CSS.escape ? CSS.escape(o.key) : o.key) + '"] .sline__b', self.el); if (!li) return;
           var m0 = o.missing[0] && M.c[o.missing[0][0]], more = o.missing.length - 1;
           var what = m0 ? String(m0[1]).replace(/\s*\d+(\.\d+)?\s?(ml|l|g|kg|lb|lbs)\b/ig, '').replace(/\s{2,}/g, ' ').trim() + (m0[4] && o.missing.length === 1 && /colou?r|black|white|grey|blue|red|pink|green/i.test(m0[4]) ? ' (' + m0[4] + ')' : '') + (o.missing[0][1] > 1 ? ' ×' + o.missing[0][1] : '') + (more > 0 ? ' + ' + more + ' more' : '') : '';
+          /* Round 22 Part 2: the offer as two parts in the product-card family. Part one is the product to add (a
+             recognisable pack shot, brand bold + short name on two lines at most, and the saving as the one
+             highlighted fact). Part two is its own full-width row: one solid, clearly labelled button and one short
+             supporting line. The full product name stays for screen readers. Behaviour is unchanged. */
+          if (document.documentElement.classList.contains('r22')) {
+            var bprod = live[o.handle] || {}, bshort = String(o.title).replace(/\s+bundle$/i, ''), solo = !o.quick && o.missing.length;
+            var r22 = document.createElement('div'); r22.className = 'sup sup--r22';
+            var pimg = solo ? (m0 && m0[3]) : (bprod.featured_image || (bprod.images || [])[0] || (m0 && m0[3]) || '');
+            var purl = solo && m0 ? '/products/' + m0[2] : '/products/' + o.handle;
+            var full = solo && m0 ? String(m0[1]) + (more > 0 ? ' and ' + more + ' more' : '') : String(o.title);
+            var nameHtml = solo ? esc(what) : '<b>Sports Nutrition Hub</b> ' + esc(bshort) + ' bundle';
+            var label = o.quick ? 'Choose options, save ' + rs(o.save) : solo ? 'Add and save ' + rs(o.save) : 'Switch and save ' + rs(o.save);
+            var note = o.quick ? 'Pick your options in the bundle' : solo ? 'Makes this a ' + bshort + ' bundle' : 'Same items at the bundle price';
+            r22.innerHTML = '<div class="sup__p"><a class="sup__img" href="' + esc(purl) + '" tabindex="-1" aria-hidden="true">' + (pimg ? '<img src="' + esc(img(pimg, 240)) + '" alt="" width="80" height="80" loading="eager" decoding="async">' : '') + '</a>' +
+              '<div class="sup__n"><p class="sup__name"><a href="' + esc(purl) + '" aria-label="' + esc(full) + '" title="' + esc(full) + '" data-sup-name>' + nameHtml + '</a></p><p class="sup__save">Save ' + rs(o.save) + '</p></div></div>' +
+              (o.quick ? '<button type="button" class="sup__go" data-v2-pick="' + esc(o.handle) + '" aria-haspopup="dialog">' + label + '</button>'
+                       : '<button type="button" class="sup__go" data-upsell="' + o.vid + '" data-upsell-cover="' + esc(o.covered.map(function (c) { return c[0] + ':' + c[1]; }).join(',')) + '" aria-label="' + esc(label + ': switches you to the ' + o.title) + '">' + label + '</button>') +
+              '<p class="sup__note">' + esc(note) + '</p>';
+            (li.closest('.sline') || li).appendChild(r22);
+            // brand bold + short name, like the product card (the map only carries the short title)
+            if (solo && m0 && m0[2]) self.product(m0[2]).then(function (pp) { var n = r22.querySelector('[data-sup-name]'); if (!n || !pp || !pp.vendor) return;
+              var rest = shortTitle(String(pp.title), pp.vendor).replace(/\s*\d+(\.\d+)?\s?(ml|l|g|kg|lb|lbs)\b/ig, '').replace(/\s{2,}/g, ' ').trim();
+              n.innerHTML = '<b>' + esc(bname(pp.vendor)) + '</b> ' + esc(rest) + (more > 0 ? ' + ' + more + ' more' : ''); n.setAttribute('aria-label', String(pp.title) + (more > 0 ? ' and ' + more + ' more' : '')); n.setAttribute('title', String(pp.title)); }).catch(function () {});
+            return;
+          }
           var row = document.createElement('div'); row.className = 'sup';
           row.innerHTML = '<span class="sup__img">' + (m0 && m0[3] ? '<img src="' + esc(img(m0[3], 96)) + '" alt="" width="40" height="40" loading="eager" decoding="async">' : '') + '</span>' +
             '<span class="sup__t"><span class="sup__l">' + (o.quick ? 'Get the <b>' + esc(o.title) + '</b> and <b class="sup__save">save ' + rs(o.save) + '</b>' : o.missing.length ? 'Add ' + esc(what) + ' and <b class="sup__save">save ' + rs(o.save) + '</b>' : 'Switch to the bundle and <b class="sup__save">save ' + rs(o.save) + '</b>') + '</span>' +
