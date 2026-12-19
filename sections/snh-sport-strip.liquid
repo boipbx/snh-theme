@@ -1,23 +1,23 @@
 {%- comment -%}
-  Round 24: homepage "Shop by sport" (above the bestsellers). Live sports are large photo tiles linking to their sport
-  page; the rest are quieter Coming soon tiles (not links). The list comes from snippets/snh-sports, so a new sport
+  Round 24: homepage "Shop by sport" (above the bestsellers). Round 24 correction: a two-column editorial layout (text left,
+  tall photo cards right), not a copy of the hero slide; coming soon sports are plain muted text, not tiles or links. The list comes from snippets/snh-sports, so a new sport
   collection turns its tile live with no code change. The heading links to the Shop by sport page.
 {%- endcomment -%}
 {%- capture sp_reg -%}{%- render 'snh-sports' -%}{%- endcapture -%}
 {%- assign sp_recs = sp_reg | strip | split: '^' -%}
 {%- capture sbs -%}{%- render 'snh-sbs-url' -%}{%- endcapture -%}
 {%- assign hid = 'sps-' | append: section.id -%}
+{%- capture soon -%}{%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}<li>{{ rf[1] | escape }}</li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
 <section class="v2 v-section sps" aria-labelledby="{{ hid }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
-  <div class="v-wrap">
-    <div class="head"><div class="head__text">
+  <div class="v-wrap sps__in">
+    <div class="sps__copy">
       <h2 class="v-h1" id="{{ hid }}"><a class="sps__hl" href="{{ sbs | strip }}">{% render 'snh-v2-heading', text: section.settings.heading %}</a></h2>
       {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
-    </div>
-    {%- if section.settings.link_label != blank -%}<a class="v-link" href="{{ sbs | strip }}">{{ section.settings.link_label | escape }}</a>{%- endif -%}
+      {%- if soon != blank -%}<div class="sps__soon"><p>Coming soon</p><ul role="list">{{ soon }}</ul></div>{%- endif -%}
+      {%- if section.settings.link_label != blank -%}<a class="v-link sps__all" href="{{ sbs | strip }}">{{ section.settings.link_label | escape }}</a>{%- endif -%}
     </div>
     <ul class="spg spg--home" role="list">
-      {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] == '1' -%}{% render 'snh-sport-tile', rec: r, pic: 5, sizes: '(min-width: 1024px) 600px, 50vw' %}{%- endif -%}{%- endfor -%}
-      {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}{% render 'snh-sport-tile', rec: r, pic: 5 %}{%- endif -%}{%- endfor -%}
+      {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] == '1' -%}{% render 'snh-sport-tile', rec: r, pic: 5, sizes: '(min-width: 1024px) 380px, 50vw' %}{%- endif -%}{%- endfor -%}
     </ul>
   </div>
 </section>
@@ -28,7 +28,7 @@
   "class": "snh-sec",
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by *sport*" },
-    { "type": "text", "id": "lead", "label": "Lead" },
+    { "type": "text", "id": "lead", "label": "Lead", "default": "Hydration and fuel for the sport you play." },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "All sports" },
     { "type": "text", "id": "anchor", "label": "Anchor", "default": "sports" }
   ],

@@ -1,6 +1,7 @@
 {%- comment -%}
   Round 24: the general Shop by sport page (templates/page.shop-by-sport.json). Heading (the page H1), one short line,
-  then every sport from snippets/snh-sports: live sports link to their sport page, the rest are Coming soon tiles.
+  then every sport from snippets/snh-sports: live sports link to their sport page; the rest are one line of
+  muted Coming soon text (not tiles, not links).
   Longer text sits in an accordion at the bottom. The tab title is set to the heading (the page may be a borrowed one).
 {%- endcomment -%}
 {%- capture sp_reg -%}{%- render 'snh-sports' -%}{%- endcapture -%}
@@ -14,8 +15,9 @@
     </div>
     <ul class="spg spg--page" role="list">
       {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] == '1' -%}{% render 'snh-sport-tile', rec: r, pic: 6, sizes: '(min-width: 1024px) 600px, 50vw' %}{%- endif -%}{%- endfor -%}
-      {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}{% render 'snh-sport-tile', rec: r, pic: 6 %}{%- endif -%}{%- endfor -%}
     </ul>
+    {%- capture soon -%}{%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}<li>{{ rf[1] | escape }}</li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+    {%- if soon != blank -%}<div class="sps__soon"><p>Coming soon</p><ul role="list">{{ soon }}</ul></div>{%- endif -%}
   </div>
 </section>
 {%- if section.settings.about != blank -%}

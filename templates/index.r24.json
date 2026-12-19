@@ -122,8 +122,8 @@
           "settings": {
             "label": "Shop by sport",
             "heading": "Shop by *sport*",
-            "sub": "Fuel and hydration for the sport you play.",
-            "cta": "Shop by sport"
+            "sub": "",
+            "cta": "All sports"
           }
         }
       },
@@ -1649,7 +1649,7 @@
       "type": "snh-sport-strip",
       "settings": {
         "heading": "Shop by *sport*",
-        "lead": "",
+        "lead": "Hydration and fuel for the sport you play.",
         "link_label": "All sports",
         "anchor": "sports"
       }
