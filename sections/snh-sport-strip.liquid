@@ -9,7 +9,7 @@
 {%- assign hid = 'sps-' | append: section.id -%}
 {%- capture soon -%}{%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}<li>{{ rf[1] | escape }}</li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
 {%- comment -%} Round 25: no coming soon on the homepage (only on the Shop by sport page); switch-on sets r25 to true {%- endcomment -%}
-{%- assign r25 = false -%}{%- if template.suffix contains 'r25' -%}{%- assign r25 = true -%}{%- endif -%}
+{%- assign r25 = true -%}{%- if template.suffix contains 'r25' -%}{%- assign r25 = true -%}{%- endif -%}
 <section class="v2 v-section sps" aria-labelledby="{{ hid }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
   <div class="v-wrap sps__in">
     <div class="sps__copy">
