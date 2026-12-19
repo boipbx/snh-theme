@@ -214,6 +214,9 @@
 {%- if section.settings.header_style == 'none' or template.suffix == 'sport' or template.suffix contains 'sport-' -%}{%- assign sport_mode = true -%}{%- endif -%}
 {%- if sport_mode -%}
   <div class="v2 v-wrap spgr" id="sport-range"><h2 class="v-h1 spgr__h">{%- assign spgr_h = section.settings.sport_heading | default: collection.title -%}{% render 'snh-v2-heading', text: spgr_h %}</h2></div>
+  {%- comment -%} the theme's filters, sort and "remove filter" links rebuild the address without ?view=, which would load
+     the plain collection template; keep the sport view on every filter request (borrowed addresses only) {%- endcomment -%}
+  <script>(function () { var v = new URLSearchParams(location.search).get('view'); if (!v) return; document.addEventListener('facet:update', function (e) { var u = e.detail && e.detail.url; if (u && u.searchParams && !u.searchParams.get('view')) u.searchParams.set('view', v); }, true); })();</script>
 {%- elsif use_art == false -%}
   <style>
     .colhd { padding: 12px 0 0; }
