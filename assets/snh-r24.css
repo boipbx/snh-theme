@@ -115,3 +115,12 @@ a.spt__a:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px
 /* product grid heading on sport pages */
 .spgr { padding-top: var(--section); padding-bottom: 8px; scroll-margin-top: 80px; }
 @media (prefers-reduced-motion: reduce) { .sbest__rail { transition: none; } }
+
+/* Shop by sport page */
+.sbi__head { display: grid; gap: 10px; margin-bottom: 24px; }
+.sbi__head .lead { margin: 0; }
+@media (min-width: 1024px) {
+  .spg--page { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 12px; }
+  .spg--page .spt:not(.spt--soon) { grid-column: span 5; aspect-ratio: 16 / 10; }
+  .spg--page .spt--soon { grid-column: span 2; min-height: 88px; }
+}
