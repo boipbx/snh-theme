@@ -40,9 +40,9 @@
 .mel { position: relative; display: block; overflow: hidden; isolation: isolate; aspect-ratio: 4 / 3; border-radius: var(--v-radius); background: var(--ink); color: var(--white); text-decoration: none; }
 .mel img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; transition: transform 900ms cubic-bezier(.23, 1, .32, 1); }
 .mel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 10, 10, .9) 0%, rgba(10, 10, 10, .62) 42%, rgba(10, 10, 10, 0) 72%); }
-.mel__body { position: absolute; left: 0; bottom: 0; display: grid; justify-items: start; gap: 6px; width: 64%; padding: 20px; }
-.mel__h { font: 600 20px/1.2 var(--sans); letter-spacing: -.01em; text-wrap: balance; }
-.mel__tiers { font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, .78); }
+.mel__body { position: absolute; left: 0; bottom: 0; display: grid; justify-items: start; gap: 6px; width: 76%; padding: 20px; }
+.mel__h { max-width: 13ch; font: 600 20px/1.2 var(--sans); letter-spacing: -.01em; text-wrap: balance; }
+.mel__tiers { font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, .78); white-space: nowrap; }
 .mel__btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0 18px; border-radius: 999px; background: var(--v-accent); color: var(--white); font: 600 14px/1 var(--sans); }
 @media (hover: hover) { .mel:hover img { transform: scale(1.04); } .mel:hover .mel__btn { background: var(--v-accent-hover); } }
 .mel:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -61,6 +61,7 @@
 .mz--el .mel { aspect-ratio: 16 / 10; width: 100%; max-width: 380px; }
 .mz--el .mel__body { padding: 18px; gap: 4px; }
 .mz--el .mel__h { font-size: 17px; }
+.mz--el .mel__tiers { font-size: 11.5px; }
 .mz--el .mel__btn { min-height: 40px; margin-top: 6px; font-size: 13px; padding: 0 16px; }
 .mz--sport .mz__all { margin-top: 14px; }
 
