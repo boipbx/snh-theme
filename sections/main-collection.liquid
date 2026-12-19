@@ -337,7 +337,7 @@
   {%- else -%}
     {%- comment -%} Round 25: the Bundle Offers page is grouped (snippets/snh-bundle-groups) until a sort or filter is chosen; switch-on sets r25b to true {%- endcomment -%}
     {%- liquid
-      assign r25b = false
+      assign r25b = true
       if template.suffix contains 'r25'
         assign r25b = true
       endif
