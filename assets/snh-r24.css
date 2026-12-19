@@ -68,9 +68,9 @@ a.spt__a:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px
 .hsp2__head > * { pointer-events: auto; }
 .hsp2__head .display { color: var(--white); max-width: 12ch; }
 .hsp2__all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--white); font: 600 15px/1.2 var(--sans); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; white-space: nowrap; }
-.hsp2__soon { position: absolute; left: 0; right: 0; bottom: 60px; z-index: 2; margin: 0; font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, .62); pointer-events: none; }
+.hsp2__soon { position: absolute; left: 0; right: 0; bottom: 60px; z-index: 2; margin-block: 0; font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, .62); pointer-events: none; }
 /* phones: the second panel's copy sits above the coming soon line and the controls */
-.hsp2__p:last-child .hsp2__t { bottom: 104px; }
+.hsp2__p:last-child .hsp2__t { bottom: 120px; }
 .hsp2__p:last-child::after { background: linear-gradient(0deg, rgba(10, 10, 10, .85) 0%, rgba(10, 10, 10, .4) 45%, rgba(10, 10, 10, 0) 72%); }
 @media (min-width: 768px) { .hsp2__p:last-child::after { background: linear-gradient(0deg, rgba(10, 10, 10, .78) 0%, rgba(10, 10, 10, .28) 34%, rgba(10, 10, 10, 0) 58%); } }
 .hsp2__head, .hsp2__t, .hsp2__soon { opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
