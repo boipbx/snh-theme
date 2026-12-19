@@ -1,0 +1,18 @@
+{%- comment -%}
+  Round 25: SNH Elite card for the phone menu and the desktop mega menus (replaces the RYSE and "Earn back" promo cards).
+  Real SNH shoot photo (IMG_9957), dark gradient, the earn line and tier rates from theme settings (the published
+  programme), one button. Signed in: "My rewards". Params: sizes (img sizes attribute).
+{%- endcomment -%}
+{%- liquid
+  assign rb = settings.snh_rate_bronze | default: 3
+  assign rs = settings.snh_rate_silver | default: 7
+  assign rg = settings.snh_rate_gold | default: 10
+-%}
+<a class="mel" href="{% if customer %}{{ routes.account_url }}{% else %}{% render 'snh-elite-url' %}{% endif %}">
+  <img src="{{ 'snh-r25-e9957-900.webp' | asset_url }}" srcset="{{ 'snh-r25-e9957-600.webp' | asset_url }} 600w, {{ 'snh-r25-e9957-900.webp' | asset_url }} 900w, {{ 'snh-r25-e9957-1200.webp' | asset_url }} 1200w" sizes="{{ sizes | default: '(min-width: 1024px) 360px, 100vw' }}" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  <span class="mel__body">
+    <span class="mel__h">Earn {{ rb }}–{{ rg }}% back on every order</span>
+    <span class="mel__tiers">Bronze {{ rb }}% · Silver {{ rs }}% · Gold {{ rg }}%</span>
+    <span class="mel__btn">{% if customer %}My rewards{% else %}Join SNH Elite{% endif %}</span>
+  </span>
+</a>

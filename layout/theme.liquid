@@ -13,6 +13,13 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
   comment
     Round 24 hidden view: ?view=r24, the Shop by sport page and the new collection sport templates. Switch-on: r24 = true.
   endcomment
+  comment
+    Round 25 hidden view: ?view=r25. Switch-on: r25 = true.
+  endcomment
+  assign r25 = false
+  if template.suffix contains 'r25'
+    assign r25 = true
+  endif
   assign r24 = true
   if template.suffix contains 'r24' or template.suffix == 'shop-by-sport'
     assign r24 = true
@@ -22,7 +29,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     assign r24 = true
   endif
 -%}
-<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}" class="snh-accent-{{ settings.snh_heading_accent | default: 'orange' }} r21 r22 r23{% if r24 %} r24{% endif %}">
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}" class="snh-accent-{{ settings.snh_heading_accent | default: 'orange' }} r21 r22 r23{% if r24 %} r24{% endif %}{% if r25 %} r25{% endif %}">
   <head>
 {% include 'booster-seo' %}
     <meta charset="utf-8">
@@ -71,7 +78,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
        something else (?view=…) stays out of search; once the template is assigned in the admin, it is indexable {%- endcomment -%}
     {%- if template.suffix == 'sport' or template.suffix contains 'sport-' or template.suffix == 'shop-by-sport' -%}{%- assign own_sfx = page.template_suffix | default: collection.template_suffix -%}{%- if own_sfx != template.suffix -%}<meta name="robots" content="noindex">{%- endif -%}{%- endif -%}
 
-    {%- if template.suffix contains 'r22' or template.suffix contains 'r23' or template.suffix contains 'r24' -%}<meta name="robots" content="noindex">{%- endif -%}
+    {%- if template.suffix contains 'r22' or template.suffix contains 'r23' or template.suffix contains 'r24' or template.suffix contains 'r25' -%}<meta name="robots" content="noindex">{%- endif -%}
     {%- if settings.favicon -%}
       <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}">
       <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">
@@ -157,6 +164,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {{- 'snh-r22.css' | asset_url | stylesheet_tag -}}
     {{- 'snh-r23.css' | asset_url | stylesheet_tag -}}
     {%- if r24 -%}{{- 'snh-r24.css' | asset_url | stylesheet_tag -}}{%- endif -%}
+    {%- if r25 -%}{{- 'snh-r25.css' | asset_url | stylesheet_tag -}}{%- endif -%}
     {%- comment -%} 30 Nov (urgent): the warm base + orange ambience only on collection pages (incl. Bundle offers) and search
       results; every other template is plain white. body class tpl-<template> keeps it from leaking. {%- endcomment -%}
     {%- assign snh_amb = false -%}{%- if template.name == 'collection' or template.name == 'search' -%}{%- assign snh_amb = true -%}{%- endif -%}

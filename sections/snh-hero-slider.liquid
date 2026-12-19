@@ -4,6 +4,8 @@
   Story-style progress segments double as the autoplay timer (assets/snh-v2.js data-v2="carousel").
 {%- endcomment -%}
 {%- assign n = section.blocks.size -%}
+{%- comment -%} Round 25 hidden view (?view=r25); switch-on sets r25 to true {%- endcomment -%}
+{%- assign r25 = false -%}{%- if template.suffix contains 'r25' -%}{%- assign r25 = true -%}{%- endif -%}
 <section class="v2 hero" data-v2="carousel" aria-roledescription="carousel" aria-label="{{ section.settings.label | escape }}" style="--hero-interval: {{ section.settings.interval }}s">
   {%- comment -%} Audit fix: an image-only first slide on a page leaves the page without an H1; name it for screen readers and search {%- endcomment -%}
   {%- if template.name == 'page' and section.index == 1 and section.blocks.first.settings.heading == blank -%}<h1 class="v-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{ page.title | escape }}</h1>{%- endif -%}
@@ -42,15 +44,21 @@
           {%- comment -%} Round 24 (owner's correction): full-bleed and editorial. Each live sport is a full-height photo panel
             (side by side on desktop, stacked halves on phones), the whole panel links to its sport page. The heading and
             "All sports" sit over the photos; the coming soon sports are one quiet line of text, not boxes. {%- endcomment -%}
-          <div class="hsp2">
+          <div class="hsp2{% if r25 %} hsp2--r25{% endif %}">
             <div class="hsp2__head v-wrap">
               {%- if on -%}<h1 class="display">{% render 'snh-v2-heading', text: b.settings.heading %}</h1>{%- else -%}<h2 class="display">{% render 'snh-v2-heading', text: b.settings.heading %}</h2>{%- endif -%}
+              {%- if r25 and b.settings.sub != blank -%}<p class="hsp2__sub">{{ b.settings.sub | escape }}</p>{%- endif -%}
               {%- if b.settings.cta != blank -%}<a class="hsp2__all" href="{% render 'snh-sbs-url' %}">{{ b.settings.cta | escape }} {% render 'snh-v2-icon', name: 'arrow' %}</a>{%- endif -%}
             </div>
             <div class="hsp2__panels">
               {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}{%- continue -%}{%- endif -%}
                 <a class="hsp2__p" href="{{ rf[3] }}">
-                  {%- if rf[4] != '-' -%}
+                  {%- assign s25 = '' -%}
+                  {%- if r25 -%}{%- case rf[0] -%}{%- when 'padel' -%}{%- assign s25 = 'snh-r25-s9732' -%}{%- when 'rowing' -%}{%- assign s25 = 'snh-r25-s2670' -%}{%- endcase -%}{%- endif -%}
+                  {%- if s25 != '' -%}
+                    {%- assign t6 = s25 | append: '-600.webp' -%}{%- assign t9 = s25 | append: '-900.webp' -%}{%- assign t12 = s25 | append: '-1200.webp' -%}
+                    <img class="hsp2__img hsp2__img--{{ rf[0] }}" {% if on %}src{% else %}data-src{% endif %}="{{ t9 | asset_url }}" {% if on %}srcset{% else %}data-srcset{% endif %}="{{ t6 | asset_url }} 600w, {{ t9 | asset_url }} 900w, {{ t12 | asset_url }} 1200w" sizes="(min-width: 1024px) 34vw, 50vw" alt="" width="1200" height="2000" loading="lazy" decoding="async">
+                  {%- elsif rf[4] != '-' -%}
                     {%- assign p8 = rf[4] | append: '-800.webp' -%}{%- assign p12 = rf[4] | append: '-1200.webp' -%}{%- assign p16 = rf[4] | append: '-1600.webp' -%}
                     <picture>
                     {%- if rf[8] != '-' and rf[8] != blank -%}{%- assign q8 = rf[8] | append: '-800.webp' -%}{%- assign q12 = rf[8] | append: '-1200.webp' -%}
@@ -64,7 +72,7 @@
             </div>
             {%- assign soon = '' -%}
             {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}{%- if soon != '' -%}{%- assign soon = soon | append: ' · ' -%}{%- endif -%}{%- assign soon = soon | append: rf[1] -%}{%- endif -%}{%- endfor -%}
-            {%- if soon != blank -%}<p class="hsp2__soon v-wrap">Coming soon: {{ soon | escape }}</p>{%- endif -%}
+            {%- if soon != blank and r25 == false -%}<p class="hsp2__soon v-wrap">Coming soon: {{ soon | escape }}</p>{%- endif -%}
           </div>
         </div>
         {%- continue -%}

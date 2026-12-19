@@ -22,6 +22,13 @@
     Shop by sport on its first level (before, it sat only at the bottom of each category's second level).
     Hidden view first (?view=r24 and the new sport templates); switch-on sets r24 to true.
   endcomment
+  comment
+    Round 25 hidden view (?view=r25): SNH Elite card and Shop by sport tiles in the menus; switch-on sets r25 to true.
+  endcomment
+  assign r25 = false
+  if template.suffix contains 'r25'
+    assign r25 = true
+  endif
   assign r24 = true
   if template.suffix contains 'r24' or template.suffix == 'shop-by-sport'
     assign r24 = true
@@ -285,7 +292,7 @@
                 {%- if b.settings.type_all != blank -%}<a class="mz__all" href="{{ b.settings.type_all }}">View all</a>{%- endif -%}</div>
               {%- if r20 and b.settings.show_sports and sport_rows != blank -%}
               <div class="mz mz--sport"><p class="mz__h">{% if r24 %}<a class="mz__hl" href="{{ sbs_url }}">Shop by sport</a>{% else %}Shop by sport{% endif %}</p>
-                <ul class="msp__list">{{ sport_rows }}</ul></div>
+                <ul class="msp__list">{{ sport_rows }}</ul>{% if r25 %}<a class="mz__all" href="{{ sbs_url }}">All sports</a>{% endif %}</div>
               {%- else -%}
               <div class="mz"><p class="mz__h">Top brands</p>
                 <div class="mz__logos">
@@ -296,8 +303,9 @@
                 </div>
                 <a class="mz__all" href="{{ section.settings.brands_url }}">All brands</a></div>
               {%- endif -%}
-              <div class="mz mz--promo">
-                <div class="mz__promos">
+              <div class="mz mz--promo{% if r25 %} mz--el{% endif %}">
+                {%- if r25 -%}{% render 'snh-r25-elite', sizes: '360px' %}{%- endif -%}
+                <div class="mz__promos"{% if r25 %} hidden{% endif %}>
                   {%- for i in (1..2) -%}
                     {%- assign pi = 'promo_' | append: i | append: '_image' -%}{%- assign pe = 'promo_' | append: i | append: '_eyebrow' -%}
                     {%- assign pl = 'promo_' | append: i | append: '_label' -%}{%- assign pu = 'promo_' | append: i | append: '_link' -%}
@@ -415,7 +423,24 @@
           {%- if shop.customer_accounts_enabled -%}<li><a class="mm__go" href="{{ routes.account_url }}" data-acp-open aria-controls="acp">{% if customer %}My account{% else %}Sign in{% endif %}</a></li>{%- endif -%}
         </ul>
         {%- assign mpromos = section.blocks | where: 'type', 'mobile_promo' -%}
-        {%- if mpromos.size > 0 -%}
+        {%- if r25 -%}
+          <div class="mm25">
+            {% render 'snh-r25-elite', sizes: '100vw' %}
+            {%- if sp_recs != blank -%}
+              <div class="msbs">
+                <p class="msbs__h">Shop by sport</p>
+                <ul class="msbs__list" role="list">
+                  {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}{%- continue -%}{%- endif -%}
+                    <li><a class="msbs__t" href="{{ rf[3] }}">
+                      {%- if rf[6] != '-' -%}{%- assign t4 = rf[6] | append: '-480.webp' -%}{%- assign t8 = rf[6] | append: '-800.webp' -%}<img src="{{ t4 | asset_url }}" srcset="{{ t4 | asset_url }} 480w, {{ t8 | asset_url }} 800w" sizes="50vw" alt="" width="480" height="600" loading="lazy" decoding="async">{%- endif -%}
+                      <span>{{ rf[1] | escape }}</span></a></li>
+                  {%- endfor -%}
+                </ul>
+                <a class="mm__all msbs__all" href="{{ sbs_url }}">All sports</a>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- elsif mpromos.size > 0 -%}
           <div class="mmenu__promos">
             {%- for p in mpromos -%}
               <a class="mpromo" href="{{ p.settings.link | default: '#' }}" {{ p.shopify_attributes }}>
@@ -467,6 +492,7 @@
                   {%- render 'snh-v2-minis', collection: b.settings.best_collection, limit: 3, class: 'minis--list' -%}
                 {%- endif -%}
                 {%- endif -%}
+                {%- unless r25 -%}
                 <div class="mmenu__promos">
                   {%- for i in (1..2) -%}
                     {%- assign pi = 'promo_' | append: i | append: '_image' -%}{%- assign pe = 'promo_' | append: i | append: '_eyebrow' -%}
@@ -478,6 +504,7 @@
                     {%- endif -%}
                   {%- endfor -%}
                 </div>
+                {%- endunless -%}
               </div>
             </div>
           {%- if r20 and b.settings.type_nested != blank -%}{%- assign m_uid = 'mmt-' | append: b.id -%}{% render 'snh-v2-links-nested', lines: b.settings.type_nested, mode: 'levels', uid: m_uid %}{%- endif -%}

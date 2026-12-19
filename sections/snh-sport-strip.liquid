@@ -8,12 +8,14 @@
 {%- capture sbs -%}{%- render 'snh-sbs-url' -%}{%- endcapture -%}
 {%- assign hid = 'sps-' | append: section.id -%}
 {%- capture soon -%}{%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}<li>{{ rf[1] | escape }}</li>{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- comment -%} Round 25: no coming soon on the homepage (only on the Shop by sport page); switch-on sets r25 to true {%- endcomment -%}
+{%- assign r25 = false -%}{%- if template.suffix contains 'r25' -%}{%- assign r25 = true -%}{%- endif -%}
 <section class="v2 v-section sps" aria-labelledby="{{ hid }}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
   <div class="v-wrap sps__in">
     <div class="sps__copy">
       <h2 class="v-h1" id="{{ hid }}"><a class="sps__hl" href="{{ sbs | strip }}">{% render 'snh-v2-heading', text: section.settings.heading %}</a></h2>
       {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead | escape }}</p>{%- endif -%}
-      {%- if soon != blank -%}<div class="sps__soon"><p>Coming soon</p><ul role="list">{{ soon }}</ul></div>{%- endif -%}
+      {%- if soon != blank and r25 == false -%}<div class="sps__soon"><p>Coming soon</p><ul role="list">{{ soon }}</ul></div>{%- endif -%}
       {%- if section.settings.link_label != blank -%}<a class="v-link sps__all" href="{{ sbs | strip }}">{{ section.settings.link_label | escape }}</a>{%- endif -%}
     </div>
     <ul class="spg spg--home" role="list">
