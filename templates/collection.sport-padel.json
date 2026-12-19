@@ -1,0 +1,148 @@
+{
+  "sections": {
+    "show": {
+      "type": "snh-sport-show",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "asset": "snh-sport-padel-hero-1600.webp",
+            "asset_large": "snh-sport-padel-hero-2400.webp",
+            "asset_mobile": "snh-sport-padel-hero-m.webp",
+            "pos": "60% 10%",
+            "mpos": "50% 25%",
+            "alt": "Padel player on court with an SNH bottle"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "asset": "snh-r24-9808-w1600.webp",
+            "asset_large": "snh-r24-9808-w2400.webp",
+            "asset_mobile": "snh-r24-9808-m.webp",
+            "pos": "70% 40%",
+            "mpos": "60% 40%",
+            "alt": "Padel player drinking from an SNH shaker on court"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "asset": "snh-r24-9735-w1600.webp",
+            "asset_large": "snh-r24-9735-w2400.webp",
+            "asset_mobile": "snh-r24-9735-m.webp",
+            "pos": "50% 45%",
+            "mpos": "50% 45%",
+            "alt": "SNH shaker and ball on a padel racket at the net"
+          }
+        },
+        "slide_4": {
+          "type": "slide",
+          "settings": {
+            "asset": "snh-r24-9705-w1600.webp",
+            "asset_large": "snh-r24-9705-w2400.webp",
+            "asset_mobile": "snh-r24-9705-m.webp",
+            "pos": "50% 45%",
+            "mpos": "50% 45%",
+            "alt": "Padel racket and SNH bottle at the net"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3",
+        "slide_4"
+      ],
+      "settings": {
+        "sport": "Padel",
+        "line": "Short sprints, sharp turns and long rallies in the heat. Start hydrated, keep your energy steady and recover for the next match.",
+        "interval": 6
+      }
+    },
+    "best": {
+      "type": "snh-sport-best",
+      "settings": {
+        "sport": "Padel",
+        "heading": "Shop best sellers for *[sport]*",
+        "link_label": "See the full range",
+        "limit": 8
+      }
+    },
+    "people": {
+      "type": "snh-sport-people",
+      "blocks": {
+        "athlete_1": {
+          "type": "athlete",
+          "settings": {
+            "asset": "snh-r24-9840",
+            "name": "",
+            "alt": "Padel player from the SNH shoot lying on court",
+            "pos": "object-position: 50% 30%"
+          }
+        }
+      },
+      "block_order": [
+        "athlete_1"
+      ],
+      "settings": {
+        "heading": "On court with *SNH*"
+      }
+    },
+    "favs": {
+      "type": "snh-sport-favs",
+      "settings": {
+        "enabled": false,
+        "name": "",
+        "heading": "Shop *[name]'s* favourites",
+        "products": []
+      }
+    },
+    "reads": {
+      "type": "snh-guides",
+      "settings": {
+        "tag": "padel",
+        "limit": 3,
+        "label": "Guide",
+        "eyebrow": "",
+        "heading": "Padel *guides*",
+        "link_label": "All articles",
+        "link_url": "/blogs/news",
+        "link_style": "link"
+      }
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 50,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "filter_layout": "horizontal",
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": false,
+        "header_style": "none",
+        "sport_heading": "The full *padel* range",
+        "show_articles": false
+      }
+    },
+    "about": {
+      "type": "snh-sport-about",
+      "settings": {
+        "title": "About padel at SNH",
+        "text": "<p>Padel is played in short, fast rallies, and in Colombo most matches are played in the heat. This page brings together the hydration and electrolyte products SNH stocks for players, the guides we have written about padel, and the full range with filters.</p><p>Not sure where to start? Our guides above cover hydration for matches, training and tournaments.</p>"
+      }
+    }
+  },
+  "order": [
+    "show",
+    "best",
+    "people",
+    "favs",
+    "reads",
+    "main",
+    "about"
+  ]
+}

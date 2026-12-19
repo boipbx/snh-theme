@@ -32,6 +32,27 @@
           {%- endif -%}
         </picture>
       {%- endcapture -%}
+      {%- comment -%} Round 24: "Shop by sport" slide (its own block type, so the owner can reorder or hide it in the editor).
+        Heading, one line, a tile per sport from snippets/snh-sports, one button to the Shop by sport page. Never the
+        first-paint slide: its photos carry data-src like every later slide. {%- endcomment -%}
+      {%- if b.type == 'sports' -%}
+        {%- capture sp_reg -%}{%- render 'snh-sports' -%}{%- endcapture -%}
+        {%- assign sp_recs = sp_reg | strip | split: '^' -%}
+        <div class="hero__slide hero__slide--sports{% if on %} is-on{% endif %}" data-i="{{ forloop.index0 }}" data-block="{{ b.id }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ n }}: {{ b.settings.label | escape }}"{% unless on %} aria-hidden="true" inert{% endunless %} {{ b.shopify_attributes }}>
+          <div class="hsp v-wrap">
+            <div class="hsp__copy">
+              {%- if on -%}<h1 class="display">{% render 'snh-v2-heading', text: b.settings.heading %}</h1>{%- else -%}<h2 class="display">{% render 'snh-v2-heading', text: b.settings.heading %}</h2>{%- endif -%}
+              {%- if b.settings.sub != blank -%}<p class="hero__sub">{{ b.settings.sub | escape }}</p>{%- endif -%}
+              {%- if b.settings.cta != blank -%}<a class="v-btn v-btn--accent hsp__btn" href="{% render 'snh-sbs-url' %}"><span>{{ b.settings.cta | escape }}</span></a>{%- endif -%}
+            </div>
+            <ul class="hsp__tiles" role="list">
+              {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] == '1' -%}{% render 'snh-sport-tile', rec: r, pic: 4, sizes: '(min-width: 1024px) 240px, 45vw', defer: true %}{%- endif -%}{%- endfor -%}
+              {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}{% render 'snh-sport-tile', rec: r, pic: 4 %}{%- endif -%}{%- endfor -%}
+            </ul>
+          </div>
+        </div>
+        {%- continue -%}
+      {%- endif -%}
       {%- capture attrs -%}class="hero__slide hero__slide--{{ b.settings.kind }}{% if on %} is-on{% endif %}" data-i="{{ forloop.index0 }}" data-block="{{ b.id }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ n }}: {{ b.settings.label | escape }}"{% unless on %} aria-hidden="true" inert{% endunless %} {{ b.shopify_attributes }}{%- endcapture -%}
       {%- if b.settings.kind == 'banner' -%}
         <a {{ attrs }} href="{{ b.settings.link | default: '#' }}">{{ pic }}</a>
@@ -93,6 +114,18 @@
         { "type": "url", "id": "link", "label": "Button link (banner: slide link)" },
         { "type": "text", "id": "cta2", "label": "Second button label" },
         { "type": "url", "id": "link2", "label": "Second button link" }
+      ]
+    },
+    {
+      "type": "sports",
+      "name": "Shop by sport",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "A tile per sport. Live sports and their photos come from the Shop by sport list (a collection per sport, or a store menu with the handle shop-by-sport); the rest show as Coming soon." },
+        { "type": "text", "id": "label", "label": "Slide name", "default": "Shop by sport" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by *sport*" },
+        { "type": "text", "id": "sub", "label": "Sub line" },
+        { "type": "text", "id": "cta", "label": "Button label", "default": "Shop by sport" }
       ]
     }
   ],

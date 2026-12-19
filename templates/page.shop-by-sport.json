@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "sbi": {
+      "type": "snh-sport-index",
+      "settings": {
+        "heading": "Shop by *sport*",
+        "intro": "Pick your sport for its best sellers, guides and full range.",
+        "about_title": "About Shop by sport",
+        "about": "<p>Padel and rowing have their own pages today. Each one brings together the best-selling products for that sport, the SNH athletes who play it, our guides for it and the full range with filters.</p><p>More sports are on the way. They show here as Coming soon until their range is ready.</p>"
+      }
+    }
+  },
+  "order": ["sbi"]
+}

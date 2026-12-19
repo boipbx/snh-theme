@@ -1,0 +1,16 @@
+{%- comment -%}
+  Round 24: address of the general Shop by sport page (templates/page.shop-by-sport.json). The store page with the
+  handle "shop-by-sport" when one exists, else the page the sport landings already borrow (endurance-athletes) opened
+  with ?view=shop-by-sport. The borrowed address is kept out of search (layout/theme.liquid).
+{%- endcomment -%}
+{%- liquid
+  assign sbs = pages['shop-by-sport']
+  if sbs.handle == 'shop-by-sport'
+    echo sbs.url
+    if sbs.template_suffix != 'shop-by-sport'
+      echo '?view=shop-by-sport'
+    endif
+  else
+    echo '/pages/endurance-athletes?view=shop-by-sport'
+  endif
+-%}

@@ -1,0 +1,33 @@
+{%- comment -%}
+  Round 24: one sport tile. rec: a record from snippets/snh-sports; pic: which photo field (4 hero, 5 section, 6 page);
+  sizes: the sizes attribute; defer: true = data-src / data-srcset (hero slides after the first, woken by snh-v2.js).
+  Live sport = a link with its photo (or a typographic tile when it has none). Coming soon = not a link, not focusable,
+  quieter, with a small "Coming soon" mark that screen readers read after the name.
+{%- endcomment -%}
+{%- liquid
+  assign f = rec | split: '~'
+  assign live = f[2]
+  assign photo = f[pic]
+  assign sa = 'srcset'
+  assign ia = 'src'
+  if defer
+    assign sa = 'data-srcset'
+    assign ia = 'data-src'
+  endif
+-%}
+{%- if live == '1' -%}
+  <li class="spt{% if photo == '-' %} spt--type{% endif %}"><a class="spt__a" href="{{ f[3] }}">
+    {%- if photo != '-' -%}
+      {%- if photo contains '.webp' -%}
+        <img {{ ia }}="{{ photo | asset_url }}" alt="" width="900" height="1120" loading="lazy" decoding="async">
+      {%- else -%}
+        {%- assign p4 = photo | append: '-480.webp' -%}{%- assign p8 = photo | append: '-800.webp' -%}
+        <img {{ ia }}="{{ p8 | asset_url }}" {{ sa }}="{{ p4 | asset_url }} 480w, {{ p8 | asset_url }} 800w" sizes="{{ sizes | default: '50vw' }}" alt="" width="800" height="1000" loading="lazy" decoding="async">
+      {%- endif -%}
+    {%- endif -%}
+    <span class="spt__t"><span class="spt__n">{{ f[1] | escape }}</span>{% if f[7] != '-' and f[7] != blank %}<span class="spt__l">{{ f[7] | escape }}</span>{% endif %}</span>
+    <span class="arrow" aria-hidden="true">{% render 'snh-v2-icon', name: 'arrow' %}</span>
+  </a></li>
+{%- else -%}
+  <li class="spt spt--soon"><div class="spt__a"><span class="spt__t"><span class="spt__n">{{ f[1] | escape }}</span><span class="spt__soon"><span class="v-sr">, </span>Coming soon</span></span></div></li>
+{%- endif -%}

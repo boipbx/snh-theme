@@ -17,6 +17,29 @@
   endcomment
   assign r20 = true
   assign sport_blocks = section.blocks | where: 'type', 'sport'
+  comment
+    Round 24: Shop by sport links go to the new sport pages and the Shop by sport page, and the phone menu shows
+    Shop by sport on its first level (before, it sat only at the bottom of each category's second level).
+    Hidden view first (?view=r24 and the new sport templates); switch-on sets r24 to true.
+  endcomment
+  assign r24 = false
+  if template.suffix contains 'r24' or template.suffix == 'shop-by-sport'
+    assign r24 = true
+  elsif template.name == 'collection' and template.suffix == 'sport'
+    assign r24 = true
+  elsif template.name == 'collection' and template.suffix contains 'sport-'
+    assign r24 = true
+  endif
+  if r24
+    capture sp_reg
+      render 'snh-sports'
+    endcapture
+    assign sp_recs = sp_reg | strip | split: '^'
+    capture sbs_url
+      render 'snh-sbs-url'
+    endcapture
+    assign sbs_url = sbs_url | strip
+  endif
   assign logo = section.settings.logo
   assign logo_h = 24
   if logo != blank
@@ -27,7 +50,11 @@
 {%- capture sport_rows -%}
   {%- for sb in sport_blocks -%}
     {%- if sb.settings.image != blank or sb.settings.asset != blank -%}
-      <li><a class="msp" href="{% render 'snh-sport-url', name: sb.settings.name, link: sb.settings.link, fallback: 'endurance-athletes' %}" {{ sb.shopify_attributes }}>
+      {%- assign sp_url = '' -%}
+      {%- if r24 and sb.settings.link == blank -%}{%- assign sbh = sb.settings.name | handleize -%}
+        {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[0] == sbh and rf[2] == '1' -%}{%- assign sp_url = rf[3] -%}{%- endif -%}{%- endfor -%}
+      {%- endif -%}
+      <li><a class="msp" href="{% if sp_url != blank %}{{ sp_url }}{% else %}{% render 'snh-sport-url', name: sb.settings.name, link: sb.settings.link, fallback: 'endurance-athletes' %}{% endif %}" {{ sb.shopify_attributes }}>
         {%- if sb.settings.image != blank -%}{{ sb.settings.image | image_url: width: 240 | image_tag: width: 120, height: 120, loading: 'lazy', alt: '' }}
         {%- else -%}<img src="{{ sb.settings.asset | asset_url }}" alt="" width="120" height="120" loading="lazy" decoding="async">{%- endif -%}
         <span class="msp__t"><b>{{ sb.settings.name | escape }}</b>{% if sb.settings.line != blank %}<span>{{ sb.settings.line | escape }}</span>{% endif %}</span></a></li>
@@ -257,7 +284,7 @@
                 {%- endif -%}
                 {%- if b.settings.type_all != blank -%}<a class="mz__all" href="{{ b.settings.type_all }}">View all</a>{%- endif -%}</div>
               {%- if r20 and b.settings.show_sports and sport_rows != blank -%}
-              <div class="mz mz--sport"><p class="mz__h">Shop by sport</p>
+              <div class="mz mz--sport"><p class="mz__h">{% if r24 %}<a class="mz__hl" href="{{ sbs_url }}">Shop by sport</a>{% else %}Shop by sport{% endif %}</p>
                 <ul class="msp__list">{{ sport_rows }}</ul></div>
               {%- else -%}
               <div class="mz"><p class="mz__h">Top brands</p>
@@ -372,7 +399,11 @@
     <div class="mmenu__levels">
       <div class="mm__level is-on" data-root id="mm-root-{{ section.id }}" aria-label="Menu"><div class="mm__scroll">
         <ul class="mm__root">
+          {%- assign megas = section.blocks | where: 'type', 'mega' -%}
           {%- for b in section.blocks -%}
+            {%- if r24 and b.type != 'mega' and megas.size > 0 and m_sbs != true and b.type != 'announcement' -%}{%- assign m_sbs = true -%}
+              <li><button class="mm__go" type="button" data-level="mm-sbs-{{ section.id }}">Shop by sport{% render 'snh-v2-icon', name: 'next' %}</button></li>
+            {%- endif -%}
             {%- case b.type -%}
               {%- when 'mega', 'brands', 'offers' -%}
                 <li><button class="mm__go" type="button" data-level="mm-{{ b.id }}">{{ b.settings.label | escape }}{% render 'snh-v2-icon', name: 'next' %}</button></li>
@@ -395,6 +426,15 @@
         {%- endif -%}
       </div></div>
 
+      {%- if r24 -%}
+        <div class="mm__level" id="mm-sbs-{{ section.id }}" aria-label="Shop by sport" inert>
+          <div class="mm__head"><button class="mm__back" type="button">{% render 'snh-v2-icon', name: 'back' %}<span>Back</span></button><p>Shop by sport</p></div>
+          <div class="mm__scroll">
+            {%- if sport_rows != blank -%}<ul class="msp__list msp__list--m">{{ sport_rows }}</ul>{%- endif -%}
+            <a class="mm__all mm__sbs" href="{{ sbs_url }}">All sports</a>
+          </div>
+        </div>
+      {%- endif -%}
       {%- for b in section.blocks -%}
         {%- case b.type -%}
           {%- when 'mega' -%}

@@ -1,0 +1,45 @@
+{%- comment -%}
+  Round 24: the general Shop by sport page (templates/page.shop-by-sport.json). Heading (the page H1), one short line,
+  then every sport from snippets/snh-sports: live sports link to their sport page, the rest are Coming soon tiles.
+  Longer text sits in an accordion at the bottom. The tab title is set to the heading (the page may be a borrowed one).
+{%- endcomment -%}
+{%- capture sp_reg -%}{%- render 'snh-sports' -%}{%- endcapture -%}
+{%- assign sp_recs = sp_reg | strip | split: '^' -%}
+{%- assign plain = section.settings.heading | remove: '*' -%}
+<section class="v2 v-section sbi" aria-labelledby="sbi-h">
+  <div class="v-wrap">
+    <div class="sbi__head">
+      <h1 class="v-h1" id="sbi-h">{% render 'snh-v2-heading', text: section.settings.heading %}</h1>
+      {%- if section.settings.intro != blank -%}<p class="lead">{{ section.settings.intro | escape }}</p>{%- endif -%}
+    </div>
+    <ul class="spg spg--page" role="list">
+      {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] == '1' -%}{% render 'snh-sport-tile', rec: r, pic: 6, sizes: '(min-width: 1024px) 600px, 50vw' %}{%- endif -%}{%- endfor -%}
+      {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}{% render 'snh-sport-tile', rec: r, pic: 6 %}{%- endif -%}{%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- if section.settings.about != blank -%}
+<section class="v2 colab" aria-label="{{ section.settings.about_title | escape }}">
+  <div class="v-wrap colab__in"><div class="colab__acc">
+    <details class="colab__p">
+      <summary class="colab__s"><h2 class="colab__t colab__t--solo">{{ section.settings.about_title | escape }}</h2><svg class="colab__ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="colab__b v-prose">{{ section.settings.about }}</div>
+    </details>
+  </div></div>
+</section>
+{%- endif -%}
+{%- unless page.title == plain -%}<script>document.title = {{ plain | append: ' | SNH' | json }};</script>{%- endunless -%}
+
+{% schema %}
+{
+  "name": "SNH shop by sport page",
+  "class": "snh-sec",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by *sport*" },
+    { "type": "text", "id": "intro", "label": "Short line", "default": "Pick your sport for its best sellers, guides and full range." },
+    { "type": "text", "id": "about_title", "label": "Accordion title", "default": "About Shop by sport" },
+    { "type": "richtext", "id": "about", "label": "Accordion text" }
+  ],
+  "presets": [{ "name": "SNH shop by sport page" }]
+}
+{% endschema %}

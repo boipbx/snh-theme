@@ -1,0 +1,23 @@
+{%- comment -%} Round 24: a sport page's longer text, closed in an accordion at the bottom (no long text above products). {%- endcomment -%}
+{%- if section.settings.text != blank -%}
+<section class="v2 colab" aria-label="{{ section.settings.title | escape }}">
+  <div class="v-wrap colab__in"><div class="colab__acc">
+    <details class="colab__p">
+      <summary class="colab__s"><h2 class="colab__t colab__t--solo">{{ section.settings.title | escape }}</h2><svg class="colab__ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="colab__b v-prose">{{ section.settings.text }}</div>
+    </details>
+  </div></div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SNH sport about",
+  "class": "snh-sec",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Accordion title", "default": "About" },
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "presets": [{ "name": "SNH sport about" }]
+}
+{% endschema %}

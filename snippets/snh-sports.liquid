@@ -1,0 +1,80 @@
+{%- comment -%}
+  Round 24: the one list of sports behind Shop by sport (phone menu, hero slide, homepage section, Shop by sport page).
+  Prints records joined by ^, fields joined by ~:
+    handle ~ name ~ live (1/0) ~ sport page url ~ hero photo ~ section photo ~ page photo ~ line
+  A sport is live when it has products to show:
+    1. a link in a store menu with the handle "shop-by-sport" (Online Store > Navigation) whose title is the sport, or
+    2. a collection whose handle is the sport (e.g. /collections/pickleball) with products, or
+    3. the collection the sport borrows today (Padel: electrolytes, Rowing: energy-gels-and-endurance).
+  So a new sport collection turns its tile from Coming soon to live with no code change. A link in that store menu
+  whose title is not below is added as a live sport too (typographic tile until it has a photo here).
+  The coming soon sports are the ones SNH already names on the site: the header sport blocks (Pickleball, Badminton,
+  Rugby) and the blog tags / article titles (Cricket, Squash).
+  Photos are theme assets; '-' = none (typographic tile). The section photos are the header menu thumbnails (R20).
+{%- endcomment -%}
+{%- liquid
+  assign reg = 'Padel;electrolytes;snh-r24-9697;snh-sport-padel-tile.webp;snh-r24-9796;Hydration for long rallies;1|Rowing;energy-gels-and-endurance;snh-r24-2661;snh-sport-rowing-tile.webp;snh-r24-2590;Fuel for long, hard sessions;1|Pickleball;-;-;-;-;-;0|Badminton;-;-;-;-;-;0|Rugby;-;-;-;-;-;0|Cricket;-;-;-;-;-;0|Squash;-;-;-;-;-;0'
+  assign menu = linklists['shop-by-sport']
+  assign known = ''
+  assign out = ''
+  assign rows = reg | split: '|'
+  for row in rows
+    assign f = row | split: ';'
+    assign name = f[0]
+    assign h = name | handleize
+    assign known = known | append: '|' | append: h | append: '|'
+    assign coll = ''
+    assign mlink = ''
+    for l in menu.links
+      assign lh = l.title | handleize
+      if lh == h
+        assign mlink = l.url
+        if l.type == 'collection_link'
+          assign coll = l.object.handle
+        endif
+      endif
+    endfor
+    if coll == blank and collections[h].products_count > 0
+      assign coll = h
+    endif
+    if coll == blank and f[1] != '-' and mlink == blank
+      if collections[f[1]].products_count > 0
+        assign coll = f[1]
+      endif
+    endif
+    assign live = 0
+    assign url = ''
+    if coll != blank
+      assign live = 1
+      comment
+        Padel and Rowing have their own templates (collection.sport-padel/-rowing.json); any other sport opens the shared
+        sport template (collection.sport.json) on its own collection. Once a template is assigned in the admin, no ?view.
+      endcomment
+      assign view = 'sport'
+      if f[6] == '1'
+        assign view = 'sport-' | append: h
+      endif
+      assign url = '/collections/' | append: coll
+      if collections[coll].template_suffix != view
+        assign url = url | append: '?view=' | append: view
+      endif
+    elsif mlink != blank
+      assign live = 1
+      assign url = mlink
+    endif
+    assign rec = h | append: '~' | append: name | append: '~' | append: live | append: '~' | append: url | append: '~' | append: f[2] | append: '~' | append: f[3] | append: '~' | append: f[4] | append: '~' | append: f[5]
+    if out != blank
+      assign out = out | append: '^'
+    endif
+    assign out = out | append: rec
+  endfor
+  for l in menu.links
+    assign lh = l.title | handleize
+    assign key = '|' | append: lh | append: '|'
+    unless known contains key
+      assign rec = lh | append: '~' | append: l.title | append: '~1~' | append: l.url | append: '~-~-~-~-'
+      assign out = out | append: '^' | append: rec
+    endunless
+  endfor
+  echo out
+-%}

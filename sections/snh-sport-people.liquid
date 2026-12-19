@@ -1,0 +1,59 @@
+{%- comment -%}
+  Round 24: the athletes for a sport. Real SNH sportsmen and women from the shoot: photo and name only (no quotes,
+  results or claims). A name stays empty until the owner gives it; then the photo shows with no caption. Hidden when
+  no athlete has a photo.
+{%- endcomment -%}
+{%- assign hid = 'sppl-' | append: section.id -%}
+{%- assign shown = 0 -%}
+{%- capture cards -%}
+  {%- for b in section.blocks -%}
+    {%- if b.settings.image == blank and b.settings.asset == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign alt = b.settings.name | default: b.settings.alt -%}
+    <li class="sppl__c" {{ b.shopify_attributes }}>
+      <div class="sppl__img">
+        {%- if b.settings.image != blank -%}
+          {{ b.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: alt, sizes: '(min-width: 900px) 420px, 90vw', widths: '480,700,900', style: b.settings.pos }}
+        {%- else -%}
+          {%- assign a4 = b.settings.asset | append: '-480.webp' -%}{%- assign a8 = b.settings.asset | append: '-800.webp' -%}
+          <img src="{{ a8 | asset_url }}" srcset="{{ a4 | asset_url }} 480w, {{ a8 | asset_url }} 800w" sizes="(min-width: 900px) 420px, 90vw" alt="{{ alt | escape }}" width="800" height="1000" loading="lazy" decoding="async">
+        {%- endif -%}
+      </div>
+      {%- if b.settings.name != blank -%}<p class="sppl__n">{{ b.settings.name | escape }}</p>{%- endif -%}
+    </li>
+    {%- assign shown = shown | plus: 1 -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+<section class="v2 v-section sppl" aria-labelledby="{{ hid }}">
+  <div class="v-wrap sppl__in sppl__in--{{ shown | at_most: 3 }}">
+    <h2 class="v-h1 sppl__h" id="{{ hid }}">{% render 'snh-v2-heading', text: section.settings.heading %}</h2>
+    <ul class="sppl__list" role="list">{{ cards }}</ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SNH sport athletes",
+  "class": "snh-sec",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our *athletes*" }
+  ],
+  "blocks": [
+    {
+      "type": "athlete",
+      "name": "Athlete",
+      "settings": [
+        { "type": "paragraph", "content": "Real SNH athletes only: photo and name. No quotes or results." },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "asset", "label": "Theme photo", "info": "Shoot photo shipped with the theme, e.g. snh-r24-9840 (without -480/-800.webp)." },
+        { "type": "text", "id": "name", "label": "Name", "info": "Leave empty until you have the athlete's name and permission to show it." },
+        { "type": "text", "id": "alt", "label": "Photo description (used when no name)" },
+        { "type": "text", "id": "pos", "label": "Focal point (CSS)", "default": "object-position: 50% 30%" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SNH sport athletes" }]
+}
+{% endschema %}

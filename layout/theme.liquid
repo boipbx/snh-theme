@@ -9,7 +9,20 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
 
 <!doctype html>
 
-<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}" class="snh-accent-{{ settings.snh_heading_accent | default: 'orange' }} r21 r22 r23{% if template.suffix contains 'r24' %} r24{% endif %}">
+{%- liquid
+  comment
+    Round 24 hidden view: ?view=r24, the Shop by sport page and the new collection sport templates. Switch-on: r24 = true.
+  endcomment
+  assign r24 = false
+  if template.suffix contains 'r24' or template.suffix == 'shop-by-sport'
+    assign r24 = true
+  elsif template.name == 'collection' and template.suffix == 'sport'
+    assign r24 = true
+  elsif template.name == 'collection' and template.suffix contains 'sport-'
+    assign r24 = true
+  endif
+-%}
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}" class="snh-accent-{{ settings.snh_heading_accent | default: 'orange' }} r21 r22 r23{% if r24 %} r24{% endif %}">
   <head>
 {% include 'booster-seo' %}
     <meta charset="utf-8">
@@ -54,7 +67,9 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
 
     <link rel="canonical" href="{{ canonical_url }}">
     {%- comment -%} Round 20: a sport landing opened on a borrowed page address (?view=sport-…) and the hidden r20 test views stay out of search {%- endcomment -%}
-    {%- if template.suffix contains 'sport-' -%}{%- assign sport_h = template.suffix | remove_first: 'sport-' -%}{%- if page.handle != sport_h -%}<meta name="robots" content="noindex">{%- endif -%}{%- endif -%}
+    {%- comment -%} Round 24: any sport view (sport, sport-…, shop-by-sport) opened on an address whose own template is
+       something else (?view=…) stays out of search; once the template is assigned in the admin, it is indexable {%- endcomment -%}
+    {%- if template.suffix == 'sport' or template.suffix contains 'sport-' or template.suffix == 'shop-by-sport' -%}{%- assign own_sfx = page.template_suffix | default: collection.template_suffix -%}{%- if own_sfx != template.suffix -%}<meta name="robots" content="noindex">{%- endif -%}{%- endif -%}
 
     {%- if template.suffix contains 'r22' or template.suffix contains 'r23' or template.suffix contains 'r24' -%}<meta name="robots" content="noindex">{%- endif -%}
     {%- if settings.favicon -%}
@@ -141,7 +156,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
     {{- 'snh-card21.css' | asset_url | stylesheet_tag -}}
     {{- 'snh-r22.css' | asset_url | stylesheet_tag -}}
     {{- 'snh-r23.css' | asset_url | stylesheet_tag -}}
-    {%- if template.suffix contains 'r24' -%}{{- 'snh-r24.css' | asset_url | stylesheet_tag -}}{%- endif -%}
+    {%- if r24 -%}{{- 'snh-r24.css' | asset_url | stylesheet_tag -}}{%- endif -%}
     {%- comment -%} 30 Nov (urgent): the warm base + orange ambience only on collection pages (incl. Bundle offers) and search
       results; every other template is plain white. body class tpl-<template> keeps it from leaking. {%- endcomment -%}
     {%- assign snh_amb = false -%}{%- if template.name == 'collection' or template.name == 'search' -%}{%- assign snh_amb = true -%}{%- endif -%}

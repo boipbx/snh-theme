@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "show": {
+      "type": "snh-sport-show",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "sport": "",
+        "line": "",
+        "interval": 6
+      }
+    },
+    "best": {
+      "type": "snh-sport-best",
+      "settings": {
+        "sport": "",
+        "heading": "Shop best sellers for *[sport]*",
+        "link_label": "See the full range",
+        "limit": 8
+      }
+    },
+    "people": {
+      "type": "snh-sport-people",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "heading": "On court with *SNH*"
+      }
+    },
+    "favs": {
+      "type": "snh-sport-favs",
+      "settings": {
+        "enabled": false,
+        "name": "",
+        "heading": "Shop *[name]'s* favourites",
+        "products": []
+      }
+    },
+    "reads": {
+      "type": "snh-guides",
+      "settings": {
+        "tag": "",
+        "limit": 3,
+        "label": "Guide",
+        "eyebrow": "",
+        "heading": "Guides",
+        "link_label": "All articles",
+        "link_url": "/blogs/news",
+        "link_style": "link"
+      },
+      "disabled": true
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 50,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "filter_layout": "horizontal",
+        "show_sort_by": true,
+        "show_filters": true,
+        "show_filter_group_name": false,
+        "show_filter_values_count": false,
+        "open_first_filter_group": false,
+        "header_style": "none",
+        "sport_heading": "",
+        "show_articles": false
+      }
+    },
+    "about": {
+      "type": "snh-sport-about",
+      "settings": {
+        "title": "About",
+        "text": ""
+      }
+    }
+  },
+  "order": [
+    "show",
+    "best",
+    "people",
+    "favs",
+    "reads",
+    "main",
+    "about"
+  ]
+}

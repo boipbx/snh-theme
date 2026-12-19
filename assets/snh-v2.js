@@ -689,7 +689,7 @@
     var hold = { hover: false, focus: false, hidden: false, off: 'IntersectionObserver' in window, editor: false, idle: !window.Shopify || !Shopify.designMode };
     (function () { var ev = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove']; function go() { if (!hold.idle) return; hold.idle = false; ev.forEach(function (e) { removeEventListener(e, go); }); wake(slides[(i + 1) % slides.length]); sync(); } ev.forEach(function (e) { addEventListener(e, go, { passive: true }); }); })();
     function sync() {
-      var p = reduce || !autoplay || hold.hover || hold.focus || hold.hidden || hold.off || hold.editor || hold.idle;
+      var p = reduce || !autoplay || hold.hover || hold.focus || hold.hidden || hold.off || hold.editor || hold.idle || hold.touch;
       hero.classList.toggle('is-paused', p);
       var v = hero.querySelector('.hero__slide.is-on video');
       $$('video', hero).forEach(function (x) { if (x !== v || p) x.pause(); });
@@ -698,6 +698,12 @@
         v.muted = true; v.defaultMuted = true; v.playsInline = true;   // iOS only autoplays a video it knows is muted
         var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
       }
+    }
+    // Round 24: a finger on the slider pauses it too; it resumes 4s after the finger lifts
+    if (document.documentElement.classList.contains('r24')) {
+      var touchT = null;
+      hero.addEventListener('touchstart', function () { clearTimeout(touchT); hold.touch = true; sync(); }, { passive: true });
+      hero.addEventListener('touchend', function () { clearTimeout(touchT); touchT = setTimeout(function () { hold.touch = false; sync(); }, 4000); }, { passive: true });
     }
     hero.addEventListener('mouseenter', function () { hold.hover = true; sync(); });
     hero.addEventListener('mouseleave', function () { hold.hover = false; sync(); });

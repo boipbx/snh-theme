@@ -1,0 +1,102 @@
+{%- comment -%}
+  Round 24: a sport page's own slideshow (top of templates/collection.sport-*.json). The sport name is the page H1 and
+  sits over every slide; slides are photos (theme files or picked images) or videos. Runs on the hero carousel in
+  assets/snh-v2.js: autoplay ~6s, paused on hover / focus / touch, no autoplay with reduced motion, swipe, arrows, dots,
+  hidden slides inert. Slide 1 is the first-paint image; later slides attach their sources only when they are next.
+  Videos: always muted, no autoplay with sound, the poster first, the source attached only when the slide shows, and
+  with reduced motion the poster only. Sport name defaults to the collection title; the tab title is set to it.
+{%- endcomment -%}
+{%- assign n = section.blocks.size -%}
+{%- assign sname = section.settings.sport | default: collection.title -%}
+{%- if n > 0 -%}
+<section class="v2 hero hero--sport" data-v2="carousel" aria-roledescription="carousel" aria-label="{{ sname | escape }} photos" style="--hero-interval: {{ section.settings.interval }}s">
+  <div class="hero__stage">
+    {%- for b in section.blocks -%}
+      {%- liquid
+        assign on = forloop.first
+        assign d = b.settings.image
+        assign alt = b.settings.alt | default: sname
+        if on
+          assign sa = 'srcset'
+          assign ia = 'src'
+        else
+          assign sa = 'data-srcset'
+          assign ia = 'data-src'
+        endif
+      -%}
+      <div class="hero__slide hero__slide--overlay{% if on %} is-on{% endif %}" data-i="{{ forloop.index0 }}" data-block="{{ b.id }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ n }}"{% unless on %} aria-hidden="true" inert{% endunless %} {{ b.shopify_attributes }}>
+        <picture class="hero__pic">
+          {%- if d != blank -%}
+            {%- if b.settings.image_mobile != blank -%}<source media="(max-width: 767px)" {{ sa }}="{{ b.settings.image_mobile | image_url: width: 900 }} 900w, {{ b.settings.image_mobile | image_url: width: 1200 }} 1200w" sizes="100vw">{%- endif -%}
+            <img {{ ia }}="{{ d | image_url: width: 1600 }}" {{ sa }}="{{ d | image_url: width: 1200 }} 1200w, {{ d | image_url: width: 1600 }} 1600w, {{ d | image_url: width: 2400 }} 2400w" sizes="100vw" width="{{ d.width }}" height="{{ d.height }}" alt="{{ alt | escape }}" style="--pos:{{ b.settings.pos }};--mpos:{{ b.settings.mpos }}" loading="{% if on %}eager{% else %}lazy{% endif %}"{% if on %} fetchpriority="high"{% endif %} decoding="async">
+          {%- elsif b.settings.asset != blank -%}
+            {%- assign a1 = b.settings.asset -%}{%- assign a2 = b.settings.asset_large | default: a1 -%}
+            {%- if b.settings.asset_mobile != blank -%}<source media="(max-width: 767px)" {{ sa }}="{{ b.settings.asset_mobile | asset_url }}">{%- endif -%}
+            <img {{ ia }}="{{ a1 | asset_url }}" {{ sa }}="{{ a1 | asset_url }} 1600w, {{ a2 | asset_url }} 2400w" sizes="100vw" width="1600" height="900" alt="{{ alt | escape }}" style="--pos:{{ b.settings.pos }};--mpos:{{ b.settings.mpos }}" loading="{% if on %}eager{% else %}lazy{% endif %}"{% if on %} fetchpriority="high"{% endif %} decoding="async">
+          {%- endif -%}
+        </picture>
+        {%- if b.settings.video != blank -%}
+          {%- liquid
+            assign vsrc = b.settings.video
+            unless vsrc contains '/'
+              assign vsrc = vsrc | asset_url
+            endunless
+          -%}
+          <video class="sisv" muted playsinline loop preload="none" data-src="{{ vsrc }}" aria-hidden="true" tabindex="-1"></video>
+        {%- endif -%}
+        <div class="hero__shade"></div>
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="hero__copy v-wrap spsh__copy">
+    <h1 class="display">{{ sname | escape }}</h1>
+    {%- if section.settings.line != blank -%}<p class="hero__sub">{{ section.settings.line | escape }}</p>{%- endif -%}
+  </div>
+  {%- if n > 1 -%}
+    <div class="hero__controls v-wrap">
+      <div class="hero__progress" role="group" aria-label="Choose photo">
+        {%- for b in section.blocks -%}<button class="seg{% if forloop.first %} is-on{% endif %}" type="button" aria-label="Go to photo {{ forloop.index }} of {{ n }}"{% if forloop.first %} aria-current="true"{% endif %}><span></span></button>{%- endfor -%}
+      </div>
+      <div class="hero__arrows">
+        <button class="hero__arrow" type="button" data-dir="-1" aria-label="Previous photo">{% render 'snh-v2-icon', name: 'arrow' %}</button>
+        <button class="hero__arrow" type="button" data-dir="1" aria-label="Next photo">{% render 'snh-v2-icon', name: 'arrow' %}</button>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+<script>document.title = {{ sname | append: ' | SNH' | json }};</script>
+{%- else -%}
+<section class="v2 spsh0"><div class="v-wrap"><h1 class="v-h1">{{ sname | escape }}</h1>{%- if section.settings.line != blank -%}<p class="lead">{{ section.settings.line | escape }}</p>{%- endif -%}</div></section>
+<script>document.title = {{ sname | append: ' | SNH' | json }};</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SNH sport slideshow",
+  "class": "snh-sec",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "sport", "label": "Sport name", "info": "The page heading. Empty: the collection title." },
+    { "type": "text", "id": "line", "label": "Short line" },
+    { "type": "range", "id": "interval", "label": "Time per slide", "min": 3, "max": 12, "step": 1, "unit": "s", "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Photo or video",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Real SNH photos only. Landscape, 2400px wide or more." },
+        { "type": "image_picker", "id": "image_mobile", "label": "Phone photo", "info": "Portrait 4:5. Falls back to the photo." },
+        { "type": "text", "id": "asset", "label": "Theme photo (1600 wide)", "info": "A shoot photo shipped with the theme. Used when no photo is picked." },
+        { "type": "text", "id": "asset_large", "label": "Theme photo (2400 wide)" },
+        { "type": "text", "id": "asset_mobile", "label": "Theme photo for phones" },
+        { "type": "text", "id": "video", "label": "Video (optional)", "info": "An .mp4 file in the theme or a full Shopify file URL. Always muted; the photo above is its poster." },
+        { "type": "text", "id": "pos", "label": "Desktop focal point", "default": "50% 50%" },
+        { "type": "text", "id": "mpos", "label": "Phone focal point", "default": "50% 40%" },
+        { "type": "text", "id": "alt", "label": "Photo description" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SNH sport slideshow" }]
+}
+{% endschema %}

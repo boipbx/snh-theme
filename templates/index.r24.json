@@ -83,7 +83,7 @@
           "type": "slide",
           "settings": {
             "kind": "overlay",
-            "label": "RAW \u00d7 Sam Sulek",
+            "label": "RAW × Sam Sulek",
             "image_desktop": "shopify://shop_images/the-sulek-stack.jpg",
             "image_mobile": "shopify://shop_images/the-sulek-stack_mobike.jpg",
             "pos": "45% 40%",
@@ -116,10 +116,20 @@
             "cta2": "",
             "link2": ""
           }
+        },
+        "slide_sports": {
+          "type": "sports",
+          "settings": {
+            "label": "Shop by sport",
+            "heading": "Shop by *sport*",
+            "sub": "Fuel and hydration for the sport you play.",
+            "cta": "Shop by sport"
+          }
         }
       },
       "block_order": [
         "slide_1",
+        "slide_sports",
         "slide_2",
         "slide_3",
         "slide_4",
@@ -136,7 +146,7 @@
       "settings": {
         "heading": "Not sure what to buy? *Get your plan in 60 seconds.*",
         "cta": "Find my stack",
-        "note": "Free \u00b7 no sign-up needed to see your stack",
+        "note": "Free · no sign-up needed to see your stack",
         "stack_map": "",
         "bundle_handles": "training-strength-bundles, daily-health-wellness-bundles, endurance-bundles, bundle-offers",
         "step_1": "Answer a few questions",
@@ -684,7 +694,7 @@
           "type": "tile",
           "settings": {
             "collection": "amino-bcaa",
-            "title": "Amino\u2019s & BCAA",
+            "title": "Amino’s & BCAA",
             "tint": "#EDE4FF",
             "style": "light",
             "icon": "grid",
@@ -776,7 +786,7 @@
           "settings": {
             "icon": "star",
             "title": "1600+ 5-star reviews",
-            "text": "Sri Lanka\u2019s highest and best reviewed Google Store! \nUnmatched service & product quality. \nSecuring Sri Lanka\u2019s No.1 Health Supplement & Vitamin Brand"
+            "text": "Sri Lanka’s highest and best reviewed Google Store! \nUnmatched service & product quality. \nSecuring Sri Lanka’s No.1 Health Supplement & Vitamin Brand"
           }
         },
         "stat_1": {
@@ -832,7 +842,7 @@
           "settings": {
             "icon": "bolt",
             "title": "Loyalty points",
-            "text": "[bronze]\u2013[gold] back on every order as an SNH Elite member."
+            "text": "[bronze]–[gold] back on every order as an SNH Elite member."
           }
         }
       },
@@ -1635,9 +1645,14 @@
         "tags": "newsletter,homepage"
       }
     },
-    "r24_probe": {
-      "type": "snh-r24-probe",
-      "settings": {}
+    "snh_sports_r24": {
+      "type": "snh-sport-strip",
+      "settings": {
+        "heading": "Shop by *sport*",
+        "lead": "",
+        "link_label": "All sports",
+        "anchor": "sports"
+      }
     }
   },
   "order": [
@@ -1652,6 +1667,7 @@
     "snh_sis",
     "snh_bundles",
     "snh_elite",
+    "snh_sports_r24",
     "snh_best",
     "snh_reviews",
     "snh_guides",
@@ -1660,7 +1676,6 @@
     "snh_grow",
     "snh_tiktok",
     "snh_instagram",
-    "snh_news",
-    "r24_probe"
+    "snh_news"
   ]
 }

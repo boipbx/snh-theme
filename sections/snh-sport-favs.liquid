@@ -1,0 +1,31 @@
+{%- comment -%}
+  Round 24: "Shop [Name]'s favourites" on a sport page. A product list the owner sets in the theme editor. It stays out
+  of the page until it is switched on AND has a real athlete name AND at least one product, so nothing is guessed.
+{%- endcomment -%}
+{%- assign fname = section.settings.name | strip -%}
+{%- if section.settings.enabled and fname != blank and section.settings.products.size > 0 -%}
+{%- assign hid = 'sfav-' | append: section.id -%}
+{%- assign fh = section.settings.heading | replace: '[name]', fname -%}
+<section class="v2 v-section sfav" aria-labelledby="{{ hid }}">
+  <div class="v-wrap">
+    <div class="head"><div class="head__text"><h2 class="v-h1" id="{{ hid }}">{% render 'snh-v2-heading', text: fh %}</h2></div></div>
+    <div class="grid grid--rail">
+      {%- for p in section.settings.products limit: 12 -%}{% render 'snh-v2-card', product: p %}{%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SNH athlete favourites",
+  "class": "snh-sec",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show on the page", "default": false, "info": "Shows only with a real athlete name and at least one product." },
+    { "type": "text", "id": "name", "label": "Athlete name", "info": "As the athlete wants it shown." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop *[name]'s* favourites", "info": "[name] = the athlete name." },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 12 }
+  ],
+  "presets": [{ "name": "SNH athlete favourites" }]
+}
+{% endschema %}
