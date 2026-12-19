@@ -1,5 +1,5 @@
 {%- comment -%}
-  Round 24: "Shop best sellers for [Sport]" on a sport page: the best-selling products of the sport's collection in
+  Round 24: "Shop best sellers for [Sport]" on a sport page: the best-selling products of the sport's collection (in stock only) in
   the theme's product card (snh-v2-card), as a swipe rail on phones. Liquid can't sort a collection, so the page asks
   Shopify for this same section with ?sort_by=best-selling (Section Rendering API) and swaps the cards in; until then
   the space is held by the collection's own first cards (same card count and size, so nothing moves), shown dimmed.
@@ -17,7 +17,12 @@
     {%- if section.settings.link_label != blank -%}<a class="v-link" href="#sport-range">{{ section.settings.link_label | escape }}</a>{%- endif -%}
     </div>
     <div class="grid grid--rail sbest__rail{% unless is_best %} is-wait{% endunless %}" data-sbest="{{ section.id }}">
-      {%- for p in collection.products limit: section.settings.limit -%}{% render 'snh-v2-card', product: p %}{%- endfor -%}
+      {%- assign sb_n = 0 -%}
+      {%- for p in collection.products -%}
+        {%- if p.available == false -%}{%- continue -%}{%- endif -%}
+        {%- if sb_n >= section.settings.limit -%}{%- break -%}{%- endif -%}
+        {% render 'snh-v2-card', product: p %}{%- assign sb_n = sb_n | plus: 1 -%}
+      {%- endfor -%}
     </div>
   </div>
 </section>
