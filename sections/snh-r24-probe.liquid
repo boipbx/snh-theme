@@ -1,0 +1,22 @@
+{%- comment -%} Round 24 build aid: prints menus, blogs and sport articles as an HTML comment on the hidden r24 view only. {%- endcomment -%}
+{%- if template.suffix contains 'r24' -%}
+<!-- R24PROBE
+{%- for l in linklists %}
+MENU {{ l.handle }} | {{ l.title }} | {{ l.links.size }}
+{%- for a in l.links %}
+  L1 {{ a.title }} | {{ a.url }} | {{ a.type }} | {{ a.object.handle }} | {{ a.links.size }}
+{%- for c in a.links %}
+    L2 {{ c.title }} | {{ c.url }} | {{ c.type }} | {{ c.object.handle }} | {{ c.object.products_count }}
+{%- endfor -%}
+{%- endfor -%}
+{%- endfor %}
+{%- for b in blogs %}{% endfor %}
+BLOG news {{ blogs.news.articles_count }} | tags {{ blogs.news.all_tags | join: ',' }}
+{%- for a in blogs.news.articles limit: 250 %}
+  ART {{ a.handle }} | {{ a.title }} | {{ a.tags | join: ',' }}
+{%- endfor %}
+COL electrolytes {{ collections['electrolytes'].products_count }} | energy {{ collections['energy-gels-and-endurance'].products_count }} | padel {{ collections['padel'].products_count }} | rowing {{ collections['rowing'].products_count }}
+PAGE padel {{ pages['padel'].handle }} | rowing {{ pages['rowing'].handle }} | sport {{ pages['shop-by-sport'].handle }} | ea {{ pages['endurance-athletes'].handle }}
+-->
+{%- endif -%}
+{% schema %}{ "name": "R24 probe", "settings": [] }{% endschema %}
