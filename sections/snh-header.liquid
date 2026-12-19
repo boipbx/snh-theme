@@ -22,7 +22,7 @@
     Shop by sport on its first level (before, it sat only at the bottom of each category's second level).
     Hidden view first (?view=r24 and the new sport templates); switch-on sets r24 to true.
   endcomment
-  assign r24 = false
+  assign r24 = true
   if template.suffix contains 'r24' or template.suffix == 'shop-by-sport'
     assign r24 = true
   elsif template.name == 'collection' and template.suffix == 'sport'

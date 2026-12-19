@@ -13,7 +13,7 @@ NOTE TO DEVELOPERS: welcome to Impact theme! We hope that you will enjoy editing
   comment
     Round 24 hidden view: ?view=r24, the Shop by sport page and the new collection sport templates. Switch-on: r24 = true.
   endcomment
-  assign r24 = false
+  assign r24 = true
   if template.suffix contains 'r24' or template.suffix == 'shop-by-sport'
     assign r24 = true
   elsif template.name == 'collection' and template.suffix == 'sport'

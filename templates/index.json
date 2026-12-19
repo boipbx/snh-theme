@@ -125,10 +125,20 @@
             "cta2": "",
             "link2": ""
           }
+        },
+        "slide_sports": {
+          "type": "sports",
+          "settings": {
+            "label": "Shop by sport",
+            "heading": "Shop by *sport*",
+            "sub": "",
+            "cta": "All sports"
+          }
         }
       },
       "block_order": [
         "slide_1",
+        "slide_sports",
         "slide_2",
         "slide_3",
         "slide_4",
@@ -1643,6 +1653,15 @@
         "success": "Thanks, you're on the list.",
         "tags": "newsletter,homepage"
       }
+    },
+    "snh_sports_r24": {
+      "type": "snh-sport-strip",
+      "settings": {
+        "heading": "Shop by *sport*",
+        "lead": "Hydration and fuel for the sport you play.",
+        "link_label": "All sports",
+        "anchor": "sports"
+      }
     }
   },
   "order": [
@@ -1657,6 +1676,7 @@
     "snh_sis",
     "snh_bundles",
     "snh_elite",
+    "snh_sports_r24",
     "snh_best",
     "snh_reviews",
     "snh_guides",
