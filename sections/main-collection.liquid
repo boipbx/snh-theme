@@ -210,7 +210,9 @@
 {%- comment -%} Round 24: header style "none" = a sport page (collection.sport-*.json). The sport slideshow above carries
    the H1, so the collection header is left out and the grid gets a plain H2; the borrowed collection's own long
    text is not shown (the sport page has its own accordion). Other collection pages are unchanged. {%- endcomment -%}
-{%- if section.settings.header_style == 'none' -%}
+{%- assign sport_mode = false -%}
+{%- if section.settings.header_style == 'none' or template.suffix == 'sport' or template.suffix contains 'sport-' -%}{%- assign sport_mode = true -%}{%- endif -%}
+{%- if sport_mode -%}
   <div class="v2 v-wrap spgr" id="sport-range"><h2 class="v-h1 spgr__h">{%- assign spgr_h = section.settings.sport_heading | default: collection.title -%}{% render 'snh-v2-heading', text: spgr_h %}</h2></div>
 {%- elsif use_art == false -%}
   <style>
@@ -608,7 +610,7 @@
     {%- endpaginate -%}
   {%- endif -%}
 </div>
-{%- if r22 and hero_desc.size > 90 and section.settings.header_style != 'none' -%}{%- render 'snh-collection-about', collection: collection, title: hero_title -%}{%- endif -%}
+{%- if r22 and hero_desc.size > 90 and sport_mode == false -%}{%- render 'snh-collection-about', collection: collection, title: hero_title -%}{%- endif -%}
 
 {% schema %}
 {
