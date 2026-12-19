@@ -116,7 +116,8 @@ a.spt__a:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px
 .sbest__rail { transition: opacity 300ms var(--ease); }
 .sbest__rail.is-wait { opacity: .35; }
 /* athletes */
-.sppl__in { display: grid; gap: 24px; }
+.sppl__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.sppl__c { min-width: 0; }
 .sppl__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
 .sppl__img { aspect-ratio: 4 / 5; border-radius: var(--v-radius); overflow: hidden; background: var(--cream); }
 .sppl__img img { width: 100%; height: 100%; object-fit: cover; }
