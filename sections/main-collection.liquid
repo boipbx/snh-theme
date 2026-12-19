@@ -335,6 +335,25 @@
       </div>
     </div>
   {%- else -%}
+    {%- comment -%} Round 25: the Bundle Offers page is grouped (snippets/snh-bundle-groups) until a sort or filter is chosen; switch-on sets r25b to true {%- endcomment -%}
+    {%- liquid
+      assign r25b = false
+      if template.suffix contains 'r25'
+        assign r25b = true
+      endif
+      assign bgrp = false
+      if r25b and collection.handle == 'bundle-offers' and collection.sort_by == blank
+        assign bgrp = true
+        for f in collection.filters
+          if f.active_values.size > 0 or f.min_value.value != blank or f.max_value.value != blank
+            assign bgrp = false
+          endif
+        endfor
+      endif
+    -%}
+    {%- if bgrp -%}
+      {%- paginate collection.products by 250 -%}{%- render 'snh-bundle-groups', products: collection.products, collection: collection -%}{%- endpaginate -%}
+    {%- else -%}
     {%- paginate collection.products by section.settings.products_per_page -%}
       <div class="collection {% if show_filters %}collection--filters-{{ section.settings.filter_layout | escape }}{% endif %}">
         {%- if show_filters or section.settings.show_sort_by -%}
@@ -611,6 +630,7 @@
         {%- render 'pagination', paginate: paginate, facet: true, class: 'collection__pagination' -%}
       </div>
     {%- endpaginate -%}
+    {%- endif -%}
   {%- endif -%}
 </div>
 {%- if r22 and hero_desc.size > 90 and sport_mode == false -%}{%- render 'snh-collection-about', collection: collection, title: hero_title -%}{%- endif -%}

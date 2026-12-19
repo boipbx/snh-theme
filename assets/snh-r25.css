@@ -66,3 +66,10 @@
 .mz--sport .mz__all { margin-top: 14px; }
 
 @media (prefers-reduced-motion: reduce) { .mel img { transition: none; } .mel:hover img { transform: none; } }
+
+/* ---- Bundle Offers page grouped: Strength, Muscle, Lean, Daily Health (Endurance last) ---- */
+.bgr { display: grid; gap: 56px; padding-block: 8px 40px; }
+.bgr__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.bgr__n { margin: 0; font-size: 14px; color: var(--muted, #6b6b6b); }
+.bgr__all { justify-self: start; }
+@media (min-width: 990px) { .bgr { gap: 72px; } }

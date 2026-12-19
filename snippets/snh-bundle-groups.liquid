@@ -1,0 +1,43 @@
+{%- comment -%}
+  Round 25: Bundle Offers page grouped as Strength, Muscle, Lean, Daily Health (owner's order), then Endurance for the
+  race-day packs, which fit none of the four. The group comes from tags the bundles already carry, so a new bundle that
+  copies its group's tags lands in the right place with no code change:
+  "Daily Health & Wellness Bundles" = Daily Health, "lean-muscle" = Lean, "whey-protein" = Muscle,
+  "Endurance Bundles" = Endurance, anything else = Strength. In stock first within each group.
+  products (all of the collection's products, paginated by 250 in the section)
+{%- endcomment -%}
+{%- assign gs = 'strength|Strength,muscle|Muscle,lean|Lean,daily|Daily Health,endurance|Endurance' | split: ',' -%}
+<div class="bgr">
+  {%- for gi in gs -%}
+    {%- assign gk = gi | split: '|' -%}
+    {%- assign n = 0 -%}
+    {%- capture cards -%}
+      {%- for pass in (1..2) -%}
+        {%- for p in products -%}
+          {%- if pass == 1 and p.available == false -%}{%- continue -%}{%- endif -%}
+          {%- if pass == 2 and p.available -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign pg = 'strength'
+            if p.tags contains 'Daily Health & Wellness Bundles'
+              assign pg = 'daily'
+            elsif p.tags contains 'lean-muscle'
+              assign pg = 'lean'
+            elsif p.tags contains 'whey-protein'
+              assign pg = 'muscle'
+            elsif p.tags contains 'Endurance Bundles'
+              assign pg = 'endurance'
+            endif
+          -%}
+          {%- if pg == gk[0] -%}{%- assign n = n | plus: 1 -%}{%- render 'product-card', product: p, stacked: true, position: n, show_badges: true -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if n > 0 -%}
+      <section class="bgr__g" id="bundles-{{ gk[0] }}" aria-labelledby="bgr-{{ gk[0] }}">
+        <div class="bgr__head"><h2 class="v-h2" id="bgr-{{ gk[0] }}">{{ gk[1] }}</h2><p class="bgr__n">{{ n }} bundle{% if n != 1 %}s{% endif %}</p></div>
+        <div class="product-list bgr__list">{{ cards }}</div>
+      </section>
+    {%- endif -%}
+  {%- endfor -%}
+  <a class="v-link bgr__all" href="{{ collection.url }}?sort_by=best-selling">Filter and sort all bundles</a>
+</div>
