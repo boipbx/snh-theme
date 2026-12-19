@@ -52,15 +52,19 @@
                 <a class="hsp2__p" href="{{ rf[3] }}">
                   {%- if rf[4] != '-' -%}
                     {%- assign p8 = rf[4] | append: '-800.webp' -%}{%- assign p12 = rf[4] | append: '-1200.webp' -%}{%- assign p16 = rf[4] | append: '-1600.webp' -%}
-                    <img {% if on %}src{% else %}data-src{% endif %}="{{ p12 | asset_url }}" {% if on %}srcset{% else %}data-srcset{% endif %}="{{ p8 | asset_url }} 800w, {{ p12 | asset_url }} 1200w, {{ p16 | asset_url }} 1600w" sizes="(min-width: 768px) 50vw, 100vw" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+                    <picture>
+                    {%- if rf[8] != '-' and rf[8] != blank -%}{%- assign q8 = rf[8] | append: '-800.webp' -%}{%- assign q12 = rf[8] | append: '-1200.webp' -%}
+                      <source media="(max-width: 767px)" {% if on %}srcset{% else %}data-srcset{% endif %}="{{ q8 | asset_url }} 800w, {{ q12 | asset_url }} 1200w" sizes="100vw">
+                    {%- endif -%}
+                    <img {% if on %}src{% else %}data-src{% endif %}="{{ p12 | asset_url }}" {% if on %}srcset{% else %}data-srcset{% endif %}="{{ p8 | asset_url }} 800w, {{ p12 | asset_url }} 1200w, {{ p16 | asset_url }} 1600w" sizes="(min-width: 768px) 50vw, 100vw" alt="" width="1200" height="1500" loading="lazy" decoding="async"></picture>
                   {%- endif -%}
                   <span class="hsp2__t v-wrap"><span class="hsp2__n">{{ rf[1] | escape }}</span>{% if rf[7] != '-' and rf[7] != blank %}<span class="hsp2__l">{{ rf[7] | escape }}</span>{% endif %}<span class="hsp2__go">Shop {{ rf[1] | escape }} {% render 'snh-v2-icon', name: 'arrow' %}</span></span>
                 </a>
               {%- endfor -%}
             </div>
-            {%- capture soon -%}{%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}{%- unless soon_first -%} · {% endunless %}{{ rf[1] | escape }}{%- assign soon_first = false -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
-            {%- assign soon = soon | strip | remove_first: '·' | strip -%}
-            {%- if soon != blank -%}<p class="hsp2__soon v-wrap">Coming soon: {{ soon }}</p>{%- endif -%}
+            {%- assign soon = '' -%}
+            {%- for r in sp_recs -%}{%- assign rf = r | split: '~' -%}{%- if rf[2] != '1' -%}{%- if soon != '' -%}{%- assign soon = soon | append: ' · ' -%}{%- endif -%}{%- assign soon = soon | append: rf[1] -%}{%- endif -%}{%- endfor -%}
+            {%- if soon != blank -%}<p class="hsp2__soon v-wrap">Coming soon: {{ soon | escape }}</p>{%- endif -%}
           </div>
         </div>
         {%- continue -%}
