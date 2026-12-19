@@ -44,7 +44,7 @@ a.spt__a:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px
 
 /* hero slide 2 */
 .hero__slide--sports { background: radial-gradient(120% 80% at 70% 0%, #1d1d1f 0%, var(--ink) 70%); }
-.hsp { position: absolute; inset: 28px 0 76px 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; }
+.hsp { position: absolute; inset: calc(var(--hdr-h, 64px) + 12px) 0 76px 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; }
 .hsp__copy { display: contents; }
 .hsp .display { grid-row: 1; max-width: 13ch; color: var(--white); font-size: var(--fs-display); line-height: 1.05; letter-spacing: -.03em; }
 .hsp .hero__sub { display: none; }
@@ -64,7 +64,7 @@ a.spt__a:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px
 .hero__slide.is-on .hsp > *, .hero__slide.is-on .hsp__copy > * { opacity: 1; transform: none; transition-delay: 150ms; }
 .hero__slide.is-on .hsp__tiles { transition-delay: 230ms; }
 @media (min-width: 768px) {
-  .hsp { inset: 56px 0 112px 0; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: minmax(0, 1fr); column-gap: 48px; }
+  .hsp { inset: calc(var(--hdr-h, 64px) + 32px) 0 112px 0; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: minmax(0, 1fr); column-gap: 48px; }
   .hsp__copy { display: grid; align-content: end; justify-items: start; gap: 18px; grid-row: 1; grid-column: 1; }
   .hsp .hero__sub { display: block; }
   .hsp__tiles { grid-row: 1; grid-column: 2; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-auto-rows: 64px; }
@@ -75,7 +75,7 @@ a.spt__a:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px
   .hsp .spt--soon .spt__n { font-size: 15px; }
 }
 @media (min-width: 1024px) {
-  .hsp { inset: 72px 0 120px 0; }
+  .hsp { inset: calc(var(--hdr-h, 72px) + 40px) 0 120px 0; }
   .hsp__tiles { max-width: 720px; justify-self: end; width: 100%; grid-auto-rows: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
