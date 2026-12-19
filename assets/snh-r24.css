@@ -67,7 +67,7 @@ a.spt__a:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 3px
 .hsp2__head { position: absolute; left: 0; right: 0; top: calc(var(--hdr-h, 64px) + 8px); z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; pointer-events: none; }
 .hsp2__head > * { pointer-events: auto; }
 .hsp2__head .display { color: var(--white); max-width: 12ch; }
-@media (max-width: 389px) { .hsp2__head .display { font-size: 36px; } .hsp2__head { gap: 12px; } }
+@media (max-width: 389px) { .hsp2__head .display { font-size: 32px; } .hsp2__head { gap: 12px; } }
 .hsp2__all { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--white); font: 600 15px/1.2 var(--sans); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; white-space: nowrap; }
 .hsp2__soon { position: absolute; left: 0; right: 0; bottom: 60px; z-index: 2; margin-block: 0; font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, .62); pointer-events: none; }
 /* phones: the second panel's copy sits above the coming soon line and the controls */
